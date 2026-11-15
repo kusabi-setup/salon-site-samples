@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>akru — 駅から 1〜2 分、雨でも濡れない。バンコク 3 店舗のヘアサロン</title>
+<meta name="description" content="akru（ルンピニ・アソーク・チットロム）。駅直結・徒歩 1〜2 分、年中無休で 20 時まで。日本クオリティの技術をリーズナブルに。">
+<style>
+:root{--ink:#16202a;--paper:#f4f7f9;--white:#fff;--muted:#66727e;--line:#dde4ea;--bts:#6fae2f;--mrt:#1e63b6;--accent:#0f766e;--line-green:#06C755;--serif:"Hiragino Mincho ProN","Yu Mincho",Georgia,serif;--sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.9;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:700;line-height:1.35;letter-spacing:.02em}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.sample-bar{background:#111;color:#fff;font-size:11px;letter-spacing:.12em;text-align:center;padding:6px 12px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--ink)}
+.brand small{font-size:9px;letter-spacing:.3em;margin-left:10px;color:var(--muted);font-weight:600}
+nav.gnav{display:none;gap:24px;font-size:12px;letter-spacing:.14em;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border:1px solid var(--ink);font-size:13px;letter-spacing:.06em;font-weight:700;border-radius:10px;transition:.2s;white-space:nowrap;background:transparent;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.line{background:var(--line-green);border-color:var(--line-green);color:#fff}
+.btn.small{padding:9px 14px;font-size:12px}
+.eyebrow{font-size:10px;letter-spacing:.3em;color:var(--accent);font-weight:700;margin-bottom:12px}
+section{padding:72px 0}
+section h2{font-size:clamp(26px,4vw,38px);margin-bottom:14px}
+.lead{color:var(--muted);font-size:14px;max-width:600px}
+
+/* HERO */
+.hero{padding:28px 0 48px;background:linear-gradient(180deg,#fff 0,var(--paper) 100%)}
+.hero .wrap{display:grid;gap:24px}
+.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.2}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .sub{margin-top:14px;color:var(--muted);font-size:14px;max-width:520px}
+.hero-cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:var(--muted)}
+
+.mapcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 30px 60px -40px rgba(20,40,60,.4)}
+.mapcard .hint{font-size:11px;color:var(--muted);letter-spacing:.1em;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.mapcard .hint i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(15,118,110,.2);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.mapcard svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.mapcard svg .st{font-size:13px;fill:#4b5661}
+.mapcard svg .ln{font-size:11px;font-weight:700;letter-spacing:.1em}
+.mapcard svg .pin{cursor:pointer}
+.mapcard svg .pin circle.ring{fill:none;stroke:var(--accent);stroke-width:2;opacity:0;transform-origin:center;transform-box:fill-box}
+.mapcard svg .pin.on circle.ring{opacity:1;animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+.mapcard svg .pin rect{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.mapcard svg .pin.on rect{fill:var(--ink)}
+.mapcard svg .pin text{font-size:13px;font-weight:800;fill:var(--ink);pointer-events:none}
+.mapcard svg .pin.on text{fill:#fff}
+@media(prefers-reduced-motion:reduce){.mapcard svg .pin.on circle.ring,.mapcard .hint i{animation:none}}
+.store{margin-top:12px;display:grid;grid-template-columns:110px 1fr;gap:14px;border-top:1px dashed var(--line);padding-top:14px;align-items:start}
+.store img{width:110px;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.store h3{font-size:20px;line-height:1.2}
+.store h3 small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);margin-bottom:4px;font-weight:600}
+.store p{font-size:12px;color:var(--muted);margin-top:4px}
+.store .open{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:#e8f5ee;color:#0b6b3a}
+.store .open.closed{background:#f3e8e8;color:#9b2c2c}
+.store .open::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.store .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.store .acts .btn{padding:8px 12px;font-size:12px}
+
+/* STORES */
+.stores{background:#fff;border-block:1px solid var(--line)}
+.s-grid{display:grid;gap:14px;margin-top:28px}
+.s-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper);cursor:pointer;transition:.2s}
+.s-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(20,40,60,.4)}
+.s-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.s-card div{padding:14px 16px 16px}
+.s-card h3{font-size:18px;display:flex;align-items:center;gap:8px}
+.s-card .chip{font-size:9px;letter-spacing:.14em;padding:2px 8px;border-radius:999px;color:#fff;font-weight:700}
+.s-card .chip.bts{background:var(--bts)}.s-card .chip.mrt{background:var(--mrt)}
+.s-card p{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* SERVICE */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}
+.svc div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.svc b{display:block;font-size:15px}
+.svc span{font-size:12px;color:var(--muted)}
+.svc .quick{grid-column:1/-1;background:var(--ink);color:#fff;border-color:var(--ink);display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.svc .quick strong{font-size:34px;line-height:1;letter-spacing:-.02em}
+.svc .quick strong small{font-size:12px;margin-left:4px}
+.svc .quick span{color:#cbd5e1}
+
+/* STYLES */
+.style-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}
+.style-grid figure{position:relative;overflow:hidden;border-radius:14px;background:#eee}
+.style-grid img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.style-grid figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.9);font-size:11px;padding:4px 10px;border-radius:999px}
+
+/* PRICE */
+.price{background:#fff;border-block:1px solid var(--line)}
+.p-grid{display:grid;gap:28px;margin-top:28px}
+.p-grid h3{font-size:14px;letter-spacing:.24em;color:var(--accent);margin-bottom:6px}
+dl>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+dt small{display:block;font-size:11px;color:var(--muted)}
+dd{flex-shrink:0;font-weight:700}
+.note{font-size:11px;color:var(--muted);margin-top:14px}
+
+/* SPACE */
+.space-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}
+.space-grid img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:14px}
+.space-grid .wide{grid-column:1/-1}
+.space-grid .wide img{aspect-ratio:16/9}
+
+/* ACCESS */
+.access{background:#fff;border-top:1px solid var(--line)}
+.a-grid{display:grid;gap:16px;margin-top:28px}
+.a-card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--paper)}
+.a-card h3{font-size:18px;display:flex;align-items:center;gap:8px}
+.a-card .chip{font-size:9px;letter-spacing:.14em;padding:2px 8px;border-radius:999px;color:#fff;font-weight:700}
+.chip.bts{background:var(--bts)}.chip.mrt{background:var(--mrt)}
+.a-card p{font-size:13px;color:var(--muted);margin-top:6px}
+.a-card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.a-card .acts .btn{padding:8px 12px;font-size:12px}
+.a-card .map{margin-top:12px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#eee}
+.a-card .map iframe{width:100%;height:100%;border:0;display:block}
+.hours{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.hours span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12px}
+
+footer{padding:40px 0 120px;font-size:12px;color:var(--muted);text-align:center}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+.dock a{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;color:#fff;font-size:13px;letter-spacing:.06em;font-weight:700;background:var(--ink)}
+.dock a.line{background:var(--line-green)}
+
+@media(max-width:600px){.brand small{display:none}}
+@media(min-width:860px){
+  nav.gnav{display:flex}
+  .hero{padding:56px 0 80px}
+  .hero .wrap{grid-template-columns:.9fr 1.1fr;align-items:center;gap:56px}
+  .s-grid{grid-template-columns:repeat(3,1fr)}
+  .svc{grid-template-columns:repeat(5,1fr)}
+  .svc .quick{grid-column:1/-1}
+  .style-grid{grid-template-columns:repeat(5,1fr)}
+  .p-grid{grid-template-columns:1fr 1fr 1fr;column-gap:40px}
+  .space-grid{grid-template-columns:repeat(4,1fr)}
+  .space-grid .wide{grid-column:span 2;grid-row:span 2}
+  .space-grid .wide img{aspect-ratio:auto;height:100%}
+  .a-grid{grid-template-columns:repeat(3,1fr)}
+  .dock{display:none}
+  footer{padding-bottom:48px}
+}
+
+/* INSTAGRAM */
+.ig{background:var(--ig-bg,transparent);border-top:1px solid var(--line)}
+.ig-head{display:flex;align-items:center;gap:12px;margin:18px 0 16px;padding:12px 14px;border:1px solid var(--line);background:rgba(255,255,255,.6)}
+.ig-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--accent)}
+.ig-who{flex:1;min-width:0;line-height:1.35}
+.ig-who b{display:block;font-size:14px;font-weight:700;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ig-who span{font-size:11px;color:var(--muted)}
+.ig-follow{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:6px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.ig-follow svg{width:14px;height:14px}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.ig-tile{position:relative;display:block;background:#ddd;color:#fff}
+.ig-tile img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.ig-tile .ig-kind{position:absolute;right:7px;top:7px;width:18px;height:18px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.ig-tile .ig-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,.42);opacity:0;transition:opacity .2s;font-size:13px;font-weight:700}
+.ig-tile .ig-over i{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.ig-tile .ig-over svg{width:16px;height:16px}
+.ig-tile:hover .ig-over,.ig-tile:focus-visible .ig-over{opacity:1}
+.ig-tile .ig-cap{display:none}
+.ig-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.ig-foot .ig-note{font-size:11px;color:var(--muted);line-height:1.6;max-width:640px}
+.ig-foot a{font-size:12px;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(min-width:700px){
+  .ig-grid{gap:14px}
+  .ig-tile{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .ig-tile .ig-over{bottom:auto;aspect-ratio:1}
+  .ig-tile .ig-cap{display:block;padding:10px 12px 12px;font-size:12px;line-height:1.55;color:var(--muted)}
+  .ig-tile .ig-cap b{display:block;font-size:10px;letter-spacing:.12em;color:var(--accent);margin-bottom:3px;font-weight:700}
+}
+</style>
+</head>
+<body>
+<div class="sample-bar">提案用サンプル（akru の公式サイトではありません）</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">akru<small>LUMPINI · ASOKE · CHIDLOM</small></a>
+    <nav class="gnav" aria-label="ページ内"><a href="#stores">SALON</a><a href="#service">SERVICE</a><a href="#styles">STYLE</a><a href="#price">PRICE</a><a href="#access">ACCESS</a></nav>
+    <a class="btn line small" href="https://line.me/R/ti/p/@rhj1939e" target="_blank" rel="noopener">LINE で予約</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Bangkok · 3 Salons · Open Daily</p>
+      <h1 id="hero-title">3 店舗とも、<br>駅から <em>徒歩 1〜2 分</em>。</h1>
+      <p class="sub">akru はルンピニ・アソーク・チットロムの 3 店舗。どの店も駅直結または徒歩 1〜2 分で、雨の日も濡れずに通えます。年中無休、平日は 20 時まで営業。路線図から、いちばん近い店舗を選んでください。</p>
+      <div class="hero-cta" id="hero-cta">
+        <a class="btn line" href="https://line.me/R/ti/p/@rhj1939e" target="_blank" rel="noopener">LINE で予約（3 店共通）</a>
+        <a class="btn" id="hero-tel" href="tel:+6626112511">電話 アソーク 02-611-2511</a>
+      </div>
+      <div class="hero-meta"><span>月–金 10:00–20:00</span><span>土日 10:00–19:00</span><span>定休なし</span></div>
+    </div>
+    <div class="mapcard" id="mapcard">
+      <div class="hint"><i></i>駅をタップすると、その店に切り替わります</div>
+      <svg viewBox="0 0 600 330" role="img" aria-label="BTS スクンビット線と MRT ブルーライン上の akru 3 店舗">
+        <!-- BTS Sukhumvit line -->
+        <path d="M30 70 H570" stroke="#6fae2f" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <text x="30" y="52" class="ln" fill="#6fae2f">BTS SUKHUMVIT LINE</text>
+        <!-- MRT blue line -->
+        <path d="M380 70 V120 C380 160 340 175 300 190 L190 232 C150 247 120 262 90 300" stroke="#1e63b6" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <text x="300" y="318" class="ln" fill="#1e63b6">MRT BLUE LINE</text>
+        <!-- stations -->
+        <g fill="#fff" stroke="#6fae2f" stroke-width="4">
+          <circle cx="80" cy="70" r="8"/><circle cx="180" cy="70" r="8"/><circle cx="280" cy="70" r="8"/><circle cx="380" cy="70" r="8"/><circle cx="500" cy="70" r="8"/>
+        </g>
+        <g fill="#fff" stroke="#1e63b6" stroke-width="4">
+          <circle cx="380" cy="112" r="8"/><circle cx="312" cy="186" r="8"/><circle cx="232" cy="216" r="8"/><circle cx="150" cy="247" r="8"/><circle cx="90" cy="298" r="8"/>
+        </g>
+        <text x="80" y="96" class="st" text-anchor="middle">Chit Lom</text>
+        <text x="180" y="96" class="st" text-anchor="middle">Phloen Chit</text>
+        <text x="280" y="96" class="st" text-anchor="middle">Nana</text>
+        <text x="380" y="96" class="st" text-anchor="middle">Asok</text>
+        <text x="500" y="96" class="st" text-anchor="middle">Phrom Phong</text>
+        <text x="396" y="116" class="st">Sukhumvit</text>
+        <text x="328" y="190" class="st">Queen Sirikit</text>
+        <text x="246" y="220" class="st">Khlong Toei</text>
+        <text x="110" y="296" class="st">Si Lom</text>
+        <text x="166" y="251" class="st">Lumphini</text>
+        <!-- akru pins -->
+        <g class="pin" data-store="chidlom" transform="translate(80 70)"><circle class="ring" r="14"/><rect x="-54" y="-50" width="108" height="28" rx="14"/><text x="0" y="-31" text-anchor="middle">akru CHIDLOM</text><path d="M-5 -22 L0 -14 L5 -22Z" fill="#fff" stroke="#16202a" stroke-width="1.5"/></g>
+        <g class="pin on" data-store="asoke" transform="translate(380 70)"><circle class="ring" r="14"/><rect x="-50" y="-50" width="100" height="28" rx="14"/><text x="0" y="-31" text-anchor="middle">akru ASOKE</text><path d="M-5 -22 L0 -14 L5 -22Z" fill="#fff" stroke="#16202a" stroke-width="1.5"/></g>
+        <g class="pin" data-store="lumpini" transform="translate(150 247)"><circle class="ring" r="14"/><rect x="-54" y="14" width="108" height="28" rx="14"/><text x="0" y="33" text-anchor="middle">akru LUMPINI</text><path d="M-5 16 L0 10 L5 16Z" fill="#fff" stroke="#16202a" stroke-width="1.5"/></g>
+      </svg>
+      <div class="store" id="store">
+        <img id="st-img" src="img/asoke.webp" alt="">
+        <div>
+          <h3 id="st-name"><small>BTS ASOK · MRT SUKHUMVIT</small>akru ASOKE</h3>
+          <p id="st-desc">Interchange 21 ビル UL 階。駅から徒歩 2 分、ショッピングや仕事帰り、乗り換えの合間にも。</p>
+          <span class="open" id="st-open">営業時間を確認中</span>
+          <div class="acts"><a class="btn" id="st-tel" href="tel:+6626112511">02-611-2511</a><a class="btn line" href="https://line.me/R/ti/p/@rhj1939e" target="_blank" rel="noopener">LINE</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stores" id="stores">
+  <div class="wrap">
+    <p class="eyebrow">01 — Salons</p>
+    <h2 id="stores-title">バンコク市内 3 店舗</h2>
+    <div class="s-grid">
+      <article class="s-card" data-store="lumpini"><img src="img/lumpini.webp" alt="akru LUMPINI" loading="lazy"><div><h3>LUMPINI <span class="chip mrt">MRT 1 min</span></h3><p>Q House ビル。パーソナルスペースに配慮した、広々とした店内。</p></div></article>
+      <article class="s-card" data-store="asoke"><img src="img/asoke.webp" alt="akru ASOKE" loading="lazy"><div><h3>ASOKE <span class="chip bts">BTS 2 min</span></h3><p>Interchange 21。ターミナル駅直結で、忙しい方にぴったり。</p></div></article>
+      <article class="s-card" data-store="chidlom"><img src="img/chidlom.webp" alt="akru CHIDLOM" loading="lazy"><div><h3>CHIDLOM <span class="chip bts">BTS 1 min</span></h3><p>Mercury Ville 2F。スカイウォーク直結、Central World も目の前。</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="service">
+  <div class="wrap">
+    <p class="eyebrow">02 — Our Service</p>
+    <h2 id="service-title">日本クオリティの技術に、<br>バンコクのエッセンスをプラス</h2>
+    <p class="lead">バンコクは日本と環境も水も違い、髪の艶や水分が失われがちです。「髪に良いこと」を追求してきた akru が、髪から地肌までトータルにサポートします。</p>
+    <div class="svc">
+      <div><b>Hair cut</b><span>日本仕込みの技術をリーズナブルに</span></div>
+      <div><b>Perm</b><span>セットも簡単。きれいなフォルムをキープ</span></div>
+      <div><b>Color</b><span>お好みのヘアカラーで毎日に彩りを</span></div>
+      <div><b>Treatment</b><span>ダメージレスで、思わず触りたくなる髪に</span></div>
+      <div><b>Head spa</b><span>髪や頭皮、心にも癒しを</span></div>
+      <div class="quick" id="quick"><strong>20<small>min</small></strong><span><b style="color:#fff">クイックスパ</b><br>忙しい合間にも受けられる 20 分のヘッドスパ。仕事帰りやランチの後に。</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="styles">
+  <div class="wrap">
+    <p class="eyebrow">03 — Hair Sample</p>
+    <h2 id="styles-title">ヘアスタイル</h2>
+    <div class="style-grid">
+      <figure><img src="img/style2.webp" alt="ウェーブのロング" loading="lazy"><figcaption>COLOR + PERM</figcaption></figure>
+      <figure><img src="img/style1.webp" alt="ブリーチのボブ" loading="lazy"><figcaption>CUT + BLEACH</figcaption></figure>
+      <figure><img src="img/style3.webp" alt="ストレートのミディアム" loading="lazy"><figcaption>CUT + STRAIGHT</figcaption></figure>
+      <figure><img src="img/style4.webp" alt="内巻きのロング" loading="lazy"><figcaption>CUT + COLOR</figcaption></figure>
+      <figure><img src="img/bb5.webp" alt="カールのロング" loading="lazy"><figcaption>DIGITAL PERM</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap">
+    <p class="eyebrow">04 — Price</p>
+    <h2 id="price-title">メニュー・料金</h2>
+    <p class="lead">表示はタイバーツ（B）。長さ・毛量で変わります。カラー・パーマ・トリートメントにカット料金は含まれません。</p>
+    <div class="p-grid">
+      <div><h3>HAIR CUT</h3><dl>
+        <div><dt>ヘアカット</dt><dd>800B</dd></div>
+        <div><dt>ヘアカット<small>ヘッドスタイリスト</small></dt><dd>1,200B</dd></div>
+        <div><dt>シャンプー＆ブロー</dt><dd>350–1,000B</dd></div>
+        <div><dt>メンズカット</dt><dd>600B〜</dd></div></dl></div>
+      <div><h3>PERM / COLOR</h3><dl>
+        <div><dt>デジタルパーマ</dt><dd>4,000–6,000B</dd></div>
+        <div><dt>コールドパーマ</dt><dd>2,600–6,000B</dd></div>
+        <div><dt>ストレート</dt><dd>2,600–6,000B</dd></div>
+        <div><dt>根元染め</dt><dd>2,500–3,000B</dd></div>
+        <div><dt>ヘアカラー（全体）</dt><dd>2,600–6,000B</dd></div>
+        <div><dt>ハイライト（全体）</dt><dd>3,000–5,000B</dd></div>
+        <div><dt>ブリーチ<small>プレックスメント or オラプレックス付き</small></dt><dd>1,500–3,000B</dd></div></dl></div>
+      <div><h3>TREATMENT / SPA</h3><dl>
+        <div><dt>スプリナージュ</dt><dd>2,000B</dd></div>
+        <div><dt>オラプレックス／ミルボン ほか</dt><dd>2,800B</dd></div>
+        <div><dt>K リスペクト（ケラチン）</dt><dd>4,000–6,000B</dd></div>
+        <div><dt>Q スパ</dt><dd>800–1,000B</dd></div>
+        <div><dt>ヘッドスパ／スミスパ</dt><dd>1,500–2,000B</dd></div>
+        <div><dt>ケラスターゼ デトックス</dt><dd>2,000–2,500B</dd></div></dl></div>
+    </div>
+    <p class="note" id="price-note">料金は 2023 年 2 月 1 日改定のもの。</p>
+  </div>
+</section>
+
+<section id="space">
+  <div class="wrap">
+    <p class="eyebrow">05 — Space</p>
+    <h2 id="space-title">清潔感のあるリラックス空間</h2>
+    <div class="space-grid">
+      <div class="wide"><img src="img/chidlom.webp" alt="akru CHIDLOM 店内" loading="lazy"></div>
+      <img src="img/shop-lumpini.webp" alt="akru LUMPINI 店内" loading="lazy">
+      <img src="img/shop-asoke.webp" alt="akru ASOKE 店内" loading="lazy">
+      <img src="img/bb-asoke.webp" alt="akru ASOKE 入口" loading="lazy">
+      <img src="img/product.webp" alt="取扱製品" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="ig" id="instagram">
+  <div class="wrap">
+    <p class="eyebrow">Instagram</p>
+    <h2 id="ig-title">最新の投稿</h2>
+    <p class="lead">Instagram の新しい投稿が、このページにも並びます。</p>
+    <div class="ig-head">
+      <img class="ig-avatar" src="img/ig-avatar.webp" alt="" width="96" height="96" loading="lazy">
+      <div class="ig-who"><b>@akrusalon</b><span>857 投稿 · 7,286 フォロワー</span></div>
+      <a class="ig-follow" href="https://www.instagram.com/akrusalon/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>フォローする</a>
+    </div>
+    <div class="ig-grid" id="ig-grid">
+      <a class="ig-tile" href="https://www.instagram.com/akrusalon/reel/DfoNDvlNDDZ/" target="_blank" rel="noopener"><img src="img/ig-1.webp" alt="akru の Instagram 投稿（2026.11.12）" loading="lazy" width="480" height="480"><svg class="ig-kind" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v2.5h3.2L6.8 5zm5.3 0 1.4 2.5h3.1L13.4 5zm5.3 0 1.4 2.5H19V5zM5 9.5V19h14V9.5zm5 2.2 5 2.8-5 2.8z"/></svg><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>6</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>1</i></span><span class="ig-cap"><b>2026.11.12</b>&nbsp;</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/akrusalon/reel/Dfem90ANcna/" target="_blank" rel="noopener"><img src="img/ig-2.webp" alt="akru の Instagram 投稿（2026.11.08）" loading="lazy" width="480" height="480"><svg class="ig-kind" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v2.5h3.2L6.8 5zm5.3 0 1.4 2.5h3.1L13.4 5zm5.3 0 1.4 2.5H19V5zM5 9.5V19h14V9.5zm5 2.2 5 2.8-5 2.8z"/></svg><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>13</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>1</i></span><span class="ig-cap"><b>2026.11.08</b>&nbsp;</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/akrusalon/reel/DfeQUKqNjGm/" target="_blank" rel="noopener"><img src="img/ig-3.webp" alt="akru の Instagram 投稿（2026.11.08）" loading="lazy" width="480" height="480"><svg class="ig-kind" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v2.5h3.2L6.8 5zm5.3 0 1.4 2.5h3.1L13.4 5zm5.3 0 1.4 2.5H19V5zM5 9.5V19h14V9.5zm5 2.2 5 2.8-5 2.8z"/></svg><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>4</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>1</i></span><span class="ig-cap"><b>2026.11.08</b>&nbsp;</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/akrusalon/reel/DfcEflGtWC9/" target="_blank" rel="noopener"><img src="img/ig-4.webp" alt="akru の Instagram 投稿（2026.11.07）" loading="lazy" width="480" height="480"><svg class="ig-kind" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v2.5h3.2L6.8 5zm5.3 0 1.4 2.5h3.1L13.4 5zm5.3 0 1.4 2.5H19V5zM5 9.5V19h14V9.5zm5 2.2 5 2.8-5 2.8z"/></svg><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>4</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>1</i></span><span class="ig-cap"><b>2026.11.07</b>&nbsp;</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/akrusalon/reel/DfZVF2_NmFx/" target="_blank" rel="noopener"><img src="img/ig-5.webp" alt="akru の Instagram 投稿（2026.11.06）" loading="lazy" width="480" height="480"><svg class="ig-kind" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v2.5h3.2L6.8 5zm5.3 0 1.4 2.5h3.1L13.4 5zm5.3 0 1.4 2.5H19V5zM5 9.5V19h14V9.5zm5 2.2 5 2.8-5 2.8z"/></svg><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>4</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>1</i></span><span class="ig-cap"><b>2026.11.06</b>&nbsp;</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/akrusalon/reel/DfR5nyzNrkk/" target="_blank" rel="noopener"><img src="img/ig-6.webp" alt="akru" loading="lazy" width="480" height="480"><svg class="ig-kind" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v2.5h3.2L6.8 5zm5.3 0 1.4 2.5h3.1L13.4 5zm5.3 0 1.4 2.5H19V5zM5 9.5V19h14V9.5zm5 2.2 5 2.8-5 2.8z"/></svg><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>9</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>0</i></span><span class="ig-cap"><b>2026.11.03</b>akru</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/akrusalon/p/DdQGAWDH4Sj/" target="_blank" rel="noopener"><img src="img/ig-7.webp" alt="akru の Instagram 投稿（2026.09.14）" loading="lazy" width="480" height="480"><svg class="ig-kind" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 3h11a1 1 0 0 1 1 1v11h-2V5H9zM4 8h11a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/></svg><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>37</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>4</i></span><span class="ig-cap"><b>2026.09.14</b>&nbsp;</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/akrusalon/p/DdNiYzMHzqQ/" target="_blank" rel="noopener"><img src="img/ig-8.webp" alt="Happy Anniversary 25th 🎉 11 September 2026 🎊🎁" loading="lazy" width="480" height="480"><svg class="ig-kind" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 3h11a1 1 0 0 1 1 1v11h-2V5H9zM4 8h11a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/></svg><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>32</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>2</i></span><span class="ig-cap"><b>2026.09.13</b>Happy Anniversary 25th 🎉 11 September 2026 🎊🎁</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/akrusalon/reel/DbP_Zo0S491/" target="_blank" rel="noopener"><img src="img/ig-9.webp" alt="akru ขอน้อมรำลึกถึงพระคุณอันประเสริฐของคุณ เคอิโกะ อะคาโฮริ เหรียญพาณิชย…" loading="lazy" width="480" height="480"><svg class="ig-kind" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v2.5h3.2L6.8 5zm5.3 0 1.4 2.5h3.1L13.4 5zm5.3 0 1.4 2.5H19V5zM5 9.5V19h14V9.5zm5 2.2 5 2.8-5 2.8z"/></svg><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>70</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>7</i></span><span class="ig-cap"><b>2026.07.26</b>akru ขอน้อมรำลึกถึงพระคุณอันประเสริฐของคุณ เคอิโกะ อะคาโฮริ เหรียญพาณิชย…</span></a>
+    </div>
+    <div class="ig-foot"><p class="ig-note" id="ig-note">最新 9 件を表示しています（11/12 時点の取得。タップで Instagram の投稿が開きます）。</p><a href="https://www.instagram.com/akrusalon/" target="_blank" rel="noopener">Instagram で見る ↗</a></div>
+  </div>
+</section>
+
+<section class="access" id="access">
+  <div class="wrap">
+    <p class="eyebrow">06 — Access</p>
+    <h2 id="access-title">アクセス・ご予約</h2>
+    <div class="hours" id="hours"><span>月–金 10:00–20:00</span><span>土日 10:00–19:00</span><span>年中無休</span><span>LINE は 3 店共通 @rhj1939e</span></div>
+    <div class="a-grid">
+      <div class="a-card"><h3>LUMPINI <span class="chip mrt">MRT ルンピニ 徒歩 1 分</span></h3><p>Q House Bld., South Sathorn Rd, Thung Maha Mek</p><div class="acts"><a class="btn" href="tel:+6626777297">02-677-7297</a><a class="btn line" href="https://line.me/R/ti/p/@rhj1939e" target="_blank" rel="noopener">LINE</a></div><div class="map"><iframe title="akru LUMPINI の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Q+House+Lumpini+South+Sathorn+Road+Bangkok&z=16&output=embed"></iframe></div></div>
+      <div class="a-card"><h3>ASOKE <span class="chip bts">BTS アソーク・MRT スクンビット 徒歩 2 分</span></h3><p>399 Interchange Bld., UL FL., Sukhumvit Rd, Khlong Toei Nuea</p><div class="acts"><a class="btn" href="tel:+6626112511">02-611-2511</a><a class="btn line" href="https://line.me/R/ti/p/@rhj1939e" target="_blank" rel="noopener">LINE</a></div><div class="map"><iframe title="akru ASOKE の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Interchange+21+399+Sukhumvit+Road+Bangkok&z=16&output=embed"></iframe></div></div>
+      <div class="a-card"><h3>CHIDLOM <span class="chip bts">BTS チットロム 徒歩 1 分</span></h3><p>540 Mercury Tower 2 Fl., Phloen Chit Rd, Lumphini（スカイウォーク直結 Mercury Ville）</p><div class="acts"><a class="btn" href="tel:+6622552739">02-255-2739</a><a class="btn line" href="https://line.me/R/ti/p/@rhj1939e" target="_blank" rel="noopener">LINE</a></div><div class="map"><iframe title="akru CHIDLOM の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Mercury+Ville+540+Ploenchit+Road+Bangkok&z=16&output=embed"></iframe></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div style="font-weight:800;font-size:22px;color:var(--ink);margin-bottom:6px">akru</div>
+  <div>LUMPINI 02-677-7297 · ASOKE 02-611-2511 · CHIDLOM 02-255-2739 · LINE @rhj1939e</div>
+  <div style="margin-top:10px">提案用サンプル · 写真と文章は akru-bkk.com と beautybkk.net の掲載内容をもとに構成</div>
+</footer>
+
+<nav class="dock" aria-label="予約">
+  <a id="dock-tel" href="tel:+6626112511">電話（アソーク）</a>
+  <a class="line" href="https://line.me/R/ti/p/@rhj1939e" target="_blank" rel="noopener">LINE で予約</a>
+</nav>
+
+<script>
+(() => {
+  const stores = {
+    lumpini: { name: 'akru LUMPINI', line: 'MRT LUMPHINI · 徒歩 1 分', img: 'img/lumpini.webp', desc: 'Q House ビル。パーソナルスペースに配慮した広々とした店内で、高品質な施術とリラックスを。', tel: '02-677-7297', telHref: 'tel:+6626777297', short: 'ルンピニ' },
+    asoke: { name: 'akru ASOKE', line: 'BTS ASOK · MRT SUKHUMVIT · 徒歩 2 分', img: 'img/asoke.webp', desc: 'Interchange 21 ビル UL 階。駅から徒歩 2 分、ショッピングや仕事帰り、乗り換えの合間にも。', tel: '02-611-2511', telHref: 'tel:+6626112511', short: 'アソーク' },
+    chidlom: { name: 'akru CHIDLOM', line: 'BTS CHIT LOM · 徒歩 1 分', img: 'img/chidlom.webp', desc: 'スカイウォーク直結の Mercury Ville 2F。Central World にも楽々アクセス。', tel: '02-255-2739', telHref: 'tel:+6622552739', short: 'チットロム' }
+  };
+  function openState() {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Bangkok', hour: 'numeric', minute: 'numeric', hour12: false, weekday: 'short' }).formatToParts(new Date());
+    const get = t => parts.find(p => p.type === t).value;
+    const wd = get('weekday'); const h = +get('hour') % 24 + (+get('minute')) / 60;
+    const close = (wd === 'Sat' || wd === 'Sun') ? 19 : 20;
+    if (h >= 10 && h < close) { const left = close - h; return { open: true, text: `営業中 · ${close}:00 まで（あと約 ${left < 1 ? Math.round(left * 60) + ' 分' : Math.floor(left) + ' 時間'}）` }; }
+    return { open: false, text: h < 10 ? '本日 10:00 オープン' : `本日は終了 · 明日 10:00 から` };
+  }
+  function select(key) {
+    const s = stores[key];
+    document.getElementById('st-img').src = s.img;
+    document.getElementById('st-name').innerHTML = `<small>${s.line}</small>${s.name}`;
+    document.getElementById('st-desc').textContent = s.desc;
+    const tel = document.getElementById('st-tel'); tel.textContent = s.tel; tel.href = s.telHref;
+    const ht = document.getElementById('hero-tel'); ht.textContent = `電話 ${s.short} ${s.tel}`; ht.href = s.telHref;
+    const dt = document.getElementById('dock-tel'); dt.textContent = `電話（${s.short}）`; dt.href = s.telHref;
+    document.querySelectorAll('.pin').forEach(p => p.classList.toggle('on', p.dataset.store === key));
+    const st = openState(); const o = document.getElementById('st-open'); o.textContent = st.text; o.classList.toggle('closed', !st.open);
+  }
+  document.querySelectorAll('.pin, .s-card').forEach(el => el.addEventListener('click', () => { select(el.dataset.store); if (el.classList.contains('s-card')) document.getElementById('mapcard').scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+  select('asoke');
+})();
+window.NOTES = [
+  { target: '#mapcard', kind: 'Point', text: 'Ponさんのメモは「オーナーさん変更後すぎてここ難しいです」。店の特徴が決まっていないため、公式サイトから読める強み（3 店とも駅直結・徒歩 1〜2 分、年中無休、20 時まで）を仮のコンセプトにしました。新オーナーの方針が分かったら、ここを差し替えます。' },
+  { target: '#mapcard', kind: 'Update', text: '路線図で駅をタップすると、その店の写真・行き方・電話・「今開いているか」（バンコク時間で計算）に切り替わり、画面下の電話ボタンもその店の番号になります。今の公式サイトは 3 店の情報が縦に並ぶだけで、どの店が近いか自分で判断する必要がありました。', align: 'right' },
+  { target: '#hero-cta', kind: 'Update', text: 'LINE は 3 店共通（@rhj1939e、公式サイトの RESERVATION と同じ）。最初の画面と画面下に固定。公式は右上の「RESERVATION」を開くと LINE と電話が出る作りでした。' },
+  { target: '#quick', kind: 'Point', text: '「クイックスパ 20 分」は Beauty Bangkok の店舗ページの記載。公式サイトには Q スパ 800〜1,000B として載っています。' },
+  { target: '#price-note', kind: 'Point', text: '料金は akru-bkk.com の Price（2023-02-01 改定）から。公式トップの「8 月のプロモーション」は 2023 年 8 月のもので、載せていません。スタイリスト一覧と代表者名も、旧体制の可能性があるため載せていません。' },
+  { target: '#hours', kind: 'Point', text: '営業時間は公式サイトのヘッダー（Mon–Fri 10–20 / Sat–Sun 10–19 / Open daily）。住所の階は公式に「Q House 1 Fl.」「Mercury Tower 2 Fl.」とあり、Beauty Bangkok の「Q ハウスビル 2F」と食い違うため、公開前に確認が必要です。' }
+];
+</script>
+<script>window.NOTES.push(
+  { target: '#ig-title', kind: 'Update', text: '11/12 のレビュー（どの美容室も Instagram の投稿を連携してほしい）を受けて、全 5 店に Instagram の最新投稿の枠を追加。アカウントの写真・投稿数・フォロワー数・最新 9 件（リールと複数枚の印、いいね・コメント数、投稿日、本文の 1 行目）を Instagram と同じ 3 列で並べ、タップで投稿が開きます。' },
+  { target: '#ig-note', kind: 'Point', text: '今は 11/12 に公開ページから取得した投稿の写し（スナップショット）です。公開後に自動で新しい投稿が並ぶようにするには、店のアカウントで Instagram の「埋め込み」か Graph API の連携（ログインと承認が必要）が要るため、店側の作業として公開前に確認します。', align: 'right' }
+);
+</script>
+<script src="../_shared/notes.js"></script>
+</body>
+</html>

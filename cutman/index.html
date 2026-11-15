@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CUTMAN BANGKOK — 髪も、顔も、整える。プロンポンの男性専用ヘアサロン</title>
+<meta name="description" content="CUTMAN（プロンポン・スクンビット43）。男性の日本人美容師だけが対応する男性専用サロン。カットに顔剃り込みのメンズフェイシャルをプラス。">
+<style>
+:root{--ink:#0e0e0e;--paper:#f4f1ea;--steel:#2b2b2b;--muted:#6b665e;--line:#ddd7cb;--red:#b3261e;--blue:#1d4ed8;--line-green:#06C755;--cond:"Helvetica Neue",Arial,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;--sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.85;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--cond);font-weight:800;letter-spacing:-.01em;line-height:1.15;text-transform:uppercase}
+.jp{font-family:var(--sans);text-transform:none;letter-spacing:.02em}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.sample-bar{background:#111;color:#fff;font-size:11px;letter-spacing:.12em;text-align:center;padding:6px 12px}
+.pole{height:8px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px);background-size:200% 100%;animation:pole 6s linear infinite}
+@keyframes pole{to{background-position:-112px 0}}
+header.top{position:sticky;top:0;z-index:40;background:rgba(14,14,14,.94);color:#fff;backdrop-filter:blur(8px)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font-family:var(--cond);font-weight:900;font-size:22px;letter-spacing:.06em}
+.brand small{font-size:9px;letter-spacing:.3em;margin-left:8px;opacity:.6;font-weight:600}
+nav.gnav{display:none;gap:24px;font-size:11px;letter-spacing:.2em;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border:2px solid var(--ink);font-size:12px;letter-spacing:.14em;font-weight:800;transition:.15s;white-space:nowrap;background:transparent;cursor:pointer;font-family:var(--cond)}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.line{background:var(--line-green);border-color:var(--line-green);color:#fff}
+.btn.white{border-color:#fff;color:#fff}
+.btn.white:hover{background:#fff;color:var(--ink)}
+.btn.small{padding:9px 14px;font-size:11px}
+.eyebrow{font-family:var(--cond);font-size:10px;letter-spacing:.34em;color:var(--red);font-weight:800;margin-bottom:12px}
+section{padding:72px 0}
+section h2{font-size:clamp(30px,5vw,54px);margin-bottom:14px}
+.lead{color:var(--muted);font-size:14px;max-width:600px}
+
+/* HERO */
+.hero{background:var(--ink);color:#fff;padding:28px 0 56px}
+.hero .eyebrow{color:#e0c48a}
+.hero h1{font-size:clamp(40px,8vw,88px);line-height:.98}
+.hero h1 span{display:block;color:#e0c48a}
+.hero .sub{margin-top:18px;color:#c9c3b8;font-size:14px;max-width:520px}
+.hero-cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;color:#9a948a}
+.hero .wrap{display:grid;gap:30px}
+
+.wipe{position:relative;aspect-ratio:640/204;overflow:hidden;background:#222;user-select:none;touch-action:pan-y;border:2px solid #333}
+.wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.wipe .after{clip-path:inset(0 calc(100% - var(--x,0%)) 0 0)}
+.wipe .tag{position:absolute;top:10px;font-family:var(--cond);font-weight:900;font-size:11px;letter-spacing:.24em;padding:5px 9px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.wipe .tag.b{right:10px;opacity:clamp(0,calc((.85 - var(--xn,0)) * 8),1)}.wipe .tag.a{left:10px;background:#e0c48a;color:#111;opacity:clamp(0,calc((var(--xn,0) - .15) * 8),1)}
+.wipe .cap{position:absolute;left:10px;right:10px;bottom:10px;font-size:11px;color:#fff;text-shadow:0 1px 2px #000;pointer-events:none;display:flex;justify-content:space-between;gap:10px}
+.wipe .razor{position:absolute;top:0;bottom:0;left:var(--x,0%);width:0;pointer-events:none}
+.wipe .razor::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.wipe .handle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.wipe .handle svg{width:30px;height:30px}
+.wipe input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;appearance:none;-webkit-appearance:none}
+.wipe-hint{margin-top:10px;font-size:11px;color:#9a948a;display:flex;align-items:center;gap:8px;letter-spacing:.1em}
+.wipe-hint i{width:9px;height:9px;border-radius:50%;background:#e0c48a;box-shadow:0 0 0 4px rgba(224,196,138,.25);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.wipe.idle .razor,.wipe.idle .after{transition:none}
+.wipe.auto{animation:none}
+.flowline{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 0;font-family:var(--cond);font-size:11px;letter-spacing:.14em;font-weight:800;color:#e0c48a}
+.flowline span{display:inline-flex;align-items:center}
+.flowline span+span::before{content:"→";margin:0 8px;color:#777}
+
+/* ABOUT */
+.about{background:#fff;border-bottom:1px solid var(--line)}
+.about .wrap{display:grid;gap:28px}
+.points{display:grid;gap:14px;margin-top:22px}
+.point{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}
+.point b{font-family:var(--cond);font-size:28px;line-height:1;color:var(--red)}
+.point strong{display:block;font-size:15px;font-weight:700}
+.point p{font-size:13px;color:var(--muted)}
+.about img{width:100%;aspect-ratio:1;object-fit:cover}
+
+/* FACIAL */
+.facial{background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}
+.step{background:#fff;border:1px solid var(--line)}
+.step img{aspect-ratio:950/373;object-fit:cover;width:100%}
+.step div{padding:12px 14px}
+.step em{font-style:normal;font-family:var(--cond);font-size:10px;letter-spacing:.3em;color:var(--red);font-weight:800}
+.step strong{display:block;font-size:14px;margin:2px 0 4px}
+.step p{font-size:12px;color:var(--muted)}
+.brow{margin-top:28px;display:grid;gap:18px;align-items:center}
+.brow img{display:block;width:100%;aspect-ratio:1000/563;object-fit:cover;border:2px solid var(--ink)}
+.brow-copy h3{font-size:24px}
+.brow-copy p{font-size:13px;color:var(--muted);margin-top:8px}
+.priceline{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+.priceline span{border:1px solid var(--ink);padding:6px 12px;font-size:12px;font-weight:700;background:#fff}
+.priceline span b{color:var(--red)}
+.caution{margin-top:20px;font-size:12px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+
+/* MENU */
+.menu{background:#fff;border-block:1px solid var(--line)}
+.m-grid{display:grid;gap:12px;margin-top:28px}
+.m-card{border:1px solid var(--line);padding:18px 18px 16px;position:relative;background:var(--paper);display:flex;flex-direction:column;gap:6px}
+.m-card.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+.m-card .badge{position:absolute;top:-10px;left:14px;background:var(--red);color:#fff;font-family:var(--cond);font-weight:900;font-size:10px;letter-spacing:.2em;padding:3px 8px}
+.m-card .badge.rec{background:var(--blue)}
+.m-card h3{font-size:18px;text-transform:none;letter-spacing:0;font-family:var(--sans);font-weight:700}
+.m-card .p{font-family:var(--cond);font-weight:900;font-size:28px;letter-spacing:-.02em}
+.m-card .p small{font-size:12px;letter-spacing:.1em;margin-left:4px}
+.m-card p{font-size:12px;color:var(--muted)}
+.m-card.hot p{color:#c9c3b8}
+.m-list{margin-top:26px;display:grid;gap:26px}
+.m-list h3{font-size:14px;letter-spacing:.3em;color:var(--red);margin-bottom:6px}
+dl>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+dt small{display:block;font-size:11px;color:var(--muted)}
+dd{flex-shrink:0;font-family:var(--cond);font-weight:800}
+dd s{font-weight:400;color:var(--muted);margin-right:6px;font-size:12px}
+.note{font-size:11px;color:var(--muted);margin-top:14px}
+
+/* STYLES */
+.style-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:28px}
+.style-grid figure{position:relative;overflow:hidden;background:#ddd}
+.style-grid img{aspect-ratio:1;object-fit:cover;object-position:center top;width:100%;filter:grayscale(.15)}
+.style-grid figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font-family:var(--cond);font-size:10px;letter-spacing:.2em;font-weight:800;padding:5px 10px}
+
+/* SPACE */
+.space{background:var(--ink);color:#fff}
+.space .lead{color:#c9c3b8}
+.space-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:28px}
+.space-grid img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.space-grid .wide{grid-column:1/-1}
+.perks{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.perks span{border:1px solid #444;padding:6px 12px;font-size:12px;color:#ddd}
+
+/* ACCESS */
+.access{background:#fff}
+.access-grid{display:grid;gap:28px;margin-top:28px}
+.access dt{flex-shrink:0;white-space:nowrap}.access dd{flex-shrink:1;min-width:0;overflow-wrap:anywhere;font-family:var(--sans);font-weight:400;text-align:right}
+.map{aspect-ratio:4/3;background:#eee;border:2px solid var(--ink)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.access .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+footer{padding:40px 0 120px;font-size:12px;color:var(--muted);text-align:center;background:var(--paper)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+.dock a{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;color:#fff;font-size:13px;letter-spacing:.1em;font-weight:800;background:var(--ink);font-family:var(--cond)}
+.dock a.line{background:var(--line-green)}
+
+@media(max-width:600px){.brand small{display:none}}
+@media(min-width:860px){
+  nav.gnav{display:flex}
+  .hero{padding:64px 0 88px}
+  .hero .wrap{grid-template-columns:.9fr 1.1fr;align-items:center;gap:56px}
+  .hero h1{font-size:64px}
+  .about .wrap{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .brow{grid-template-columns:1.3fr 1fr;gap:40px}
+  .m-grid{grid-template-columns:repeat(3,1fr)}
+  .m-list{grid-template-columns:1fr 1fr;column-gap:64px}
+  .style-grid{grid-template-columns:repeat(5,1fr)}
+  .space-grid{grid-template-columns:repeat(4,1fr)}
+  .space-grid .wide{grid-column:span 2;grid-row:span 2}
+  .space-grid .wide img{aspect-ratio:auto;height:100%}
+  .access-grid{grid-template-columns:1fr 1.2fr;gap:48px}
+  .dock{display:none}
+  footer{padding-bottom:48px}
+}
+
+/* INSTAGRAM */
+.ig{background:var(--ig-bg,transparent);border-top:1px solid var(--line)}
+.ig-head{display:flex;align-items:center;gap:12px;margin:18px 0 16px;padding:12px 14px;border:1px solid var(--line);background:rgba(255,255,255,.6)}
+.ig-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--red)}
+.ig-who{flex:1;min-width:0;line-height:1.35}
+.ig-who b{display:block;font-size:14px;font-weight:700;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ig-who span{font-size:11px;color:var(--muted)}
+.ig-follow{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:6px;background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.ig-follow svg{width:14px;height:14px}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.ig-tile{position:relative;display:block;background:#ddd;color:#fff}
+.ig-tile img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.ig-tile .ig-kind{position:absolute;right:7px;top:7px;width:18px;height:18px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.ig-tile .ig-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,.42);opacity:0;transition:opacity .2s;font-size:13px;font-weight:700}
+.ig-tile .ig-over i{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.ig-tile .ig-over svg{width:16px;height:16px}
+.ig-tile:hover .ig-over,.ig-tile:focus-visible .ig-over{opacity:1}
+.ig-tile .ig-cap{display:none}
+.ig-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.ig-foot .ig-note{font-size:11px;color:var(--muted);line-height:1.6;max-width:640px}
+.ig-foot a{font-size:12px;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(min-width:700px){
+  .ig-grid{gap:14px}
+  .ig-tile{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .ig-tile .ig-over{bottom:auto;aspect-ratio:1}
+  .ig-tile .ig-cap{display:block;padding:10px 12px 12px;font-size:12px;line-height:1.55;color:var(--muted)}
+  .ig-tile .ig-cap b{display:block;font-size:10px;letter-spacing:.12em;color:var(--red);margin-bottom:3px;font-weight:700}
+}
+</style>
+</head>
+<body>
+<div class="sample-bar">提案用サンプル（CUTMAN BANGKOK の公式サイトではありません）</div>
+<div class="pole" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">CUTMAN<small>BANGKOK · MEN ONLY</small></a>
+    <nav class="gnav" aria-label="ページ内"><a href="#about">ABOUT</a><a href="#facial">FACIAL</a><a href="#menu">MENU</a><a href="#styles">STYLE</a><a href="#access">ACCESS</a></nav>
+    <a class="btn line small" href="https://line.me/R/ti/p/@579vwiel" target="_blank" rel="noopener">LINE で予約</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Phrom Phong · Men's Hair Salon</p>
+      <h1 id="hero-title">髪も顔も、<span>整える。</span></h1>
+      <p class="sub">プロンポン駅から徒歩 5 分、男性専用のヘアサロンです。日本人の男性美容師だけが対応し、カットに顔剃り付きのメンズフェイシャルをプラスできます。カミソリを左から右へ動かすと、整えた後の顔が現れます。</p>
+      <div class="hero-cta" id="hero-cta">
+        <a class="btn line" href="https://line.me/R/ti/p/@579vwiel" target="_blank" rel="noopener">LINE で予約</a>
+        <a class="btn white" href="tel:+66800088960">電話 080-008-8960</a>
+      </div>
+      <div class="hero-meta"><span>9:00–19:00（最終 18:00）</span><span>定休 火曜</span><span>スクンビット・ソイ43</span></div>
+    </div>
+    <div>
+      <div class="wipe" id="wipe1" style="--x:0%;--xn:0">
+        <img class="before" src="img/eyebrow-before.webp" alt="眉カット前" width="640" height="204" fetchpriority="high">
+        <img class="after" src="img/eyebrow-after.webp" alt="眉カット後" width="640" height="204">
+        <span class="tag a">AFTER</span><span class="tag b">BEFORE</span>
+        <div class="cap"><span>眉カット＋まわりの顔剃り</span><span>5〜10 分 · カットと一緒なら 100B</span></div>
+        <div class="razor"><div class="handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0e0e0e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4M17 12h4"/><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 7v10M15 7v10"/></svg></div></div>
+        <input type="range" min="0" max="100" value="0" aria-label="眉カット前後の比較。左から右へ動かすと仕上がりが現れます">
+      </div>
+      <div class="wipe-hint"><i></i>左から右へなぞると、整えた後が現れる</div>
+      <div class="flowline" id="flowline"><span>HOT TOWEL</span><span>SHAVING</span><span>MASK</span><span>MASSAGE</span><span>SKIN CARE</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">01 — Come Get Shaped Up</p>
+      <h2 id="about-title">メンズ専用の<br>隠れ家美容院</h2>
+      <p class="lead">2022 年 8 月、スクンビット 43 の住宅街にオープン。バーバーのような雰囲気の中、美容院で技術を磨いた日本人の男性スタイリストが施術します。「美容院の雰囲気が苦手」という方にこそ、一度お試しいただきたいサロンです。</p>
+      <div class="points">
+        <div class="point"><b>01</b><div><strong>カウンセリングから始める</strong><p>髪質・骨格はもちろん、薄毛や抜け毛など男性特有のお悩みも。女性の前では話しにくいことも、遠慮なく。</p></div></div>
+        <div class="point"><b>02</b><div><strong>髪と頭皮のプロ</strong><p>毛髪診断士の資格を持つスタイリストが常駐。シャンプーの仕方、食事や睡眠、育毛剤まで。</p></div></div>
+        <div class="point"><b>03</b><div><strong>手入れしやすい、自然なスタイル</strong><p>ビジネスからカジュアルまで。ヒーターを使わずスチーマーで、髪にやさしく。</p></div></div>
+      </div>
+    </div>
+    <img src="img/aboutus.webp" alt="カットの様子" loading="lazy">
+  </div>
+</section>
+
+<section class="facial" id="facial">
+  <div class="wrap">
+    <p class="eyebrow">02 — Men's Facial</p>
+    <h2 id="facial-title">顔剃り付きの<br>メンズフェイシャル</h2>
+    <p class="lead">ゴルフや外出で浴びた紫外線のダメージを、髪を切るついでにリセット。顔剃り（髭と産毛のシェービング）、美肌パック、マッサージ、スキンケアまで 20〜30 分で仕上がります。</p>
+    <div class="steps" id="steps">
+      <div class="step"><img src="img/fstep1-crop.webp" alt="" loading="lazy"><div><em>STEP 01</em><strong>ホットタオル → 顔剃り</strong><p>蒸して毛を柔らかくしてから、髭と産毛をシェービング。</p></div></div>
+      <div class="step"><img src="img/fstep2-crop.webp" alt="" loading="lazy"><div><em>STEP 02</em><strong>美肌パック</strong><p>ビタミンたっぷりのパックで保湿。紫外線のダメージを回復。</p></div></div>
+      <div class="step"><img src="img/fstep3-crop.webp" alt="" loading="lazy"><div><em>STEP 03</em><strong>マッサージ</strong><p>パックの間に、肩と首まわりをほぐす。</p></div></div>
+      <div class="step"><img src="img/fstep4-crop.webp" alt="" loading="lazy"><div><em>STEP 04</em><strong>スキンケア</strong><p>肌を整えながらフェイスマッサージをして終了。</p></div></div>
+    </div>
+    <div class="brow">
+      <img src="img/g08.webp" alt="眉カットの施術" loading="lazy" width="1000" height="563">
+      <div class="brow-copy">
+        <h3 class="jp">眉が変わると、顔が変わる。</h3>
+        <p>5〜10 分の眉カットで「きちんとした」印象に。最初の画面の前後写真は公式サイトのもの。カットと一緒なら 100B。</p>
+        <div class="priceline" id="priceline"><span>メンズフェイシャル <b>700B</b> → カットと一緒に <b>500B</b></span><span>眉カット <b>200B</b> → カットと一緒に <b>100B</b></span></div>
+      </div>
+    </div>
+    <p class="caution" id="caution">CUTMAN の「顔剃り」はフェイシャルの土台づくりのためのシェービングです。日本の理髪店のようにカミソリ一本で濃い髭をつるりと剃る顔剃りとは異なります。</p>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <p class="eyebrow">03 — Menu</p>
+    <h2 id="menu-title">メニュー・料金</h2>
+    <p class="lead">カットにフェイシャル・眉カット・頭皮ケアを組み合わせると、セット料金でお得になります。表示はタイバーツ（THB）。</p>
+    <div class="m-grid">
+      <article class="m-card hot"><span class="badge rec">おすすめ</span><h3>カット + フェイシャル</h3><div class="p">1,700<small>THB</small></div><p>カット 1,200 ＋ メンズフェイシャル（単体 700）。顔剃り・美肌パック・マッサージ付き。</p></article>
+      <article class="m-card"><span class="badge">人気</span><h3>カット + 眉カット</h3><div class="p">1,300<small>THB</small></div><p>髪と眉を定期的に整えたい方に。</p></article>
+      <article class="m-card"><span class="badge">人気</span><h3>カット + 炭酸ヘッドスパ</h3><div class="p">1,500<small>THB</small></div><p>シャンプーで取れない頭皮の汚れを炭酸の泡で。</p></article>
+      <article class="m-card"><h3>カット + トリートメント</h3><div class="p">1,500<small>THB</small></div><p>カラーやパーマをしている方に。</p></article>
+      <article class="m-card"><span class="badge rec">おすすめ</span><h3>カット + 育毛アンチエイジングスパ</h3><div class="p">2,000<small>THB</small></div><p>毛髪診断 → 育毛ヘッドスパ → 育毛剤。頭皮の定期メンテに。</p></article>
+      <article class="m-card hot"><span class="badge rec">トータル</span><h3>メンズプレミアムケア</h3><div class="p">2,500<small>THB</small></div><p>カット＋眉カット＋フェイシャル＋育毛アンチエイジングヘッドスパ。身だしなみのフルコース。</p></article>
+    </div>
+    <div class="m-list">
+      <div><h3>CUT</h3><dl>
+        <div><dt>カット</dt><dd>1,200</dd></div>
+        <div><dt>キッズカット<small>中学生以下</small></dt><dd>700</dd></div>
+        <div><dt>メンズトータルケア<small>カット＋眉＋フェイシャル＋炭酸スパ</small></dt><dd>2,000</dd></div></dl></div>
+      <div><h3>FACIAL / SPA</h3><dl>
+        <div><dt>メンズフェイシャル<small>顔剃り＋美肌パック＋マッサージ</small></dt><dd><s>700</s>カットと +500</dd></div>
+        <div><dt>眉カット</dt><dd><s>200</s>カットと +100</dd></div>
+        <div><dt>炭酸ヘッドスパ</dt><dd>600</dd></div>
+        <div><dt>育毛アンチエイジングヘッドスパ</dt><dd>1,200</dd></div></dl></div>
+      <div><h3>COLOR / PERM</h3><dl>
+        <div><dt>ヘアカラー／白髪染め<small>アルガンオイル入りのダメージレスカラー</small></dt><dd>2,000〜</dd></div>
+        <div><dt>パーマ<small>50 種類のロッドで自然なカール</small></dt><dd>3,000</dd></div>
+        <div><dt>カラー／パーマ + トリートメント</dt><dd>+300</dd></div></dl></div>
+    </div>
+    <p class="note" id="pay-note">お支払いは現金または銀行振込（クレジットカード不可）。</p>
+  </div>
+</section>
+
+<section id="styles">
+  <div class="wrap">
+    <p class="eyebrow">04 — Style</p>
+    <h2 id="styles-title">ヘアスタイル</h2>
+    <p class="lead">ビジネスからカジュアルまで。どの角度から見てもかっこよく、毎朝のセットが楽になるスタイルをご提案します。</p>
+    <div class="style-grid">
+      <figure><img src="img/bb2.webp" alt="ナチュラルショート" loading="lazy"><figcaption>NATURAL SHORT</figcaption></figure>
+      <figure><img src="img/spiral.webp" alt="スパイラルパーマ" loading="lazy"><figcaption>SPIRAL PERM</figcaption></figure>
+      <figure><img src="img/twist.webp" alt="ツイストパーマ" loading="lazy"><figcaption>TWIST PERM</figcaption></figure>
+      <figure><img src="img/bb3.webp" alt="マッシュショート" loading="lazy"><figcaption>MASH SHORT</figcaption></figure>
+      <figure><img src="img/bb1.webp" alt="フェードスタイル" loading="lazy"><figcaption>FADE</figcaption></figure>
+    </div>
+    <p class="note">最新のスタイルは Instagram <a href="https://www.instagram.com/cutman.bkk/" target="_blank" rel="noopener" style="text-decoration:underline">@cutman.bkk</a> へ。</p>
+  </div>
+</section>
+
+<section class="space">
+  <div class="wrap">
+    <p class="eyebrow">05 — Space</p>
+    <h2 id="space-title">店内のご案内</h2>
+    <p class="lead">黒と木を基調にした、バーバーのような空間です。自家挽きのコーヒーやハーブティー、スナックをご用意。ブロー前には頭から首、肩のマッサージを行います。</p>
+    <div class="space-grid">
+      <div class="wide"><img src="img/g01.webp" alt="店内" loading="lazy"></div>
+      <img src="img/g02.webp" alt="セット面" loading="lazy">
+      <img src="img/g03.webp" alt="シャンプー台" loading="lazy">
+      <img src="img/g05.webp" alt="壁のサイン" loading="lazy">
+      <img src="img/g07.webp" alt="ヘッドスパ" loading="lazy">
+    </div>
+    <div class="perks" id="perks"><span>男性専用</span><span>日本人男性スタイリストのみ</span><span>毛髪診断士 常駐</span><span>キッズチェアあり</span><span>ドリンク・スナック</span></div>
+  </div>
+</section>
+
+<section class="ig" id="instagram">
+  <div class="wrap">
+    <p class="eyebrow">Instagram</p>
+    <h2 id="ig-title">最新の投稿</h2>
+    <p class="lead">Instagram の新しい投稿が、このページにも並びます。</p>
+    <div class="ig-head">
+      <img class="ig-avatar" src="img/ig-avatar.webp" alt="" width="96" height="96" loading="lazy">
+      <div class="ig-who"><b>@cutman.bkk</b><span>168 投稿 · 830 フォロワー</span></div>
+      <a class="ig-follow" href="https://www.instagram.com/cutman.bkk/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>フォローする</a>
+    </div>
+    <div class="ig-grid" id="ig-grid">
+      <a class="ig-tile" href="https://www.instagram.com/cutman.bkk/p/DfgcFxAPI5q/" target="_blank" rel="noopener"><img src="img/ig-1.webp" alt="サーフカールパーマ 自然な動きと、大人の色気を！！" loading="lazy" width="480" height="480"><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>2</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>0</i></span><span class="ig-cap"><b>2026.11.09</b>サーフカールパーマ 自然な動きと、大人の色気を！！</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/cutman.bkk/p/DfObct3BcF-/" target="_blank" rel="noopener"><img src="img/ig-2.webp" alt="［トップボリュームパーマ］ ボリュームが、出づらい方。毛流れが欲しい方" loading="lazy" width="480" height="480"><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>3</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>0</i></span><span class="ig-cap"><b>2026.11.02</b>［トップボリュームパーマ］ ボリュームが、出づらい方。毛流れが欲しい方</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/cutman.bkk/p/De8feHFhBtM/" target="_blank" rel="noopener"><img src="img/ig-3.webp" alt="スペインカール　外国人くせ毛風パーマスタイル 絶壁、はち張りの方の骨格補正効果　カジュアル、ストリートとの相性抜群です" loading="lazy" width="480" height="480"><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>3</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>0</i></span><span class="ig-cap"><b>2026.10.26</b>スペインカール　外国人くせ毛風パーマスタイル 絶壁、はち張りの方の骨格補正効果　カジュアル、ストリートとの相性抜群です</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/cutman.bkk/reel/DdGfjYaPWm6/" target="_blank" rel="noopener"><img src="img/ig-4.webp" alt="CUTMAN の Instagram 投稿（2026.09.10）" loading="lazy" width="480" height="480"><svg class="ig-kind" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v2.5h3.2L6.8 5zm5.3 0 1.4 2.5h3.1L13.4 5zm5.3 0 1.4 2.5H19V5zM5 9.5V19h14V9.5zm5 2.2 5 2.8-5 2.8z"/></svg><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>109</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>0</i></span><span class="ig-cap"><b>2026.09.10</b>&nbsp;</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/cutman.bkk/p/DW87tYACI3z/" target="_blank" rel="noopener"><img src="img/ig-5.webp" alt="後ろは軽めに刈り上げ、サイドはツーブロックでスッキリと仕上げたメンズスタイル。" loading="lazy" width="480" height="480"><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>2</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>0</i></span><span class="ig-cap"><b>2026.04.10</b>後ろは軽めに刈り上げ、サイドはツーブロックでスッキリと仕上げたメンズスタイル。</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/cutman.bkk/p/DW6WzR2CZhq/" target="_blank" rel="noopener"><img src="img/ig-6.webp" alt="ツーブロック + スパイラルパーマ 引き続き人気継続中のパーマスタイルです！" loading="lazy" width="480" height="480"><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>4</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>0</i></span><span class="ig-cap"><b>2026.04.09</b>ツーブロック + スパイラルパーマ 引き続き人気継続中のパーマスタイルです！</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/cutman.bkk/p/DW3yEs_jWPp/" target="_blank" rel="noopener"><img src="img/ig-7.webp" alt="襟足はすっきりと刈り上げ、全体をコンパクトに整えたメンズショートスタイル。" loading="lazy" width="480" height="480"><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>1</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>0</i></span><span class="ig-cap"><b>2026.04.08</b>襟足はすっきりと刈り上げ、全体をコンパクトに整えたメンズショートスタイル。</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/cutman.bkk/p/DW1NWiJDfIq/" target="_blank" rel="noopener"><img src="img/ig-8.webp" alt="ギャングスパイラルパーマ 襟足を長めに残し、躍動感のあるパーマです。アクティブな雰囲気や短めスタイルに飽きた人に、ぜひおすすめしたい、スタイルで…" loading="lazy" width="480" height="480"><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>2</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>0</i></span><span class="ig-cap"><b>2026.04.07</b>ギャングスパイラルパーマ 襟足を長めに残し、躍動感のあるパーマです。アクティブな雰囲気や短めスタイルに飽きた人に、ぜひおすすめしたい、スタイルで…</span></a>
+      <a class="ig-tile" href="https://www.instagram.com/cutman.bkk/p/DWvadKdAVOM/" target="_blank" rel="noopener"><img src="img/ig-9.webp" alt="メンズパーマ しっかり強めのカールで個性を感じる、大人っぽい雰囲気に変えてみませんか？" loading="lazy" width="480" height="480"><span class="ig-over"><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.3 1 4.1 2.2C11.3 6 12.6 5 14.6 5 18 5 20.1 8.4 18.6 11.8 16.5 16.4 12 21 12 21z"/></svg>2</i><i><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.3 1.1 4.4 2.9 5.9L4 21l4.6-2c1.1.3 2.2.5 3.4.5 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>0</i></span><span class="ig-cap"><b>2026.04.05</b>メンズパーマ しっかり強めのカールで個性を感じる、大人っぽい雰囲気に変えてみませんか？</span></a>
+    </div>
+    <div class="ig-foot"><p class="ig-note" id="ig-note">最新 9 件を表示しています（11/12 時点の取得。タップで Instagram の投稿が開きます）。</p><a href="https://www.instagram.com/cutman.bkk/" target="_blank" rel="noopener">Instagram で見る ↗</a></div>
+  </div>
+</section>
+
+<section class="access" id="access">
+  <div class="wrap">
+    <p class="eyebrow">06 — Access</p>
+    <h2 id="access-title">アクセス・ご予約</h2>
+    <div class="access-grid">
+      <div>
+        <dl>
+          <div><dt>住所</dt><dd>11/9 Soi Sukhumvit 43, Sukhumvit Rd., Khlongtan Nua, Watthana, Bangkok 10110</dd></div>
+          <div><dt>最寄駅</dt><dd>BTS プロンポン（徒歩 5 分）</dd></div>
+          <div><dt>営業時間</dt><dd>9:00–19:00（最終予約 18:00）</dd></div>
+          <div><dt>定休日</dt><dd>火曜</dd></div>
+          <div><dt>支払い</dt><dd>現金・銀行振込</dd></div>
+        </dl>
+        <div class="cta" id="access-cta">
+          <a class="btn line" href="https://line.me/R/ti/p/@579vwiel" target="_blank" rel="noopener">LINE で予約</a>
+          <a class="btn" href="tel:+66800088960">080-008-8960</a>
+          <a class="btn" href="https://www.instagram.com/cutman.bkk/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="map"><iframe title="CUTMAN の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=11%2F9+Soi+Sukhumvit+43%2C+Khlong+Tan+Nuea%2C+Watthana%2C+Bangkok+10110&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div style="font-family:var(--cond);font-weight:900;font-size:18px;color:var(--ink);margin-bottom:6px;letter-spacing:.08em">CUTMAN BANGKOK</div>
+  <div>11/9 Soi Sukhumvit 43, Bangkok 10110 · 080-008-8960 · LINE @579vwiel · Group salon: URU SALON</div>
+  <div style="margin-top:10px">提案用サンプル · 写真と文章は cutmanbkk.com と beautybkk.net の掲載内容をもとに構成</div>
+</footer>
+
+<nav class="dock" aria-label="予約">
+  <a href="tel:+66800088960">電話で予約</a>
+  <a class="line" href="https://line.me/R/ti/p/@579vwiel" target="_blank" rel="noopener">LINE で予約</a>
+</nav>
+
+<script>
+(() => {
+  document.querySelectorAll('.wipe').forEach(box => {
+    const r = box.querySelector('input[type=range]');
+    const set = v => { box.style.setProperty('--x', v + '%'); box.style.setProperty('--xn', (v / 100).toFixed(3)); };
+    r.addEventListener('input', () => { set(r.value); box.dataset.touched = '1'; });
+    // 触られるまでは、左から右へゆっくり 1 回なぞって、少し見せてから戻す
+    let t = 0, hold = 40, raf;
+    const tick = () => {
+      if (box.dataset.touched) return;
+      if (hold > 0) hold--;
+      else if (t < 100) { t = Math.min(100, t + .35); if (t >= 100) hold = 90; }
+      else { t = 0; hold = 40; }
+      r.value = Math.round(t); set(r.value);
+      raf = requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !box.dataset.touched) { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf); }), { threshold: .4 });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) io.observe(box);
+  });
+})();
+window.NOTES = [
+  { target: '#wipe1', kind: 'Update', text: 'Ponさんのメモ「顔剃りまでやるので、そのビフォーアフター」。最初の画面を、公式サイトにある本物の前後写真（眉カット＋まわりの顔剃り）をカミソリのつまみで見比べるビフォーアフターに。左から右へなぞると整えた後が現れ、触るまでは自動で左→右に 1 回ずつ「剃って」見せます。今の公式トップは文章と SNS 導線だけでした。' },
+  { target: '#flowline', kind: 'Point', text: '顔全体の顔剃りの前後写真は公式にも Beauty Bangkok にも無く、施術途中（カミソリ・クリーム）の写真は前後に見えないので使っていません。公開前に店で、同じ角度・同じ光で「剃る前」と「仕上げ後」を撮ってもらえば、この眉と同じ仕掛けでそのまま差し替えられます。' },
+  { target: '#hero-cta', kind: 'Update', text: 'LINE（@579vwiel）と電話を最初の画面と画面下に固定。電話は Beauty Bangkok 店舗ページの表の番号 080-008-8960（同ページの予約ボタンの番号は 1 桁足りず、かからない可能性があります）。' },
+  { target: '#facial-title', kind: 'Update', text: '顔剃りを含むフェイシャルの 4 工程を公式の写真で並べました。公式では眉の前後写真はこのページの奥にありましたが、最初の画面に移し、ここは眉カットの写真と料金にしています。' },
+  { target: '#caution', kind: 'Point', text: '公式サイトの注記「理髪店の顔剃りとは異なる」はそのまま残しました。Ponさんのメモ「日本人の火べそり」は「髭剃り（顔剃り）」と読み、公式の表現に合わせています。' },
+  { target: '#menu-title', kind: 'Update', text: '公式の「人気」「おすすめ」の印をカードにし、「カットと一緒だと安い」（フェイシャル 700→500、眉 200→100）を見せる並びに。料金は cutmanbkk.com の MENU（2026-11 時点）。' },
+  { target: '#pay-note', kind: 'Point', text: '支払いが現金・銀行振込のみなのは Beauty Bangkok 店舗ページの記載。公式サイトには支払い方法の記載が見当たりませんでした。' }
+];
+</script>
+<script>window.NOTES.push(
+  { target: '#ig-title', kind: 'Update', text: '11/12 のレビュー（どの美容室も Instagram の投稿を連携してほしい）を受けて、全 5 店に Instagram の最新投稿の枠を追加。アカウントの写真・投稿数・フォロワー数・最新 9 件（リールと複数枚の印、いいね・コメント数、投稿日、本文の 1 行目）を Instagram と同じ 3 列で並べ、タップで投稿が開きます。' },
+  { target: '#ig-note', kind: 'Point', text: '今は 11/12 に公開ページから取得した投稿の写し（スナップショット）です。公開後に自動で新しい投稿が並ぶようにするには、店のアカウントで Instagram の「埋め込み」か Graph API の連携（ログインと承認が必要）が要るため、店側の作業として公開前に確認します。', align: 'right' }
+);
+</script>
+<script src="../_shared/notes.js"></script>
+</body>
+</html>
