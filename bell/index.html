@@ -31,7 +31,10 @@ section h2{font-size:clamp(26px,4vw,38px);margin-bottom:16px}
 .lead{color:var(--muted);font-size:14px;max-width:580px}
 
 /* HERO */
-.hero{background:var(--wall);color:#f3efe8;padding:28px 0 56px}
+.hero{position:relative;background:var(--wall);color:#f3efe8;padding:28px 0 56px;overflow:hidden}
+.hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center;opacity:.32;filter:saturate(.55) brightness(.75);pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,58,58,.35) 0%,rgba(58,58,58,.6) 55%,rgba(58,58,58,.92) 100%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
 .hero .eyebrow{color:#d6bb86}
 .hero .wrap{display:grid;gap:28px}
 .hero h1{font-size:clamp(32px,5.6vw,56px);line-height:1.3}
@@ -195,6 +198,7 @@ footer{padding:40px 0 120px;font-size:12px;color:var(--muted);text-align:center}
 
 <main id="main">
 <section class="hero" id="top">
+  <img class="hero-bg" src="img/salon-lounge.webp" alt="" aria-hidden="true" width="1400" height="978" decoding="async">
   <div class="wrap">
     <div>
       <p class="eyebrow">Otonagami Salon · Phrom Phong</p>
@@ -446,6 +450,8 @@ footer{padding:40px 0 120px;font-size:12px;color:var(--muted);text-align:center}
 window.NOTES = [
   { target: '#changer', kind: 'Update', text: 'Ponさんのメモ「いつもと違うマイナー変化なイメチェン」。最初の画面で、同じ人の写真が BEFORE → AFTER に切り替わります。前髪をシースルーに・顔まわりにレイヤー・色をワントーン明るくの 3 つが自動で切り替わり、タップで見比べられます。11/13 のレビューで、横に並べる Codex 版のレイアウトから、このタップで切り替わる Claude 版に戻しました（見出しと文言は 11/12 に直した自然な日本語のまま）。つまみ（スライダー）は 11/11 のレビューで不採用。11/16 のレビューで「顔まわりにレイヤー」の写真が分かりにくいとの指摘があり、顔まわりの段差がはっきり見えるように作り直しました。' },
   { target: '#changer', kind: 'Point', text: 'BELL のページにはマイナーチェンジの前後写真が無かった（Beauty Bangkok の投稿 29 本は Instagram の 1 枚物、本物の前後は 2019 年ブログのカラーとトリートメントだけ）ので、Instagram 投稿写真 1 枚から生成 AI で「髪だけ少し」変えたイメージを使っています。公開前に本人の同意か、店で撮った前後写真に差し替えてください。メニュー・料金は料金表から選んだ目安、所要時間はサンプルの値です。11/16 の「顔まわりにレイヤー」は最新の画像モデル 2 種（Google Nano Banana 2.1 で 2 案、OpenAI gpt-image-2.6 で 1 案、計約 0.12 ドル）で作り、顔立ちが元の写真のままで段差が見える Nano Banana 2.1 の案を採用しました。', align: 'right' },
+  { target: '#hero-title', kind: 'Update', text: '11/17 のレビューで「最初の画面の一番上は単色のチャコールではなく店内の写真にして、暗くして邪魔にならない程度に」との指摘があり、公式 HP の店内写真（ラウンジの革のソファと BELL のクッション）を背景に敷きました。文字が読めるよう写真は 3 割ほどの濃さに落とし、下にいくほど暗くなるグラデーションを重ねています。' },
+  { target: '#hero-title', kind: 'Point', text: '背景の写真は img/salon-lounge.webp を置き換えるだけで差し替えられます。濃さは CSS の .hero .hero-bg の opacity（今は .32）で調整できます。店の雰囲気に合う横長の写真（人物の顔が大きく写っていないもの）が向いています。' },
   { target: '#hero-cta', kind: 'Update', text: 'LINE（@skk6845h）と電話を最初の画面と画面下に固定（前回サンプルのフィードバックどおり LINE は公式色、地図は最初から表示）。' },
   { target: '#entr-title', kind: 'Update', text: '質感・色・形の 3 つに分けて、それぞれに前後写真と該当メニューを付けました。今の公式サイトはメニューの一覧と写真のギャラリーだけで、どこから変えるかの案内がありません。見出しは 11/12 のレビュー（AI っぽい言い回しをやめる）を受けて普通の言い方にしています。' },
   { target: '#first-title', kind: 'Point', text: 'ご新規さま限定セットは Beauty Bangkok の 10/14 記事から。Otona scalp は記事の表記が「単品合計 1,800B ⇒ 2,400B」と逆になっているため、ここでは 2,400B → 1,800B と読み替えています。公開前に店に確認してください。' },
