@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b2f2a">
+  <title>BELL otonagami salon | Bangkok</title>
+  <meta name="description" content="バンコク・プロンポンの半個室ヘアサロン BELL otonagami salon。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="hero" aria-label="BELL otonagami salon">
+      <img class="hero-image" src="img/salon-lounge.webp" alt="BELL のラウンジ">
+      <div class="hero-shade"></div>
+      <div class="hero-meta"><span data-store="areaEn">PHROM PHONG</span><span>JP / EN / TH</span></div>
+      <div class="hero-title">
+        <h1 data-store="nameShort">BELL</h1>
+        <p class="hero-subtitle" data-store="nameEn">OTONAGAMI SALON</p>
+        <p class="hero-tagline">半個室の、大人のためのサロン</p>
+      </div>
+      <a class="hero-booking" data-booking-primary href="#access">RESERVATION</a>
+      <span class="hero-index">BANGKOK&nbsp; · &nbsp;01</span>
+    </section>
+
+    <section class="space-section dark-section section-pad" id="space">
+      <header class="section-heading light-heading">
+        <p class="eyebrow">A QUIET PLACE</p>
+        <h2 data-section="space">店内のご案内</h2>
+        <p class="section-lead" data-space-lead></p>
+      </header>
+      <div class="space-gallery" data-space></div>
+    </section>
+
+    <section class="stylist-section section-pad" id="stylists">
+      <header class="section-heading">
+        <p class="eyebrow">PEOPLE AT BELL</p>
+        <h2>スタイリスト</h2>
+      </header>
+      <div class="stylist-list" data-stylists></div>
+    </section>
+
+    <section class="menu-section section-pad" id="menu">
+      <header class="section-heading">
+        <p class="eyebrow">FIRST VISIT & MENU</p>
+        <h2>はじめての方へ</h2>
+      </header>
+      <p class="copy" data-first-lead></p>
+      <div class="first-sets" data-first-sets></div>
+      <p class="fine-print" data-first-note></p>
+      <div class="menu-title-row"><h2 data-section="menu">メニュー・料金</h2><span>PRICE / THB</span></div>
+      <p class="copy" data-menu-lead></p>
+      <div class="menu-groups" data-menu></div>
+      <p class="fine-print" data-menu-note></p>
+      <div class="products-block">
+        <div class="products-title"><h3 data-products-title>オリジナル製品 dot.</h3><p data-products-lead></p></div>
+        <div class="products-grid" data-products></div>
+      </div>
+    </section>
+
+    <section class="before-section section-pad" id="before-after">
+      <header class="section-heading">
+        <p class="eyebrow">A SMALL CHANGE</p>
+        <h2 data-before-title>同じ人の前後</h2>
+      </header>
+      <div data-before-after></div>
+    </section>
+
+    <section class="instagram-section section-pad" id="instagram">
+      <header class="section-heading instagram-heading">
+        <p class="eyebrow">LATEST FROM INSTAGRAM</p>
+        <h2>Instagram</h2>
+        <a data-instagram-link href="#instagram" class="text-link"><span data-instagram-handle>@bellotonagami</span><span aria-hidden="true">↗</span></a>
+      </header>
+      <div class="instagram-grid" data-instagram></div>
+    </section>
+
+    <section class="access-section section-pad" id="access">
+      <header class="section-heading light-heading">
+        <p class="eyebrow">VISIT BELL</p>
+        <h2>アクセス・ご予約</h2>
+      </header>
+      <div class="access-layout">
+        <div class="map-frame" data-map></div>
+        <div class="access-details">
+          <p class="access-name" data-access-name></p>
+          <dl>
+            <div><dt>住所</dt><dd data-address></dd></div>
+            <div><dt>営業時間</dt><dd data-hours></dd></div>
+            <div><dt>定休日</dt><dd data-closed></dd></div>
+            <div><dt>電話</dt><dd><a data-phone></a></dd></div>
+          </dl>
+          <div class="contact-links"><a data-line-link>LINE で予約 <span aria-hidden="true">↗</span></a><a data-phone-link>電話で予約 <span aria-hidden="true">↗</span></a></div>
+          <p class="access-note" data-store-note></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span data-sources></span><span>提案用サンプル</span></footer>
+  <noscript><p class="noscript">BELL otonagami salon — バンコク・プロンポンの半個室ヘアサロン。</p></noscript>
+  <script src="../_shared/bell-data.js"></script>
+  <script src="render.js"></script>
+</body>
+</html>

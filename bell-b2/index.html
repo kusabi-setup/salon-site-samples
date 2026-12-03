@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafaf8">
+<title>BELL otonagami salon | LOOKBOOK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="../_shared/bell-data.js"></script>
+<script defer src="render.js"></script>
+</head>
+<body>
+<noscript><p class="noscript">BELL otonagami salon — オトナのためのヘアサロン。各メニューの表示には JavaScript が必要です。</p></noscript>
+<header class="hero" id="top">
+  <div class="hero-pair" aria-hidden="true"><img src="img/bb1.webp" alt=""><img src="img/bb4.webp" alt=""></div>
+  <div class="hero-slides" aria-label="最近の仕上がり写真"><img class="hero-slide is-active" src="img/bb1.webp" alt="BELLのお客さまの仕上がり"><img class="hero-slide" src="img/bb4.webp" alt=""><img class="hero-slide" src="img/cream-beige.webp" alt=""></div>
+  <div class="hero-shade"></div>
+  <div class="hero-top"><a class="brand" href="#top">BELL <span>otonagami salon</span></a><a class="menu-mark" href="#lookbook" aria-label="作品集へ">≡</a></div>
+  <div class="hero-copy"><div class="eyebrow">LOOKBOOK</div><p>最近の仕上がりから</p><div class="hero-progress" aria-label="写真を選択"><button class="progress is-active" aria-label="1枚目"></button><button class="progress" aria-label="2枚目"></button><button class="progress" aria-label="3枚目"></button></div></div>
+  <a class="hero-book" href="#access">ご予約</a>
+</header>
+<main>
+<section class="lookbook section" id="lookbook"><div class="section-heading"><div><span class="eyebrow dark">SELECTED WORKS</span><h1>作品集</h1></div><a id="ig-handle" class="ig-handle" target="_blank" rel="noopener">Instagram ↗</a></div><div id="gallery" class="gallery"></div><p id="gallery-update" class="micro"></p></section>
+<section class="stylists section" id="stylists"><div class="section-heading"><div><span class="eyebrow dark">THE PEOPLE</span><h2>スタイリスト</h2></div></div><div id="stylist-list" class="stylist-grid"></div></section>
+<section class="pricing section" id="pricing"><div id="first-visit"></div><div id="menu"></div><div id="products"></div></section>
+<section class="before-after section" id="before-after"><div class="section-heading"><div><span class="eyebrow dark">DETAILS</span><h2>同じ人の前後</h2></div></div><div id="ba-content"></div></section>
+<section class="space section"><div class="section-heading"><div><span class="eyebrow dark">THE SALON</span><h2>店内のご案内</h2></div></div><p id="space-lead" class="space-lead"></p><div id="space-gallery" class="space-gallery"></div></section>
+<section class="access section" id="access"><div class="section-heading"><div><span class="eyebrow dark">VISIT BELL</span><h2>アクセス・ご予約</h2></div></div><div id="access-content"></div></section>
+</main><footer id="footer"></footer>
+</body></html>

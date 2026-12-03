@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="BELL otonagami salon — プロンポンの大人のためのヘアサロン">
+  <title>BELL — Otonagami Salon, Phrom Phong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="../_shared/bell-data.js"></script>
+  <script src="render.js" defer></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="wordmark" href="#top" aria-label="BELL ホーム">BELL</a>
+    <a class="head-menu" href="#menu">MENU <span aria-hidden="true">↘</span></a>
+  </header>
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-photo"><img src="img/bb1.webp" alt="BELLのお客さまのヘアスタイル" fetchpriority="high"></div>
+      <div class="hero-copy">
+        <p class="hero-kicker">BANGKOK · PHROM PHONG</p>
+        <h1 id="hero-title">Otonagami</h1>
+        <p class="hero-ja">大人のためのヘアサロン ― プロンポン</p>
+        <a class="hero-book" data-booking href="#access">ご予約・ご相談 <span aria-hidden="true">↗</span></a>
+        <p class="hero-index">HAIR · COLOR · CARE <span>01 — 07</span></p>
+      </div>
+      <span class="hero-vertical" aria-hidden="true">BELL OTONAGAMI SALON</span>
+    </section>
+
+    <section class="before-after section-pad" id="before-after">
+      <div class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">A SMALL CHANGE</p>
+          <h2 id="ba-title">同じ人の前後</h2>
+          <p class="section-intro">髪の印象が変わる様子をご覧ください。</p>
+        </div>
+        <div id="ba-content" class="ba-content"></div>
+        <div id="ba-real" class="real-pairs"></div>
+      </div>
+    </section>
+
+    <section class="first-menu section-pad" id="first">
+      <div class="section-shell">
+        <p class="eyebrow">FIRST VISIT</p>
+        <h2 id="first-title">はじめての方へ</h2>
+        <p id="first-lead" class="section-intro"></p>
+        <div id="first-sets" class="offer-grid"></div>
+        <p id="first-note" class="small-note"></p>
+        <div class="menu-heading" id="menu">
+          <p class="eyebrow">SERVICE & PRICE</p>
+          <h2 id="menu-title">メニュー・料金</h2>
+          <p id="menu-lead" class="section-intro"></p>
+        </div>
+        <div id="menu-groups" class="menu-grid"></div>
+        <p id="menu-note" class="small-note"></p>
+      </div>
+    </section>
+
+    <section class="stylists section-pad" id="stylists">
+      <div class="section-shell">
+        <p class="eyebrow">OUR STYLISTS</p>
+        <h2 id="stylists-title">スタイリスト</h2>
+        <div id="stylist-list" class="stylist-list"></div>
+      </div>
+    </section>
+
+    <section class="products section-pad" id="products">
+      <div class="section-shell">
+        <p class="eyebrow">DOT. HAIR CARE</p>
+        <h2 id="products-title">オリジナル製品 dot.</h2>
+        <p id="products-lead" class="section-intro"></p>
+        <div id="product-list" class="product-list"></div>
+      </div>
+    </section>
+
+    <section class="instagram section-pad" id="instagram">
+      <div class="section-shell">
+        <p class="eyebrow">LATEST FROM INSTAGRAM</p>
+        <h2>Instagram</h2>
+        <div id="instagram-head" class="instagram-head"></div>
+        <div id="instagram-grid" class="instagram-grid"></div>
+      </div>
+    </section>
+
+    <section class="access section-pad" id="access">
+      <div class="section-shell access-shell">
+        <div>
+          <p class="eyebrow">VISIT US</p>
+          <h2 id="access-title">アクセス・ご予約</h2>
+          <div id="access-info" class="access-info"></div>
+          <div id="booking-links" class="booking-links"></div>
+          <div id="space-photos" class="space-photos"></div>
+        </div>
+        <div id="map" class="map-frame"></div>
+      </div>
+    </section>
+  </main>
+  <footer><span id="footer-copy"></span></footer>
+  <noscript>ページの内容をご覧いただくには JavaScript を有効にしてください。</noscript>
+</body>
+</html>
