@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BELL otonagami salon｜プロンポンのヘアサロン</title>
+<meta name="description" content="BTS プロンポンのヘアサロン BELL otonagami salon。半個室の施術ブースで、大人のためのカット・カラー・ケア。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Shippori+Mincho:wght@400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/salon-lounge.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. 最初の画面 -->
+<header class="fv" id="top">
+  <img class="fv-bg" src="img/salon-lounge.webp" alt="BELL の待合ラウンジ" width="1400" height="978" fetchpriority="high">
+  <div class="fv-shade" aria-hidden="true"></div>
+  <div class="fv-top">
+    <span class="fv-area" data-bind="areaEn">PHROM PHONG</span>
+    <nav class="fv-lang" aria-label="言語"><a href="#top" aria-current="true">JP</a><span>/</span><span class="off">EN</span><span>/</span><span class="off">TH</span></nav>
+  </div>
+  <div class="fv-name">
+    <h1 class="fv-bell" data-bind="nameShort">BELL</h1>
+    <p class="fv-en" data-bind="nameEn">OTONAGAMI SALON</p>
+    <span class="fv-rule" aria-hidden="true"></span>
+    <p class="fv-ja">半個室の、大人のためのサロン</p>
+  </div>
+  <a class="fv-btn" id="reserve" href="#access"><span class="fv-btn-en">RESERVATION</span><span class="fv-btn-ja">ご予約</span></a>
+  <span class="fv-scroll" aria-hidden="true"></span>
+</header>
+
+<noscript><p class="noscript">このページは JavaScript で料金・スタイリスト・アクセスを表示しています。ご予約はお電話 02-000-3001 または LINE @skk6845h へどうぞ。</p></noscript>
+
+<main>
+  <!-- 2. 店内のご案内（暗い地） -->
+  <section class="sec dark" id="space" aria-labelledby="h-space">
+    <div class="wrap">
+      <p class="eyebrow">SPACE</p>
+      <h2 class="h2" id="h-space">店内のご案内</h2>
+      <p class="lead" data-bind="spaceLead"></p>
+    </div>
+    <div class="space-list" id="space-list"></div>
+  </section>
+
+  <!-- 3. スタイリスト（暗い地） -->
+  <section class="sec dark2" id="stylists" aria-labelledby="h-st">
+    <div class="wrap">
+      <p class="eyebrow">STYLIST</p>
+      <h2 class="h2" id="h-st">スタイリスト</h2>
+      <p class="prov-legend"><span class="prov">仮</span>の印は店に未確認の内容です。</p>
+      <div id="stylist-list"></div>
+    </div>
+  </section>
+
+  <!-- 4. はじめての方へ＋メニュー・料金（生成りの地） -->
+  <section class="sec light" id="first" aria-labelledby="h-first">
+    <div class="wrap">
+      <p class="eyebrow">FIRST VISIT</p>
+      <h2 class="h2" id="h-first">はじめての方へ</h2>
+      <p class="lead" data-bind="firstLead"></p>
+      <div class="sets" id="sets"></div>
+      <p class="small" data-bind="firstNote"></p>
+    </div>
+  </section>
+
+  <section class="sec light tight" id="menu" aria-labelledby="h-menu">
+    <div class="wrap">
+      <p class="eyebrow">MENU</p>
+      <h2 class="h2" id="h-menu">メニュー・料金</h2>
+      <p class="lead" data-bind="menuLead"></p>
+      <div class="menu" id="menu-groups"></div>
+      <p class="small" data-bind="menuNote"></p>
+
+      <div class="products">
+        <h3 class="h3" data-bind="productsTitle"></h3>
+        <p class="small" data-bind="productsLead"></p>
+        <ul class="prod-list" id="products"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 同じ人の前後 -->
+  <section class="sec light2" id="ba" aria-labelledby="h-ba">
+    <div class="wrap">
+      <p class="eyebrow">BEFORE / AFTER</p>
+      <h2 class="h2" id="h-ba">同じ人の前後</h2>
+      <div class="ba">
+        <button class="ba-frame" id="ba-frame" type="button" aria-label="タップで前後を切り替え">
+          <img class="ba-base on" id="ba-base" alt="変える前" width="768" height="1024">
+          <span class="ba-label" id="ba-label">BEFORE</span>
+          <span class="ba-tap">タップで前後を切り替え</span>
+        </button>
+        <div class="ba-side">
+          <ol class="ba-steps" id="ba-steps"></ol>
+          <p class="ba-text" id="ba-text"></p>
+          <p class="ai-note"><span class="prov">仮</span><span data-bind="aiNote"></span></p>
+        </div>
+      </div>
+      <div class="ba-real" id="ba-real"></div>
+    </div>
+  </section>
+
+  <!-- 6. Instagram -->
+  <section class="sec light" id="insta" aria-labelledby="h-ig">
+    <div class="wrap narrow">
+      <p class="eyebrow">INSTAGRAM</p>
+      <h2 class="h2" id="h-ig">Instagram</h2>
+      <a class="ig-head" id="ig-head" target="_blank" rel="noopener"></a>
+      <div class="ig-grid" id="ig-grid"></div>
+    </div>
+  </section>
+
+  <!-- 7. アクセス・ご予約 -->
+  <section class="sec light2" id="access" aria-labelledby="h-access">
+    <div class="wrap">
+      <p class="eyebrow">ACCESS</p>
+      <h2 class="h2" id="h-access">アクセス・ご予約</h2>
+      <div class="access">
+        <div class="map"><iframe id="map" title="BELL の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="access-info">
+          <dl class="info" id="info"></dl>
+          <ul class="contact" id="contact"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-name">BELL</p>
+  <p class="foot-en">OTONAGAMI SALON · PHROM PHONG</p>
+  <p class="foot-src"><span data-bind="sources"></span>。提案用サンプル</p>
+</footer>
+
+<script src="../_shared/bell-data.js"></script>
+<script src="render.js"></script>
+</body>
+</html>

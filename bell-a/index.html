@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BELL otonagami salon — 大人のためのヘアサロン（プロンポン）</title>
+<meta name="description" content="BELL otonagami salon（バンコク・プロンポン）。大人のためのヘアサロンです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Shippori+Mincho:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="bar-logo" href="#top" aria-label="BELL otonagami salon ページの先頭へ">BELL</a>
+  <button class="bar-menu" id="menu-open" type="button" aria-controls="drawer" aria-expanded="false">MENU</button>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="ページ内の案内" hidden>
+  <button class="drawer-close" id="menu-close" type="button" aria-label="閉じる">CLOSE</button>
+  <ol>
+    <li><a href="#change"><span>Before &amp; After</span>同じ人の前後</a></li>
+    <li><a href="#first"><span>First visit</span>はじめての方へ</a></li>
+    <li><a href="#menu"><span>Menu</span>メニュー・料金</a></li>
+    <li><a href="#stylist"><span>Stylist</span>スタイリスト</a></li>
+    <li><a href="#products"><span>dot.</span>オリジナル製品</a></li>
+    <li><a href="#instagram"><span>Instagram</span>最新の投稿</a></li>
+    <li><a href="#access"><span>Access</span>アクセス・ご予約</a></li>
+  </ol>
+</nav>
+
+<main>
+<!-- 1. 最初の画面：写真 1 枚と英字 1 語 -->
+<section class="fv" id="top" aria-label="BELL otonagami salon">
+  <figure class="fv-photo">
+    <img src="img/bb1.webp" alt="BELL で仕上げたお客さま（Instagram 投稿より）" width="1400" height="1866" fetchpriority="high">
+  </figure>
+  <div class="fv-body">
+    <h1 class="fv-word">Otonagami</h1>
+    <p class="fv-sub">大人のためのヘアサロン ― プロンポン</p>
+    <a class="fv-book" id="book" href="#access">ご予約・ご相談</a>
+  </div>
+</section>
+
+<noscript><p class="noscript">料金・スタイリスト・アクセスの表示には JavaScript を使っています。ご予約は LINE（@skk6845h）またはお電話でどうぞ。</p></noscript>
+
+<!-- 2. 同じ人の前後 -->
+<section class="sec" id="change">
+  <div class="in">
+    <header class="sh"><p class="sh-en"><b>01</b>Before &amp; After</p><h2>同じ人の前後</h2></header>
+    <div class="ba">
+      <div class="ba-frame" id="ba-frame" role="button" tabindex="0" aria-label="タップで前と後を切り替え">
+        <span class="ba-state" id="ba-state">BEFORE</span>
+        <span class="ba-ai">AI イメージ・仮</span>
+        <span class="ba-hint" id="ba-hint">タップで前後を切り替え</span>
+      </div>
+      <div class="ba-side">
+        <ol class="ba-steps" id="ba-steps"></ol>
+        <p class="ba-text" id="ba-text"></p>
+        <p class="ba-note" id="ba-note"></p>
+      </div>
+    </div>
+    <div class="real">
+      <h3 class="real-h">本物の施術写真（同じ方・同じ日）</h3>
+      <div class="real-grid" id="real"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. はじめての方へ＋メニュー・料金 -->
+<section class="sec sec-light" id="first">
+  <div class="in">
+    <header class="sh"><p class="sh-en"><b>02</b>First visit</p><h2>はじめての方へ</h2></header>
+    <p class="lead" id="first-lead"></p>
+    <div class="sets" id="sets"></div>
+    <p class="note" id="first-note"></p>
+
+    <header class="sh sh-sub" id="menu"><p class="sh-en"><b>03</b>Menu &amp; Price</p><h2>メニュー・料金</h2></header>
+    <p class="lead" id="menu-lead"></p>
+    <div class="menu" id="menu-tables"></div>
+    <p class="note" id="menu-note"></p>
+  </div>
+</section>
+
+<!-- 4. スタイリスト -->
+<section class="sec" id="stylist">
+  <div class="in">
+    <header class="sh"><p class="sh-en"><b>04</b>Stylist</p><h2>スタイリスト</h2></header>
+    <p class="legend"><span class="kari">仮</span>の印は、店に確認中の内容です。</p>
+    <div class="people" id="people"></div>
+  </div>
+</section>
+
+<!-- 5. オリジナル製品 dot. -->
+<section class="sec sec-light" id="products">
+  <div class="in">
+    <header class="sh"><p class="sh-en"><b>05</b>Original products</p><h2 id="prod-title">オリジナル製品 dot.</h2></header>
+    <p class="lead" id="prod-lead"></p>
+  </div>
+  <div class="prods" id="prods"></div>
+</section>
+
+<!-- 6. Instagram -->
+<section class="sec" id="instagram">
+  <div class="in">
+    <header class="sh"><p class="sh-en"><b>06</b>Instagram</p><h2>最新の投稿</h2></header>
+    <div class="ig-head" id="ig-head"></div>
+    <div class="ig-grid" id="ig-grid"></div>
+    <p class="note" id="ig-note"></p>
+  </div>
+</section>
+
+<!-- 7. アクセス・ご予約 -->
+<section class="sec sec-light" id="access">
+  <div class="in">
+    <header class="sh"><p class="sh-en"><b>07</b>Access</p><h2>アクセス・ご予約</h2></header>
+    <div class="acc">
+      <div class="acc-map" id="acc-map"></div>
+      <div class="acc-info">
+        <dl class="acc-dl" id="acc-dl"></dl>
+        <div class="acc-links" id="acc-links"></div>
+        <p class="note" id="acc-note"></p>
+      </div>
+    </div>
+    <div class="space" id="space"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot-logo">BELL</p>
+  <p class="foot-en">otonagami salon · Phrom Phong, Bangkok</p>
+  <p class="foot-addr" id="foot-addr"></p>
+  <p class="foot-src" id="foot-src">提案用サンプル</p>
+</footer>
+
+<script src="../_shared/bell-data.js"></script>
+<script src="render.js"></script>
+</body>
+</html>
