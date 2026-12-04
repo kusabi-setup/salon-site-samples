@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BELL otonagami salon｜プロンポンのヘアサロン</title>
-<meta name="description" content="BTS プロンポンのヘアサロン BELL otonagami salon。半個室の施術ブースで、大人のためのカット・カラー・ケア。">
+<title>BELL otonagami salon｜プロンポンの大人のためのヘアサロン</title>
+<meta name="description" content="BELL otonagami salon は BTS プロンポン近くの大人のためのヘアサロンです。施術ブースは半個室です。">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
     <h1 class="fv-bell" data-bind="nameShort">BELL</h1>
     <p class="fv-en" data-bind="nameEn">OTONAGAMI SALON</p>
     <span class="fv-rule" aria-hidden="true"></span>
-    <p class="fv-ja">半個室の、大人のためのサロン</p>
+    <p class="fv-ja">半個室でくつろげる大人のヘアサロン</p>
   </div>
   <a class="fv-btn" id="reserve" href="#access"><span class="fv-btn-en">RESERVATION</span><span class="fv-btn-ja">ご予約</span></a>
   <span class="fv-scroll" aria-hidden="true"></span>
@@ -42,7 +42,17 @@
       <h2 class="h2" id="h-space">店内のご案内</h2>
       <p class="lead" data-bind="spaceLead"></p>
     </div>
-    <div class="space-list" id="space-list"></div>
+    <div class="space-car">
+      <div class="space-track" id="space-list" tabindex="0" aria-label="店内の写真（横にスクロール）"></div>
+      <div class="space-ctrl wrap">
+        <p class="space-count" aria-live="polite"><span id="space-cur">1</span> / <span id="space-total">5</span></p>
+        <ol class="space-dots" id="space-dots" aria-hidden="true"></ol>
+        <div class="space-arrows">
+          <button type="button" id="space-prev" aria-label="前の写真"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M10 7l-5 5 5 5"/></svg></button>
+          <button type="button" id="space-next" aria-label="次の写真"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- 3. スタイリスト（暗い地） -->
@@ -50,7 +60,7 @@
     <div class="wrap">
       <p class="eyebrow">STYLIST</p>
       <h2 class="h2" id="h-st">スタイリスト</h2>
-      <p class="prov-legend"><span class="prov">仮</span>の印は店に未確認の内容です。</p>
+      <p class="prov-legend"><span class="prov">仮</span>の付いた項目はお店に確認中です。</p>
       <div id="stylist-list"></div>
     </div>
   </section>
@@ -86,12 +96,13 @@
   <section class="sec light2" id="ba" aria-labelledby="h-ba">
     <div class="wrap">
       <p class="eyebrow">BEFORE / AFTER</p>
-      <h2 class="h2" id="h-ba">同じ人の前後</h2>
+      <h2 class="h2" id="h-ba" data-bind="baTitle">ビフォー・アフター</h2>
+      <p class="lead" data-bind="baLead"></p>
       <div class="ba">
-        <button class="ba-frame" id="ba-frame" type="button" aria-label="タップで前後を切り替え">
-          <img class="ba-base on" id="ba-base" alt="変える前" width="768" height="1024">
+        <button class="ba-frame" id="ba-frame" type="button" aria-label="タップで切り替え">
+          <img class="ba-base on" id="ba-base" alt="ビフォー" width="768" height="1024">
           <span class="ba-label" id="ba-label">BEFORE</span>
-          <span class="ba-tap">タップで前後を切り替え</span>
+          <span class="ba-tap">タップで切り替え</span>
         </button>
         <div class="ba-side">
           <ol class="ba-steps" id="ba-steps"></ol>

@@ -38,34 +38,34 @@ window.BELL = {
     title: "はじめての方へ",
     lead: "ご新規のお客さま限定のセットメニューです。ホームケア用の dot. 製品が付きます。表示価格はタイバーツ（B）。",
     sets: [
-      { tag: "FOR WOMEN · COLOR", name: "Otona color", items: "カット + カラー + Plexment + dot. トリートメント現品", regular: "5,880B", price: "4,800B" },
-      { tag: "FOR WOMEN · CARE",  name: "Otona spa",   items: "カット + オリジナルスパ + dot. トリートメント現品", regular: "2,780B", price: "1,900B" },
-      { tag: "FOR MEN · SCALP",   name: "Otona scalp", items: "カット + クレンジングヘッドスパ + dot. ミニシャンプー現品", regular: "2,400B", price: "1,800B" }
+      { tag: "FOR WOMEN · COLOR", name: "Otona color", image: "img/cream-beige.webp", items: "カット + カラー + Plexment + dot. トリートメント現品", regular: "5,880B", price: "4,800B" },
+      { tag: "FOR WOMEN · CARE",  name: "Otona spa", image: "img/treatment-2019.webp",   items: "カット + オリジナルスパ + dot. トリートメント現品", regular: "2,780B", price: "1,900B" },
+      { tag: "FOR MEN · SCALP",   name: "Otona scalp", image: "img/bb7.webp", items: "カット + クレンジングヘッドスパ + dot. ミニシャンプー現品", regular: "2,400B", price: "1,800B" }
     ],
     note: "ほかに Otona smooth（女性 5,300B）、Otona gray（男性 3,200B）があります。内容・料金は変更となる場合がありますので、ご予約時にご確認ください。"
   },
   menu: {
     title: "メニュー・料金",
-    lead: "骨格や髪質に合わせた日本式のカット、一人ひとりに合わせたカラーとケア。目元のメニューもあります。表示はタイバーツ（B）。",
+    lead: "カット、カラー、パーマ、トリートメントのほか、まつ毛と眉のメニューもあります。表示はタイバーツ（B）。",
     groups: [
-      { name: "Cut", nameJa: "カット", items: [
+      { name: "Cut", nameJa: "カット", image: "img/cut-scene.webp", imageAlt: "カットの様子", items: [
         { name: "Haircut for ADULT", price: "1,200B" },
         { name: "Cut + SPA", price: "1,800–2,500B" } ] },
-      { name: "Color", nameJa: "カラー", items: [
+      { name: "Color", nameJa: "カラー", image: "img/cream-beige.webp", imageAlt: "クリームベージュの仕上がり", items: [
         { name: "Root Touch Up", price: "2,000B" },
         { name: "Full Color", price: "2,500–3,500B" },
         { name: "Hi-light / Airtouch", price: "2,500–4,000B" },
         { name: "Bleach", price: "2,000–2,500B" } ] },
-      { name: "Perm", nameJa: "パーマ・ストレート", items: [
+      { name: "Perm", nameJa: "パーマ・ストレート", image: "img/bb7.webp", imageAlt: "フェザーパーマの仕上がり", items: [
         { name: "Mist Perm", price: "3,000B" },
         { name: "Digital Perm", price: "4,000B" },
         { name: "Hair Straightening", price: "4,000–4,500B" } ] },
-      { name: "Care & Spa", nameJa: "トリートメント・スパ", items: [
+      { name: "Care & Spa", nameJa: "トリートメント・スパ", image: "img/treatment-2019.webp", imageAlt: "トリートメントの施術前と施術後", items: [
         { name: "OLAPLEX", price: "2,500B" },
         { name: "Repair Treatment", price: "1,500B" },
         { name: "Perfect keratin control", price: "4,000B" },
         { name: "Head Spa", note: "Cleansing 900 / Cool 1,000 / Dot 1,500", price: "900B〜" } ] },
-      { name: "Eyelash & Eyebrow", nameJa: "目元", items: [
+      { name: "Eyelash & Eyebrow", nameJa: "まつ毛・眉", image: "img/ig-2.webp", imageAlt: "目元のアップ", items: [
         { name: "Lash Lift", price: "1,300B" },
         { name: "Eyebrow Wax", note: "初回 800B", price: "1,000B" },
         { name: "Eyebrow Perm", price: "1,000B" } ] }
@@ -76,40 +76,41 @@ window.BELL = {
    * 得意・話せる言葉・一言・作品は店に未確認（provisional）。公式 HP と Instagram に無いため。 */
   stylists: [
     { id: "hina", name: "Hina", role: "HAIR STYLIST", photo: "img/hina.webp",
-      oneLiner: { text: "顔まわりの小さな変化で、印象を整えます。", provisional: true },
+      oneLiner: { text: "顔まわりのカットが得意です。", provisional: true },
       tags: { items: ["顔まわりカット", "透明感カラー", "トリートメント"], provisional: true },
       languages: { items: ["日本語", "English"], provisional: true },
-      works: { items: ["img/ig-1.webp", "img/ig-2.webp", "img/ig-3.webp"], provisional: true, note: "店の Instagram 投稿から（本人の作品は確認中）" },
+      works: { items: ["img/ig-1.webp", "img/ig-2.webp", "img/ig-3.webp"], provisional: true, note: "店の Instagram の写真です（本人の作品かは確認中）" },
       instagram: null, storeSlug: "bell", bookingHref: "https://line.me/R/ti/p/@skk6845h",
       detailPath: "/stylist/bell-hina" },
     { id: "airy", name: "Airy", role: "HAIR STYLIST", photo: "img/airy.webp",
-      oneLiner: { text: "髪質に合わせたカラーと、再現しやすいカット。", provisional: true },
+      oneLiner: { text: "カラーと、お手入れしやすいカットが得意です。", provisional: true },
       tags: { items: ["カラー", "ハイライト", "パーマ"], provisional: true },
       languages: { items: ["日本語", "ไทย"], provisional: true },
-      works: { items: ["img/ig-5.webp", "img/ig-7.webp", "img/ig-8.webp"], provisional: true, note: "店の Instagram 投稿から（本人の作品は確認中）" },
+      works: { items: ["img/ig-5.webp", "img/ig-7.webp", "img/ig-8.webp"], provisional: true, note: "店の Instagram の写真です（本人の作品かは確認中）" },
       instagram: null, storeSlug: "bell", bookingHref: "https://line.me/R/ti/p/@skk6845h",
       detailPath: "/stylist/bell-airy" },
     { id: "hide", name: "hide", role: "MANAGER", photo: "img/hide.webp",
-      oneLiner: { text: "ご希望を伺ってから、どこをどれくらい変えるかを一緒に決めます。", provisional: true },
+      oneLiner: { text: "まずご希望を伺って、一緒に決めていきます。", provisional: true },
       tags: { items: ["メンズカット", "ヘッドスパ", "カウンセリング"], provisional: true },
       languages: { items: ["日本語", "English", "ไทย"], provisional: true },
-      works: { items: ["img/ig-4.webp", "img/ig-6.webp", "img/ig-9.webp"], provisional: true, note: "店の Instagram 投稿から（本人の作品は確認中）" },
+      works: { items: ["img/ig-4.webp", "img/ig-6.webp", "img/ig-9.webp"], provisional: true, note: "店の Instagram の写真です（本人の作品かは確認中）" },
       instagram: null, storeSlug: "bell", bookingHref: "https://line.me/R/ti/p/@skk6845h",
       detailPath: "/stylist/bell-hide" }
   ],
-  /* 同じ人の前後（小さな変化）。写真は T-1150 の生成 AI 画像で「撮影までの仮」。本物の前後は 2019 年ブログの 2 組。 */
+  /* ビフォー・アフター（小さな変化）。写真は T-1150 の生成 AI 画像で「撮影までの仮」。本物の前後は 2019 年ブログの 2 組。 */
   beforeAfter: {
-    title: "同じ人で、少しだけ変えると",
-    aiNote: "写真は同じ人の 1 枚（BELL の Instagram 投稿写真）をもとに、生成 AI で髪だけを少し変えたイメージです。撮影までの仮の画像で、公開前に店で撮った本物の前後写真に差し替えます。",
+    title: "ビフォー・アフター",
+    lead: "同じお客さまの、施術前と施術後です。",
+    aiNote: "この写真は Instagram の 1 枚をもとに、生成 AI で髪だけを変えた仮のものです。公開前に、店で撮った本物のビフォー・アフターに差し替えます。",
     base: "img/ai-minor-0.webp",
     steps: [
       { label: "前髪をシースルーに", after: "img/ai-minor-1.webp", text: "前髪に透け感を出して、目もとを軽く見せます。" },
       { label: "顔まわりにレイヤー", after: "img/ai-minor-2.webp", text: "顔まわりに動きを足して、輪郭を柔らかく見せます。" },
-      { label: "色をワントーン明るく", after: "img/ai-minor-3.webp", text: "半トーンの違いでも、写真に写ると分かります。" }
+      { label: "色をワントーン明るく", after: "img/ai-minor-3.webp", text: "半トーン明るくしただけでも、写真で見ると分かります。" }
     ],
     real: [
-      { label: "質感トリートメント", image: "img/treatment-2019.webp", note: "2019 年ブログの施術写真（同じ方・同じ日）", price: "Repair Treatment 1,500B / OLAPLEX 2,500B / Cleansing Head Spa 900B" },
-      { label: "カラー", image: "img/color-2019.webp", note: "2019 年ブログの施術写真（同じ方・同じ日）", price: "Full Color 2,500–3,500B / Root Touch Up 2,000B / オーガニック +300〜500B" }
+      { label: "質感トリートメント", image: "img/treatment-2019.webp", note: "2019 年のブログより。同じお客さまの施術前と施術後", price: "Repair Treatment 1,500B / OLAPLEX 2,500B / Cleansing Head Spa 900B" },
+      { label: "カラー", image: "img/color-2019.webp", note: "2019 年のブログより。同じお客さまの施術前と施術後", price: "Full Color 2,500–3,500B / Root Touch Up 2,000B / オーガニック +300〜500B" }
     ]
   },
   products: {
@@ -134,14 +135,15 @@ window.BELL = {
       { image: "img/consultation.webp", alt: "カウンセリング" }
     ]
   },
-  /* 公開写真（お客さま・仕上がり）。bb1 は Instagram 投稿のお客さま写真（1400×1866）。cream-beige は T-1150 の素材（出どころ未確認）。 */
+  /* 公開写真（お客さま・仕上がり）。bb1 は Instagram 投稿のお客さま写真（1400×1866）。cream-beige は T-1150 の素材（出どころ未確認）。
+   * bb2（Story の画面写し）と bb4（顔にロゴが重なる）は使わない（12/04 田中さん指摘）。 */
   photos: {
     hero: [
       { image: "img/bb1.webp", alt: "お客さまの仕上がり", source: "Instagram 投稿", w: 1400, h: 1866 },
-      { image: "img/bb2.webp", alt: "仕上がり", source: "Instagram 投稿", w: 1179, h: 2096 },
-      { image: "img/bb3.webp", alt: "仕上がり", source: "Instagram 投稿", w: 720, h: 1280 },
-      { image: "img/bb4.webp", alt: "仕上がり", source: "Instagram 投稿", w: 720, h: 1280 },
-      { image: "img/bb5.webp", alt: "仕上がり", source: "Instagram 投稿", w: 720, h: 1280 },
+      { image: "img/bb6.webp", alt: "お客さまの仕上がり", source: "Instagram リール DbnO-A5Rsis（12/04 取得）", w: 720, h: 1280 },
+      { image: "img/bb7.webp", alt: "フェザーパーマの仕上がり", source: "Instagram リール DZePgBzxRHg（12/04 取得）", w: 640, h: 1136 },
+      { image: "img/bb3.webp", alt: "仕上がり", source: "Instagram 投稿（タイ語の字幕入り）", w: 720, h: 1280 },
+      { image: "img/bb5.webp", alt: "仕上がり", source: "Instagram 投稿（英字入り）", w: 720, h: 1280 },
       { image: "img/cream-beige.webp", alt: "クリームベージュの仕上がり", source: "T-1150 素材（出どころ未確認）", w: 700, h: 1244 }
     ]
   },

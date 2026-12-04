@@ -10,7 +10,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
-  var KARI = '<span class="kari" title="店に未確認の仮の内容">仮</span>';
+  var KARI = '<span class="kari" title="お店に確認中">仮</span>';
   var kari = function (o) { return o && o.provisional ? KARI : ''; };
   var svg = function (d, size) {
     size = size || 16;
@@ -72,22 +72,20 @@
 
   /* ---------- 2. 作品集（Instagram 9 件 ＋ 最初の画面に使っていない仕上がり写真） ---------- */
   (function lookbook() {
-    // bb2 はスタンプ入りの Story 画面なので作品集にも使わない。bb1・cream-beige は最初の画面だけで使う
-    var heroUsed = ['img/bb1.webp', 'img/bb2.webp', 'img/cream-beige.webp'];
+    // 作品集は Instagram 9 件。photos.hero に高解像度版がある投稿はそちらで描く（Story の画面写しと顔にロゴが重なる写真は使わない）
+    // ig-7＝bb6（1 枚目に全幅で）、ig-3＝bb5（途中に全幅）、ig-8＝bb7（最後に全幅）、ig-5＝bb3
     var byImg = {};
     B.photos.hero.forEach(function (p) { byImg[p.image] = p; });
-    // bb3・bb5 は Instagram 投稿（ig-5・ig-3）の高解像度版。同じ写真が 2 回並ばないよう、投稿の枠を高解像度版で描く（案 B 固有の見せ方）
-    var hiRes = { 'img/ig-3.webp': { image: 'img/bb5.webp', wide: true }, 'img/ig-5.webp': { image: 'img/bb3.webp' } };
-    var usedHi = Object.keys(hiRes).map(function (k) { return hiRes[k].image; });
-    var extra = B.photos.hero.filter(function (p) { return heroUsed.indexOf(p.image) < 0 && usedHi.indexOf(p.image) < 0; });
+    var hiRes = { 'img/ig-7.webp': 'img/bb6.webp', 'img/ig-3.webp': 'img/bb5.webp', 'img/ig-8.webp': 'img/bb7.webp', 'img/ig-5.webp': 'img/bb3.webp' };
+    var wide = { 'img/ig-7.webp': 'lead', 'img/ig-3.webp': 1, 'img/ig-8.webp': 1 };
     var ig = B.instagramPosts.items.slice(0, 9);
-    var seq = [];
-    // 1 枚目は 1 列幅いっぱい。続けて Instagram を新しい順に
-    if (extra[0]) seq.push({ photo: extra[0], wide: true });
-    ig.forEach(function (p) {
-      var h = hiRes[p.image];
-      seq.push(h && byImg[h.image] ? { post: p, hi: byImg[h.image], wide: !!h.wide } : { post: p });
+    var seq = ig.map(function (p) {
+      return { post: p, hi: byImg[hiRes[p.image]] || null, wide: !!wide[p.image], lead: wide[p.image] === 'lead' };
     });
+    // 1 枚目（窓辺の女性）を先頭に、最後の全幅（フェザーパーマ）を末尾に回す。ほかは新しい順
+    var first = seq.filter(function (t) { return t.lead; });
+    var last = seq.filter(function (t) { return t.post.image === 'img/ig-8.webp'; });
+    seq = first.concat(seq.filter(function (t) { return first.indexOf(t) < 0 && last.indexOf(t) < 0; }), last);
     $('lb-grid').innerHTML = seq.map(function (t) {
       if (t.photo) {
         return '<a class="tile' + (t.wide ? ' wide' : '') + '" href="' + esc(S.instagram.url) + '" target="_blank" rel="noopener">' +
@@ -95,14 +93,14 @@
           '<span class="t-ico">' + svg(IC.camera, 18) + '</span></a>';
       }
       var p = t.post, im = t.hi ? t.hi : { image: p.image, w: 480, h: 480 };
-      return '<a class="tile' + (t.wide ? ' wide' : '') + '" href="' + esc(p.href) + '" target="_blank" rel="noopener" aria-label="Instagram の投稿（' + esc(p.date) + '）を開く">' +
+      return '<a class="tile' + (t.wide ? ' wide' : '') + (t.lead ? ' tl-lead' : '') + '" href="' + esc(p.href) + '" target="_blank" rel="noopener" aria-label="Instagram の投稿（' + esc(p.date) + '）を開く">' +
         '<img src="' + esc(im.image) + '" alt="Instagram の投稿 ' + esc(p.date) + '" loading="lazy" width="' + im.w + '" height="' + im.h + '">' +
         '<span class="t-ico">' + svg(p.kind === 'reel' ? IC.play : IC.person, 18) + '</span>' +
         '<span class="t-date">' + esc(p.date) + '</span></a>';
     }).join('');
     var ins = S.instagram;
     $('lb-meta').innerHTML =
-      '<span>' + esc(B.instagramPosts.fetchedAt) + ' 時点の Instagram ' + esc(ins.handle) + '。Instagram の新しい投稿が自動で並ぶ想定です。</span>' +
+      '<span>Instagram（' + esc(ins.handle) + '）の ' + esc(B.instagramPosts.fetchedAt) + ' 時点の投稿です。公開後は新しい投稿が自動で並ぶ想定です。</span>' +
       '<a href="' + esc(ins.url) + '" target="_blank" rel="noopener">' + svg(IC.camera, 14) + 'Instagram で見る（' + ins.posts.toLocaleString() + ' 件）</a>';
   })();
 
@@ -120,16 +118,16 @@
         '<p class="st-wnote">作品' + kari(s.works) + ' ' + esc(s.works.note || '') + '</p>' +
       '</div></article>';
   }).join('');
-  $('st-hint').innerHTML = svg(IC.swipe, 16) + '横にスワイプで ' + B.stylists.length + ' 名を見られます';
+  $('st-hint').innerHTML = svg(IC.swipe, 16) + '横にスワイプすると ' + B.stylists.length + ' 名とも見られます';
 
   /* ---------- 4. はじめての方へ ---------- */
   var F = B.firstVisit;
   $('first-lead').textContent = F.lead;
   $('sets').innerHTML = F.sets.map(function (s) {
-    return '<div class="set"><p class="set-tag">' + esc(s.tag) + '</p>' +
+    return '<div class="set">' + (s.image ? '<img class="set-img" src="' + esc(s.image) + '" alt="' + esc(s.name) + '" loading="lazy">' : '') + '<div class="set-body"><p class="set-tag">' + esc(s.tag) + '</p>' +
       '<p class="set-name">' + esc(s.name) + '</p>' +
       '<p class="set-items">' + esc(s.items) + '</p>' +
-      '<p class="set-price"><s>' + esc(s.regular) + '</s><b>' + esc(s.price) + '</b><em>ご新規の方</em></p></div>';
+      '<p class="set-price"><s>' + esc(s.regular) + '</s><b>' + esc(s.price) + '</b><em>初回の料金</em></p></div></div>';
   }).join('');
   $('first-note').textContent = F.note;
 
@@ -137,11 +135,11 @@
   var M = B.menu;
   $('menu-lead').textContent = M.lead;
   $('menu-groups').innerHTML = M.groups.map(function (g) {
-    return '<div class="mg"><h3>' + esc(g.nameJa) + '<small>' + esc(g.name.toUpperCase()) + '</small></h3>' +
+    return '<div class="mg">' + (g.image ? '<img class="mg-img" src="' + esc(g.image) + '" alt="' + esc(g.imageAlt || g.nameJa) + '" loading="lazy">' : '') + '<div class="mg-body"><h3>' + esc(g.nameJa) + '<small>' + esc(g.name.toUpperCase()) + '</small></h3>' +
       g.items.map(function (it) {
         return '<div class="mi"><span class="mi-name">' + esc(it.name) + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</span>' +
           '<span class="mi-price">' + esc(it.price) + '</span></div>';
-      }).join('') + '</div>';
+      }).join('') + '</div></div>';
   }).join('');
   $('menu-note').textContent = M.note;
 
@@ -154,15 +152,17 @@
       '<p class="pd-name">' + esc(p.name) + '</p><p class="pd-text">' + esc(p.text) + '</p><p class="pd-price">' + esc(p.price) + '</p></div>';
   }).join('');
 
-  /* ---------- 5. 同じ人の前後（自動切替＋タップ。スライダーは使わない） ---------- */
+  /* ---------- 5. ビフォー・アフター（自動切替＋タップ。スライダーは使わない） ---------- */
   (function change() {
     var A = B.beforeAfter;
     var frame = $('ba-frame');
-    frame.innerHTML = '<img class="on" src="' + esc(A.base) + '" alt="変える前" loading="lazy">' +
-      A.steps.map(function (s, k) { return '<img src="' + esc(s.after) + '" alt="' + esc(s.label) + 'にしたイメージ" loading="lazy" data-k="' + k + '">'; }).join('') +
-      '<span class="ba-badge">生成 AI のイメージ（撮影までの仮）</span>' +
+    $('ba-title').textContent = A.title;
+    $('ba-lead').textContent = A.lead || '';
+    frame.innerHTML = '<img class="on" src="' + esc(A.base) + '" alt="施術前" loading="lazy">' +
+      A.steps.map(function (s, k) { return '<img src="' + esc(s.after) + '" alt="' + esc(s.label) + 'にした仮の写真" loading="lazy" data-k="' + k + '">'; }).join('') +
+      '<span class="ba-badge">生成 AI の仮の写真</span>' +
       '<span class="ba-label" id="ba-label">BEFORE</span>' +
-      '<span class="ba-tap">' + svg(IC.tap, 14) + 'タップで前後</span>';
+      '<span class="ba-tap">' + svg(IC.tap, 14) + 'タップで切り替え</span>';
     var imgs = frame.querySelectorAll('img');
     var label = $('ba-label');
     var stepBox = $('ba-steps');
@@ -175,7 +175,7 @@
       label.textContent = after ? 'AFTER' : 'BEFORE';
       label.classList.toggle('after', after);
       [].forEach.call(btns, function (b, j) { b.classList.toggle('on', j === k); });
-      $('ba-text').textContent = A.steps[k].label + '：' + A.steps[k].text;
+      $('ba-text').textContent = A.steps[k].text;
     }
     function tick() { if (!after) { after = true; } else { after = false; k = (k + 1) % A.steps.length; } render(); }
     function stop() { clearInterval(timer); timer = null; }
@@ -196,7 +196,7 @@
 
     $('ba-note').textContent = A.aiNote;
     $('ba-real').innerHTML = (A.real || []).map(function (r) {
-      return '<figure><img src="' + esc(r.image) + '" alt="' + esc(r.label) + 'の前後（店の施術写真）" loading="lazy">' +
+      return '<figure><img src="' + esc(r.image) + '" alt="' + esc(r.label) + 'の施術前と施術後" loading="lazy">' +
         '<figcaption>' + esc(r.label) + '<small>' + esc(r.note) + '</small></figcaption></figure>';
     }).join('');
   })();

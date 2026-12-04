@@ -102,7 +102,9 @@ h3{font-weight:400;font-size:15px;letter-spacing:.08em}
 .first-photo{aspect-ratio:16/10;overflow:hidden;margin-bottom:24px}
 .first-photo img{width:100%;height:100%;object-fit:cover}
 .sets{display:grid;gap:10px}
-.set{background:#fff;border:1px solid var(--line);padding:14px 16px}
+.set{background:#fff;border:1px solid var(--line);padding:12px;display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start}
+.set-img{width:84px;height:84px;object-fit:cover;object-position:50% 25%}
+.set-body{min-width:0}
 .set-tag{font-family:var(--en);font-size:10px;letter-spacing:.24em;color:var(--brass)}
 .set-name{font-family:var(--en);font-weight:300;font-size:22px;letter-spacing:.08em;line-height:1.3;margin-top:2px}
 .set-items{font-size:12px;color:#555;margin-top:4px}
@@ -112,6 +114,9 @@ h3{font-weight:400;font-size:15px;letter-spacing:.08em}
 .set-price em{font-style:normal;font-family:var(--ja);font-size:10px;color:var(--brass-d)}
 
 .menu-groups{display:grid;gap:22px}
+.mg{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:start}
+.mg-img{width:76px;height:76px;object-fit:cover;object-position:50% 25%;margin-top:4px}
+.mg-body{min-width:0}
 .mg h3{display:flex;align-items:baseline;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
 .mg h3 small{font-family:var(--en);font-size:10px;letter-spacing:.24em;color:var(--brass);font-weight:300}
 .mi{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
@@ -130,7 +135,7 @@ h3{font-weight:400;font-size:15px;letter-spacing:.08em}
 .pd-text{font-size:10px;color:var(--mute);line-height:1.5}
 .pd-price{font-family:var(--en);font-size:12px;margin-top:2px}
 
-/* ---------- 5. 同じ人の前後 ---------- */
+/* ---------- 5. ビフォー・アフター ---------- */
 .ba-frame{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--soft);cursor:pointer;outline:none}
 .ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:0;transition:opacity .9s ease}
 .ba-frame img.on{opacity:1}
@@ -188,7 +193,9 @@ h3{font-weight:400;font-size:15px;letter-spacing:.08em}
 @media (min-width:768px){
   :root{--g:32px;--gap:4px}
   .lb-grid{grid-template-columns:repeat(3,1fr);grid-auto-flow:dense}
-  .tile.wide{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .tile.wide{grid-column:auto;grid-row:auto;aspect-ratio:3/4}
+  .tile.tl-lead{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .tile.tl-lead img{position:absolute;inset:0}
   .st-list{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;max-width:1180px;margin:0 auto}
   .st-hint{display:none}
   .sets{grid-template-columns:repeat(3,1fr)}

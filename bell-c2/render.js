@@ -25,7 +25,16 @@
   if (spaceEl) {
     const order = ["入口", "待合のラウンジ", "半個室の施術ブース", "店内", "カウンセリング"];
     const photos = (space.photos || []).slice().sort((a, b) => order.indexOf(a.alt) - order.indexOf(b.alt));
-    spaceEl.innerHTML = photos.map((p, i) => `<figure class="space-photo"><img src="${esc(p.image)}" alt="${esc(p.alt)}" loading="${i ? "lazy" : "eager"}"><figcaption><span class="photo-number">0${i + 1}</span><span>${esc(p.alt)}</span></figcaption></figure>`).join("");
+    spaceEl.innerHTML = `<div class="space-track">${photos.map((p, i) => `<figure class="space-photo"><img src="${esc(p.image)}" alt="${esc(p.alt)}" loading="${i ? "lazy" : "eager"}"><figcaption>${esc(p.alt)}</figcaption></figure>`).join("")}</div><p class="space-position" aria-live="polite">1 / ${photos.length}</p>`;
+    const track = $(".space-track", spaceEl);
+    const position = $(".space-position", spaceEl);
+    track.addEventListener("scroll", () => {
+      const card = track.querySelector(".space-photo");
+      if (!card) return;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const index = Math.round(track.scrollLeft / (card.getBoundingClientRect().width + gap)) + 1;
+      position.textContent = `${Math.min(index, photos.length)} / ${photos.length}`;
+    }, { passive: true });
   }
 
   const stylistEl = $("[data-stylists]");
@@ -39,12 +48,12 @@
   setText("[data-first-lead]", first.lead);
   setText("[data-first-note]", first.note);
   const setsEl = $("[data-first-sets]");
-  if (setsEl) setsEl.innerHTML = (first.sets || []).map((item) => `<article class="set-card"><p class="set-tag">${esc(item.tag)}</p><div class="set-name-row"><h3>${esc(item.name)}</h3><p class="set-price">${esc(item.price)}</p></div><p class="set-items">${esc(item.items)}</p><p class="set-regular">通常 ${esc(item.regular)}</p></article>`).join("");
+  if (setsEl) setsEl.innerHTML = (first.sets || []).map((item) => `<article class="set-card"><img class="set-image" src="${esc(item.image)}" alt="${esc(item.name)}" loading="lazy"><p class="set-tag">${esc(item.tag)}</p><div class="set-name-row"><h3>${esc(item.name)}</h3><p class="set-price">${esc(item.price)}</p></div><p class="set-items">${esc(item.items)}</p><p class="set-regular">通常 ${esc(item.regular)}</p></article>`).join("");
   const menu = B.menu || {};
   setText("[data-menu-lead]", menu.lead);
   setText("[data-menu-note]", menu.note);
   const menuEl = $("[data-menu]");
-  if (menuEl) menuEl.innerHTML = (menu.groups || []).map((group) => `<section class="menu-group"><h3>${esc(group.nameJa)} <span>${esc(group.name)}</span></h3><ul>${(group.items || []).map((item) => `<li><div><span class="item-name">${esc(item.name)}</span>${item.note ? `<small>${esc(item.note)}</small>` : ""}</div><strong>${esc(item.price)}</strong></li>`).join("")}</ul></section>`).join("");
+  if (menuEl) menuEl.innerHTML = (menu.groups || []).map((group) => `<section class="menu-group"><div class="menu-group-heading"><img src="${esc(group.image)}" alt="${esc(group.imageAlt)}" loading="lazy"><h3>${esc(group.nameJa)} <span>${esc(group.name)}</span></h3></div><ul>${(group.items || []).map((item) => `<li><div><span class="item-name">${esc(item.name)}</span>${item.note ? `<small>${esc(item.note)}</small>` : ""}</div><strong>${esc(item.price)}</strong></li>`).join("")}</ul></section>`).join("");
 
   const products = B.products || {};
   setText("[data-products-title]", products.title);
@@ -53,11 +62,17 @@
   if (productsEl) productsEl.innerHTML = (products.items || []).map((p) => `<article class="product"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"><div><h4>${esc(p.name)}</h4><p>${esc(p.text)}</p><strong>${esc(p.price)}</strong></div></article>`).join("");
 
   const before = B.beforeAfter || {};
-  setText("[data-before-title]", "同じ人の前後");
+  setText("[data-before-title]", before.title);
+  setText("[data-before-lead]", before.lead);
   const beforeEl = $("[data-before-after]");
   if (beforeEl) {
     const steps = before.steps || [];
-    beforeEl.innerHTML = `<div class="ba-stage" data-ba-stage><figure><img data-ba-before src="${esc(before.base)}" alt="施術前" loading="lazy"><figcaption data-ba-left-label>BEFORE</figcaption></figure><span class="ba-divider" aria-hidden="true"></span><figure><img data-ba-after src="${esc(steps[0] && steps[0].after || before.base)}" alt="施術後" loading="lazy"><figcaption data-ba-right-label>AFTER</figcaption></figure></div><div class="ba-controls"><span class="ba-step-label" data-ba-label>${esc(steps[0] && steps[0].label || "")}</span><button type="button" class="ba-toggle" data-ba-toggle aria-label="前後の左右を入れ替える"><span>前</span><span>後</span></button></div><p class="ba-description" data-ba-description>${esc(steps[0] && steps[0].text || "")}</p><p class="ai-note">${esc(before.aiNote || "")}</p>`;
+    const real = before.real || [];
+    const realNote = (note) => {
+      const year = String(note || "").match(/20\d{2}/);
+      return year ? `店で撮った施術前と施術後（${year[0]} 年）` : note;
+    };
+    beforeEl.innerHTML = `<div class="ba-stage" data-ba-stage><figure><img data-ba-before src="${esc(before.base)}" alt="施術前" loading="lazy"><figcaption data-ba-left-label>BEFORE</figcaption></figure><span class="ba-divider" aria-hidden="true"></span><figure><img data-ba-after src="${esc(steps[0] && steps[0].after || before.base)}" alt="施術後" loading="lazy"><figcaption data-ba-right-label>AFTER</figcaption></figure></div><div class="ba-controls"><span class="ba-step-label" data-ba-label>${esc(steps[0] && steps[0].label || "")}</span><button type="button" class="ba-toggle" data-ba-toggle aria-label="タップで切り替え"><span>前</span><span>後</span></button></div><p class="ba-description" data-ba-description>${esc(steps[0] && steps[0].text || "")}</p><p class="ba-tap-hint">タップで切り替え</p><p class="ai-note">${esc(before.aiNote || "")}</p><div class="real-before-list">${real.map((item) => { const note = realNote(item.note); return `<figure><img src="${esc(item.image)}" alt="${esc(note)}" loading="lazy"><figcaption><strong>${esc(item.label)}</strong><span>${esc(note)}</span></figcaption></figure>`; }).join("")}</div>`;
     let current = 0;
     let showingAfter = true;
     const update = () => {

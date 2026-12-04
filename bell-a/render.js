@@ -8,7 +8,7 @@
     });
   };
   var ext = function (href) { return /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''; };
-  var KARI = '<span class="kari" title="店に確認中の仮の内容">仮</span>';
+  var KARI = '<span class="kari" title="お店に確認中">仮</span>';
   var kari = function (o) { return o && o.provisional ? KARI : ''; };
 
   /* ピクトグラム（線画） */
@@ -50,15 +50,17 @@
 
   /* 2. 同じ人の前後（自動切替＋タップ。スライダーは使わない） */
   var BA = B.beforeAfter, frame = $('ba-frame');
-  var imgs = '<img class="on" src="' + esc(BA.base) + '" alt="変える前" width="768" height="1024">';
+  var imgs = '<img class="on" src="' + esc(BA.base) + '" alt="ビフォー（施術前）" width="768" height="1024">';
   BA.steps.forEach(function (s, i) {
-    imgs += '<img data-k="' + i + '" src="' + esc(s.after) + '" alt="' + esc(s.label) + '（AI イメージ）" width="768" height="1024" loading="lazy">';
+    imgs += '<img data-k="' + i + '" src="' + esc(s.after) + '" alt="' + esc(s.label) + '（アフター・AI イメージ）" width="768" height="1024" loading="lazy">';
   });
   frame.insertAdjacentHTML('afterbegin', imgs);
   $('ba-steps').innerHTML = BA.steps.map(function (s, i) {
     return '<li><button type="button" data-k="' + i + '"><i>0' + (i + 1) + '</i>' + esc(s.label) + '</button></li>';
   }).join('');
   $('ba-note').textContent = BA.aiNote;
+  $('ba-title').textContent = BA.title;
+  $('ba-lead').textContent = BA.lead || '';
   var baseImg = frame.querySelector('img:not([data-k])'), afterImgs = frame.querySelectorAll('img[data-k]');
   var stepBtns = document.querySelectorAll('#ba-steps button'), state = $('ba-state');
   var k = 0, after = false, auto = true, timer = null;
@@ -89,7 +91,7 @@
   draw();
   /* 本物の前後（2019 年ブログ。1 枚の写真に前後が並んでいる） */
   $('real').innerHTML = BA.real.map(function (r) {
-    return '<figure><img src="' + esc(r.image) + '" alt="' + esc(r.label) + 'の施術前後" loading="lazy" width="800" height="800">' +
+    return '<figure><img src="' + esc(r.image) + '" alt="' + esc(r.label) + 'の施術前と施術後" loading="lazy" width="800" height="800">' +
       '<div class="tags"><span>BEFORE</span><span>AFTER</span></div>' +
       '<figcaption><b>' + esc(r.label) + '</b>' + esc(r.price) + '<small>' + esc(r.note) + '</small></figcaption></figure>';
   }).join('');
@@ -100,8 +102,9 @@
   $('sets').innerHTML = FV.sets.map(function (s) {
     var m = String(s.price).match(/^(.*?)(B)$/);
     var price = m ? esc(m[1]) + '<small>バーツ</small>' : esc(s.price);
-    return '<article class="set"><p class="set-tag">' + esc(s.tag) + '</p><h3 class="set-name">' + esc(s.name) + '</h3>' +
-      '<p class="set-items">' + esc(s.items) + '</p>' +
+    return '<article class="set">' + (s.image ? '<figure class="set-img"><img src="' + esc(s.image) + '" alt="' + esc(s.name) + '" loading="lazy"></figure>' : '') +
+      '<div class="set-txt"><p class="set-tag">' + esc(s.tag) + '</p><h3 class="set-name">' + esc(s.name) + '</h3>' +
+      '<p class="set-items">' + esc(s.items) + '</p></div>' +
       '<p class="set-price"><del>単品合計 ' + esc(s.regular) + '</del><strong>' + price + '</strong></p></article>';
   }).join('');
   $('first-note').textContent = FV.note;
@@ -109,10 +112,11 @@
   /* メニュー・料金（表） */
   $('menu-lead').textContent = B.menu.lead;
   $('menu-tables').innerHTML = B.menu.groups.map(function (g) {
-    return '<table><caption>' + esc(g.name) + '<span>' + esc(g.nameJa) + '</span></caption><tbody>' +
+    return '<div class="mg"><div class="mg-head">' + (g.image ? '<figure class="mg-img"><img src="' + esc(g.image) + '" alt="' + esc(g.imageAlt || g.nameJa) + '" loading="lazy"></figure>' : '') +
+      '<h3>' + esc(g.name) + '<span>' + esc(g.nameJa) + '</span></h3></div><table><tbody>' +
       g.items.map(function (it) {
         return '<tr><th scope="row">' + esc(it.name) + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</th><td>' + esc(it.price) + '</td></tr>';
-      }).join('') + '</tbody></table>';
+      }).join('') + '</tbody></table></div>';
   }).join('');
   $('menu-note').textContent = B.menu.note;
 
@@ -147,7 +151,7 @@
     return '<a class="ig-tile" href="' + esc(p.href) + '"' + ext(p.href) + ' aria-label="' + esc(p.date) + ' の投稿">' +
       '<img src="' + esc(p.image) + '" alt="' + esc(p.caption) + '" loading="lazy" width="480" height="480">' + (p.kind === 'reel' ? I.reel : I.tag) + '</a>';
   }).join('');
-  $('ig-note').textContent = '最新 9 件（' + posts.fetchedAt.replace(/-/g, '.') + ' 時点）。タップで Instagram の投稿が開きます。人の印はお客さまが BELL をタグ付けした投稿です。';
+  $('ig-note').textContent = '最新 9 件（' + posts.fetchedAt.replace(/-/g, '.') + ' 時点）。タップすると Instagram の投稿が開きます。人のマークは、お客さまが BELL をタグ付けした投稿です。';
 
   /* 7. アクセス・ご予約 */
   $('acc-map').innerHTML = '<iframe title="' + esc(S.nameShort) + ' の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + esc(S.mapEmbed) + '"></iframe>';
@@ -157,7 +161,7 @@
     row(I.train, '最寄駅', esc(S.station)) +
     row(I.clock, '受付時間', esc(S.hours)) +
     row(I.cal, '定休日', esc(S.closed)) +
-    row(I.lang, '言葉', esc(S.languages.join(' / ')));
+    row(I.lang, '対応言語', esc(S.languages.join(' / ')));
   var P = B.booking.primary, T = B.booking.secondary;
   $('acc-links').innerHTML =
     '<a class="tlink" href="' + esc(P.href) + '"' + ext(P.href) + '>' + I.chat + esc(P.label) + '（' + esc(P.id) + '）' + I.arrow + '</a>' +

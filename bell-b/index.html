@@ -18,15 +18,15 @@
   <div class="fv-slides" id="fv-slides" aria-label="最近の仕上がり（タップで次の写真）" role="button" tabindex="0">
     <div class="slide on">
       <img class="a" src="img/bb1.webp" alt="お客さまの仕上がり" width="1400" height="1866" fetchpriority="high" style="object-position:50% 22%">
-      <img class="b" src="img/bb4.webp" alt="" width="720" height="1280" loading="lazy">
+      <img class="b" src="img/bb6.webp" alt="" width="720" height="1280" loading="lazy">
+    </div>
+    <div class="slide">
+      <img class="a" src="img/bb6.webp" alt="お客さまの仕上がり" width="720" height="1280" style="object-position:50% 30%">
+      <img class="b" src="img/bb7.webp" alt="" width="640" height="1136" loading="lazy">
     </div>
     <div class="slide">
       <img class="a" src="img/cream-beige.webp" alt="クリームベージュの仕上がり" width="700" height="1244" style="object-position:50% 25%">
       <img class="b" src="img/bb1.webp" alt="" width="1400" height="1866" loading="lazy" style="object-position:50% 22%">
-    </div>
-    <div class="slide">
-      <img class="a" src="img/bb4.webp" alt="仕上がり" width="720" height="1280" style="object-position:50% 30%">
-      <img class="b" src="img/cream-beige.webp" alt="" width="700" height="1244" loading="lazy" style="object-position:50% 25%">
     </div>
   </div>
 
@@ -62,7 +62,7 @@
     <li><a href="#stylists"><span>02</span>スタイリスト</a></li>
     <li><a href="#first"><span>03</span>はじめての方へ</a></li>
     <li><a href="#menu"><span>04</span>メニュー・料金</a></li>
-    <li><a href="#change"><span>05</span>同じ人の前後</a></li>
+    <li><a href="#change"><span>05</span>ビフォー・アフター</a></li>
     <li><a href="#access"><span>06</span>アクセス・ご予約</a></li>
   </ol>
 </nav>
@@ -120,15 +120,16 @@
     </div>
   </section>
 
-  <!-- 5. 同じ人の前後 -->
+  <!-- 5. ビフォー・アフター -->
   <section class="sec change" id="change">
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">BEFORE / AFTER</p>
-        <h2>同じ人の前後</h2>
+        <h2 id="ba-title">ビフォー・アフター</h2>
       </div>
+      <p class="lead" id="ba-lead"></p>
       <div class="ba-layout">
-        <div class="ba-frame" id="ba-frame" role="button" tabindex="0" aria-label="タップで前後を切り替え"></div>
+        <div class="ba-frame" id="ba-frame" role="button" tabindex="0" aria-label="タップで切り替え"></div>
         <div class="ba-side">
           <div class="ba-steps" id="ba-steps"></div>
           <p class="ba-text" id="ba-text"></p>

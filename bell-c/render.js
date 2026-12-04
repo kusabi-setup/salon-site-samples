@@ -9,7 +9,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
-  var PROV = '<span class="prov" title="店に未確認の仮の内容">仮</span>';
+  var PROV = '<span class="prov" title="お店に確認中">仮</span>';
   var prov = function (o) { return o && o.provisional ? PROV : ''; };
 
   /* ピクトグラム（インライン SVG） */
@@ -34,7 +34,7 @@
     firstLead: B.firstVisit.lead, firstNote: B.firstVisit.note,
     menuLead: B.menu.lead, menuNote: B.menu.note,
     productsTitle: B.products.title, productsLead: B.products.lead,
-    aiNote: B.beforeAfter.aiNote, sources: S.sources
+    aiNote: B.beforeAfter.aiNote, baTitle: B.beforeAfter.title, baLead: B.beforeAfter.lead, sources: S.sources
   };
   Array.prototype.forEach.call(document.querySelectorAll('[data-bind]'), function (el) {
     var k = el.getAttribute('data-bind');
@@ -49,23 +49,51 @@
 
   /* 2. 店内のご案内 — 入口 → ラウンジ → 半個室 → 店内 → カウンセリング（案 C の並べ方） */
   var ORDER = ['入口', '待合のラウンジ', '半個室の施術ブース', '店内', 'カウンセリング'];
-  var LINE = { /* 写真ごとの短い説明（alt を元に、案 C の言い回し） */
-    '入口': 'コンクリートの壁に掛かった BELL の看板が目印です。',
-    '待合のラウンジ': '革張りのソファで、お呼びするまでお待ちください。',
-    '半個室の施術ブース': '一席ずつ仕切られた施術ブースで、周りを気にせず過ごせます。',
-    '店内': '店内の壁に灯る BELL のロゴ。',
-    'カウンセリング': 'ご希望を伺いながら、少しずつ仕上げていきます。'
+  var LINE = { /* 写真ごとの短い説明（alt を元に、案 C で書いた 1 行） */
+    '入口': 'コンクリートの壁にある BELL の看板が目印です。',
+    '待合のラウンジ': 'お呼びするまで、このソファでお待ちください。',
+    '半個室の施術ブース': '席ごとに仕切りがあるので、周りの目が気になりません。',
+    '店内': '壁の棚に BELL のロゴがあります。',
+    'カウンセリング': 'ご希望を伺いながら施術を進めます。'
   };
-  var WIDE = { '待合のラウンジ': 1, '店内': 1, 'カウンセリング': 1 }; /* 横長の写真は 4:3 で切る */
   var photos = B.space.photos.slice().sort(function (a, b) { return ORDER.indexOf(a.alt) - ORDER.indexOf(b.alt); });
   $('space-list').innerHTML = photos.map(function (p, i) {
     var n = ('0' + (i + 1)).slice(-2);
-    return '<figure class="space-item reveal' + (i % 2 ? ' rev' : '') + (WIDE[p.alt] ? ' wide' : '') + '">' +
+    return '<figure class="space-item">' +
       '<div class="space-img"><img src="' + esc(p.image) + '" alt="' + esc(p.alt) + '" loading="lazy"></div>' +
       '<figcaption><span class="num">' + n + ' / ' + ('0' + photos.length).slice(-2) + '</span>' +
       '<span class="cap-title">' + esc(p.alt) + '</span>' +
       '<span class="cap-line">' + esc(LINE[p.alt] || '') + '</span></figcaption></figure>';
   }).join('');
+  /* 横カルーセル（scroll-snap）。位置の表示と前後ボタン */
+  (function () {
+    var tr = $('space-list'), items = tr.querySelectorAll('.space-item'), dots = $('space-dots');
+    $('space-total').textContent = items.length;
+    dots.innerHTML = Array.prototype.map.call(items, function () { return '<li></li>'; }).join('');
+    var ds = dots.querySelectorAll('li');
+    function idx() {
+      var best = 0, min = Infinity, x = tr.getBoundingClientRect().left;
+      Array.prototype.forEach.call(items, function (it, k) {
+        var d = Math.abs(it.getBoundingClientRect().left - x - parseFloat(getComputedStyle(tr).scrollPaddingLeft || 0));
+        if (d < min) { min = d; best = k; }
+      });
+      if (tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4) best = Math.max(best, items.length - Math.max(1, Math.round(tr.clientWidth / items[0].offsetWidth)));
+      return best;
+    }
+    function upd() {
+      var k = idx();
+      $('space-cur').textContent = k + 1;
+      Array.prototype.forEach.call(ds, function (d, j) { d.classList.toggle('on', j === k); });
+    }
+    function go(step) {
+      var k = Math.min(items.length - 1, Math.max(0, idx() + step));
+      tr.scrollTo({ left: items[k].offsetLeft - items[0].offsetLeft, behavior: 'smooth' });
+    }
+    $('space-prev').addEventListener('click', function () { go(-1); });
+    $('space-next').addEventListener('click', function () { go(1); });
+    var t; tr.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(upd, 60); }, { passive: true });
+    upd();
+  })();
 
   /* 3. スタイリスト */
   $('stylist-list').innerHTML = B.stylists.map(function (s, i) {
@@ -87,18 +115,18 @@
 
   /* 4. はじめての方へ */
   $('sets').innerHTML = B.firstVisit.sets.map(function (x) {
-    return '<div class="set reveal"><p class="set-tag">' + esc(x.tag) + '</p>' +
+    return '<div class="set reveal">' + (x.image ? '<img class="set-img" src="' + esc(x.image) + '" alt="' + esc(x.name) + '" loading="lazy">' : '') + '<div class="set-body"><p class="set-tag">' + esc(x.tag) + '</p>' +
       '<h3 class="set-name">' + esc(x.name) + '</h3>' +
       '<p class="set-items">' + esc(x.items) + '</p>' +
-      '<p class="set-price"><s>' + esc(x.regular) + '</s><span class="arrow">' + ICON.arrow + '</span><strong>' + esc(x.price) + '</strong></p></div>';
+      '<p class="set-price"><s>' + esc(x.regular) + '</s><span class="arrow">' + ICON.arrow + '</span><strong>' + esc(x.price) + '</strong></p></div></div>';
   }).join('');
 
   /* メニュー・料金（罫線の細い表） */
   $('menu-groups').innerHTML = B.menu.groups.map(function (g) {
-    return '<table class="menu-t reveal"><caption><span class="en">' + esc(g.name) + '</span><span class="ja">' + esc(g.nameJa) + '</span></caption><tbody>' +
+    return '<div class="menu-g reveal">' + (g.image ? '<img class="menu-img" src="' + esc(g.image) + '" alt="' + esc(g.imageAlt || g.nameJa) + '" loading="lazy">' : '') + '<table class="menu-t"><caption><span class="en">' + esc(g.name) + '</span><span class="ja">' + esc(g.nameJa) + '</span></caption><tbody>' +
       g.items.map(function (it) {
         return '<tr><th scope="row">' + esc(it.name) + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</th><td>' + esc(it.price) + '</td></tr>';
-      }).join('') + '</tbody></table>';
+      }).join('') + '</tbody></table></div>';
   }).join('');
 
   /* 製品 dot.（小さな一覧） */
@@ -106,7 +134,7 @@
     return '<li><img src="' + esc(p.image) + '" alt="" loading="lazy"><div><p class="p-name">' + esc(p.name) + '</p><p class="p-text">' + esc(p.text) + '</p></div><p class="p-price">' + esc(p.price) + '</p></li>';
   }).join('');
 
-  /* 5. 同じ人の前後 — 自動切替＋タップ（スライダーなし） */
+  /* 5. ビフォー・アフター — 自動切替＋タップ（スライダーなし） */
   var BA = B.beforeAfter, frame = $('ba-frame'), base = $('ba-base'), label = $('ba-label'), text = $('ba-text');
   base.src = BA.base;
   BA.steps.forEach(function (st, k) {
@@ -146,11 +174,11 @@
   }
   draw();
 
-  /* 本物の前後（2019 年ブログ） */
+  /* 店で撮ったビフォー・アフター（2019 年ブログ） */
   if (BA.real && BA.real.length) {
-    $('ba-real').innerHTML = '<p class="ba-real-h">店で撮った前後（2019 年）</p><div class="ba-real-row">' +
+    $('ba-real').innerHTML = '<p class="ba-real-h">店で撮った施術前と施術後（2019 年）</p><div class="ba-real-row">' +
       BA.real.map(function (r) {
-        return '<figure><img src="' + esc(r.image) + '" alt="' + esc(r.label) + 'の前後" loading="lazy"><figcaption><strong>' + esc(r.label) + '</strong><span>' + esc(r.price) + '</span></figcaption></figure>';
+        return '<figure><img src="' + esc(r.image) + '" alt="' + esc(r.label) + 'の施術前と施術後" loading="lazy"><figcaption><strong>' + esc(r.label) + '</strong><span>' + esc(r.note) + '</span><span>' + esc(r.price) + '</span></figcaption></figure>';
       }).join('') + '</div>';
   }
 
