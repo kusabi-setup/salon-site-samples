@@ -10,8 +10,6 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
-  var KARI = '<span class="kari" title="お店に確認中">仮</span>';
-  var kari = function (o) { return o && o.provisional ? KARI : ''; };
   var svg = function (d, size) {
     size = size || 16;
     return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
@@ -27,6 +25,7 @@
     phone: '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2 2A15.5 15.5 0 014.5 5.5a2 2 0 012-2z"/>',
     chat: '<path d="M4 6.5a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H10l-4 3.5V16.5H6a2 2 0 01-2-2z"/>',
     lang: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5M12 3.5C9.5 6 8.5 9 8.5 12s1 6 3.5 8.5"/>',
+    x: '<path d="M4 4l16 16M20 4L4 20" stroke-width="1.8"/>',
     arrow: '<path d="M5 12h13M13 6l6 6-6 6"/>',
     swipe: '<path d="M4 12h16M16 8l4 4-4 4M8 8l-4 4 4 4"/>',
     tap: '<path d="M9 11V5.5a1.5 1.5 0 013 0V11m0-1.5a1.5 1.5 0 013 0V11m0-.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-.5a6 6 0 01-5-2.7L5 15.5a1.5 1.5 0 012.4-1.8L9 15"/>'
@@ -105,17 +104,23 @@
   })();
 
   /* ---------- 3. スタイリスト ---------- */
+  function socialLinks(so) {
+    if (!so) return '';
+    var out = [];
+    if (so.instagram) out.push('<a href="' + esc(so.instagram.href) + '" target="_blank" rel="noopener" aria-label="Instagram ' + esc(so.instagram.handle) + '">' + svg(IC.camera, 15) + esc(so.instagram.handle) + '</a>');
+    if (so.x) out.push('<a href="' + esc(so.x.href) + '" target="_blank" rel="noopener" aria-label="X ' + esc(so.x.handle) + '">' + svg(IC.x, 13) + esc(so.x.handle) + '</a>');
+    return out.length ? '<p class="st-social">' + out.join('') + '</p>' : '';
+  }
   $('st-list').innerHTML = B.stylists.map(function (s) {
     return '<article class="st">' +
       '<figure class="st-photo"><img src="' + esc(s.photo) + '" alt="' + esc(s.name) + '" loading="lazy"></figure>' +
       '<div class="st-body">' +
         '<p class="st-role">' + esc(s.role) + '</p>' +
         '<h3 class="st-name">' + esc(s.name) + '</h3>' +
-        '<p class="st-one">' + esc(s.oneLiner.text) + kari(s.oneLiner) + '</p>' +
-        '<ul class="st-tags">' + s.tags.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + (s.tags.provisional ? '<li style="border:0;padding:0">' + KARI + '</li>' : '') + '</ul>' +
-        '<p class="st-lang">話せる言葉：' + esc(s.languages.items.join(' / ')) + kari(s.languages) + '</p>' +
+        '<p class="st-one">' + esc(s.oneLiner.text) + '</p>' +
+        '<ul class="st-tags">' + s.tags.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        '<p class="st-lang">話せる言葉：' + esc(s.languages.items.join(' / ')) + '</p>' + socialLinks(s.social) +
         '<div class="st-works">' + s.works.items.map(function (w) { return '<img src="' + esc(w) + '" alt="' + esc(s.name) + ' の作品" loading="lazy">'; }).join('') + '</div>' +
-        '<p class="st-wnote">作品' + kari(s.works) + ' ' + esc(s.works.note || '') + '</p>' +
       '</div></article>';
   }).join('');
   $('st-hint').innerHTML = svg(IC.swipe, 16) + '横にスワイプすると ' + B.stylists.length + ' 名とも見られます';
@@ -135,13 +140,14 @@
   var M = B.menu;
   $('menu-lead').textContent = M.lead;
   $('menu-groups').innerHTML = M.groups.map(function (g) {
-    return '<div class="mg">' + (g.image ? '<img class="mg-img" src="' + esc(g.image) + '" alt="' + esc(g.imageAlt || g.nameJa) + '" loading="lazy">' : '') + '<div class="mg-body"><h3>' + esc(g.nameJa) + '<small>' + esc(g.name.toUpperCase()) + '</small></h3>' +
+    return '<div class="mg">' + (g.image ? '<figure class="mg-band"><img src="' + esc(g.image) + '" alt="' + esc(g.imageAlt || g.nameJa) + '" loading="lazy" width="800" height="800"></figure>' : '') + '<div class="mg-body"><h3>' + esc(g.nameJa) + '<small>' + esc(g.name.toUpperCase()) + '</small></h3>' +
       g.items.map(function (it) {
         return '<div class="mi"><span class="mi-name">' + esc(it.name) + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</span>' +
           '<span class="mi-price">' + esc(it.price) + '</span></div>';
       }).join('') + '</div></div>';
   }).join('');
   $('menu-note').textContent = M.note;
+  $('menu-imgnote').textContent = M.imageNote || '';
 
   /* 製品（横スクロールはこの行の中だけ） */
   var P = B.products;
@@ -159,8 +165,8 @@
     $('ba-title').textContent = A.title;
     $('ba-lead').textContent = A.lead || '';
     frame.innerHTML = '<img class="on" src="' + esc(A.base) + '" alt="施術前" loading="lazy">' +
-      A.steps.map(function (s, k) { return '<img src="' + esc(s.after) + '" alt="' + esc(s.label) + 'にした仮の写真" loading="lazy" data-k="' + k + '">'; }).join('') +
-      '<span class="ba-badge">生成 AI の仮の写真</span>' +
+      A.steps.map(function (s, k) { return '<img src="' + esc(s.after) + '" alt="' + esc(s.label) + 'にしたイメージ（生成 AI）" loading="lazy" data-k="' + k + '">'; }).join('') +
+      '<span class="ba-badge">生成 AI のイメージ</span>' +
       '<span class="ba-label" id="ba-label">BEFORE</span>' +
       '<span class="ba-tap">' + svg(IC.tap, 14) + 'タップで切り替え</span>';
     var imgs = frame.querySelectorAll('img');

@@ -8,8 +8,6 @@
     });
   };
   var ext = function (href) { return /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ''; };
-  var KARI = '<span class="kari" title="お店に確認中">仮</span>';
-  var kari = function (o) { return o && o.provisional ? KARI : ''; };
 
   /* ピクトグラム（線画） */
   var I = {
@@ -21,6 +19,7 @@
     chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 4C7 4 3 7.2 3 11.2c0 2.3 1.3 4.3 3.4 5.6L5.8 20l3.6-2c.8.2 1.7.3 2.6.3 5 0 9-3.2 9-7.1S17 4 12 4z"/></svg>',
     ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg>',
     lang: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" aria-hidden="true"><path d="M4 5h11v8H9l-3.5 3v-3H4z"/><path d="M15 9h5v8h-1.5v2.5L15.5 17H11v-4"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg>',
     reel: '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M10 8.5v7l6-3.5z"/><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="#fff" stroke-width="1.6"/></svg>',
     tag: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.8 3.6-5.8 7-5.8s6.2 2 7 5.8"/></svg>'
@@ -112,24 +111,32 @@
   /* メニュー・料金（表） */
   $('menu-lead').textContent = B.menu.lead;
   $('menu-tables').innerHTML = B.menu.groups.map(function (g) {
-    return '<div class="mg"><div class="mg-head">' + (g.image ? '<figure class="mg-img"><img src="' + esc(g.image) + '" alt="' + esc(g.imageAlt || g.nameJa) + '" loading="lazy"></figure>' : '') +
+    return '<div class="mg"><div class="mg-head' + (g.image ? ' has-img' : '') + '">' + (g.image ? '<figure class="mg-img"><img src="' + esc(g.image) + '" alt="' + esc(g.imageAlt || g.nameJa) + '" loading="lazy" width="800" height="800"></figure>' : '') +
       '<h3>' + esc(g.name) + '<span>' + esc(g.nameJa) + '</span></h3></div><table><tbody>' +
       g.items.map(function (it) {
         return '<tr><th scope="row">' + esc(it.name) + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</th><td>' + esc(it.price) + '</td></tr>';
       }).join('') + '</tbody></table></div>';
   }).join('');
   $('menu-note').textContent = B.menu.note;
+  $('menu-imgnote').textContent = B.menu.imageNote || '';
 
-  /* 4. スタイリスト */
+  /* 4. スタイリスト（個人の Instagram / X。null は出さない） */
+  var social = function (s) {
+    if (!s) return '';
+    var a = [];
+    if (s.instagram) a.push('<a href="' + esc(s.instagram.href) + '" target="_blank" rel="noopener" aria-label="Instagram ' + esc(s.instagram.handle) + '">' + I.ig + esc(s.instagram.handle) + '</a>');
+    if (s.x) a.push('<a href="' + esc(s.x.href) + '" target="_blank" rel="noopener" aria-label="X ' + esc(s.x.handle) + '">' + I.x + esc(s.x.handle) + '</a>');
+    return a.length ? '<p class="person-social">' + a.join('') + '</p>' : '';
+  };
   $('people').innerHTML = B.stylists.map(function (p) {
     var w = p.works || { items: [] };
     return '<article class="person">' +
       '<div class="person-top"><div class="person-photo"><img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy"></div>' +
       '<div><p class="person-role">' + esc(p.role) + '</p><h3 class="person-name">' + esc(p.name) + '</h3>' +
-      '<p class="person-langs">' + I.lang + esc((p.languages.items || []).join(' / ')) + kari(p.languages) + '</p></div></div>' +
-      '<p class="person-one">' + esc(p.oneLiner.text) + kari(p.oneLiner) + '</p>' +
-      '<ul class="person-tags">' + p.tags.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + (p.tags.provisional ? '<li style="border:0;padding:0">' + KARI + '</li>' : '') + '</ul>' +
-      '<div class="person-works"><p>' + (w.provisional ? KARI : '') + esc(w.note || '作品') + '</p><ul>' +
+      '<p class="person-langs">' + I.lang + esc((p.languages.items || []).join(' / ')) + '</p>' + social(p.social) + '</div></div>' +
+      '<p class="person-one">' + esc(p.oneLiner.text) + '</p>' +
+      '<ul class="person-tags">' + p.tags.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+      '<div class="person-works"><p>作品</p><ul>' +
       w.items.slice(0, 3).map(function (src) { return '<li><img src="' + esc(src) + '" alt="' + esc(p.name) + 'の作品" loading="lazy" width="480" height="480"></li>'; }).join('') +
       '</ul></div></article>';
   }).join('');

@@ -4,102 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>BELL 最初の画面 3 方向 × 2 — 見比べ</title>
+<title>BELL 最初の画面 3 案 — 見比べ</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#f4f1ec;color:#1f1d1a;font-family:"Hiragino Sans","Noto Sans JP","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+html,body{background:#f4f1ec;color:#1f1d1a;font-family:"Hiragino Sans","Noto Sans JP","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .wrap{max-width:1240px;margin:0 auto;padding:28px 20px 64px}
 header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:6px}
 h1{font-size:20px;font-weight:600;letter-spacing:.02em}
 header small{font-size:12px;color:#6b655d}
-p.lead{font-size:13px;line-height:1.8;color:#4a4540;margin:10px 0 26px;max-width:720px}
-.concept{background:#fff;border:1px solid #e3ddd3;border-radius:14px;padding:16px 16px 18px;margin-bottom:22px}
-.concept .tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.2em;color:#a98a5a}
-.concept .tag b{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#1f1d1a;color:#fff;align-items:center;justify-content:center;font-size:13px;letter-spacing:0}
-.concept h2{font-size:17px;font-weight:600;line-height:1.4;margin:8px 0 6px;color:#1f1d1a}
-.concept p{font-size:12.5px;line-height:1.75;color:#4a4540}
-.concept dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12px;color:#4a4540;margin-top:6px}
-.concept dt{color:#8a8378;white-space:nowrap}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.ver{display:block;text-decoration:none;color:inherit;border:1px solid #e3ddd3;border-radius:12px;overflow:hidden;background:#faf8f4}
-.ver .thumb{display:block;position:relative;background:#ddd;aspect-ratio:390/844}
-.ver .thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.ver .cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
-.ver .cap span{font-size:13px;font-weight:600;letter-spacing:.04em}
-.ver .cap em{font-style:normal;font-size:11.5px;color:#6b655d}
-.ver .cap svg{width:14px;height:14px;flex:none}
+p.lead{font-size:13px;line-height:1.8;color:#4a4540;margin:10px 0 22px;max-width:720px}
+.cards{display:grid;grid-template-columns:1fr;gap:22px}
+.card{background:#fff;border:1px solid #e3ddd3;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:132px 1fr;text-decoration:none;color:inherit}
+.card h2{color:#1f1d1a}
+.card .thumb{display:block;position:relative;background:#ddd;aspect-ratio:390/844}
+.card .thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.card .body{padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.card .tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.2em;color:#a98a5a}
+.card .tag b{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#1f1d1a;color:#fff;align-items:center;justify-content:center;font-size:13px;letter-spacing:0}
+.card h2{font-size:17px;font-weight:600;line-height:1.4}
+.card p{font-size:12.5px;line-height:1.75;color:#4a4540}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12px;color:#4a4540}
+.card dt{color:#8a8378;white-space:nowrap}
+.card .open{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid #1f1d1a;border-radius:999px;color:#1f1d1a;text-decoration:none;font-size:13px;letter-spacing:.08em}
+.card .open svg{width:14px;height:14px}
 .frames{display:none}
 .note{font-size:11.5px;color:#8a8378;line-height:1.7;margin-top:26px}
 @media (min-width:900px){
-  .pair{display:none}
-  .frames{display:grid;grid-template-columns:repeat(2,390px);justify-content:start;gap:26px;margin-top:16px}
-  .frame h3{font-size:14px;font-weight:600;margin-bottom:8px}
-  .frame h3 em{font-style:normal;font-weight:400;font-size:12px;color:#6b655d;margin-left:8px}
+  .cards{display:none}
+  .frames{display:grid;grid-template-columns:repeat(3,390px);justify-content:center;gap:26px;margin-top:18px}
+  .frame h2{font-size:14px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .frame h2 b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#1f1d1a;color:#fff;align-items:center;justify-content:center;font-size:12px}
+  .frame p{font-size:12px;color:#4a4540;line-height:1.7;min-height:40px;margin-bottom:10px}
   .frame .phone{width:390px;height:844px;border:1px solid #d9d3c8;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.08)}
   .frame iframe{width:390px;height:844px;border:0;display:block}
   .frame a.open{display:inline-block;margin-top:10px;font-size:12px;color:#1f1d1a;text-decoration:underline}
-  .concept{padding:22px 24px 26px}
-  .concept .head{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>BELL otonagami salon — 最初の画面 3 方向 × 2</h1><small>別紙「型 1 大人・上質」の見本 3 つに 1 方向ずつ合わせ、それぞれ 2 通りの作りを用意しました。気になるものをタップすると開きます。</small></header>
-<p class="lead">6 ページとも、料金表・スタイリスト・Instagram の最新投稿・アクセスは同じ内容です。違うのは最初の画面、色と書体、節の並べ方です。「A の 2」のように、方向と番号で選んでください。</p>
+<header><h1>BELL otonagami salon — 最初の画面 3 案</h1><small>別紙「型 1 大人・上質」の見本 3 つに 1 案ずつ合わせています。気になる案をタップすると開きます。</small></header>
+<p class="lead">3 案とも、料金表・スタイリスト・Instagram の最新投稿・アクセスは同じ内容です。違うのは最初の画面、色と書体、節の並べ方です。</p>
 
-<section class="concept" id="a">
-  <div class="head"><div>
-  <span class="tag"><b>A</b>見本: kakimoto arms</span>
-  <h2>人物の写真と英字のひとこと</h2>
-  <p>お客さまの写真 1 枚に「Otonagami」。ベージュと黒で品よく。予約は黒い線のボタン 1 つ。</p>
-  <dl><dt>色</dt><dd>ベージュ × 黒</dd><dt>並び</dt><dd>最初の画面 → ビフォー・アフター → 料金 → スタイリスト → 製品 → Instagram → アクセス</dd></dl>
-  </div></div>
-  <div class="pair">
-    <a class="ver" href="../bell-a/"><span class="thumb"><img src="thumb-a.jpg" alt="A の 1"></span><span class="cap"><span>A の 1</span><em>開く</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="ver" href="../bell-a2/"><span class="thumb"><img src="thumb-a2.jpg" alt="A の 2"></span><span class="cap"><span>A の 2</span><em>開く</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  </div>
-  <div class="frames">
-    <div class="frame"><h3>A の 1</h3><div class="phone"><iframe src="../bell-a/" title="A の 1" loading="lazy"></iframe></div><a class="open" href="../bell-a/" target="_blank" rel="noopener">別タブで開く</a></div>
-    <div class="frame"><h3>A の 2</h3><div class="phone"><iframe src="../bell-a2/" title="A の 2" loading="lazy"></iframe></div><a class="open" href="../bell-a2/" target="_blank" rel="noopener">別タブで開く</a></div>
-  </div>
-</section>
+<div class="cards">
+  <a class="card" href="../bell-a/">
+    <span class="thumb"><img src="thumb-a.jpg" alt="案 A の最初の画面"></span>
+    <span class="body">
+      <span class="tag"><b>A</b>見本: kakimoto arms</span>
+      <h2>人物の写真と英字のひとこと</h2>
+      <p>お客さまの写真 1 枚に「Otonagami」。ベージュと黒。予約は黒い線のボタン 1 つ。</p>
+      <dl><dt>作り</dt><dd>今のサンプルの改修</dd><dt>色</dt><dd>ベージュ × 黒</dd></dl>
+      <span class="open">この案を開く <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a>
+  <a class="card" href="../bell-b/">
+    <span class="thumb"><img src="thumb-b.jpg" alt="案 B の最初の画面"></span>
+    <span class="body">
+      <span class="tag"><b>B</b>見本: AFLOAT</span>
+      <h2>仕上がり写真の作品集</h2>
+      <p>仕上がり写真を画面いっぱいに切り替え、下に作品が続きます。文字は店名と「LOOKBOOK」だけ。予約は右下の真鍮色の丸 1 つ。</p>
+      <dl><dt>作り</dt><dd>新規</dd><dt>色</dt><dd>写真の色 × 真鍮</dd></dl>
+      <span class="open">この案を開く <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a>
+  <a class="card" href="../bell-c/">
+    <span class="thumb"><img src="thumb-c.jpg" alt="案 C の最初の画面"></span>
+    <span class="body">
+      <span class="tag"><b>C</b>見本: BEAUTRIUM</span>
+      <h2>暗めの店内写真に店名だけ</h2>
+      <p>半個室の静けさを店内写真で見せます。字間の広い明朝、余白はいちばん広く。予約は中央下の白い線のボタン 1 つ。</p>
+      <dl><dt>作り</dt><dd>新規</dd><dt>色</dt><dd>こげ茶 × 生成り</dd></dl>
+      <span class="open">この案を開く <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </span>
+  </a>
+</div>
 
-<section class="concept" id="b">
-  <div class="head"><div>
-  <span class="tag"><b>B</b>見本: AFLOAT</span>
-  <h2>仕上がり写真の作品集</h2>
-  <p>仕上がり写真を画面いっぱいに切り替え、下に作品が続きます。文字は店名と「LOOKBOOK」だけ。予約は右下の真鍮色の丸 1 つ。</p>
-  <dl><dt>色</dt><dd>写真の色 × 真鍮</dd><dt>並び</dt><dd>最初の画面 → 作品集 → スタイリスト → 料金 → ビフォー・アフター → アクセス</dd></dl>
-  </div></div>
-  <div class="pair">
-    <a class="ver" href="../bell-b/"><span class="thumb"><img src="thumb-b.jpg" alt="B の 1"></span><span class="cap"><span>B の 1</span><em>開く</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="ver" href="../bell-b2/"><span class="thumb"><img src="thumb-b2.jpg" alt="B の 2"></span><span class="cap"><span>B の 2</span><em>開く</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  </div>
-  <div class="frames">
-    <div class="frame"><h3>B の 1</h3><div class="phone"><iframe src="../bell-b/" title="B の 1" loading="lazy"></iframe></div><a class="open" href="../bell-b/" target="_blank" rel="noopener">別タブで開く</a></div>
-    <div class="frame"><h3>B の 2</h3><div class="phone"><iframe src="../bell-b2/" title="B の 2" loading="lazy"></iframe></div><a class="open" href="../bell-b2/" target="_blank" rel="noopener">別タブで開く</a></div>
-  </div>
-</section>
+<div class="frames">
+  <div class="frame"><h2><b>A</b>人物の写真と英字のひとこと</h2><p>見本 kakimoto arms。ベージュ × 黒。今のサンプルの改修。</p><div class="phone"><iframe src="../bell-a/" title="案 A" loading="lazy"></iframe></div><a class="open" href="../bell-a/" target="_blank" rel="noopener">別タブで開く</a></div>
+  <div class="frame"><h2><b>B</b>仕上がり写真の作品集</h2><p>見本 AFLOAT。写真の色 × 真鍮。新規。</p><div class="phone"><iframe src="../bell-b/" title="案 B" loading="lazy"></iframe></div><a class="open" href="../bell-b/" target="_blank" rel="noopener">別タブで開く</a></div>
+  <div class="frame"><h2><b>C</b>暗めの店内写真に店名だけ</h2><p>見本 BEAUTRIUM。こげ茶 × 生成り。新規。</p><div class="phone"><iframe src="../bell-c/" title="案 C" loading="lazy"></iframe></div><a class="open" href="../bell-c/" target="_blank" rel="noopener">別タブで開く</a></div>
+</div>
 
-<section class="concept" id="c">
-  <div class="head"><div>
-  <span class="tag"><b>C</b>見本: BEAUTRIUM</span>
-  <h2>暗めの店内写真に店名だけ</h2>
-  <p>半個室の静けさを店内写真で見せます。字間の広い明朝、余白はいちばん広く。予約は中央下の白い線のボタン 1 つ。</p>
-  <dl><dt>色</dt><dd>こげ茶 × 生成り</dd><dt>並び</dt><dd>最初の画面 → 店内の写真 → スタイリスト → 料金 → ビフォー・アフター → Instagram → アクセス</dd></dl>
-  </div></div>
-  <div class="pair">
-    <a class="ver" href="../bell-c/"><span class="thumb"><img src="thumb-c.jpg" alt="C の 1"></span><span class="cap"><span>C の 1</span><em>開く</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="ver" href="../bell-c2/"><span class="thumb"><img src="thumb-c2.jpg" alt="C の 2"></span><span class="cap"><span>C の 2</span><em>開く</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-  </div>
-  <div class="frames">
-    <div class="frame"><h3>C の 1</h3><div class="phone"><iframe src="../bell-c/" title="C の 1" loading="lazy"></iframe></div><a class="open" href="../bell-c/" target="_blank" rel="noopener">別タブで開く</a></div>
-    <div class="frame"><h3>C の 2</h3><div class="phone"><iframe src="../bell-c2/" title="C の 2" loading="lazy"></iframe></div><a class="open" href="../bell-c2/" target="_blank" rel="noopener">別タブで開く</a></div>
-  </div>
-</section>
-
-<p class="note">写真は Instagram の公開投稿と公式サイトのもので、粗く見える所があります（原本をいただければ差し替えます）。スタイリストの「得意なこと・話せる言語」は仮で、お店に確認が要ります。ビフォー・アフターの写真は、店で撮影するまでの仮の画像です。<br>提案用サンプル（BELL otonagami salon の公式サイトではありません）</p>
+<p class="note">写真は Instagram の公開投稿と公式サイトのもので、粗く見える所があります（原本をいただければ差し替えます）。スタイリストの「得意なこと・話せる言語」と Instagram・X のアカウントはお店に確認が要ります。ビフォー・アフターの写真は、店で撮影するまでの仮の画像です。<br>提案用サンプル（BELL otonagami salon の公式サイトではありません）</p>
 </div>
 </body>
 </html>

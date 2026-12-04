@@ -9,8 +9,6 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
-  var PROV = '<span class="prov" title="お店に確認中">仮</span>';
-  var prov = function (o) { return o && o.provisional ? PROV : ''; };
 
   /* ピクトグラム（インライン SVG） */
   var ICON = {
@@ -24,7 +22,8 @@
     info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg>',
     reel: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M10 9.2v5.6l4.6-2.8z"/></svg>',
-    ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>'
+    ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M17.8 3.5h3l-6.6 7.5 7.8 9.5h-6.1l-4.8-5.9-5.4 5.9h-3l7-7.9L2.2 3.5h6.2l4.3 5.4zm-1 15.3h1.7L7.3 5.1H5.5z"/></svg>'
   };
 
   /* 単純な差し込み */
@@ -32,7 +31,7 @@
     areaEn: S.areaEn, nameShort: S.nameShort, nameEn: S.nameEn,
     spaceLead: B.space.lead,
     firstLead: B.firstVisit.lead, firstNote: B.firstVisit.note,
-    menuLead: B.menu.lead, menuNote: B.menu.note,
+    menuLead: B.menu.lead, menuNote: B.menu.note, menuImageNote: B.menu.imageNote,
     productsTitle: B.products.title, productsLead: B.products.lead,
     aiNote: B.beforeAfter.aiNote, baTitle: B.beforeAfter.title, baLead: B.beforeAfter.lead, sources: S.sources
   };
@@ -95,21 +94,28 @@
     upd();
   })();
 
-  /* 3. スタイリスト */
+  /* 3. スタイリスト — social の Instagram / X（null は出さない） */
+  function social(so) {
+    if (!so) return '';
+    var a = [];
+    if (so.instagram) a.push('<a href="' + esc(so.instagram.href) + '" target="_blank" rel="noopener" aria-label="Instagram ' + esc(so.instagram.handle) + '">' + ICON.ig + '<span>' + esc(so.instagram.handle) + '</span></a>');
+    if (so.x) a.push('<a href="' + esc(so.x.href) + '" target="_blank" rel="noopener" aria-label="X ' + esc(so.x.handle) + '">' + ICON.x + '<span>' + esc(so.x.handle) + '</span></a>');
+    return a.length ? '<p class="st-social">' + a.join('') + '</p>' : '';
+  }
   $('stylist-list').innerHTML = B.stylists.map(function (s, i) {
     return '<article class="stylist reveal' + (i % 2 ? ' rev' : '') + '">' +
       '<div class="st-photo"><img src="' + esc(s.photo) + '" alt="' + esc(s.name) + '" loading="lazy"></div>' +
       '<div class="st-body">' +
         '<p class="st-role">' + esc(s.role) + '</p>' +
         '<h3 class="st-name">' + esc(s.name) + '</h3>' +
-        '<p class="st-one">' + esc(s.oneLiner.text) + prov(s.oneLiner) + '</p>' +
+        '<p class="st-one">' + esc(s.oneLiner.text) + '</p>' +
+        social(s.social) +
         '<dl class="st-dl">' +
-          '<dt>得意' + prov(s.tags) + '</dt><dd>' + s.tags.items.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</dd>' +
-          '<dt>話せる言葉' + prov(s.languages) + '</dt><dd>' + esc(s.languages.items.join(' / ')) + '</dd>' +
+          '<dt>得意</dt><dd>' + s.tags.items.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</dd>' +
+          '<dt>話せる言葉</dt><dd>' + esc(s.languages.items.join(' / ')) + '</dd>' +
         '</dl>' +
-        '<p class="st-works-h">作品' + prov(s.works) + '</p>' +
+        '<p class="st-works-h">作品</p>' +
         '<div class="st-works">' + s.works.items.map(function (w) { return '<img src="' + esc(w) + '" alt="' + esc(s.name) + ' の作品" loading="lazy">'; }).join('') + '</div>' +
-        (s.works.note ? '<p class="st-note">' + esc(s.works.note) + '</p>' : '') +
       '</div></article>';
   }).join('');
 

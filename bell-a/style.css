@@ -51,10 +51,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sh-en b{font-style:normal;font-weight:400;font-size:12px;letter-spacing:.18em;color:var(--ink);opacity:.55}
 .sh h2{margin-top:10px;font-family:var(--mi);font-weight:400;font-size:24px;letter-spacing:.14em;line-height:1.5}
 .lead{font-size:13.5px;color:var(--sub);max-width:560px;margin-bottom:32px}
+.note.note-img{margin-top:6px}
 .note{font-size:11.5px;color:var(--mute);line-height:1.8;margin-top:20px;max-width:720px}
-.kari{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 3px;border:1px solid var(--brass);color:var(--brass);font-size:10px;font-weight:400;letter-spacing:0;line-height:1;vertical-align:2px;margin-left:6px;font-family:var(--sa)}
-.legend{font-size:11.5px;color:var(--mute);margin:-12px 0 32px}
-.legend .kari{margin:0 4px 0 0}
 
 /* 2. 前後 */
 .ba{display:grid;gap:28px}
@@ -89,8 +87,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* 3. 初回セット */
 .sets{display:grid;gap:0;border-top:1px solid var(--line2)}
 .set{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:92px 1fr;column-gap:18px;align-items:start}
-.set-img{aspect-ratio:4/5;overflow:hidden;background:#d9d1c4}
-.set-img img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.set-img{aspect-ratio:4/5;overflow:hidden;border-radius:3px}
+.set-img img{width:100%;height:100%;object-fit:cover;object-position:center}
 .set-price{grid-column:1/-1}
 .set-tag{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--brass)}
 .set-name{font-family:var(--en);font-weight:400;font-size:30px;line-height:1.2;letter-spacing:.02em;margin-top:2px}
@@ -103,9 +101,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* メニュー表 */
 .menu{display:grid;gap:36px}
 .menu table{width:100%;border-collapse:collapse}
-.mg-head{display:flex;align-items:flex-end;gap:16px;padding-bottom:10px;border-bottom:1px solid var(--line2)}
-.mg-img{width:84px;flex-shrink:0;aspect-ratio:1;overflow:hidden;background:#d9d1c4}
-.mg-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.mg-head{position:relative;display:flex;align-items:flex-end;padding-bottom:10px;border-bottom:1px solid var(--line2)}
+.mg-head.has-img{min-height:128px}
+.mg-img{position:absolute;right:0;top:0;bottom:1px;width:68%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 30%,#000 62%),linear-gradient(0deg,transparent 0%,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 30%,#000 62%),linear-gradient(0deg,transparent 0%,#000 30%);mask-composite:intersect}
+.mg-img img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:saturate(.8) sepia(.08)}
+.mg-head h3{position:relative;z-index:1}
 .mg-head h3{font-family:var(--en);font-weight:400;font-size:22px;letter-spacing:.03em;line-height:1.3}
 .mg-head h3 span{display:block;font-family:var(--mi);font-size:12px;letter-spacing:.14em;color:var(--sub);margin-top:2px}
 .menu th,.menu td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:300}
@@ -127,7 +127,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .person-tags li{font-size:11px;letter-spacing:.06em;border:1px solid var(--line2);padding:3px 10px}
 .person-works{margin-top:16px}
 .person-works p{font-size:10.5px;color:var(--mute);margin-bottom:6px;display:flex;align-items:center;gap:6px}
-.person-works p .kari{margin-left:0}
+.person-social{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.person-social a{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.04em;color:var(--ink);border-bottom:1px solid var(--line2);padding-bottom:1px;transition:color .3s,border-color .3s}
+.person-social a:hover{color:var(--brass);border-color:var(--brass)}
+.person-social svg{width:13px;height:13px;flex-shrink:0;color:var(--brass)}
 .person-works ul{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .person-works img{aspect-ratio:1;object-fit:cover;width:100%}
 
@@ -199,7 +202,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .sets{grid-template-columns:repeat(3,1fr);gap:28px;border-top:0}
   .set{border:1px solid var(--line);border-top:1px solid var(--line2);padding:24px;display:flex;flex-direction:column}
   .set-img{aspect-ratio:4/3;margin-bottom:20px}
-  .mg-img{width:96px}
+  .mg-head.has-img{min-height:150px}
   .set-price{margin-top:auto;padding-top:20px}
   .menu{grid-template-columns:1fr 1fr;column-gap:72px;row-gap:44px;align-items:start}
   .ig-head,.ig-grid{max-width:760px}

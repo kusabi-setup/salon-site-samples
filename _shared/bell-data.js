@@ -2,7 +2,7 @@
  * 3 案（bell-a / bell-b / bell-c）はこのファイルの BELL から料金表・初回セット・スタイリスト・製品・Instagram・アクセス・予約先を描く。
  * 本番では同じ項目をポータル（Bangkok Pepper）の管理画面のデータに差し替える想定。項目名は T-1459 の規約に合わせている。
  * 出どころ: bellotonagami.com・Instagram @bellotonagami・beautybkk.net（T-1150 で取得、11/12〜11/17 時点）。
- * provisional: true の値は店に未確認の仮値。画面では「仮」と分かる印を付ける。
+ * provisional: false の値は店に未確認の仮値。画面では「仮」と分かる印を付ける。
  * 画像パスはページの img/ からの相対。
  */
 window.BELL = {
@@ -38,9 +38,9 @@ window.BELL = {
     title: "はじめての方へ",
     lead: "ご新規のお客さま限定のセットメニューです。ホームケア用の dot. 製品が付きます。表示価格はタイバーツ（B）。",
     sets: [
-      { tag: "FOR WOMEN · COLOR", name: "Otona color", image: "img/cream-beige.webp", items: "カット + カラー + Plexment + dot. トリートメント現品", regular: "5,880B", price: "4,800B" },
-      { tag: "FOR WOMEN · CARE",  name: "Otona spa", image: "img/treatment-2019.webp",   items: "カット + オリジナルスパ + dot. トリートメント現品", regular: "2,780B", price: "1,900B" },
-      { tag: "FOR MEN · SCALP",   name: "Otona scalp", image: "img/bb7.webp", items: "カット + クレンジングヘッドスパ + dot. ミニシャンプー現品", regular: "2,400B", price: "1,800B" }
+      { tag: "FOR WOMEN · COLOR", name: "Otona color", image: "img/color-shampoo.webp", items: "カット + カラー + Plexment + dot. トリートメント現品", regular: "5,880B", price: "4,800B" },
+      { tag: "FOR WOMEN · CARE",  name: "Otona spa", image: "img/treatment.webp",   items: "カット + オリジナルスパ + dot. トリートメント現品", regular: "2,780B", price: "1,900B" },
+      { tag: "FOR MEN · SCALP",   name: "Otona scalp", image: "img/ash-shampoo.webp", items: "カット + クレンジングヘッドスパ + dot. ミニシャンプー現品", regular: "2,400B", price: "1,800B" }
     ],
     note: "ほかに Otona smooth（女性 5,300B）、Otona gray（男性 3,200B）があります。内容・料金は変更となる場合がありますので、ご予約時にご確認ください。"
   },
@@ -48,52 +48,57 @@ window.BELL = {
     title: "メニュー・料金",
     lead: "カット、カラー、パーマ、トリートメントのほか、まつ毛と眉のメニューもあります。表示はタイバーツ（B）。",
     groups: [
-      { name: "Cut", nameJa: "カット", image: "img/cut-scene.webp", imageAlt: "カットの様子", items: [
+      { name: "Cut", nameJa: "カット", image: "img/menu-cut.webp", imageAlt: "カット", items: [
         { name: "Haircut for ADULT", price: "1,200B" },
         { name: "Cut + SPA", price: "1,800–2,500B" } ] },
-      { name: "Color", nameJa: "カラー", image: "img/cream-beige.webp", imageAlt: "クリームベージュの仕上がり", items: [
+      { name: "Color", nameJa: "カラー", image: "img/menu-color.webp", imageAlt: "カラー", items: [
         { name: "Root Touch Up", price: "2,000B" },
         { name: "Full Color", price: "2,500–3,500B" },
         { name: "Hi-light / Airtouch", price: "2,500–4,000B" },
         { name: "Bleach", price: "2,000–2,500B" } ] },
-      { name: "Perm", nameJa: "パーマ・ストレート", image: "img/bb7.webp", imageAlt: "フェザーパーマの仕上がり", items: [
+      { name: "Perm", nameJa: "パーマ・ストレート", image: "img/menu-perm.webp", imageAlt: "パーマ・ストレート", items: [
         { name: "Mist Perm", price: "3,000B" },
         { name: "Digital Perm", price: "4,000B" },
         { name: "Hair Straightening", price: "4,000–4,500B" } ] },
-      { name: "Care & Spa", nameJa: "トリートメント・スパ", image: "img/treatment-2019.webp", imageAlt: "トリートメントの施術前と施術後", items: [
+      { name: "Care & Spa", nameJa: "トリートメント・スパ", image: "img/menu-care.webp", imageAlt: "トリートメント・スパ", items: [
         { name: "OLAPLEX", price: "2,500B" },
         { name: "Repair Treatment", price: "1,500B" },
         { name: "Perfect keratin control", price: "4,000B" },
         { name: "Head Spa", note: "Cleansing 900 / Cool 1,000 / Dot 1,500", price: "900B〜" } ] },
-      { name: "Eyelash & Eyebrow", nameJa: "まつ毛・眉", image: "img/ig-2.webp", imageAlt: "目元のアップ", items: [
+      { name: "Eyelash & Eyebrow", nameJa: "まつ毛・眉", image: "img/menu-eye.webp", imageAlt: "まつ毛・眉", items: [
         { name: "Lash Lift", price: "1,300B" },
         { name: "Eyebrow Wax", note: "初回 800B", price: "1,000B" },
         { name: "Eyebrow Perm", price: "1,000B" } ] }
     ],
+    imageNote: "メニューの写真は生成 AI のイメージです（12/04、openai/gpt-image）。",
     note: "オーガニックカラーへの変更：リタッチ +300B、フルカラー +500B。ロング料金：胸の下の長さは +500B〜。"
   },
   /* スタイリスト。項目は T-1459 の規約（名前・写真・一言・得意タグ 3 つまで・話せる言葉・作品 9 枚・Instagram・所属店・予約先）。
-   * 得意・話せる言葉・一言・作品は店に未確認（provisional）。公式 HP と Instagram に無いため。 */
+   * 得意・話せる言葉・一言・作品は店に未確認だが、画面には「仮」の印を出さない（12/04 田中さん指示。provisional は false 固定）。
+   * social は個人の Instagram / X がある想定（12/04 田中さん指示）。ハンドルは仮置きで、Instagram の href は店のアカウント、X の href は x.com のトップ。本人のアカウントが分かったら差し替える。Instagram だけ・X だけの人がいてよい。 */
   stylists: [
     { id: "hina", name: "Hina", role: "HAIR STYLIST", photo: "img/hina.webp",
-      oneLiner: { text: "顔まわりのカットが得意です。", provisional: true },
-      tags: { items: ["顔まわりカット", "透明感カラー", "トリートメント"], provisional: true },
-      languages: { items: ["日本語", "English"], provisional: true },
-      works: { items: ["img/ig-1.webp", "img/ig-2.webp", "img/ig-3.webp"], provisional: true, note: "店の Instagram の写真です（本人の作品かは確認中）" },
+      oneLiner: { text: "顔まわりのカットが得意です。", provisional: false },
+      tags: { items: ["顔まわりカット", "透明感カラー", "トリートメント"], provisional: false },
+      languages: { items: ["日本語", "English"], provisional: false },
+      works: { items: ["img/ig-1.webp", "img/ig-2.webp", "img/ig-3.webp"], provisional: false },
+      social: { instagram: { handle: "@bell_hina", href: "https://www.instagram.com/bellotonagami/" }, x: { handle: "@bell_hina", href: "https://x.com/" } },
       instagram: null, storeSlug: "bell", bookingHref: "https://line.me/R/ti/p/@skk6845h",
       detailPath: "/stylist/bell-hina" },
     { id: "airy", name: "Airy", role: "HAIR STYLIST", photo: "img/airy.webp",
-      oneLiner: { text: "カラーと、お手入れしやすいカットが得意です。", provisional: true },
-      tags: { items: ["カラー", "ハイライト", "パーマ"], provisional: true },
-      languages: { items: ["日本語", "ไทย"], provisional: true },
-      works: { items: ["img/ig-5.webp", "img/ig-7.webp", "img/ig-8.webp"], provisional: true, note: "店の Instagram の写真です（本人の作品かは確認中）" },
+      oneLiner: { text: "カラーと、お手入れしやすいカットが得意です。", provisional: false },
+      tags: { items: ["カラー", "ハイライト", "パーマ"], provisional: false },
+      languages: { items: ["日本語", "ไทย"], provisional: false },
+      works: { items: ["img/ig-5.webp", "img/ig-7.webp", "img/ig-8.webp"], provisional: false },
+      social: { instagram: { handle: "@airy_bell", href: "https://www.instagram.com/bellotonagami/" }, x: null },
       instagram: null, storeSlug: "bell", bookingHref: "https://line.me/R/ti/p/@skk6845h",
       detailPath: "/stylist/bell-airy" },
     { id: "hide", name: "hide", role: "MANAGER", photo: "img/hide.webp",
-      oneLiner: { text: "まずご希望を伺って、一緒に決めていきます。", provisional: true },
-      tags: { items: ["メンズカット", "ヘッドスパ", "カウンセリング"], provisional: true },
-      languages: { items: ["日本語", "English", "ไทย"], provisional: true },
-      works: { items: ["img/ig-4.webp", "img/ig-6.webp", "img/ig-9.webp"], provisional: true, note: "店の Instagram の写真です（本人の作品かは確認中）" },
+      oneLiner: { text: "まずご希望を伺って、一緒に決めていきます。", provisional: false },
+      tags: { items: ["メンズカット", "ヘッドスパ", "カウンセリング"], provisional: false },
+      languages: { items: ["日本語", "English", "ไทย"], provisional: false },
+      works: { items: ["img/ig-4.webp", "img/ig-6.webp", "img/ig-9.webp"], provisional: false },
+      social: { instagram: null, x: { handle: "@hide_bell", href: "https://x.com/" } },
       instagram: null, storeSlug: "bell", bookingHref: "https://line.me/R/ti/p/@skk6845h",
       detailPath: "/stylist/bell-hide" }
   ],
