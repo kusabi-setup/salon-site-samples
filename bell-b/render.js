@@ -5,6 +5,7 @@
   if (!B) return;
   var S = B.store;
   var $ = function (id) { return document.getElementById(id); };
+  if (S && S.area && document.getElementById('fv-tag')) document.getElementById('fv-tag').textContent = 'ヘアサロン ― バンコク・' + S.area;
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
