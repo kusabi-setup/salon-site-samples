@@ -22,15 +22,16 @@
   function worksOfStylist(id) { return BP.works.filter(function (w) { return w.stylistId === id; }); }
   function storeNear(s) { return M.nearest(s.geo, BP.stations); }
 
+  var SP = window.BP_STORE_PHOTO || {};
   /* 雰囲気ごとの写真（重ならないよう順に選ぶ） */
   var usedCover = {};
   var moodPhotos = {};
   BP.types.forEach(function (t) {
     var st = storesSorted.filter(function (s) { return s.type === t.id; });
     var pics = [];
-    st.forEach(function (s) { if (s.photos.cover && !usedCover[s.photos.cover]) pics.push(s.photos.cover); });
-    st.forEach(function (s) { worksOfStore(s.slug).filter(function (w) { return !w.fromStylist; }).slice(0, 1).forEach(function (w) { pics.push(w.img); }); });
-    st.forEach(function (s) { (s.photos.gallery || []).slice(0, 1).forEach(function (g) { pics.push(g); }); });
+    /* 特集の写真は店内・外観だけ（人が主役の写真は使わない）。先頭はほかの特集と重ならないものを優先 */
+    st.forEach(function (s) { var u = SP[s.slug]; if (u && !usedCover[u]) pics.push(u); });
+    st.forEach(function (s) { var u = SP[s.slug]; if (u) pics.push(u); });
     pics = pics.filter(function (p, i) { return pics.indexOf(p) === i; });
     if (pics[0]) usedCover[pics[0]] = 1;
     moodPhotos[t.id] = pics.slice(0, 3);
@@ -46,6 +47,16 @@
   }
   function noimg(kind) { return '<div class="noimg">' + ic(kind || "store") + "<span>写真準備中</span></div>"; }
   function img(src, alt) { return src ? '<img src="' + esc(src) + '" alt="' + esc(alt || "") + '" loading="lazy">' : noimg("store"); }
+  /* 3 種類の見た目: 人＝丸写真・person・テラコッタ／店＝四角写真・store・緑／特集＝横長・article・墨色 */
+  var KIND = { person: { ic: "person", label: "スタイリスト" }, store: { ic: "store", label: "店" }, feature: { ic: "article", label: "特集" } };
+  function ktag(k) { return '<span class="ktag k-' + k + '">' + ic(KIND[k].ic) + "<span>" + KIND[k].label + "</span></span>"; }
+  function kband(k, sub) { return '<div class="kband k-' + k + '">' + ic(KIND[k].ic) + "<b>" + KIND[k].label + "</b>" + (sub ? "<span>" + esc(sub) + "</span>" : "") + "</div>"; }
+  function storePhoto(s, alt) {
+    var u = SP[s.slug];
+    if (u) return '<img src="' + esc(u) + '" alt="' + esc(alt || s.name + " の店内") + '" loading="lazy">';
+    var c = s.brandColor || "#5f7d64", ch = (s.name || "?").replace(/^[^A-Za-z0-9]+/, "").charAt(0).toUpperCase();
+    return '<span class="stile" style="--bc:' + esc(c) + '" role="img" aria-label="' + esc(s.name) + '（店の写真は準備中）">' + ic("store") + "<b>" + esc(ch) + "</b></span>";
+  }
   function moodBadge(id) { var t = moodBy[id]; return t ? '<span class="mbadge" style="--mc:' + M.MOOD_COLOR[id] + '">' + esc(t.short) + "</span>" : ""; }
   function stnText(s) { return s.stations.map(function (x) { return stationBy[x] ? stationBy[x].ja : x; }).join("・"); }
   function walkText(s) {
@@ -75,8 +86,8 @@
     return r ? '<a class="btn main' + (small ? " sm" : "") + '" href="' + esc(r.href) + '" target="_blank" rel="noopener">' + ic(r.icon) + "<span>" + r.label + "</span></a>"
       : '<span class="btn main off' + (small ? " sm" : "") + '">' + ic("chat") + "<span>予約の連絡先は準備中</span></span>";
   }
-  function secHd(title, more, href) {
-    return '<div class="sec-hd"><h2>' + esc(title) + "</h2>" + (href ? '<a class="more" href="' + href + '">' + esc(more) + ic("arrow") + "</a>" : "") + "</div>";
+  function secHd(title, more, href, k) {
+    return '<div class="sec-hd' + (k ? " k-" + k : "") + '"><h2>' + (k ? ic(KIND[k].ic, "sk") : "") + esc(title) + "</h2>" + (href ? '<a class="more" href="' + href + '">' + esc(more) + ic("arrow") + "</a>" : "") + "</div>";
   }
   function crumb(label, href) { return '<a class="back" href="' + href + '">' + ic("back") + esc(label) + "</a>"; }
   function foot() {
@@ -134,7 +145,7 @@
   function stylistCard(p, hit) {
     var s = storeBy[p.storeSlug];
     return '<a class="card pcard" href="#/stylist/' + esc(p.id) + '">' + face(p, "lg") +
-      '<span class="pc-b"><span class="pc-name">' + esc(p.name) + prov(p) + "</span>" +
+      '<span class="pc-b">' + ktag("person") + '<span class="pc-name">' + esc(p.name) + prov(p) + "</span>" +
       '<span class="pc-shop">' + esc(s.name) + " ・ " + esc(stnText(s)) + "</span>" +
       tags(p.skills, hit, 4) + '<span class="pc-lang">' + ic("lang") + esc(p.languages.join(" / ")) + "</span></span>" + ic("arrow", "go") + "</a>";
   }
@@ -144,26 +155,26 @@
     return '<span class="stack">' + st.slice(0, max || 4).map(function (p) { return face(p, "xs"); }).join("") + "</span><span class=\"stack-n\">" + st.length + " 人</span>";
   }
   function storeCard(s, hit) {
-    return '<a class="card scard" href="#/salon/' + esc(s.slug) + '"><span class="sc-ph">' + img(s.photos.cover) + moodBadge(s.type) + "</span>" +
-      '<span class="sc-b"><span class="sc-name">' + esc(s.name) + "</span>" +
+    return '<a class="card scard" href="#/salon/' + esc(s.slug) + '"><span class="sc-ph">' + storePhoto(s) + "</span>" +
+      '<span class="sc-b"><span class="sc-top">' + ktag("store") + moodBadge(s.type) + '</span><span class="sc-name">' + esc(s.name) + "</span>" +
       '<span class="sc-m">' + ic("walk") + esc(walkText(s)) + "</span>" +
       tags(s.skills, hit, 3) + '<span class="sc-ppl">' + faceStack(s.slug, 3) + "</span></span></a>";
   }
   function storeRow(s, hit, extra) { /* 地図の横・0 件時の一覧で使う横長カード */
-    return '<a class="card srow" href="#/salon/' + esc(s.slug) + '" data-slug="' + esc(s.slug) + '"><span class="sr-ph">' + img(s.photos.cover) + "</span>" +
-      '<span class="sr-b"><span class="sr-top">' + moodBadge(s.type) + "</span><span class=\"sr-name\">" + esc(s.name) + "</span>" +
+    return '<a class="card srow" href="#/salon/' + esc(s.slug) + '" data-slug="' + esc(s.slug) + '"><span class="sr-ph">' + storePhoto(s) + "</span>" +
+      '<span class="sr-b"><span class="sr-top">' + ktag("store") + moodBadge(s.type) + "</span><span class=\"sr-name\">" + esc(s.name) + "</span>" +
       '<span class="sr-m">' + esc(extra || walkText(s)) + "</span>" + tags(s.skills, hit, 3) + "</span>" + ic("arrow", "go") + "</a>";
   }
   function workTile(w) {
     var p = w.stylistId ? stylistBy[w.stylistId] : null, s = storeBy[w.storeSlug] || {};
     var href = p ? "#/stylist/" + p.id : "#/salon/" + w.storeSlug;
     return '<a class="work" href="' + href + '"><img src="' + esc(w.img) + '" alt="' + esc(p ? p.name + " の作品" : s.name + " の作品") + '" loading="lazy">' +
-      '<span class="cap">' + (p ? face(p, "xxs") + esc(p.name) : esc(s.name)) + "</span></a>";
+      '<span class="cap ' + (p ? "k-person" : "k-store") + '">' + (p ? face(p, "xxs") + esc(p.name) : ic("store") + esc(s.name)) + "</span></a>";
   }
   function moodCard(t) {
     var ph = moodPhotos[t.id][0];
     return '<a class="card mcard" href="#/mood/' + t.id + '"><span class="mc-ph">' + img(ph) + "</span>" +
-      '<span class="mc-b"><span class="mc-kicker" style="--mc:' + M.MOOD_COLOR[t.id] + '">特集</span><span class="mc-h">' + esc(t.heading) + "</span>" +
+      '<span class="mc-b">' + ktag("feature") + '<span class="mc-h">' + esc(t.heading) + "</span>" +
       '<span class="mc-t">' + esc(t.article.tagline) + "</span></span></a>";
   }
 
@@ -172,21 +183,19 @@
     var band = named.map(function (p) {
       return '<a class="bandi" href="#/stylist/' + esc(p.id) + '">' + face(p, "ring") + '<span class="nm">' + esc(p.name) + '</span><span class="st">' + esc(storeBy[p.storeSlug].name) + "</span></a>";
     }).join("");
-    var skillCounts = BP.skills.map(function (k) { return { k: k, n: named.filter(function (p) { return p.skills.indexOf(k) >= 0; }).length }; }).filter(function (x) { return x.n; });
     var works = BP.works.filter(function (w) { return !w.fromStylist; }).slice(0, 4).concat(BP.works.filter(function (w) { return w.fromStylist; }).slice(0, 4));
-    return '<section class="hero"><p class="hero-k">バンコクの日系美容院</p><h1>日本語で相談できる<br>スタイリストと店</h1></section>' +
+    return '<section class="hero"><p class="hero-k">バンコクの日系美容院</p><h1>日本語で相談できる<br>スタイリストと店</h1>' +
+      '<p class="legendk"><span class="k-person">' + ic("person") + "丸い写真はスタイリスト</span><span class=\"k-store\">" + ic("store") + "四角い写真は店</span><span class=\"k-feature\">" + ic("article") + "横長は特集</span></p></section>" +
       '<section class="two">' +
       '<a class="card big people" href="#/stylists"><span class="big-ic">' + ic("person") + '</span><span class="big-t">人で探す</span><span class="big-s">得意や話せる言葉から、担当してほしい人を選ぶ</span><span class="big-n">' + named.length + " 人" + ic("arrow") + "</span></a>" +
       '<a class="card big shops" href="#/salons"><span class="big-ic">' + ic("store") + '</span><span class="big-t">店で探す</span><span class="big-s">雰囲気・得意・駅から、通いやすい店を選ぶ</span><span class="big-n">' + BP.stores.length + " 店" + ic("arrow") + "</span></a>" +
       "</section>" +
-      '<section class="sec"><div class="band" aria-label="スタイリスト">' + band + "</div></section>" +
+      '<section class="sec">' + secHd("スタイリスト", "すべて見る", "#/stylists", "person") + '<div class="band" aria-label="スタイリスト">' + band + "</div></section>" +
       '<section class="sec">' + secHd("地図から探す") +
       '<a class="card mapcard" href="#/map"><span class="mp-svg">' + M.previewSvg(BP.stores, BP.stations) + '</span><span class="mp-b"><span class="mp-t">' + ic("map") + "家や駅の近くの店を地図で見る</span>" +
       '<span class="mp-s">隣の駅もまとめて、駅からの距離もわかります</span></span>' + ic("arrow", "go") + "</a></section>" +
-      '<section class="sec">' + secHd("店の雰囲気から探す") + '<div class="moods">' + BP.types.map(moodCard).join("") + "</div></section>" +
-      '<section class="sec">' + secHd("得意から探す") + '<p class="hint">押すと、その得意のスタイリストを表示します。</p><div class="chips wrap">' +
-      skillCounts.map(function (x) { return '<a class="chip" href="' + build("/stylists", { skill: [x.k] }) + '"><span>' + esc(x.k) + '</span><b class="n">' + x.n + "</b></a>"; }).join("") + "</div></section>" +
-      '<section class="sec">' + secHd("新着の作品", "すべて見る", "#/styles") + '<div class="works">' + works.map(workTile).join("") + "</div></section>" + foot();
+      '<section class="sec">' + secHd("店の雰囲気から探す（特集）", null, null, "feature") + '<div class="moods">' + BP.types.map(moodCard).join("") + "</div></section>" +
+            '<section class="sec">' + secHd("新着の作品", "すべて見る", "#/styles") + '<div class="works">' + works.map(workTile).join("") + "</div></section>" + foot();
   }
 
   /* ---------- 画面: スタイリスト一覧 ---------- */
@@ -225,7 +234,7 @@
           : '<p class="hint">この条件が得意な店もまだ見つかりません。</p>') + "</section>";
     }
     var restN = BP.stores.length - BP.stores.filter(function (s) { return staffOf(s.slug).length; }).length;
-    return '<div class="pagehd"><h1>スタイリスト</h1><p class="lead1">得意は 2 つ以上選べます。選ぶたびに人数が変わります。</p></div>' + filt + head + body +
+    return '<div class="pagehd">' + kband("person", "人で探す") + '<h1>スタイリスト</h1><p class="lead1">得意は 2 つ以上選べます。選ぶたびに人数が変わります。</p></div>' + filt + head + body +
       '<a class="card morecard soft" href="#/salons">' + ic("store") + "<span>ほかの " + restN + " 店はスタイリスト情報を準備中です。店で探す</span>" + ic("arrow") + "</a>" + foot();
   }
 
@@ -241,7 +250,7 @@
     var similar = named.filter(function (o) { return o.id !== p.id; }).map(function (o) {
       return { o: o, n: o.skills.filter(function (k) { return p.skills.indexOf(k) >= 0; }).length };
     }).filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 3);
-    return crumb("スタイリスト一覧", "#/stylists") +
+    return crumb("スタイリスト一覧", "#/stylists") + kband("person", "スタイリストのページ") +
       '<section class="phead">' + face(p, "xl") + '<div class="ph-b"><h1>' + esc(p.name) + prov(p) + '</h1><p class="role">' + esc(p.role) + "</p>" +
       '<p class="one">' + esc(p.oneLiner) + "</p></div></section>" +
       '<dl class="facts">' +
@@ -250,9 +259,9 @@
       "<dt>Instagram</dt><dd>" + (p.instagram ? '<a class="btn sub sm" href="' + esc(p.instagram) + '" target="_blank" rel="noopener">' + ic("ig") + "<span>Instagram を見る</span></a>" : '<span class="muted">準備中</span>') + "</dd></dl>" +
       '<section class="sec">' + secHd("作品") + (fromShop ? '<p class="hint">本人の作品は準備中のため、所属店の写真を表示しています。</p>' : "") +
       '<div class="works">' + pics.slice(0, 6).map(function (u) { return '<span class="work"><img src="' + esc(u) + '" alt="' + esc(p.name) + ' の作品" loading="lazy"></span>'; }).join("") + "</div></section>" +
-      '<section class="sec">' + secHd("所属店") + storeRow(s) + "</section>" +
+      '<section class="sec">' + secHd("所属店", null, null, "store") + storeRow(s) + "</section>" +
       '<section class="sec">' + secHd("ご予約") + '<p class="hint">予約はお店の窓口で受け付けています。「' + esc(p.name) + ' さんを希望」とお伝えください。</p>' + btnRes(s) + "</section>" +
-      (similar.length ? '<section class="sec">' + secHd("同じ得意のスタイリスト") + '<div class="plist">' + similar.map(function (x) { return stylistCard(x.o, p.skills); }).join("") + "</div></section>" : "") +
+      (similar.length ? '<section class="sec">' + secHd("同じ得意のスタイリスト", null, null, "person") + '<div class="plist">' + similar.map(function (x) { return stylistCard(x.o, p.skills); }).join("") + "</div></section>" : "") +
       '<div class="sticky-res">' + btnRes(s, true) + "</div>" + foot();
   }
 
@@ -277,7 +286,7 @@
     var f = { mood: g(q, "mood"), skill: g(q, "skill"), st: g(q, "st") };
     if ((q.view || [])[0] === "map") return viewMap(q, "salons");
     var res = matchStores(f), any = f.mood.length + f.skill.length + f.st.length;
-    return '<div class="pagehd"><h1>店舗</h1><p class="lead1">雰囲気・得意・駅で絞り込めます。</p></div>' + storeFilters(f, "/salons", true) +
+    return '<div class="pagehd">' + kband("store", "店で探す") + '<h1>店舗</h1><p class="lead1">雰囲気・得意・駅で絞り込めます。</p></div>' + storeFilters(f, "/salons", true) +
       '<div class="result"><p><b>' + res.length + "</b> 店" + (any ? "<small>（" + BP.stores.length + " 店中）</small>" : "") + "</p>" +
       (any ? '<a class="clear" href="#/salons">' + ic("x") + "条件をクリア</a>" : "") + viewToggle(f, "list") + "</div>" +
       (res.length ? '<div class="slist">' + res.map(function (s) { return storeCard(s, f.skill); }).join("") + "</div>"
@@ -289,7 +298,7 @@
   function viewMap(q, from) {
     var f = { mood: g(q, "mood"), skill: g(q, "skill"), st: g(q, "st"), s: g(q, "s") };
     var isSalons = from === "salons";
-    return (isSalons ? '<div class="pagehd"><h1>店舗</h1></div>' : '<div class="pagehd"><h1>地図から探す</h1><p class="lead1">ピンで店の要点、駅の印で徒歩 10 分の範囲が出ます。</p></div>') +
+    return (isSalons ? '<div class="pagehd">' + kband("store", "店で探す") + '<h1>店舗</h1></div>' : '<div class="pagehd">' + kband("store", "地図から店を探す") + '<h1>地図から探す</h1><p class="lead1">ピンで店の要点、駅の印で徒歩 10 分の範囲が出ます。</p></div>') +
       '<div id="mapfilters"></div>' +
       '<div class="result" id="mapresult"></div>' +
       '<div class="mapwrap"><div class="mapcol"><div class="mapbox"><div id="bpmap" class="bpmap" role="application" aria-label="店の地図"></div><div id="pick" class="pick" hidden></div></div>' +
@@ -330,8 +339,8 @@
       ex && ex.select(slug); if (pan && ex) ex.focus(slug);
       var st = staffOf(slug);
       box.innerHTML = '<button type="button" class="pick-x" data-act="unpick" aria-label="閉じる">' + ic("x") + "</button>" +
-        '<a class="card pick-card" href="#/salon/' + esc(slug) + '"><span class="pk-ph">' + img(s.photos.cover) + "</span>" +
-        '<span class="pk-b">' + moodBadge(s.type) + '<span class="pk-name">' + esc(s.name) + "</span>" +
+        '<a class="card pick-card" href="#/salon/' + esc(slug) + '"><span class="pk-ph">' + storePhoto(s) + "</span>" +
+        '<span class="pk-b"><span class="sr-top">' + ktag("store") + moodBadge(s.type) + "</span>" + '<span class="pk-name">' + esc(s.name) + "</span>" +
         '<span class="pk-m">' + ic("walk") + esc(extra(s)) + "</span>" + tags(s.skills, f.skill, 3) +
         '<span class="pk-ppl">' + (st.length ? '<span class="stack">' + st.map(function (p) { return face(p, "xs"); }).join("") + "</span>" : '<span class="stack-empty">スタイリスト情報は準備中</span>') + "</span>" +
         '<span class="pk-go">店舗ページ' + ic("arrow") + "</span></span></a>" + btnRes(s, true);
@@ -371,8 +380,8 @@
     var tiles = ws.map(workTile).concat(gal.map(function (u) { return '<span class="work"><img src="' + esc(u) + '" alt="' + esc(s.name) + ' の写真" loading="lazy"></span>'; })).slice(0, 9);
     var t = moodBy[s.type];
     var gmap = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.name + " Bangkok");
-    return crumb("店舗一覧", "#/salons") +
-      '<div class="cover">' + img(s.photos.cover, s.name) + "</div>" +
+    return crumb("店舗一覧", "#/salons") + kband("store", "店のページ") +
+      '<div class="cover">' + storePhoto(s) + "</div>" +
       '<section class="shead"><h1>' + esc(s.name) + '</h1><p class="kana">' + esc(s.nameKana || "") + "</p>" +
       '<p class="sh-m">' + moodBadge(s.type) + '<span class="sh-st">' + ic("train") + esc(s.stationText || stnText(s)) + "</span></p>" +
       (s.catch ? '<p class="one">' + esc(s.catch) + "</p>" : "") + "</section>" +
@@ -384,7 +393,7 @@
       "<dt>定休日</dt><dd>" + esc(s.closed || "準備中") + "</dd>" +
       "<dt>得意</dt><dd>" + tags(s.skills, [], 6) + '<small class="muted">（店に確認前）</small></dd></dl>' +
       (s.desc ? '<details class="more-txt"><summary>お店の紹介を読む</summary><p>' + esc(s.desc) + "</p></details>" : "") + "</section>" +
-      '<section class="sec staffsec">' + secHd("この店のスタイリスト") +
+      '<section class="sec staffsec">' + secHd("この店のスタイリスト", null, null, "person") +
       (st.length ? '<div class="plist">' + st.map(function (p) { return stylistCard(p); }).join("") + "</div>"
         : '<div class="empty">' + face({ placeholder: true }, "lg") + "<p>スタイリストの紹介は準備中です。</p></div>") + "</section>" +
       '<section class="sec">' + secHd("この店の作品") + (tiles.length ? '<div class="works">' + tiles.join("") + "</div>" : '<div class="empty">' + noimg("image") + "</div>") + "</section>" +
@@ -394,7 +403,7 @@
       '<section class="sec">' + secHd("ご予約") + btnRes(s) + "</section>" +
       '<section class="sec">' + secHd("口コミ") + '<div class="empty slot">' + ic("star") + "<p>準備中</p></div></section>" +
       '<section class="sec">' + secHd("おすすめ商品") + '<div class="empty slot">' + ic("bag") + "<p>準備中</p></div></section>" +
-      '<section class="sec">' + secHd("同じ雰囲気の店", t.heading + "を読む", "#/mood/" + t.id) + "</section>" + foot();
+      '<section class="sec">' + secHd("同じ雰囲気の店", "特集「" + t.heading + "」を読む", "#/mood/" + t.id, "feature") + "</section>" + foot();
   }
 
   /* ---------- 画面: 雰囲気の特集 ---------- */
@@ -405,23 +414,23 @@
     var shops = storesSorted.filter(function (s) { return s.type === t.id; });
     var ppl = named.filter(function (p) { return storeBy[p.storeSlug].type === t.id; });
     var others = BP.types.filter(function (x) { return x.id !== t.id; });
-    return crumb("ホーム", "#/") +
+    return crumb("ホーム", "#/") + kband("feature", "店の雰囲気から探す") +
       '<article class="feature" style="--mc:' + M.MOOD_COLOR[t.id] + '">' +
       '<div class="fx" data-fx="0">' + (pics.length ? pics.map(function (u, i) { return '<img src="' + esc(u) + '" alt="' + esc(t.heading) + " の写真 " + (i + 1) + '" class="' + (i === 0 ? "on" : "") + '">'; }).join("") : noimg("store")) +
       (pics.length > 1 ? '<span class="dots">' + pics.map(function (u, i) { return '<i class="' + (i === 0 ? "on" : "") + '"></i>'; }).join("") + "</span>" : "") + "</div>" +
-      '<div class="ft-b"><p class="ft-k">特集・店の雰囲気から探す</p><h1>' + esc(t.heading) + '</h1><p class="ft-tag">' + esc(a.tagline) + "</p>" +
+      '<div class="ft-b"><p class="ft-k">特集</p><h1>' + esc(t.heading) + '</h1><p class="ft-tag">' + esc(a.tagline) + "</p>" +
       '<p class="ft-lead">' + esc(a.lead) + '</p><p class="ft-body">' + esc(a.body) + "</p>" +
       '<div class="ft-box"><h2>こんな人に</h2><ul>' + a.forWhom.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
       '<div class="ft-box"><h2>初めて行くときに</h2><ul>' + a.firstVisit.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
       '<p class="ft-note">この種類の店の一般的な説明です。店ごとの詳細は各店舗ページでご確認ください。</p></div></article>' +
-      '<section class="sec">' + secHd(t.heading + "（" + shops.length + " 店）") + '<div class="feat-shops">' +
+      '<section class="sec">' + secHd(t.heading + "（" + shops.length + " 店）", null, null, "store") + '<div class="feat-shops">' +
       shops.map(function (s) {
-        return '<a class="card fshop" href="#/salon/' + esc(s.slug) + '"><span class="fs-ph">' + img(s.photos.cover) + "</span>" +
-          '<span class="fs-b"><span class="fs-name">' + esc(s.name) + '</span><span class="fs-m">' + ic("walk") + esc(walkText(s)) + "</span>" +
+        return '<a class="card fshop" href="#/salon/' + esc(s.slug) + '"><span class="fs-ph">' + storePhoto(s) + "</span>" +
+          '<span class="fs-b">' + ktag("store") + '<span class="fs-name">' + esc(s.name) + '</span><span class="fs-m">' + ic("walk") + esc(walkText(s)) + "</span>" +
           (s.catch ? '<span class="fs-catch">' + esc(s.catch) + "</span>" : "") + '<span class="fs-blurb">' + esc(s.blurb) + "</span></span></a>";
       }).join("") + "</div></section>" +
-      (ppl.length ? '<section class="sec">' + secHd("この雰囲気の店のスタイリスト") + '<div class="plist">' + ppl.map(function (p) { return stylistCard(p); }).join("") + "</div></section>" : "") +
-      '<section class="sec">' + secHd("ほかの特集") + '<div class="moods sm">' + others.map(moodCard).join("") + "</div></section>" + foot();
+      (ppl.length ? '<section class="sec">' + secHd("この雰囲気の店のスタイリスト", null, null, "person") + '<div class="plist">' + ppl.map(function (p) { return stylistCard(p); }).join("") + "</div></section>" : "") +
+      '<section class="sec">' + secHd("ほかの特集", null, null, "feature") + '<div class="moods sm">' + others.map(moodCard).join("") + "</div></section>" + foot();
   }
 
   /* ---------- 画面: 作品 ---------- */

@@ -327,3 +327,76 @@ body[data-route="map"] .foot { margin-top: 28px; }
 .bandi .st { display: block; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mapprev text { paint-order: stroke; stroke: #f1ebe1; stroke-width: 3px; stroke-linejoin: round; }
 .leaflet-tile-pane { filter: saturate(.45) sepia(.12) brightness(1.03); }
+
+/* ===== v3: 人・店・特集を見た目で分ける ===== */
+:root { --k-person: #c2603c; --k-person-l: #f6e3d8; --k-store: #5f7d64; --k-store-l: #e6efe5; --k-feature: #2b2420; --k-feature-l: #ece6dd;
+  --mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+.k-person { --kc: var(--k-person); --kl: var(--k-person-l); }
+.k-store { --kc: var(--k-store); --kl: var(--k-store-l); }
+.k-feature { --kc: var(--k-feature); --kl: var(--k-feature-l); }
+/* 種別タグ（カードの上端） */
+.ktag { display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; line-height: 1; padding: 3px 7px 3px 5px; color: var(--kc); background: var(--kl); white-space: nowrap; }
+.ktag .ic { width: 13px; height: 13px; }
+.ktag.k-person { border-radius: 999px; }
+.ktag.k-store { border-radius: 2px; }
+.ktag.k-feature { border-radius: 0; background: var(--kc); color: #fff; letter-spacing: .08em; }
+/* 詳細・一覧ページ最上部の帯 */
+.kband { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 7px 12px; border-top: 4px solid var(--kc); background: var(--kl); color: var(--kc); font-size: 12.5px; }
+.kband .ic { width: 17px; height: 17px; }
+.kband b { font-weight: 700; }
+.kband span { color: var(--mute); margin-left: 4px; }
+.kband.k-person { border-radius: 0 0 18px 18px; }
+.kband.k-store { border-radius: 0 0 3px 3px; }
+.kband.k-feature { border-radius: 0; font-family: var(--mincho); }
+.pagehd .kband { margin-top: 0; margin-bottom: 12px; }
+.back + .kband { margin-top: 2px; }
+/* 見出しのピクト */
+.sec-hd h2 { display: inline-flex; align-items: center; gap: 6px; }
+.sec-hd .sk { width: 18px; height: 18px; color: var(--kc); }
+.sec-hd.k-feature h2 { font-family: var(--mincho); }
+.legendk { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; font-size: 11.5px; color: var(--mute); }
+.legendk span { display: inline-flex; align-items: center; gap: 4px; }
+.legendk .ic { width: 14px; height: 14px; color: var(--kc); }
+
+/* 人: 丸写真・丸いカード */
+.pcard { border-radius: 999px 24px 24px 999px; padding: 12px 14px 12px 12px; border-color: #ecd3c5; }
+.pcard .face.lg { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--k-person); }
+.pc-b .ktag { align-self: flex-start; }
+.face.ring { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--k-person); }
+
+/* 店: 角のある四角 */
+.scard, .srow, .fshop { border-radius: 4px; border-color: #d5e0d3; }
+.sc-ph, .fs-ph { border-radius: 0; }
+.sc-top, .sr-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sr-ph, .pk-ph { border-radius: 2px; }
+.cover { border-radius: 0; }
+.stile { width: 100%; height: 100%; min-height: 60px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--bc); color: rgba(255,255,255,.92); }
+.stile .ic { width: 30%; max-width: 46px; height: auto; aspect-ratio: 1; }
+.stile b { font-family: var(--hd); font-size: 28px; font-weight: 900; color: #fff; }
+.sr-ph .stile b, .pk-ph .stile b { font-size: 18px; }
+.sr-ph .stile { flex-direction: column; gap: 0; }
+.pk-ph .stile { flex-direction: column; gap: 2px; }
+
+/* 特集: 横長・明朝・角なし */
+.mcard { border-radius: 0; border: 0; border-top: 3px solid var(--k-feature); box-shadow: none; background: var(--paper); }
+.mc-ph { aspect-ratio: 16 / 9; }
+.mc-b .ktag { align-self: flex-start; margin-bottom: 2px; }
+.mc-h { font-family: var(--mincho); font-weight: 700; font-size: 15px; }
+.fx { border-radius: 0 !important; aspect-ratio: 16 / 9; }
+.ft-b { border-radius: 0; border-top: 3px solid var(--k-feature); }
+.ft-k { color: var(--k-feature); font-family: var(--mincho); }
+.feature h1 { font-family: var(--mincho); font-weight: 700; }
+.ft-tag { font-family: var(--mincho); }
+.ft-box h2 { font-family: var(--mincho); }
+
+/* 作品のキャプション */
+.work .cap { padding: 2px 6px; right: auto; max-width: calc(100% - 12px); text-shadow: none; }
+.work .cap.k-person { background: rgba(194,96,60,.9); border-radius: 999px; padding-left: 2px; }
+.work .cap.k-store { background: rgba(95,125,100,.92); border-radius: 2px; }
+.work .cap .ic { width: 12px; height: 12px; flex: none; }
+
+/* タブ・ヘッダーナビの選択色も種別に合わせる */
+.tabbar a.on { color: var(--k-feature); }
+.tabbar a[data-tab="stylists"].on, .hd-nav a[data-tab="stylists"].on { color: var(--k-person); }
+.tabbar a[data-tab="salons"].on, .tabbar a[data-tab="map"].on, .hd-nav a[data-tab="salons"].on, .hd-nav a[data-tab="map"].on { color: var(--k-store); }
+@media (min-width: 720px) { .cover { border-radius: 4px; } }
