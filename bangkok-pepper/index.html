@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Bangkok Pepper（仮）触れるモック 5 案</title>
+<title>Bangkok Pepper（仮）触れるモック（案 C v2 が本命）</title>
 <style>
 :root{--bg:#f6f3ee;--ink:#2a2622;--muted:#6d665e;--line:#ddd6cb;--acc:#b5321e}
 *{box-sizing:border-box}
@@ -14,7 +14,12 @@ h1{font:500 26px/1.5 "Hiragino Mincho ProN","Yu Mincho",serif;margin:0 0 6px;let
 p.lead{color:var(--muted);margin:0 0 24px;font-size:14px}
 .grid{display:grid;grid-template-columns:1fr;gap:20px}
 @media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1100px){.grid{grid-template-columns:repeat(5,1fr);gap:14px}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+.card.main{border:2px solid var(--acc)}
+.card.main .id{font-size:13px}
+.card.sub{opacity:.75}
+.tagx{display:inline-block;font:700 11px/1 "Hiragino Sans",sans-serif;padding:4px 8px;border-radius:999px;background:var(--acc);color:#fff;margin-left:6px;vertical-align:middle}
+.tagx.g{background:#8a8378}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .card .ph{background:#1b1917;padding:10px 10px 0;display:flex;justify-content:center}
 .card .ph img{display:block;width:100%;max-width:300px;border-radius:14px 14px 0 0;border:2px solid #333;border-bottom:0}
@@ -33,22 +38,26 @@ th{background:#f1ece4;font-weight:500;white-space:nowrap}
 </head>
 <body>
 <main>
-<h1>Bangkok Pepper（仮）触れるモック 5 案</h1>
-<p class="lead">バンコクの日系美容院を「人（スタイリスト）」と「店」の両方から探せるポータルの、提案用モックです。5 案とも同じ画面構成・同じデータで、見た目と探し方の入口だけが違います。スマホで開いてください（PC でも見られます）。</p>
+<h1>Bangkok Pepper（仮）触れるモック</h1>
+<p class="lead">バンコクの日系美容院を「人（スタイリスト）」と「店」の両方から探せるポータルの、提案用モックです。12/10 に案 C を本命に決め、地図・複数条件の検索・雰囲気の特集・店の HP への入口を足した <b>案 C v2</b> を作りました。スマホで開いてください（PC でも見られます）。</p>
 <div class="grid">
-  <div class="card"><div class="ph"><img src="_shared/thumbs/a_390_top.webp" alt="案 A の最初の画面"></div><div class="tx"><div class="id">案 A</div><b>雑誌</b><span>仕上がりの写真が雑誌の表紙のように最初に出て、写真から人と店へたどる。白地・細い明朝・差し色は赤 1 か所。</span><a class="btn" href="a/">開く</a></div></div>
-  <div class="card"><div class="ph"><img src="_shared/thumbs/b_390_top.webp" alt="案 B の最初の画面"></div><div class="tx"><div class="id">案 B</div><b>路線図</b><span>BTS・MRT の路線図が入口。いつも使う駅から店と人へ。濃紺 × 山吹の案内板のような太い文字。営業時間と定休日が先に見える。</span><a class="btn" href="b/">開く</a></div></div>
-  <div class="card"><div class="ph"><img src="_shared/thumbs/c_390_top.webp" alt="案 C の最初の画面"></div><div class="tx"><div class="id">案 C</div><b>人</b><span>スタイリストの顔写真が最初に並ぶ。「この人に切ってもらいたい」から店へ。生成り × テラコッタ、丸みのある書体。</span><a class="btn" href="c/">開く</a></div></div>
-  <div class="card"><div class="ph"><img src="_shared/thumbs/d_390_top.webp" alt="案 D の最初の画面"></div><div class="tx"><div class="id">案 D</div><b>白いカタログ</b><span>最初の画面が検索の入口。駅・型・得意・言葉の条件で件数がその場で変わる。白地・細い罫線・深い緑の差し色。</span><a class="btn" href="d/">開く</a></div></div>
-  <div class="card"><div class="ph"><img src="_shared/thumbs/e_390_top.webp" alt="案 E の最初の画面"></div><div class="tx"><div class="id">案 E</div><b>夜のバンコク</b><span>アプリのようなダークな案。下のタブで人・店・作品を行き来し、唐辛子の赤を差し色に。8 つの型を色で見分ける。</span><a class="btn" href="e/">開く</a></div></div>
+  <div class="card main"><div class="ph"><img src="_shared/thumbs/c2_390_top.webp" alt="案 C v2 の最初の画面"></div><div class="tx"><div class="id">案 C v2 <span class="tagx">本命</span></div><b>人（作り切り版）</b><span>人で探す／店で探すを同じ重さで。得意を 2 つ以上選べる検索、地図から探す（駅の印で徒歩 10 分の円）、店の雰囲気の特集ページ、店舗ページの上に「店の HP を見る」と「LINE で予約する」。</span><a class="btn" href="c2/">開く</a></div></div>
+  <div class="card"><div class="ph"><img src="_shared/thumbs/a_390_top.webp" alt="案 A の最初の画面"></div><div class="tx"><div class="id">案 A <span class="tagx g">参考</span></div><b>雑誌</b><span>仕上がりの写真が雑誌の表紙のように最初に出る。デザインは良いが、3 つの入口の操作が揃っていない点を案 C v2 で直した。</span><a class="btn" href="a/">開く</a></div></div>
+  <div class="card sub"><div class="ph"><img src="_shared/thumbs/c_390_top.webp" alt="案 C v1 の最初の画面"></div><div class="tx"><div class="id">案 C v1 <span class="tagx g">比較用</span></div><b>人（12/04 版）</b><span>v2 の元。駅から探す・型の表記・雰囲気ページの「写真・文字・色」の表が残っている版。</span><a class="btn" href="c/">開く</a></div></div>
+  <div class="card sub"><div class="ph"><img src="_shared/thumbs/d_390_top.webp" alt="案 D の最初の画面"></div><div class="tx"><div class="id">案 D <span class="tagx g">保留</span></div><b>白いカタログ</b><span>最初の画面が検索の入口。文字が多く頭に入らない、という指摘で保留。件数が変わる絞込は案 C v2 に取り込んだ。</span><a class="btn" href="d/">開く</a></div></div>
+</div>
+<h2>見送り（デザインの方向が違うため）</h2>
+<div class="grid">
+  <div class="card sub"><div class="ph"><img src="_shared/thumbs/b_390_top.webp" alt="案 B の最初の画面"></div><div class="tx"><div class="id">案 B</div><b>路線図</b><span>BTS・MRT の路線図が入口。濃紺 × 山吹。</span><a class="btn" href="b/">開く</a></div></div>
+  <div class="card sub"><div class="ph"><img src="_shared/thumbs/e_390_top.webp" alt="案 E の最初の画面"></div><div class="tx"><div class="id">案 E</div><b>夜のバンコク</b><span>アプリのようなダークな案。唐辛子の赤を差し色に。</span><a class="btn" href="e/">開く</a></div></div>
 </div>
 
-<h2>5 案に共通の作り</h2>
+<h2>共通の作り（案 C v2 の内容）</h2>
 <table>
-<tr><th>画面</th><td>トップ ／ 店舗一覧（駅・型で絞込） ／ スタイリスト一覧（得意・言葉・駅で絞込） ／ スタイリスト詳細 ／ 店舗ページ（Bangkok Pepper の定型。どの店も同じ並び） ／ 駅・型・作品の一覧</td></tr>
-<tr><th>店舗ページの並び</th><td>写真 → 店名・駅・型 → 基本情報 → この店のスタイリスト → 作品 → アクセス → 予約（店の LINE へ直接） → 店の HP を見る（8 つの型で作る別ページ） → 口コミ・おすすめ商品の空枠（準備中）</td></tr>
-<tr><th>データ</th><td>店 55（ポンさんの別紙 1127 の 54 店＋Mitsuba）、スタイリスト 32 枠（名前のある 7 人＋「準備中」の空枠 25 店）、作品 48 件。店の説明・連絡先・写真は beautybkk.net の掲載内容、型はポンさんの別紙。「仮」の印は店に未確認の情報</td></tr>
-<tr><th>まだ無いもの</th><td>店の管理画面（店が自分で直す画面）、予約の下書き（日時・メニューを選んで LINE に送る）、英語・タイ語の本文、料金表（店舗 HP 側に置く想定）</td></tr>
+<tr><th>画面</th><td>トップ ／ スタイリスト一覧（得意は複数を「すべて」、言葉・駅は「どれか」で絞込。0 件のときは条件をはずす候補と、その条件が得意な店を出す） ／ スタイリスト詳細 ／ 店舗一覧（雰囲気・得意・駅で絞込、一覧⇄地図） ／ 地図から探す（ピンの要点カード、駅の印で徒歩 10 分の円） ／ 店舗ページ（Bangkok Pepper の定型。どの店も同じ並び） ／ 店の雰囲気の特集 8 本 ／ 作品</td></tr>
+<tr><th>店舗ページの並び</th><td>写真 → 店名・駅・雰囲気 → <b>店の HP を見る／LINE で予約する</b> → 基本情報 → この店のスタイリスト → 作品 → アクセス（小さな地図＋Google マップ） → 予約（もう一度） → 口コミ・おすすめ商品の空枠（準備中）。店の HP は「8 つの見本」で別に作るページ</td></tr>
+<tr><th>データ</th><td>店 55（ポンさんの別紙 1127 の 54 店＋Mitsuba）、スタイリスト 32 枠（名前のある 7 人＋「準備中」の空枠 25 店）、作品 66 件（店 48＋人 18）。店の説明・連絡先・写真は beautybkk.net の掲載内容、雰囲気の分類はポンさんの別紙。店の得意と地図の位置は住所・紹介文から機械的に求めた仮の値で、「仮」の印は店に未確認の情報</td></tr>
+<tr><th>まだ無いもの</th><td>店の管理画面（店が自分で直す画面）、予約の下書き（日時・メニューを選んで LINE に送る）、英語・タイ語の本文、料金表（店舗 HP 側に置く想定）、店に確認した地図の位置</td></tr>
 </table>
 <p class="note">提案用モックです。各店の公式サイトではありません。写真と文章は beautybkk.net と各店のサンプル HP の素材をもとに構成しています。</p>
 </main>

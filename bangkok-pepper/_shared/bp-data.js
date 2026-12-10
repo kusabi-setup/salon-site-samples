@@ -1,4 +1,4 @@
-/* Bangkok Pepper（仮）モック共通データ — T-1459。編集しない。各案は window.BP から描く。
+/* Bangkok Pepper（仮）モック共通データ — T-1459。編集しない。v2（12/10）: 雰囲気の特集文・得意・座標・作品と人のひも付けを追加（meta.changes_v2）。各案は window.BP から描く。
  * 出どころは BP.meta.sources。店の説明文・連絡先は beautybkk.net の掲載内容、型はポンさんの別紙（1127）。
  * stylists の provisional:true は店に未確認の仮値、placeholder:true は「この店のスタイリスト情報は準備中」の空枠。
  * 画像パスは <案フォルダ>/index.html からの相対（../_shared/img/...）。 */
@@ -6,119 +6,297 @@ window.BP = {
  "meta": {
   "siteName": "Bangkok Pepper",
   "siteNameNote": "仮称。ロゴ・正式名称は今後決める",
-  "generatedAt": "2026-12-04",
+  "generatedAt": "2026-12-10",
   "sources": [
    "beautybkk.net（店舗紹介・ヘアスタイル、2026-12-04 取得）",
    "サロンサイトの見本_全店_1127.pdf（ポンさん、8 つの型）",
    "Beauty Bangkok 掲載店 一覧シート（公開 URL のみ）",
    "T-1150／T-1458 のサンプル HP 素材（bell・ador・akru・cutman・cuus の写真）"
   ],
-  "imgBase": "../_shared/img/"
+  "imgBase": "../_shared/img/",
+  "geoNote": "店の座標は住所から機械的に求めた「おおよその位置」（precision: address=番地まで, soi=ソイの中心, manual=手で置いた, station=駅で代用）。同じ場所の店は少しずらしている。本番では店に確認した座標に置き換える。",
+  "version": 2,
+  "changes_v2": [
+   "types[].heading/short/article（お客さま向けの呼び方と特集文。「型」という言葉は使わない）",
+   "types[].designNote（旧 photo/text/color。HP 制作者向けの指針。画面に出さない）",
+   "stores[].skills（得意。機械抽出の仮値）",
+   "stylists[].skills（絞込用に正規化。tags は表示用）",
+   "works[].stylistId（人の作品 18 件を追加、fromStylist:true）",
+   "stores[].geo / stations[].geo（地図用）"
+  ]
  },
  "types": [
   {
    "id": 1,
    "name": "大人・上質",
    "show": "落ち着きと品。大人が安心して任せられる店。",
-   "photo": "人物か店内の写真を1枚。落ち着いた色味（暗め、またはベージュ）。",
-   "text": "英字か短い一言を、大きく1つだけ。細めの書体。",
-   "color": "ベージュ・黒・こげ茶。予約のボタンは同じ色調で1つ。",
    "benchmarks": [
     "kakimoto arms",
     "AFLOAT",
     "BEAUTRIUM"
-   ]
+   ],
+   "heading": "落ち着いた大人のための店",
+   "short": "大人向け",
+   "article": {
+    "tagline": "落ち着いた空間で、経験のあるスタイリストがじっくり担当します。",
+    "lead": "仕事の前後や週末に、ゆっくり髪を整えたい方のための店です。席数を抑えた静かな店内で、カウンセリングに時間をかけ、髪の状態と生活に合わせて提案します。",
+    "body": "30 代・40 代以上のお客さまが多く、流行を追いかけるよりも、手入れがしやすく品のあるスタイルを大切にしています。白髪ぼかしやグレイカラー、年齢とともに変わる髪質に合わせたカットの相談ができます。",
+    "forWhom": [
+     "仕上がりの品の良さを重視したい",
+     "白髪や髪のボリュームの変化を相談したい",
+     "落ち着いた店内でゆっくり過ごしたい"
+    ],
+    "firstVisit": [
+     "普段のスタイリングにかける時間を伝えると、手入れのしやすさを含めて提案してもらえます",
+     "白髪が気になる場合は、どのくらい自然に見せたいかを伝えてください"
+    ],
+    "note": "この種類の店の一般的な説明。店ごとの事実ではない。"
+   },
+   "designNote": {
+    "photo": "人物か店内の写真を1枚。落ち着いた色味（暗め、またはベージュ）。",
+    "text": "英字か短い一言を、大きく1つだけ。細めの書体。",
+    "color": "ベージュ・黒・こげ茶。予約のボタンは同じ色調で1つ。",
+    "note": "店の HP（8 つの見本）を作るときの見せ方の指針。お客さま向けの画面には出さない。"
+   },
+   "benchmarksNote": "日本の参考サロン。内部用。お客さま向けの画面には出さない。"
   },
   {
    "id": 2,
    "name": "デザイン・トレンド",
    "show": "技術とセンスで選ばれる店。雑誌の表紙のように。",
-   "photo": "作品（モデル）の写真を、画面いっぱいに1枚。",
-   "text": "ロゴだけ。説明の文は置かない。",
-   "color": "白か黒。写真の色を邪魔しない。予約は下に小さく。",
    "benchmarks": [
     "SHIMA",
     "PEEK-A-BOO",
     "SUNVALLEY"
-   ]
+   ],
+   "heading": "デザインとトレンドに強い店",
+   "short": "デザイン",
+   "article": {
+    "tagline": "骨格や雰囲気に合わせて、似合うスタイルを設計します。",
+    "lead": "雑誌や SNS で見た髪型を、自分に合う形にして提案してくれる店です。日本のトップサロンで経験を積んだスタイリストが多く、カットの技術と流行の読み方に自信があります。",
+    "body": "カウンセリングでは骨格・髪質・肌の色を見て、写真のスタイルをそのまま再現するのではなく、その人に似合うように調整します。作品写真が多い店が多いので、スタイリストの作品を見て選ぶのに向いています。",
+    "forWhom": [
+     "イメージを変えたい",
+     "写真の髪型を自分に合わせて相談したい",
+     "作品を見てスタイリストを選びたい"
+    ],
+    "firstVisit": [
+     "なりたいイメージの写真を 2〜3 枚持っていくと話が早いです",
+     "普段の服装や仕事の雰囲気を伝えると、似合わせの精度が上がります"
+    ],
+    "note": "この種類の店の一般的な説明。店ごとの事実ではない。"
+   },
+   "designNote": {
+    "photo": "作品（モデル）の写真を、画面いっぱいに1枚。",
+    "text": "ロゴだけ。説明の文は置かない。",
+    "color": "白か黒。写真の色を邪魔しない。予約は下に小さく。",
+    "note": "店の HP（8 つの見本）を作るときの見せ方の指針。お客さま向けの画面には出さない。"
+   },
+   "benchmarksNote": "日本の参考サロン。内部用。お客さま向けの画面には出さない。"
   },
   {
    "id": 3,
    "name": "カラー専門",
    "show": "色が主役。若くて今っぽい。",
-   "photo": "髪の色がはっきり分かる、明るい写真。数枚を切り替えてもよい。",
-   "text": "短い一言。タイのお客さまが多い店は、タイ語か英語を先に。",
-   "color": "白地に、差し色を1つ。",
    "benchmarks": [
     "SHACHU",
     "ALBUM",
     "K-two"
-   ]
+   ],
+   "heading": "カラーが得意な店",
+   "short": "カラー",
+   "article": {
+    "tagline": "色を専門にするスタイリストが、髪の状態を見て染めます。",
+    "lead": "ブリーチやハイライト、透明感のあるカラーなど、色を中心にメニューを組んでいる店です。専門の技術を持ったスタッフがしっかりとヒアリングをして、髪の状態に合わせて薬剤を選び、確かな技術で染めます。",
+    "body": "髪の明るさはブリーチで、色味はその上のカラーで作る、といった段取りを説明してくれます。ダメージを抑えるためのケアや、色を長持ちさせる自宅での手入れも相談できます。タイのお客さまも多く、タイ語や英語で対応できる店があります。",
+    "forWhom": [
+     "ブリーチやハイライトをしたい",
+     "髪色を明るくしたいが傷みが心配",
+     "色落ちまで含めて相談したい"
+    ],
+    "firstVisit": [
+     "これまでのカラーやパーマの履歴（いつ・何を）を伝えると、薬剤選びが正確になります",
+     "仕上がりの色の写真があれば見せてください。室内と屋外で見え方が違うことも相談できます"
+    ],
+    "note": "この種類の店の一般的な説明。店ごとの事実ではない。"
+   },
+   "designNote": {
+    "photo": "髪の色がはっきり分かる、明るい写真。数枚を切り替えてもよい。",
+    "text": "短い一言。タイのお客さまが多い店は、タイ語か英語を先に。",
+    "color": "白地に、差し色を1つ。",
+    "note": "店の HP（8 つの見本）を作るときの見せ方の指針。お客さま向けの画面には出さない。"
+   },
+   "benchmarksNote": "日本の参考サロン。内部用。お客さま向けの画面には出さない。"
   },
   {
    "id": 4,
    "name": "髪質改善・ケア",
    "show": "髪そのものの美しさを見せる。艶・手触り。",
-   "photo": "髪のアップ（艶が分かる写真）か、短い動画。",
-   "text": "「艶」「まとまる」など、結果が伝わる一言。",
-   "color": "白や淡い色。余白を広く。ボタンは小さく。",
    "benchmarks": [
     "DaB",
     "ZACC",
     "ENORE"
-   ]
+   ],
+   "heading": "髪質改善・ケアが得意な店",
+   "short": "髪質改善",
+   "article": {
+    "tagline": "くせやダメージを整えて、まとまる髪に近づけます。",
+    "lead": "縮毛矯正や髪質改善トリートメント、ヘッドスパなど、髪そのものを整えるメニューに力を入れている店です。バンコクの湿気と水で広がりやすくなった髪の相談を、多く受けています。",
+    "body": "髪の状態を見て、矯正で伸ばすのか、トリートメントで整えるのかを決めます。一度で終わらせず、数カ月かけて髪を育てる提案をする店もあります。艶や手触りの変化は、施術前後の写真で見せてもらえます。",
+    "forWhom": [
+     "湿気で髪が広がる、うねる",
+     "カラーやブリーチで傷んだ髪を整えたい",
+     "朝のスタイリングを楽にしたい"
+    ],
+    "firstVisit": [
+     "毎朝の髪の悩み（どこが広がる、どこがうねる）を具体的に伝えてください",
+     "過去の縮毛矯正やブリーチの時期は、薬剤を決めるのに必要な情報です"
+    ],
+    "note": "この種類の店の一般的な説明。店ごとの事実ではない。"
+   },
+   "designNote": {
+    "photo": "髪のアップ（艶が分かる写真）か、短い動画。",
+    "text": "「艶」「まとまる」など、結果が伝わる一言。",
+    "color": "白や淡い色。余白を広く。ボタンは小さく。",
+    "note": "店の HP（8 つの見本）を作るときの見せ方の指針。お客さま向けの画面には出さない。"
+   },
+   "benchmarksNote": "日本の参考サロン。内部用。お客さま向けの画面には出さない。"
   },
   {
    "id": 5,
    "name": "ナチュラル・隠れ家",
    "show": "静かで、やわらかい。小さな店の特別感。",
-   "photo": "店の入口や店内を、自然光で撮った1枚。",
-   "text": "店名と、短い一言だけ。",
-   "color": "白・生成り・緑。やわらかい印象に。",
    "benchmarks": [
     "NERO",
     "nanuk",
     "HAIR ICI"
-   ]
+   ],
+   "heading": "静かな隠れ家のような店",
+   "short": "隠れ家",
+   "article": {
+    "tagline": "小さな店で、少人数のスタイリストがゆっくり担当します。",
+    "lead": "住宅街やソイの奥にある、席数の少ない店です。担当が変わらず、毎回同じスタイリストに任せられる安心感があります。",
+    "body": "オーナーが自分で切っている店が多く、カットからカラー、仕上げまで一人が通して担当します。自然光の入る店内で、他のお客さまと顔を合わせずに過ごせるところもあります。",
+    "forWhom": [
+     "大きな店が苦手",
+     "毎回同じ人に担当してほしい",
+     "自然な仕上がりが好み"
+    ],
+    "firstVisit": [
+     "席が少ないので、LINE での予約が確実です",
+     "場所が分かりにくい店もあります。店舗ページの地図と建物の目印を確認してください"
+    ],
+    "note": "この種類の店の一般的な説明。店ごとの事実ではない。"
+   },
+   "designNote": {
+    "photo": "店の入口や店内を、自然光で撮った1枚。",
+    "text": "店名と、短い一言だけ。",
+    "color": "白・生成り・緑。やわらかい印象に。",
+    "note": "店の HP（8 つの見本）を作るときの見せ方の指針。お客さま向けの画面には出さない。"
+   },
+   "benchmarksNote": "日本の参考サロン。内部用。お客さま向けの画面には出さない。"
   },
   {
    "id": 6,
    "name": "親子・安心",
    "show": "誰でも入りやすい。人の顔が見える店。",
-   "photo": "お客さまやスタッフの笑顔。子ども・家族が写っている写真。",
-   "text": "「誰のための店か」を、やさしい言葉で一言。丸みのある書体。",
-   "color": "明るくやさしい色（黄・ピンク・水色など）。電話とLINEは見つけやすく。",
    "benchmarks": [
     "チョッキンズ",
     "SHRIMP",
     "RUTH"
-   ]
+   ],
+   "heading": "親子で通いやすい店",
+   "short": "親子",
+   "article": {
+    "tagline": "子どもと一緒に通える、気さくな店です。",
+    "lead": "キッズカットや親子での来店を歓迎している店です。スタッフとの距離が近く、はじめての子どもでも落ち着いて座れるよう工夫しています。",
+    "body": "子どものカットの間に親が隣で施術を受けられたり、待ち時間に見られる本や動画を用意していたりします。家族で担当者を決めて、長く通うお客さまが多い店です。",
+    "forWhom": [
+     "子どもの髪を切りたい",
+     "親子で一緒に予約したい",
+     "気さくに相談できる店がいい"
+    ],
+    "firstVisit": [
+     "子どもの年齢と、じっと座っていられる時間の目安を伝えると、段取りを組んでもらえます",
+     "親子同時の予約ができるか、LINE で先に聞いてみてください"
+    ],
+    "note": "この種類の店の一般的な説明。店ごとの事実ではない。"
+   },
+   "designNote": {
+    "photo": "お客さまやスタッフの笑顔。子ども・家族が写っている写真。",
+    "text": "「誰のための店か」を、やさしい言葉で一言。丸みのある書体。",
+    "color": "明るくやさしい色（黄・ピンク・水色など）。電話とLINEは見つけやすく。",
+    "note": "店の HP（8 つの見本）を作るときの見せ方の指針。お客さま向けの画面には出さない。"
+   },
+   "benchmarksNote": "日本の参考サロン。内部用。お客さま向けの画面には出さない。"
   },
   {
    "id": 7,
    "name": "通いやすい・コスパ",
    "show": "駅近・多店舗・手ごろ。気軽に通える店。",
-   "photo": "仕上がりの写真を大きく1枚。明るく、親しみのあるもの。",
-   "text": "駅からの近さ・店舗名・営業時間を、短く。",
-   "color": "はっきりした2色。予約のボタンは見つけやすく。",
    "benchmarks": [
     "Lond",
     "NYNY",
     "Of HAIR"
-   ]
+   ],
+   "heading": "駅から近く、気軽に通える店",
+   "short": "駅近",
+   "article": {
+    "tagline": "駅から近く、料金も分かりやすい店です。",
+    "lead": "BTS や MRT の駅から歩いてすぐの場所にあり、複数の店舗を持つところもあります。カットやカラーの料金が明確で、月に一度の手入れに通いやすい店です。",
+    "body": "予約が取りやすく、仕事の前後や買い物の途中に立ち寄れます。スタイリストの人数が多いので、希望の時間に空きが見つかりやすいのも特長です。",
+    "forWhom": [
+     "仕事の合間に通いたい",
+     "料金を先に知りたい",
+     "定期的に手入れをしたい"
+    ],
+    "firstVisit": [
+     "希望の日時が決まっていれば LINE で空きを確認できます",
+     "メニューと料金は店舗ページか店の HP で確認してから予約すると安心です"
+    ],
+    "note": "この種類の店の一般的な説明。店ごとの事実ではない。"
+   },
+   "designNote": {
+    "photo": "仕上がりの写真を大きく1枚。明るく、親しみのあるもの。",
+    "text": "駅からの近さ・店舗名・営業時間を、短く。",
+    "color": "はっきりした2色。予約のボタンは見つけやすく。",
+    "note": "店の HP（8 つの見本）を作るときの見せ方の指針。お客さま向けの画面には出さない。"
+   },
+   "benchmarksNote": "日本の参考サロン。内部用。お客さま向けの画面には出さない。"
   },
   {
    "id": 8,
    "name": "メンズ専用",
    "show": "黒が基調で、男っぽい。仕上がりの写真をたくさん。",
-   "photo": "仕上がり（横・後ろ）か、スタッフの写真。",
-   "text": "太い英字の一言。",
-   "color": "黒が基調。差し色は1つまで。",
    "benchmarks": [
     "THE BARBA TOKYO",
     "JUNES",
     "LIPPS hair"
-   ]
+   ],
+   "heading": "メンズ専門の店",
+   "short": "メンズ",
+   "article": {
+    "tagline": "男性の髪を専門にする店です。",
+    "lead": "バーバースタイルからビジネス向けの短髪まで、男性の髪を専門に手がける店です。フェードやツーブロックなどの刈り上げ、シェービング、頭皮のケアがメニューの中心です。",
+    "body": "仕上がりの横と後ろの写真を多く見せている店が多く、イメージを伝えやすいのが特長です。スタイリングの仕方を教えてもらえるので、自分で再現しやすい髪型になります。",
+    "forWhom": [
+     "刈り上げやフェードをきれいに仕上げたい",
+     "短い髪を定期的に整えたい",
+     "髭や頭皮のケアも一緒に頼みたい"
+    ],
+    "firstVisit": [
+     "横と後ろの仕上がり写真を見せると、刈り上げの高さや長さが伝わります",
+     "職場での髪の決まりがあれば、先に伝えてください"
+    ],
+    "note": "この種類の店の一般的な説明。店ごとの事実ではない。"
+   },
+   "designNote": {
+    "photo": "仕上がり（横・後ろ）か、スタッフの写真。",
+    "text": "太い英字の一言。",
+    "color": "黒が基調。差し色は1つまで。",
+    "note": "店の HP（8 つの見本）を作るときの見せ方の指針。お客さま向けの画面には出さない。"
+   },
+   "benchmarksNote": "日本の参考サロン。内部用。お客さま向けの画面には出さない。"
   }
  ],
  "stations": [
@@ -127,14 +305,22 @@ window.BP = {
    "ja": "チットロム",
    "en": "Chit Lom",
    "line": "BTS",
-   "order": 1
+   "order": 1,
+   "geo": {
+    "lat": 13.7441,
+    "lng": 100.543
+   }
   },
   {
    "slug": "siam",
    "ja": "サイアム",
    "en": "Siam",
    "line": "BTS",
-   "order": 2
+   "order": 2,
+   "geo": {
+    "lat": 13.7456,
+    "lng": 100.5341
+   }
   },
   {
    "slug": "asoke",
@@ -142,42 +328,66 @@ window.BP = {
    "en": "Asok",
    "line": "BTS",
    "order": 3,
-   "note": "MRT スクンビット乗換"
+   "note": "MRT スクンビット乗換",
+   "geo": {
+    "lat": 13.737,
+    "lng": 100.5602
+   }
   },
   {
    "slug": "phromphong",
    "ja": "プロンポン",
    "en": "Phrom Phong",
    "line": "BTS",
-   "order": 4
+   "order": 4,
+   "geo": {
+    "lat": 13.7305,
+    "lng": 100.5697
+   }
   },
   {
    "slug": "thonglo",
    "ja": "トンロー",
    "en": "Thong Lo",
    "line": "BTS",
-   "order": 5
+   "order": 5,
+   "geo": {
+    "lat": 13.7242,
+    "lng": 100.5787
+   }
   },
   {
    "slug": "ekkamai",
    "ja": "エカマイ",
    "en": "Ekkamai",
    "line": "BTS",
-   "order": 6
+   "order": 6,
+   "geo": {
+    "lat": 13.7196,
+    "lng": 100.5852
+   }
   },
   {
    "slug": "phra-khanong",
    "ja": "プラカノン",
    "en": "Phra Khanong",
    "line": "BTS",
-   "order": 7
+   "order": 7,
+   "geo": {
+    "lat": 13.7152,
+    "lng": 100.5912
+   }
   },
   {
    "slug": "onnut",
    "ja": "オンヌット",
    "en": "On Nut",
    "line": "BTS",
-   "order": 8
+   "order": 8,
+   "geo": {
+    "lat": 13.7056,
+    "lng": 100.6011
+   }
   },
   {
    "slug": "silom",
@@ -185,14 +395,22 @@ window.BP = {
    "en": "Silom",
    "line": "BTS/MRT",
    "order": 9,
-   "note": "BTS サラデーン・MRT シーロム"
+   "note": "BTS サラデーン・MRT シーロム",
+   "geo": {
+    "lat": 13.7285,
+    "lng": 100.5343
+   }
   },
   {
    "slug": "lumpini",
    "ja": "ルンピニ",
    "en": "Lumphini",
    "line": "MRT",
-   "order": 10
+   "order": 10,
+   "geo": {
+    "lat": 13.7256,
+    "lng": 100.5457
+   }
   }
  ],
  "stores": [
@@ -238,7 +456,18 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73976,
+    "lng": 100.573,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "rossa-hair",
@@ -282,7 +511,21 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "パーマ",
+    "縮毛矯正",
+    "メンズカット",
+    "キッズカット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.74031,
+    "lng": 100.57294,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "106hair",
@@ -326,7 +569,22 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "パーマ",
+    "縮毛矯正",
+    "ヘッドスパ",
+    "キッズカット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.74025,
+    "lng": 100.57238,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "zan",
@@ -371,7 +629,19 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "ハイライト",
+    "パーマ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73701,
+    "lng": 100.57791,
+    "precision": "soi"
+   }
   },
   {
    "slug": "dear",
@@ -415,7 +685,19 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "ヘッドスパ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73665,
+    "lng": 100.57225,
+    "precision": "address",
+    "spread": true
+   }
   },
   {
    "slug": "hair-salon-so",
@@ -459,7 +741,19 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "メンズカット",
+    "キッズカット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.72775,
+    "lng": 100.56902,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "clover",
@@ -503,7 +797,17 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73496,
+    "lng": 100.56764,
+    "precision": "soi"
+   }
   },
   {
    "slug": "canna",
@@ -547,7 +851,18 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.74075,
+    "lng": 100.56801,
+    "precision": "address",
+    "spread": true
+   }
   },
   {
    "slug": "yams",
@@ -592,7 +907,18 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "キッズカット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73675,
+    "lng": 100.57602,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "bell",
@@ -636,7 +962,19 @@ window.BP = {
     ],
     "realSet": "bell"
    },
-   "brandColor": "#a98a5a"
+   "brandColor": "#a98a5a",
+   "skills": [
+    "カット",
+    "カラー",
+    "パーマ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73675,
+    "lng": 100.57479,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "cuchu-hair-design",
@@ -680,7 +1018,20 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "ハイライト",
+    "パーマ",
+    "ヘッドスパ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.72236,
+    "lng": 100.56924,
+    "precision": "address"
+   }
   },
   {
    "slug": "uru-salon",
@@ -724,7 +1075,20 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "縮毛矯正",
+    "髪質改善",
+    "トリートメント"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73058,
+    "lng": 100.57382,
+    "precision": "address",
+    "spread": true
+   }
   },
   {
    "slug": "cutman",
@@ -768,7 +1132,19 @@ window.BP = {
     ],
     "realSet": "cutman"
    },
-   "brandColor": "#111111"
+   "brandColor": "#111111",
+   "skills": [
+    "カット",
+    "メンズカット",
+    "眉カット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73058,
+    "lng": 100.57259,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "coco106",
@@ -811,7 +1187,18 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "キッズカット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.74006,
+    "lng": 100.57184,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "eddy-1-beauty-complex",
@@ -846,7 +1233,17 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73954,
+    "lng": 100.57203,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "zap-hair-designing",
@@ -881,7 +1278,19 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "パーマ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73665,
+    "lng": 100.57102,
+    "precision": "address",
+    "spread": true
+   }
   },
   {
    "slug": "plus-31",
@@ -917,7 +1326,19 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "パーマ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.74136,
+    "lng": 100.56714,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "shiro-color-lounge",
@@ -952,7 +1373,19 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "トリートメント",
+    "ヘッドスパ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73317,
+    "lng": 100.5712,
+    "precision": "address"
+   }
   },
   {
    "slug": "neve-hair-salon",
@@ -987,7 +1420,20 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "白髪ぼかし",
+    "縮毛矯正",
+    "髪質改善",
+    "トリートメント"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73221,
+    "lng": 100.56833,
+    "precision": "soi"
+   }
   },
   {
    "slug": "aska-hair-salon",
@@ -1022,7 +1468,18 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "キッズカット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73908,
+    "lng": 100.57233,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "danshaku",
@@ -1057,7 +1514,18 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "キッズカット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73937,
+    "lng": 100.57281,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "ciel",
@@ -1101,7 +1569,20 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "縮毛矯正",
+    "ヘッドスパ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.72775,
+    "lng": 100.56779,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "ador",
@@ -1145,7 +1626,20 @@ window.BP = {
     ],
     "realSet": "ador"
    },
-   "brandColor": "#9c4a2b"
+   "brandColor": "#9c4a2b",
+   "skills": [
+    "カット",
+    "カラー",
+    "パーマ",
+    "デジタルパーマ",
+    "縮毛矯正"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7262,
+    "lng": 100.5795,
+    "precision": "manual"
+   }
   },
   {
    "slug": "balcony",
@@ -1190,7 +1684,18 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "トリートメント"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.72971,
+    "lng": 100.57437,
+    "precision": "soi"
+   }
   },
   {
    "slug": "lilac",
@@ -1232,7 +1737,20 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "縮毛矯正",
+    "髪質改善",
+    "トリートメント",
+    "ヘッドスパ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7275,
+    "lng": 100.57917,
+    "precision": "soi"
+   }
   },
   {
    "slug": "cuus-hair",
@@ -1276,7 +1794,23 @@ window.BP = {
     ],
     "realSet": "cuus"
    },
-   "brandColor": "#8a6d3b"
+   "brandColor": "#8a6d3b",
+   "skills": [
+    "カット",
+    "カラー",
+    "ハイライト",
+    "縮毛矯正",
+    "髪質改善",
+    "トリートメント",
+    "メンズカット",
+    "ヘアセット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73475,
+    "lng": 100.58274,
+    "precision": "soi"
+   }
   },
   {
    "slug": "ansr-japanese-hair-salon",
@@ -1321,7 +1855,19 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "縮毛矯正",
+    "髪質改善",
+    "トリートメント"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7242,
+    "lng": 100.5787,
+    "precision": "station"
+   }
   },
   {
    "slug": "circle",
@@ -1365,7 +1911,18 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "髪質改善"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7408,
+    "lng": 100.58538,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "al-etro",
@@ -1400,7 +1957,16 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.74068,
+    "lng": 100.58347,
+    "precision": "soi"
+   }
   },
   {
    "slug": "fab-hair-relation-japan",
@@ -1435,7 +2001,17 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "パーマ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.723,
+    "lng": 100.576,
+    "precision": "manual"
+   }
   },
   {
    "slug": "rapi-rabi-hair-coloring-thonglor",
@@ -1470,7 +2046,20 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "ハイライト",
+    "白髪ぼかし"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73258,
+    "lng": 100.57868,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "tomotomo",
@@ -1505,7 +2094,20 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "ヘッドスパ",
+    "メンズカット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73258,
+    "lng": 100.57745,
+    "precision": "address",
+    "spread": true
+   }
   },
   {
    "slug": "f-hair-salon",
@@ -1541,7 +2143,20 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "白髪ぼかし",
+    "縮毛矯正",
+    "髪質改善",
+    "トリートメント"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73208,
+    "lng": 100.57513,
+    "precision": "address"
+   }
   },
   {
    "slug": "cocochi",
@@ -1576,7 +2191,22 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "パーマ",
+    "デジタルパーマ",
+    "縮毛矯正",
+    "髪質改善",
+    "トリートメント"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73277,
+    "lng": 100.58089,
+    "precision": "soi"
+   }
   },
   {
    "slug": "rikyu",
@@ -1611,7 +2241,16 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.726,
+    "lng": 100.57521,
+    "precision": "address"
+   }
   },
   {
    "slug": "cozy-hair-makeup",
@@ -1646,7 +2285,17 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.74141,
+    "lng": 100.58451,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "atricka-hair-make-up",
@@ -1681,7 +2330,18 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "白髪ぼかし",
+    "縮毛矯正"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.72816,
+    "lng": 100.58059,
+    "precision": "soi"
+   }
   },
   {
    "slug": "joyn",
@@ -1716,7 +2376,16 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7273,
+    "lng": 100.5807,
+    "precision": "manual"
+   }
   },
   {
    "slug": "hair-studio-bam-boo",
@@ -1751,7 +2420,18 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "キッズカット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.74037,
+    "lng": 100.58461,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "akru-asoke",
@@ -1795,7 +2475,17 @@ window.BP = {
     ],
     "realSet": "akru"
    },
-   "brandColor": "#1f6f8b"
+   "brandColor": "#1f6f8b",
+   "skills": [
+    "カット",
+    "カラー"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7375,
+    "lng": 100.5606,
+    "precision": "manual"
+   }
   },
   {
    "slug": "rapi-rabi-color-asoke",
@@ -1830,7 +2520,20 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "ハイライト",
+    "白髪ぼかし"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.74032,
+    "lng": 100.56724,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "sora",
@@ -1874,7 +2577,21 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "ハイライト",
+    "パーマ",
+    "髪質改善",
+    "キッズカット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7395,
+    "lng": 100.5617,
+    "precision": "manual"
+   }
   },
   {
    "slug": "s-by-hale-l-a",
@@ -1909,7 +2626,21 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "白髪ぼかし",
+    "縮毛矯正",
+    "髪質改善",
+    "トリートメント"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7385,
+    "lng": 100.5612,
+    "precision": "manual"
+   }
   },
   {
    "slug": "cheli-hair-23",
@@ -1944,7 +2675,16 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.737,
+    "lng": 100.5602,
+    "precision": "station"
+   }
   },
   {
    "slug": "vip-cheli-hair-29",
@@ -1979,7 +2719,19 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "パーマ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73553,
+    "lng": 100.56594,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "rok-cheli-barber-29",
@@ -2014,7 +2766,18 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "メンズカット"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.73553,
+    "lng": 100.56471,
+    "precision": "soi",
+    "spread": true
+   }
   },
   {
    "slug": "uni-hair-studio",
@@ -2056,7 +2819,17 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7152,
+    "lng": 100.5912,
+    "precision": "station"
+   }
   },
   {
    "slug": "bihatsu-bangkok",
@@ -2091,7 +2864,18 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "パーマ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.70685,
+    "lng": 100.61866,
+    "precision": "address"
+   }
   },
   {
    "slug": "equipe-hair-salon",
@@ -2126,7 +2910,17 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7056,
+    "lng": 100.6011,
+    "precision": "station"
+   }
   },
   {
    "slug": "akru-chidlom",
@@ -2169,7 +2963,17 @@ window.BP = {
     ],
     "realSet": "akru"
    },
-   "brandColor": "#1f6f8b"
+   "brandColor": "#1f6f8b",
+   "skills": [
+    "カット",
+    "ヘッドスパ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7437,
+    "lng": 100.5455,
+    "precision": "manual"
+   }
   },
   {
    "slug": "rapi-rabi-siam",
@@ -2204,7 +3008,18 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "ハイライト"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.74538,
+    "lng": 100.53159,
+    "precision": "address"
+   }
   },
   {
    "slug": "106annex",
@@ -2248,7 +3063,18 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "パーマ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7281,
+    "lng": 100.5325,
+    "precision": "manual"
+   }
   },
   {
    "slug": "rapi-rabi-silom",
@@ -2283,7 +3109,18 @@ window.BP = {
     "gallery": [],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "カット",
+    "カラー",
+    "ハイライト"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7272,
+    "lng": 100.5302,
+    "precision": "manual"
+   }
   },
   {
    "slug": "akru-lumpini",
@@ -2327,7 +3164,17 @@ window.BP = {
     ],
     "realSet": "akru"
    },
-   "brandColor": "#1f6f8b"
+   "brandColor": "#1f6f8b",
+   "skills": [
+    "カット",
+    "ヘッドスパ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7253,
+    "lng": 100.546,
+    "precision": "manual"
+   }
   },
   {
    "slug": "mitsuba-relax-head-spa",
@@ -2343,8 +3190,8 @@ window.BP = {
    "typeName": "髪質改善・ケア",
    "benchmark": "DaB",
    "typeProvisional": true,
-   "blurb": "ヘッドスパ専門店。別紙の 8 つの型には載っていないため、型 4 に仮で置いている。",
-   "typeReason": "",
+   "blurb": "ヘッドスパ専門店。頭皮と髪のケアをゆっくり受けられます。",
+   "typeReason": "ヘッドスパ専門店。別紙の 8 つの型には載っていないため、型 4 に仮で置いている（内部メモ）。",
    "catch": "",
    "desc": "",
    "tel": "",
@@ -2370,7 +3217,16 @@ window.BP = {
     ],
     "realSet": null
    },
-   "brandColor": null
+   "brandColor": null,
+   "skills": [
+    "ヘッドスパ"
+   ],
+   "skillsNote": "紹介文・作品タグ・店の種類から機械的に抜き出した仮の値（店に未確認）",
+   "geo": {
+    "lat": 13.7305,
+    "lng": 100.5697,
+    "precision": "station"
+   }
   }
  ],
  "stylists": [
@@ -2396,7 +3252,12 @@ window.BP = {
     "../_shared/img/bell/ig-3.webp"
    ],
    "instagram": null,
-   "provisional": true
+   "provisional": true,
+   "skills": [
+    "カット",
+    "カラー",
+    "トリートメント"
+   ]
   },
   {
    "id": "bell-airy",
@@ -2420,7 +3281,12 @@ window.BP = {
     "../_shared/img/bell/ig-8.webp"
    ],
    "instagram": null,
-   "provisional": true
+   "provisional": true,
+   "skills": [
+    "カラー",
+    "ハイライト",
+    "パーマ"
+   ]
   },
   {
    "id": "bell-hide",
@@ -2445,7 +3311,11 @@ window.BP = {
     "../_shared/img/bell/ig-9.webp"
    ],
    "instagram": null,
-   "provisional": true
+   "provisional": true,
+   "skills": [
+    "メンズカット",
+    "ヘッドスパ"
+   ]
   },
   {
    "id": "ador-yuta",
@@ -2469,7 +3339,11 @@ window.BP = {
     "../_shared/img/ador/ig-3.webp"
    ],
    "instagram": "https://www.instagram.com/hairatelierador/",
-   "provisional": true
+   "provisional": true,
+   "skills": [
+    "パーマ",
+    "デジタルパーマ"
+   ]
   },
   {
    "id": "ador-namfon",
@@ -2492,7 +3366,11 @@ window.BP = {
     "../_shared/img/ador/ig-6.webp"
    ],
    "instagram": null,
-   "provisional": true
+   "provisional": true,
+   "skills": [
+    "トリートメント",
+    "ヘッドスパ"
+   ]
   },
   {
    "id": "ador-kwan",
@@ -2515,7 +3393,11 @@ window.BP = {
     "../_shared/img/ador/ig-9.webp"
    ],
    "instagram": null,
-   "provisional": true
+   "provisional": true,
+   "skills": [
+    "カラー",
+    "トリートメント"
+   ]
   },
   {
    "id": "ciel-aki",
@@ -2535,7 +3417,12 @@ window.BP = {
    ],
    "works": [],
    "instagram": "https://www.instagram.com/aki_hair_ciel789",
-   "provisional": true
+   "provisional": true,
+   "skills": [
+    "カラー",
+    "縮毛矯正",
+    "ヘッドスパ"
+   ]
   },
   {
    "id": "aki-endo-hair-salon-staff",
@@ -2549,7 +3436,8 @@ window.BP = {
    "works": [],
    "instagram": "https://instagram.com/akiendo_hairsalon?igshid=YmMyMTA2M2Y=",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "rossa-hair-staff",
@@ -2563,7 +3451,8 @@ window.BP = {
    "works": [],
    "instagram": "https://www.instagram.com/rossa_hair/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "106hair-staff",
@@ -2581,7 +3470,8 @@ window.BP = {
    ],
    "instagram": "https://www.instagram.com/106hair/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "zan-staff",
@@ -2597,7 +3487,8 @@ window.BP = {
    ],
    "instagram": "https://www.instagram.com/haircraftzan",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "dear-staff",
@@ -2615,7 +3506,8 @@ window.BP = {
    ],
    "instagram": "https://www.instagram.com/dearhairdesign/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "hair-salon-so-staff",
@@ -2629,7 +3521,8 @@ window.BP = {
    "works": [],
    "instagram": "https://www.instagram.com/masatothai34/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "clover-staff",
@@ -2643,7 +3536,8 @@ window.BP = {
    "works": [],
    "instagram": "https://www.instagram.com/cloverhair2/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "canna-staff",
@@ -2657,7 +3551,8 @@ window.BP = {
    "works": [],
    "instagram": null,
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "yams-staff",
@@ -2671,7 +3566,8 @@ window.BP = {
    "works": [],
    "instagram": null,
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "cuchu-hair-design-staff",
@@ -2689,7 +3585,8 @@ window.BP = {
    ],
    "instagram": "https://www.instagram.com/cuchu.bkk/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "uru-salon-staff",
@@ -2703,7 +3600,8 @@ window.BP = {
    "works": [],
    "instagram": "https://www.instagram.com/urusalon/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "cutman-staff",
@@ -2717,7 +3615,8 @@ window.BP = {
    "works": [],
    "instagram": "https://www.instagram.com/cutman.bkk/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "coco106-staff",
@@ -2731,7 +3630,8 @@ window.BP = {
    "works": [],
    "instagram": "https://www.instagram.com/coco106_/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "balcony-staff",
@@ -2747,7 +3647,8 @@ window.BP = {
    ],
    "instagram": "https://www.instagram.com/balcony_hair_",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "lilac-staff",
@@ -2761,7 +3662,8 @@ window.BP = {
    "works": [],
    "instagram": "https://www.instagram.com/lilac106hair/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "cuus-hair-staff",
@@ -2779,7 +3681,8 @@ window.BP = {
    ],
    "instagram": "https://www.instagram.com/cuushair/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "ansr-japanese-hair-salon-staff",
@@ -2793,7 +3696,8 @@ window.BP = {
    "works": [],
    "instagram": "https://www.instagram.com/ansr_hair/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "circle-staff",
@@ -2807,7 +3711,8 @@ window.BP = {
    "works": [],
    "instagram": "https://www.instagram.com/maru_s.an/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "akru-asoke-staff",
@@ -2821,7 +3726,8 @@ window.BP = {
    "works": [],
    "instagram": null,
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "sora-staff",
@@ -2839,7 +3745,8 @@ window.BP = {
    ],
    "instagram": "https://instagram.com/hairroomsora/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "uni-hair-studio-staff",
@@ -2853,7 +3760,8 @@ window.BP = {
    "works": [],
    "instagram": null,
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "akru-chidlom-staff",
@@ -2867,7 +3775,8 @@ window.BP = {
    "works": [],
    "instagram": null,
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "106annex-staff",
@@ -2881,7 +3790,8 @@ window.BP = {
    "works": [],
    "instagram": "https://www.instagram.com/106annex/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "akru-lumpini-staff",
@@ -2895,7 +3805,8 @@ window.BP = {
    "works": [],
    "instagram": null,
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   },
   {
    "id": "mitsuba-relax-head-spa-staff",
@@ -2909,7 +3820,8 @@ window.BP = {
    "works": [],
    "instagram": "https://www.instagram.com/mitsuba.bangkok/",
    "provisional": true,
-   "placeholder": true
+   "placeholder": true,
+   "skills": []
   }
  ],
  "works": [
@@ -2924,7 +3836,8 @@ window.BP = {
     "ミディアム",
     "レイヤー",
     "ベージュ"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w02",
@@ -2935,7 +3848,8 @@ window.BP = {
    "tags": [
     "ボブ",
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w03",
@@ -2943,7 +3857,8 @@ window.BP = {
    "storeSlug": "cuchu-hair-design",
    "img": "../_shared/img/bbk/cuchu20261128-640x640-7ee561.webp",
    "source": "https://beautybkk.net/cuchu-hair-design-20261128",
-   "tags": []
+   "tags": [],
+   "stylistId": null
   },
   {
    "id": "w04",
@@ -2956,7 +3871,8 @@ window.BP = {
     "ショート",
     "レイヤー",
     "ベージュ"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w05",
@@ -2971,7 +3887,8 @@ window.BP = {
     "ストレート",
     "アッシュ",
     "ブラウン"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w06",
@@ -2984,7 +3901,8 @@ window.BP = {
     "ミディアム",
     "アッシュ",
     "ブラウン"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w07",
@@ -2992,7 +3910,8 @@ window.BP = {
    "storeSlug": "sora",
    "img": "../_shared/img/bbk/sora20261124-640x640-da69c0.webp",
    "source": "https://beautybkk.net/hair-room-sora-20261124",
-   "tags": []
+   "tags": [],
+   "stylistId": null
   },
   {
    "id": "w08",
@@ -3002,7 +3921,8 @@ window.BP = {
    "source": "https://beautybkk.net/cuchu-hair-design-20261124",
    "tags": [
     "パーマ"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w09",
@@ -3013,7 +3933,8 @@ window.BP = {
    "tags": [
     "ミディアム",
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w10",
@@ -3024,7 +3945,8 @@ window.BP = {
    "tags": [
     "ミディアム",
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w11",
@@ -3037,7 +3959,8 @@ window.BP = {
     "ボブ",
     "ショート",
     "アッシュ"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w12",
@@ -3049,7 +3972,8 @@ window.BP = {
     "カラー",
     "ロング",
     "ベージュ"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w13",
@@ -3060,7 +3984,8 @@ window.BP = {
    "tags": [
     "ロング",
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w14",
@@ -3070,7 +3995,8 @@ window.BP = {
    "source": "https://beautybkk.net/cuchu-hair-design-20261116",
    "tags": [
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w15",
@@ -3081,7 +4007,8 @@ window.BP = {
    "tags": [
     "カラー",
     "ハイライト"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w16",
@@ -3093,7 +4020,8 @@ window.BP = {
     "ボブ",
     "ミディアム",
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w17",
@@ -3104,7 +4032,8 @@ window.BP = {
    "tags": [
     "カラー",
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w18",
@@ -3116,7 +4045,8 @@ window.BP = {
     "カラー",
     "ロング",
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w19",
@@ -3129,7 +4059,8 @@ window.BP = {
     "ブラウン",
     "レッド",
     "ピンク"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w20",
@@ -3137,7 +4068,8 @@ window.BP = {
    "storeSlug": "balcony",
    "img": "../_shared/img/bbk/balcony20261112-640x640-fe8876.webp",
    "source": "https://beautybkk.net/balcony-20261112",
-   "tags": []
+   "tags": [],
+   "stylistId": null
   },
   {
    "id": "w21",
@@ -3148,7 +4080,8 @@ window.BP = {
    "tags": [
     "ロング",
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w22",
@@ -3159,7 +4092,8 @@ window.BP = {
    "tags": [
     "カラー",
     "ハイライト"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w23",
@@ -3172,7 +4106,8 @@ window.BP = {
     "ショート",
     "アッシュ",
     "ブラウン"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w24",
@@ -3184,7 +4119,8 @@ window.BP = {
     "カラー",
     "ロング",
     "ベージュ"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w25",
@@ -3195,7 +4131,8 @@ window.BP = {
    "tags": [
     "ロング",
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w26",
@@ -3203,7 +4140,8 @@ window.BP = {
    "storeSlug": "cuchu-hair-design",
    "img": "../_shared/img/bbk/cuchu20261106-640x640-589cbd.webp",
    "source": "https://beautybkk.net/cuchu-hair-design-20261106",
-   "tags": []
+   "tags": [],
+   "stylistId": null
   },
   {
    "id": "w27",
@@ -3216,7 +4154,8 @@ window.BP = {
     "ボブ",
     "ショート",
     "ブラウン"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w28",
@@ -3227,7 +4166,8 @@ window.BP = {
    "tags": [
     "ロング",
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w29",
@@ -3237,7 +4177,8 @@ window.BP = {
    "source": "https://beautybkk.net/cuchu-hair-design-20261105",
    "tags": [
     "ハイライト"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w30",
@@ -3245,7 +4186,8 @@ window.BP = {
    "storeSlug": "dear",
    "img": "../_shared/img/bbk/ayaaaaaaeaaaaoeaaasasafaaaaz-before-aaua-0aa71e.webp",
    "source": "https://beautybkk.net/dear-hair-design-20261105",
-   "tags": []
+   "tags": [],
+   "stylistId": null
   },
   {
    "id": "w31",
@@ -3255,7 +4197,8 @@ window.BP = {
    "source": "https://beautybkk.net/106-hair-studio-20261105",
    "tags": [
     "ロング"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w32",
@@ -3263,7 +4206,8 @@ window.BP = {
    "storeSlug": "sora",
    "img": "../_shared/img/bbk/sora20261103-640x640-35e847.webp",
    "source": "https://beautybkk.net/hair-room-sora-20261103",
-   "tags": []
+   "tags": [],
+   "stylistId": null
   },
   {
    "id": "w33",
@@ -3273,7 +4217,8 @@ window.BP = {
    "source": "https://beautybkk.net/dear-hair-design-20261103",
    "tags": [
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w34",
@@ -3283,7 +4228,8 @@ window.BP = {
    "source": "https://beautybkk.net/106-hair-studio-20261103",
    "tags": [
     "ロング"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w35",
@@ -3293,7 +4239,8 @@ window.BP = {
    "source": "https://beautybkk.net/cuus-hair-20261102",
    "tags": [
     "ハイライト"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w36",
@@ -3305,7 +4252,8 @@ window.BP = {
     "カラー",
     "ロング",
     "パーマ"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w37",
@@ -3315,7 +4263,8 @@ window.BP = {
    "source": "https://beautybkk.net/cuus-hair-20261101",
    "tags": [
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w38",
@@ -3325,7 +4274,8 @@ window.BP = {
    "source": "https://beautybkk.net/%e3%83%9f%e3%83%8b%e3%83%9c%e3%83%96-x-%e3%83%aa%e3%83%bc%e3%83%95%e3%82%b0%e3%83%ac%e3%83%bc%e3%82%b8%e3%83%a5%e3%80%90dear-hair-design%e3%80%91",
    "tags": [
     "ボブ"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w39",
@@ -3333,7 +4283,8 @@ window.BP = {
    "storeSlug": "bell",
    "img": "../_shared/img/bbk/new-hair-new-mood-a-aauaoeaaauaafasa-aaa-037c50.webp",
    "source": "https://beautybkk.net/bell-otonagami-20261031",
-   "tags": []
+   "tags": [],
+   "stylistId": null
   },
   {
    "id": "w40",
@@ -3341,7 +4292,8 @@ window.BP = {
    "storeSlug": "cuchu-hair-design",
    "img": "../_shared/img/bbk/cuchu20261031-640x640-d89b1d.webp",
    "source": "https://beautybkk.net/cuchu-hair-design-20261031",
-   "tags": []
+   "tags": [],
+   "stylistId": null
   },
   {
    "id": "w41",
@@ -3353,7 +4305,8 @@ window.BP = {
     "カラー",
     "ミディアム",
     "アッシュ"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w42",
@@ -3363,7 +4316,8 @@ window.BP = {
    "source": "https://beautybkk.net/cuus-hair-20261030",
    "tags": [
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w43",
@@ -3375,7 +4329,8 @@ window.BP = {
     "カラー",
     "ボブ",
     "ベージュ"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w44",
@@ -3385,7 +4340,8 @@ window.BP = {
    "source": "https://beautybkk.net/cuus-hair-20261029",
    "tags": [
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w45",
@@ -3398,7 +4354,8 @@ window.BP = {
     "ミディアム",
     "レイヤー",
     "ベージュ"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w46",
@@ -3406,7 +4363,8 @@ window.BP = {
    "storeSlug": "cuchu-hair-design",
    "img": "../_shared/img/bbk/cuchu20261028-640x640-2fe2a6.webp",
    "source": "https://beautybkk.net/cuchu-hair-design-20261027-2",
-   "tags": []
+   "tags": [],
+   "stylistId": null
   },
   {
    "id": "w47",
@@ -3416,7 +4374,8 @@ window.BP = {
    "source": "https://beautybkk.net/dear-hair-design-20261027",
    "tags": [
     "レイヤー"
-   ]
+   ],
+   "stylistId": null
   },
   {
    "id": "w48",
@@ -3424,7 +4383,248 @@ window.BP = {
    "storeSlug": "bell",
    "img": "../_shared/img/bbk/aoeaaaaaaaaaaa-2-aeaaaaaayaa-aaaaeaayaaa-f60ed6.webp",
    "source": "https://beautybkk.net/bell-otonagami-20261027-2",
-   "tags": []
+   "tags": [],
+   "stylistId": null
+  },
+  {
+   "id": "w-bell-hina-1",
+   "title": "Hina の作品",
+   "storeSlug": "bell",
+   "stylistId": "bell-hina",
+   "img": "../_shared/img/bell/ig-1.webp",
+   "source": "https://www.instagram.com/bellotonagami/",
+   "tags": [
+    "カット",
+    "カラー",
+    "トリートメント"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-bell-hina-2",
+   "title": "Hina の作品",
+   "storeSlug": "bell",
+   "stylistId": "bell-hina",
+   "img": "../_shared/img/bell/ig-2.webp",
+   "source": "https://www.instagram.com/bellotonagami/",
+   "tags": [
+    "カット",
+    "カラー",
+    "トリートメント"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-bell-hina-3",
+   "title": "Hina の作品",
+   "storeSlug": "bell",
+   "stylistId": "bell-hina",
+   "img": "../_shared/img/bell/ig-3.webp",
+   "source": "https://www.instagram.com/bellotonagami/",
+   "tags": [
+    "カット",
+    "カラー",
+    "トリートメント"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-bell-airy-1",
+   "title": "Airy の作品",
+   "storeSlug": "bell",
+   "stylistId": "bell-airy",
+   "img": "../_shared/img/bell/ig-5.webp",
+   "source": "https://www.instagram.com/bellotonagami/",
+   "tags": [
+    "カラー",
+    "ハイライト",
+    "パーマ"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-bell-airy-2",
+   "title": "Airy の作品",
+   "storeSlug": "bell",
+   "stylistId": "bell-airy",
+   "img": "../_shared/img/bell/ig-7.webp",
+   "source": "https://www.instagram.com/bellotonagami/",
+   "tags": [
+    "カラー",
+    "ハイライト",
+    "パーマ"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-bell-airy-3",
+   "title": "Airy の作品",
+   "storeSlug": "bell",
+   "stylistId": "bell-airy",
+   "img": "../_shared/img/bell/ig-8.webp",
+   "source": "https://www.instagram.com/bellotonagami/",
+   "tags": [
+    "カラー",
+    "ハイライト",
+    "パーマ"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-bell-hide-1",
+   "title": "hide の作品",
+   "storeSlug": "bell",
+   "stylistId": "bell-hide",
+   "img": "../_shared/img/bell/ig-4.webp",
+   "source": "https://www.instagram.com/bellotonagami/",
+   "tags": [
+    "メンズカット",
+    "ヘッドスパ"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-bell-hide-2",
+   "title": "hide の作品",
+   "storeSlug": "bell",
+   "stylistId": "bell-hide",
+   "img": "../_shared/img/bell/ig-6.webp",
+   "source": "https://www.instagram.com/bellotonagami/",
+   "tags": [
+    "メンズカット",
+    "ヘッドスパ"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-bell-hide-3",
+   "title": "hide の作品",
+   "storeSlug": "bell",
+   "stylistId": "bell-hide",
+   "img": "../_shared/img/bell/ig-9.webp",
+   "source": "https://www.instagram.com/bellotonagami/",
+   "tags": [
+    "メンズカット",
+    "ヘッドスパ"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-ador-yuta-1",
+   "title": "Yuta Sakurai の作品",
+   "storeSlug": "ador",
+   "stylistId": "ador-yuta",
+   "img": "../_shared/img/ador/ig-1.webp",
+   "source": "https://www.instagram.com/hairatelierador/",
+   "tags": [
+    "パーマ",
+    "デジタルパーマ"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-ador-yuta-2",
+   "title": "Yuta Sakurai の作品",
+   "storeSlug": "ador",
+   "stylistId": "ador-yuta",
+   "img": "../_shared/img/ador/ig-2.webp",
+   "source": "https://www.instagram.com/hairatelierador/",
+   "tags": [
+    "パーマ",
+    "デジタルパーマ"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-ador-yuta-3",
+   "title": "Yuta Sakurai の作品",
+   "storeSlug": "ador",
+   "stylistId": "ador-yuta",
+   "img": "../_shared/img/ador/ig-3.webp",
+   "source": "https://www.instagram.com/hairatelierador/",
+   "tags": [
+    "パーマ",
+    "デジタルパーマ"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-ador-namfon-1",
+   "title": "Namfon の作品",
+   "storeSlug": "ador",
+   "stylistId": "ador-namfon",
+   "img": "../_shared/img/ador/ig-4.webp",
+   "source": "https://www.instagram.com/hairatelierador/",
+   "tags": [
+    "トリートメント",
+    "ヘッドスパ"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-ador-namfon-2",
+   "title": "Namfon の作品",
+   "storeSlug": "ador",
+   "stylistId": "ador-namfon",
+   "img": "../_shared/img/ador/ig-5.webp",
+   "source": "https://www.instagram.com/hairatelierador/",
+   "tags": [
+    "トリートメント",
+    "ヘッドスパ"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-ador-namfon-3",
+   "title": "Namfon の作品",
+   "storeSlug": "ador",
+   "stylistId": "ador-namfon",
+   "img": "../_shared/img/ador/ig-6.webp",
+   "source": "https://www.instagram.com/hairatelierador/",
+   "tags": [
+    "トリートメント",
+    "ヘッドスパ"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-ador-kwan-1",
+   "title": "Kwan の作品",
+   "storeSlug": "ador",
+   "stylistId": "ador-kwan",
+   "img": "../_shared/img/ador/ig-7.webp",
+   "source": "https://www.instagram.com/hairatelierador/",
+   "tags": [
+    "カラー",
+    "トリートメント"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-ador-kwan-2",
+   "title": "Kwan の作品",
+   "storeSlug": "ador",
+   "stylistId": "ador-kwan",
+   "img": "../_shared/img/ador/ig-8.webp",
+   "source": "https://www.instagram.com/hairatelierador/",
+   "tags": [
+    "カラー",
+    "トリートメント"
+   ],
+   "fromStylist": true
+  },
+  {
+   "id": "w-ador-kwan-3",
+   "title": "Kwan の作品",
+   "storeSlug": "ador",
+   "stylistId": "ador-kwan",
+   "img": "../_shared/img/ador/ig-9.webp",
+   "source": "https://www.instagram.com/hairatelierador/",
+   "tags": [
+    "カラー",
+    "トリートメント"
+   ],
+   "fromStylist": true
   }
  ],
  "skills": [
