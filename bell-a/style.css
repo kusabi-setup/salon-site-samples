@@ -176,8 +176,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .space figure:first-child{display:flex;flex-direction:column}
 .space figure:first-child img{flex:1;object-position:30% center}
 
+/* 浮かせた予約ボタン（最初の画面を過ぎたら出る） */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:35;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px 0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-family:var(--mi);font-size:13px;letter-spacing:.24em;box-shadow:0 6px 20px rgba(31,29,26,.22);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .4s,transform .4s,background .3s}
+.fab svg{width:16px;height:16px;color:var(--brass);flex-shrink:0}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab:hover{background:#3a3631}
 /* フッター */
-.foot{padding:72px 24px 48px;text-align:center;border-top:1px solid var(--line)}
+.foot{padding:72px 24px 112px;text-align:center;border-top:1px solid var(--line)}
 .foot-logo{font-family:var(--en);font-size:26px;letter-spacing:.4em;padding-left:.4em}
 .foot-en{font-family:var(--en);font-style:italic;font-size:14px;color:var(--sub)}
 .foot-addr{margin-top:18px;font-size:11.5px;color:var(--sub);line-height:1.8}

@@ -68,8 +68,7 @@
     <li><a href="#stylists"><span>02</span>スタイリスト</a></li>
     <li><a href="#first"><span>03</span>はじめての方へ</a></li>
     <li><a href="#menu"><span>04</span>メニュー・料金</a></li>
-    <li><a href="#change"><span>05</span>ビフォー・アフター</a></li>
-    <li><a href="#access"><span>06</span>アクセス・ご予約</a></li>
+    <li><a href="#access"><span>05</span>アクセス・ご予約</a></li>
   </ol>
 </nav>
 
@@ -123,31 +122,11 @@
     </div>
     <div class="products">
       <div class="wrap pd-head"><h3 id="pd-title"></h3><p id="pd-lead"></p></div>
-      <div class="pd-row" id="pd-row"></div>
+      <div class="pd-grid wrap" id="pd-row"></div>
     </div>
   </section>
 
-  <!-- 5. ビフォー・アフター -->
-  <section class="sec change" id="change">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">BEFORE / AFTER</p>
-        <h2 id="ba-title">ビフォー・アフター</h2>
-      </div>
-      <p class="lead" id="ba-lead"></p>
-      <div class="ba-layout">
-        <div class="ba-frame" id="ba-frame" role="button" tabindex="0" aria-label="タップで切り替え"></div>
-        <div class="ba-side">
-          <div class="ba-steps" id="ba-steps"></div>
-          <p class="ba-text" id="ba-text"></p>
-          <p class="note ai" id="ba-note"></p>
-          <div class="ba-real" id="ba-real"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. アクセス・ご予約 -->
+  <!-- 5. アクセス・ご予約 -->
   <section class="sec access" id="access">
     <div class="wrap">
       <div class="head">
@@ -167,6 +146,11 @@
 </main>
 
 <footer class="foot" id="foot"></footer>
+
+<a class="float-book" id="float-book" href="#access" aria-hidden="true" tabindex="-1">
+  <span>ご予約</span>
+  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+</a>
 
 <script src="../_shared/bell-data.js"></script>
 <script src="render.js"></script>

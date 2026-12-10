@@ -136,33 +136,20 @@ h3{font-weight:400;font-size:15px;letter-spacing:.08em}
 .mi-price{font-family:var(--en);white-space:nowrap;font-weight:400}
 
 .products{margin-top:30px}
-.pd-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:10px}
-.pd-head p{font-size:11px;color:var(--mute)}
-.pd-row{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 var(--g);scroll-padding:0 var(--g)}
-.pd-row::-webkit-scrollbar{display:none}
-.pd{flex:0 0 128px;scroll-snap-align:start}
+.pd-head{margin-bottom:18px}
+.pd-head h3{font-size:18px;font-weight:500;letter-spacing:.06em}
+.pd-head p{font-size:14px;line-height:1.8;color:var(--ink);margin-top:6px}
+.pd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
 .pd img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff}
-.pd-name{font-family:var(--en);font-size:11px;letter-spacing:.03em;line-height:1.4;margin-top:6px}
-.pd-text{font-size:10px;color:var(--mute);line-height:1.5}
-.pd-price{font-family:var(--en);font-size:12px;margin-top:2px}
+.pd-name{font-family:var(--en);font-size:15px;letter-spacing:.02em;line-height:1.4;margin-top:10px}
+.pd-text{font-size:14px;color:var(--ink);line-height:1.6;margin-top:4px;opacity:.8}
+.pd-price{font-family:var(--en);font-size:15px;margin-top:6px;color:var(--brass-d)}
 
-/* ---------- 5. ビフォー・アフター ---------- */
-.ba-frame{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--soft);cursor:pointer;outline:none}
-.ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:0;transition:opacity .9s ease}
-.ba-frame img.on{opacity:1}
-.ba-label{position:absolute;z-index:2;left:12px;bottom:12px;color:#fff;font-family:var(--en);font-size:11px;letter-spacing:.26em;padding:4px 10px;background:rgba(0,0,0,.42)}
-.ba-label.after{background:var(--brass)}
-.ba-badge{position:absolute;z-index:2;top:10px;left:10px;font-size:10px;padding:2px 8px;background:rgba(250,250,248,.9);color:var(--ink);letter-spacing:.05em}
-.ba-tap{position:absolute;z-index:2;right:12px;bottom:12px;color:#fff;font-size:10px;letter-spacing:.12em;display:flex;align-items:center;gap:5px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
-.ba-steps{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
-.ba-steps button{font-size:12px;padding:5px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:all .2s}
-.ba-steps button.on{border-color:var(--brass);color:var(--brass-d)}
-.ba-text{font-size:13px;margin-top:10px;min-height:2em}
-.note.ai{margin-top:8px}
-.ba-real{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:18px}
-.ba-real figure img{aspect-ratio:1;object-fit:cover;width:100%}
-.ba-real figcaption{font-size:11px;margin-top:5px;line-height:1.5}
-.ba-real figcaption small{display:block;font-size:10px;color:var(--mute)}
+/* 浮かせた予約ボタン（最初の画面を過ぎたら出す） */
+.float-book{position:fixed;z-index:20;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px 0 22px;border-radius:23px;background:var(--brass);color:#fff;text-decoration:none;font-size:13px;letter-spacing:.22em;box-shadow:0 6px 18px rgba(0,0,0,.2);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .35s ease,transform .35s ease,background .2s}
+.float-book.on{opacity:1;transform:none;pointer-events:auto}
+.float-book:hover{background:var(--brass-d)}
+
 
 /* ---------- 6. アクセス ---------- */
 .space{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-bottom:6px}
@@ -188,14 +175,14 @@ h3{font-weight:400;font-size:15px;letter-spacing:.08em}
 .contact p{font-size:11px;color:var(--mute);margin-top:8px}
 
 /* ---------- フッター ---------- */
-.foot{margin-top:48px;padding:36px var(--g) 28px;border-top:1px solid var(--line);text-align:center}
+.foot{margin-top:48px;padding:36px var(--g) calc(96px + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center}
 .foot .brand{color:var(--ink);font-size:14px}
 .foot .f-en{font-family:var(--en);font-size:10px;letter-spacing:.3em;color:var(--mute);margin-top:6px}
 .foot .f-ig{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-family:var(--en);font-size:12px;letter-spacing:.1em;text-decoration:none;border-bottom:1px solid var(--brass)}
 .foot .f-src{font-size:10px;color:var(--mute);margin-top:18px;line-height:1.6}
 
 @media (prefers-reduced-motion:reduce){
-  .slide,.ba-frame img{transition-duration:.01s}
+  .slide,.float-book{transition-duration:.01s}
   .slide.on img.a{animation:none}
   html{scroll-behavior:auto}
 }
@@ -216,18 +203,16 @@ h3{font-weight:400;font-size:15px;letter-spacing:.08em}
   .set:first-child{border-top:0}
   .set{border-top:1px solid var(--line)}
   .first-photo{max-width:1180px;margin:0 auto 28px;padding:0 var(--g);aspect-ratio:auto;height:380px}
-  .ba-layout{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:36px;align-items:start}
-  .ba-steps{margin-top:0}
   .space{grid-template-columns:2fr 1fr 1fr;max-width:1180px;margin:0 auto 6px;padding:0 var(--g)}
   .space{grid-template-rows:380px auto}
   .space figure,.space figure:first-child{grid-column:auto;aspect-ratio:auto}
   .space-cap{padding-left:0}
   .access-body{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:start}
   .access-info .info{margin-top:0}
-  .pd-row{max-width:1180px;margin:0 auto}
-  .pd{flex-basis:170px}
+  .pd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (min-width:1024px){
+  .pd-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px}
   .lb-grid{grid-template-columns:repeat(4,1fr);max-width:1280px;margin:0 auto;padding:0 24px}
   /* 最初の画面：写真を中央に 2 枚並べる */
   .fv{height:100vh;min-height:640px;max-height:1000px}

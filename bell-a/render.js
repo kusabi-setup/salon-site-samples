@@ -46,6 +46,19 @@
   book.href = B.booking.primary.href;
   book.textContent = B.booking.label;
   if (ext(B.booking.primary.href)) { book.target = '_blank'; book.rel = 'noopener'; }
+  /* 浮かせた予約ボタン：最初の画面を過ぎたら出す */
+  var fab = $('fab');
+  fab.href = B.booking.primary.href;
+  if (ext(B.booking.primary.href)) { fab.target = '_blank'; fab.rel = 'noopener'; }
+  var showFab = function (on) {
+    fab.classList.toggle('show', on);
+    fab.setAttribute('aria-hidden', String(!on)); fab.tabIndex = on ? 0 : -1;
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { showFab(!es[0].isIntersecting); }, { threshold: 0.05 }).observe($('top'));
+  } else {
+    window.addEventListener('scroll', function () { showFab(window.scrollY > window.innerHeight); }, { passive: true });
+  }
 
   /* 2. 同じ人の前後（自動切替＋タップ。スライダーは使わない） */
   var BA = B.beforeAfter, frame = $('ba-frame');

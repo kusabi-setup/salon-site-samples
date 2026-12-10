@@ -205,13 +205,21 @@ button{font:inherit;color:inherit}
 .contact a:hover>svg:last-child{transform:translateX(4px)}
 
 /* ---------- フッター ---------- */
-.foot{padding:88px 28px 40px;background:var(--brown-d);color:var(--on-dark);text-align:center}
+.foot{padding:88px 28px calc(104px + env(safe-area-inset-bottom));background:var(--brown-d);color:var(--on-dark);text-align:center}
 .foot-name{font-family:var(--serif-en);font-weight:300;font-size:28px;letter-spacing:.4em;padding-left:.4em}
 .foot-en{margin-top:8px;font-family:var(--serif-en);font-size:10px;letter-spacing:.34em;color:var(--on-dark-soft)}
 .foot-src{margin-top:48px;font-size:10px;line-height:1.7;color:rgba(243,237,227,.45)}
 
+/* ---------- 浮かせた予約ボタン ---------- */
+.float-btn{position:fixed;z-index:50;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px 0 18px;border:1px solid var(--brown);border-radius:999px;background:var(--cream);color:var(--brown);font-family:var(--serif);font-size:14px;letter-spacing:.24em;text-decoration:none;box-shadow:0 6px 22px rgba(42,33,29,.28);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .45s ease,transform .45s ease,background .3s,color .3s}
+.float-btn.show{opacity:1;transform:none;pointer-events:auto}
+.float-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+.float-btn:hover,.float-btn:focus-visible{background:var(--brown);color:var(--cream)}
+@media (prefers-reduced-motion:reduce){.float-btn{transition:none}}
+
 /* ---------- PC（1280px など） ---------- */
 @media (min-width:900px){
+  .float-btn{right:32px;bottom:calc(28px + env(safe-area-inset-bottom))}
   :root{--gap:150px}
   .fv-top{padding:30px 48px}
   .fv-bell{font-size:72px}

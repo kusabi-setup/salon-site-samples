@@ -38,6 +38,24 @@
   book.setAttribute('aria-label', B.booking.label + '（' + B.booking.primary.label + '）');
   if (/^https?:/.test(book.href)) { book.target = '_blank'; book.rel = 'noopener'; }
 
+  /* 浮かせた予約ボタン：最初の画面を過ぎたら出す */
+  var fb = $('float-book');
+  fb.href = book.href;
+  fb.setAttribute('aria-label', book.getAttribute('aria-label'));
+  if (book.target) { fb.target = '_blank'; fb.rel = 'noopener'; }
+  function showFloat(on) {
+    fb.classList.toggle('on', on);
+    fb.setAttribute('aria-hidden', on ? 'false' : 'true');
+    fb.tabIndex = on ? 0 : -1;
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { showFloat(!es[0].isIntersecting); }, { threshold: 0 }).observe($('book'));
+  } else {
+    var fv = $('top');
+    var chk = function () { showFloat(window.scrollY > fv.offsetHeight - 80); };
+    window.addEventListener('scroll', chk, { passive: true }); chk();
+  }
+
   (function hero() {
     var slides = [].slice.call(document.querySelectorAll('#fv-slides .slide'));
     var lines = [].slice.call(document.querySelectorAll('#fv-lines i'));
@@ -150,7 +168,7 @@
   $('menu-note').textContent = M.note;
   $('menu-imgnote').textContent = M.imageNote || '';
 
-  /* 製品（横スクロールはこの行の中だけ） */
+  /* 製品（2 列の一覧。PC は 3〜5 列） */
   var P = B.products;
   $('pd-title').textContent = P.title;
   $('pd-lead').textContent = P.lead;
@@ -159,56 +177,7 @@
       '<p class="pd-name">' + esc(p.name) + '</p><p class="pd-text">' + esc(p.text) + '</p><p class="pd-price">' + esc(p.price) + '</p></div>';
   }).join('');
 
-  /* ---------- 5. ビフォー・アフター（自動切替＋タップ。スライダーは使わない） ---------- */
-  (function change() {
-    var A = B.beforeAfter;
-    var frame = $('ba-frame');
-    $('ba-title').textContent = A.title;
-    $('ba-lead').textContent = A.lead || '';
-    frame.innerHTML = '<img class="on" src="' + esc(A.base) + '" alt="施術前" loading="lazy">' +
-      A.steps.map(function (s, k) { return '<img src="' + esc(s.after) + '" alt="' + esc(s.label) + 'にしたイメージ（生成 AI）" loading="lazy" data-k="' + k + '">'; }).join('') +
-      '<span class="ba-badge">生成 AI のイメージ</span>' +
-      '<span class="ba-label" id="ba-label">BEFORE</span>' +
-      '<span class="ba-tap">' + svg(IC.tap, 14) + 'タップで切り替え</span>';
-    var imgs = frame.querySelectorAll('img');
-    var label = $('ba-label');
-    var stepBox = $('ba-steps');
-    stepBox.innerHTML = A.steps.map(function (s, k) { return '<button type="button" data-k="' + k + '">' + esc(s.label) + '</button>'; }).join('');
-    var btns = stepBox.querySelectorAll('button');
-    var k = 0, after = false, timer = null;
-    function render() {
-      imgs[0].classList.toggle('on', !after);
-      for (var j = 0; j < A.steps.length; j++) imgs[j + 1].classList.toggle('on', after && j === k);
-      label.textContent = after ? 'AFTER' : 'BEFORE';
-      label.classList.toggle('after', after);
-      [].forEach.call(btns, function (b, j) { b.classList.toggle('on', j === k); });
-      $('ba-text').textContent = A.steps[k].text;
-    }
-    function tick() { if (!after) { after = true; } else { after = false; k = (k + 1) % A.steps.length; } render(); }
-    function stop() { clearInterval(timer); timer = null; }
-    function toggle() { stop(); after = !after; render(); }
-    frame.addEventListener('click', toggle);
-    frame.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-    stepBox.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      stop(); k = +b.dataset.k; after = true; render();
-    });
-    render();
-    // 画面に入ってから自動で切り替え始める
-    var started = false;
-    var go = function () { if (!started) { started = true; timer = setInterval(tick, 2600); } };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { go(); ob.disconnect(); } }, { threshold: 0.4 }).observe(frame);
-    } else { go(); }
-
-    $('ba-note').textContent = A.aiNote;
-    $('ba-real').innerHTML = (A.real || []).map(function (r) {
-      return '<figure><img src="' + esc(r.image) + '" alt="' + esc(r.label) + 'の施術前と施術後" loading="lazy">' +
-        '<figcaption>' + esc(r.label) + '<small>' + esc(r.note) + '</small></figcaption></figure>';
-    }).join('');
-  })();
-
-  /* ---------- 6. アクセス・ご予約 ---------- */
+  /* ---------- 5. アクセス・ご予約 ---------- */
   var SP = B.space;
   $('space').innerHTML = SP.photos.slice(0, 3).map(function (p) {
     return '<figure><img src="' + esc(p.image) + '" alt="' + esc(p.alt) + '" loading="lazy"></figure>';

@@ -218,6 +218,23 @@
     '<li><a href="' + esc(P.href) + '" target="_blank" rel="noopener">' + ICON.chat + '<span><b>' + esc(P.label) + '</b><small>LINE ID ' + esc(P.id) + '</small></span>' + ICON.arrow + '</a></li>' +
     '<li><a href="' + esc(T.href) + '">' + ICON.tel + '<span><b>' + esc(T.label) + '</b><small>' + esc(T.display) + '</small></span>' + ICON.arrow + '</a></li>';
 
+  /* 浮かせた予約ボタン — 最初の画面が見えている間は隠す */
+  var fb = $('float-reserve');
+  fb.href = B.booking.primary.href; fb.target = '_blank'; fb.rel = 'noopener';
+  fb.setAttribute('aria-label', B.booking.label + '（' + B.booking.primary.label + '）');
+  function showFloat(on) {
+    fb.classList.toggle('show', on);
+    fb.setAttribute('aria-hidden', on ? 'false' : 'true');
+    fb.tabIndex = on ? 0 : -1;
+  }
+  var fv = document.querySelector('.fv');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { showFloat(!es[0].isIntersecting); }, { threshold: 0 }).observe(fv);
+  } else {
+    var onS = function () { showFloat(window.scrollY > fv.offsetHeight); };
+    window.addEventListener('scroll', onS, { passive: true }); onS();
+  }
+
   /* ふわっと出す（動きを減らす設定では出さない） */
   var rs = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {
