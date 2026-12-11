@@ -581,3 +581,63 @@ body[data-route="salons"] .result b, body[data-route="map"] .result b { color: v
 .sh-t { flex: 1 1 12em; }
 .sec-hd h2 { line-height: 1.45; }
 .hero::before { bottom: 0; background: radial-gradient(120px 120px at 92% 18%, rgba(228, 166, 136, .28), transparent 70%), radial-gradient(150px 90px at 12% 62%, rgba(159, 184, 162, .18), transparent 70%); }
+
+/* ===== スタイリストページ v2: 本人／メイン（作品と所属店）／予約とほかの人 ===== */
+.zone { position: relative; }
+/* 領域 1: 本人 — テラコッタの淡い面、丸い上端 */
+.z-self { margin: 10px -16px 0; padding: 18px 16px 20px; background: linear-gradient(180deg, var(--tc-l), var(--tc-ll) 70%); border-radius: 0 0 32px 32px; }
+.z-self .phead { padding: 0; }
+.z-self .role { font-family: var(--mincho); font-style: italic; color: var(--tc-d); letter-spacing: .12em; }
+.z-self h1 { font-size: 27px; margin-top: 2px; }
+.ph-shop { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 13px; color: var(--k-store); line-height: 1.4; }
+.ph-shop b { font-weight: 700; }
+.ph-shop .ic { width: 16px; height: 16px; flex: none; }
+.ph-shop .ic:last-child { width: 13px; height: 13px; }
+.z-self .one { margin: 14px 0 0; font-family: var(--hd); font-size: 14.5px; line-height: 1.75; }
+.z-self .facts { margin-top: 14px; background: rgba(255, 253, 249, .85); border-color: rgba(184, 88, 58, .14); }
+/* 領域 2: メイン — 大きい見出し・大きい作品・大きい店 */
+.z-main { margin-top: 30px; }
+.zm-hd { display: flex; flex-direction: column; gap: 0; margin: 0 0 12px; }
+.zm-hd + .hint { margin-top: -4px; }
+.zm-hd h2 { font-size: 22px; letter-spacing: .06em; }
+.zm-hd .sh-k { color: var(--tc); }
+.zm-hd .sh-k.k-store { color: var(--k-store); }
+.works.big { grid-template-columns: 1fr 1fr; gap: 8px; }
+.works.big .work { border-radius: 12px; }
+.works.big .work.first { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+.ig-pin { position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 253, 249, .92); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
+.ig-pin .ic { width: 17px; height: 17px; }
+.z-main .zm-hd:nth-of-type(2), .works.big + .zm-hd { margin-top: 30px; }
+.bigstore { display: flex; flex-direction: column; overflow: hidden; border-radius: 4px; border-color: rgba(85, 115, 91, .22); }
+.bs-ph { aspect-ratio: 16 / 10; overflow: hidden; display: block; }
+.bs-ph img { width: 100%; height: 100%; object-fit: cover; }
+.bs-ph .stile b { font-size: 40px; }
+.bs-b { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; background: linear-gradient(180deg, var(--paper), var(--gr-ll)); }
+.bs-name { font-family: var(--hd); font-weight: 700; font-size: 22px; letter-spacing: .04em; line-height: 1.35; }
+.bs-go { margin-top: 4px; padding-top: 10px; border-top: 1px solid rgba(85, 115, 91, .2); font-size: 14px; font-weight: 700; color: var(--k-store); display: flex; align-items: center; justify-content: space-between; }
+.bs-go .ic { width: 16px; height: 16px; }
+/* 領域 3: 予約とほかの人 — 罫で区切り、灰がかった面、小さい見出し */
+.z-other { margin: 36px -16px 0; padding: 22px 16px 24px; background: rgba(43, 36, 32, .04); border-top: 1px solid rgba(43, 36, 32, .14); }
+.zo-h { font-size: 14px; letter-spacing: .08em; color: var(--mute); margin-bottom: 6px; }
+.zo-res .btn { max-width: 420px; }
+.zo-sim { margin-top: 24px; padding-top: 18px; border-top: 1px dashed rgba(43, 36, 32, .18); }
+.simrow { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px; }
+.simrow::-webkit-scrollbar { display: none; }
+.simi { flex: none; width: 64px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.simi .face { width: 44px; height: 44px; }
+.simi .nm { font-size: 12px; font-weight: 700; margin-top: 4px; line-height: 1.3; }
+.simi .st { font-size: 10px; color: var(--mute); line-height: 1.3; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body[data-route="stylist"] .foot { margin-top: 0; }
+@media (min-width: 720px) {
+  .z-self { margin: 10px 0 0; padding: 28px 32px; border-radius: 0 0 40px 40px; }
+  .z-self .facts { max-width: 640px; }
+  .works.big { grid-template-columns: repeat(3, 1fr); }
+  .works.big .work.first { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .bigstore { flex-direction: row; }
+  .bs-ph { flex: 0 0 55%; aspect-ratio: 16 / 9; }
+  .bs-b { justify-content: center; padding: 24px 28px; }
+  .bs-name { font-size: 28px; }
+  .z-other { margin: 40px 0 0; border-radius: 0; padding: 26px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .zo-sim { margin-top: 0; padding-top: 0; border-top: 0; padding-left: 32px; border-left: 1px dashed rgba(43, 36, 32, .18); }
+}
+@media (min-width: 720px) { .bs-b { flex: 1; } }

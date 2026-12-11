@@ -320,7 +320,7 @@ div.zero { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line
 /* ---------- 人の詳細 ---------- */
 .phead { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 24px 0 6px; }
 .phead .face.xl { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--k-person); }
-.ph-b { min-width: 0; }
+.ph-b { min-width: 0; max-width: 100%; }
 .phead h1 { font-size: 30px; font-weight: 400; letter-spacing: .12em; }
 .role { margin: 0; font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase; color: var(--k-person); }
 .one { margin: 10px 0 0; font-family: var(--serif); font-size: 14.5px; line-height: 1.9; }
@@ -329,8 +329,39 @@ div.zero { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line
 .facts dt { color: var(--sub); font-size: 12px; letter-spacing: .1em; }
 .facts dd .btn { display: inline-flex; }
 .facts a:not(.btn) { border-bottom: 1px solid var(--ink); }
-.sticky-res { position: sticky; bottom: 70px; margin-top: 22px; z-index: 5; }
-.sticky-res .btn { box-shadow: 0 8px 20px rgba(26, 24, 22, .25); }
+/* スタイリストページ v2: 本人（紙の地）／メイン（白地・大見出し）／予約とほかの人（灰の地・小見出し） */
+.st-me { padding-bottom: 30px; }
+.st-shop { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; padding: 7px 10px 7px 9px; background: var(--ink); color: #fff; font-size: 13.5px; max-width: 100%; }
+.st-shop .ic { width: 17px; height: 17px; flex: none; }
+.st-shop b { font-family: var(--serif); font-weight: 500; letter-spacing: .06em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-shop span { font-size: 12px; opacity: .78; white-space: nowrap; }
+.st-shop .go { width: 13px; height: 13px; opacity: .7; }
+.st-main { background: var(--paper); margin: 0 calc(var(--pad) * -1); padding: 6px var(--pad) 40px; border-top: 2px solid var(--ink); }
+.st-blk { padding-top: 30px; }
+.st-h { font-size: 26px; font-weight: 400; letter-spacing: .08em; margin: 0 0 16px; line-height: 1.35; }
+.st-h .en { display: block; font-family: var(--serif); font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+.st-works { grid-template-columns: 1fr 1fr; gap: 4px; margin: 0; }
+.st-works .work.big { grid-column: span 2; aspect-ratio: 4 / 3; }
+.igp { position: absolute; top: 7px; right: 7px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .92); color: var(--ink); border-radius: 50%; }
+.igp .ic { width: 19px; height: 19px; }
+.igp:hover { background: #fff; color: var(--red); }
+.bigshop { display: block; border: 1px solid var(--ink); background: var(--paper); }
+.bs-ph { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--pale); }
+.bs-ph img, .bs-ph .stile { width: 100%; height: 100%; object-fit: cover; }
+.bs-b { display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 18px; }
+.bs-name { font-family: var(--serif); font-size: 28px; line-height: 1.25; letter-spacing: .04em; overflow-wrap: anywhere; }
+.bs-m { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--sub); }
+.bs-m .ic { width: 16px; height: 16px; flex: none; }
+.bs-b .btn { margin-top: 6px; }
+.st-side { background: var(--pale); margin: 0 calc(var(--pad) * -1); padding: 24px var(--pad) 30px; }
+.st-h3 { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: .14em; color: var(--sub); margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid #d6d1c8; }
+.st-res .hint { color: var(--ink); }
+.st-sim { margin-top: 28px; }
+.minis { display: flex; gap: 6px 14px; overflow-x: auto; padding-bottom: 4px; }
+.mini { flex: none; width: 76px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.mini .face.sm { width: 46px; height: 46px; }
+.mini b { font-weight: 500; font-size: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini small { font-size: 10px; color: var(--sub); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- 店舗ページ ---------- */
 .cover { margin: 8px calc(var(--pad) * -1) 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--pale); }
@@ -449,7 +480,14 @@ body[data-route="map"] .foot { margin-top: 32px; }
   .bpmap { height: calc(100vh - 250px); min-height: 480px; }
   .listcol { max-height: calc(100vh - 170px); overflow-y: auto; padding: 0 4px 0 0; }
   .pick { left: 14px; right: auto; width: 380px; bottom: 14px; }
-  .sticky-res { bottom: 16px; max-width: 420px; }
+  .st-main, .st-side { margin: 0; padding-left: 32px; padding-right: 32px; }
+  .st-main { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0 40px; }
+  .st-works { grid-template-columns: repeat(3, 1fr); }
+  .st-works .work.big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .bs-name { font-size: 32px; }
+  .st-side { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .st-sim { margin-top: 0; }
+  .st-res .btn { max-width: 360px; }
   .mapcard { flex-direction: row; }
   .mp-svg { flex: 0 0 42%; border-bottom: 0; border-right: 1px solid var(--line); }
   .mp-b { justify-content: center; padding-left: 28px; }

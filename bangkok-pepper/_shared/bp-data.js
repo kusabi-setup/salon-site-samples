@@ -1,4 +1,4 @@
-/* Bangkok Pepper（仮）モック共通データ — T-1459。編集しない。v2（12/10）: 雰囲気の特集文・得意・座標・作品と人のひも付けを追加（meta.changes_v2）。各案は window.BP から描く。
+/* Bangkok Pepper（仮）モック共通データ — T-1459。編集しない。v2.1（12/11: stylists[].careerYears 追加）: 雰囲気の特集文・得意・座標・作品と人のひも付けを追加（meta.changes_v2）。各案は window.BP から描く。
  * 出どころは BP.meta.sources。店の説明文・連絡先は beautybkk.net の掲載内容、型はポンさんの別紙（1127）。
  * stylists の provisional:true は店に未確認の仮値、placeholder:true は「この店のスタイリスト情報は準備中」の空枠。
  * 画像パスは <案フォルダ>/index.html からの相対（../_shared/img/...）。 */
@@ -15,7 +15,7 @@ window.BP = {
   ],
   "imgBase": "../_shared/img/",
   "geoNote": "店の座標は住所から機械的に求めた「おおよその位置」（precision: address=番地まで, soi=ソイの中心, manual=手で置いた, station=駅で代用）。同じ場所の店は少しずらしている。本番では店に確認した座標に置き換える。",
-  "version": 2,
+  "version": 2.1,
   "changes_v2": [
    "types[].heading/short/article（お客さま向けの呼び方と特集文。「型」という言葉は使わない）",
    "types[].designNote（旧 photo/text/color。HP 制作者向けの指針。画面に出さない）",
@@ -23,6 +23,10 @@ window.BP = {
    "stylists[].skills（絞込用に正規化。tags は表示用）",
    "works[].stylistId（人の作品 18 件を追加、fromStylist:true）",
    "stores[].geo / stations[].geo（地図用）"
+  ],
+  "changes_v2_1": [
+   "stylists[].careerYears: 美容師歴（年）。12/11 田中さんの依頼で項目を追加。いまは全員 null（店に未確認）。null のときは画面に「準備中」と出す",
+   "works[].source に instagram.com を含む作品は Instagram からの引用。画面では Instagram のピクトを付けて元投稿へリンクする"
   ]
  },
  "types": [
@@ -3257,7 +3261,8 @@ window.BP = {
     "カット",
     "カラー",
     "トリートメント"
-   ]
+   ],
+   "careerYears": null
   },
   {
    "id": "bell-airy",
@@ -3286,7 +3291,8 @@ window.BP = {
     "カラー",
     "ハイライト",
     "パーマ"
-   ]
+   ],
+   "careerYears": null
   },
   {
    "id": "bell-hide",
@@ -3315,7 +3321,8 @@ window.BP = {
    "skills": [
     "メンズカット",
     "ヘッドスパ"
-   ]
+   ],
+   "careerYears": null
   },
   {
    "id": "ador-yuta",
@@ -3343,7 +3350,8 @@ window.BP = {
    "skills": [
     "パーマ",
     "デジタルパーマ"
-   ]
+   ],
+   "careerYears": null
   },
   {
    "id": "ador-namfon",
@@ -3370,7 +3378,8 @@ window.BP = {
    "skills": [
     "トリートメント",
     "ヘッドスパ"
-   ]
+   ],
+   "careerYears": null
   },
   {
    "id": "ador-kwan",
@@ -3397,7 +3406,8 @@ window.BP = {
    "skills": [
     "カラー",
     "トリートメント"
-   ]
+   ],
+   "careerYears": null
   },
   {
    "id": "ciel-aki",
@@ -3422,7 +3432,8 @@ window.BP = {
     "カラー",
     "縮毛矯正",
     "ヘッドスパ"
-   ]
+   ],
+   "careerYears": null
   },
   {
    "id": "aki-endo-hair-salon-staff",
@@ -3437,7 +3448,8 @@ window.BP = {
    "instagram": "https://instagram.com/akiendo_hairsalon?igshid=YmMyMTA2M2Y=",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "rossa-hair-staff",
@@ -3452,7 +3464,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/rossa_hair/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "106hair-staff",
@@ -3471,7 +3484,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/106hair/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "zan-staff",
@@ -3488,7 +3502,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/haircraftzan",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "dear-staff",
@@ -3507,7 +3522,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/dearhairdesign/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "hair-salon-so-staff",
@@ -3522,7 +3538,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/masatothai34/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "clover-staff",
@@ -3537,7 +3554,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/cloverhair2/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "canna-staff",
@@ -3552,7 +3570,8 @@ window.BP = {
    "instagram": null,
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "yams-staff",
@@ -3567,7 +3586,8 @@ window.BP = {
    "instagram": null,
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "cuchu-hair-design-staff",
@@ -3586,7 +3606,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/cuchu.bkk/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "uru-salon-staff",
@@ -3601,7 +3622,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/urusalon/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "cutman-staff",
@@ -3616,7 +3638,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/cutman.bkk/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "coco106-staff",
@@ -3631,7 +3654,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/coco106_/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "balcony-staff",
@@ -3648,7 +3672,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/balcony_hair_",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "lilac-staff",
@@ -3663,7 +3688,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/lilac106hair/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "cuus-hair-staff",
@@ -3682,7 +3708,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/cuushair/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "ansr-japanese-hair-salon-staff",
@@ -3697,7 +3724,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/ansr_hair/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "circle-staff",
@@ -3712,7 +3740,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/maru_s.an/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "akru-asoke-staff",
@@ -3727,7 +3756,8 @@ window.BP = {
    "instagram": null,
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "sora-staff",
@@ -3746,7 +3776,8 @@ window.BP = {
    "instagram": "https://instagram.com/hairroomsora/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "uni-hair-studio-staff",
@@ -3761,7 +3792,8 @@ window.BP = {
    "instagram": null,
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "akru-chidlom-staff",
@@ -3776,7 +3808,8 @@ window.BP = {
    "instagram": null,
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "106annex-staff",
@@ -3791,7 +3824,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/106annex/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "akru-lumpini-staff",
@@ -3806,7 +3840,8 @@ window.BP = {
    "instagram": null,
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   },
   {
    "id": "mitsuba-relax-head-spa-staff",
@@ -3821,7 +3856,8 @@ window.BP = {
    "instagram": "https://www.instagram.com/mitsuba.bangkok/",
    "provisional": true,
    "placeholder": true,
-   "skills": []
+   "skills": [],
+   "careerYears": null
   }
  ],
  "works": [

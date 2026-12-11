@@ -240,31 +240,47 @@
       '<a class="card morecard soft" href="#/salons">' + ic("store") + "<span>ほかの " + restN + " 店はスタイリスト情報を準備中です。店で探す</span>" + ic("arrow") + "</a>" + foot();
   }
 
-  /* ---------- 画面: スタイリスト詳細 ---------- */
+  /* ---------- 画面: スタイリスト詳細（v2: 本人／メイン＝作品と所属店／予約とほかの人 の 3 領域） ---------- */
   function viewStylist(id) {
     var p = stylistBy[id];
     if (!p || p.placeholder) return notFound();
     var s = storeBy[p.storeSlug];
     var ws = worksOfStylist(p.id);
-    var pics = ws.length ? ws.map(function (w) { return w.img; }) : (p.works || []);
+    var items = ws.length ? ws.map(function (w) { return { img: w.img, src: w.source }; }) : (p.works || []).map(function (u) { return { img: u }; });
     var fromShop = false;
-    if (!pics.length) { pics = worksOfStore(s.slug).map(function (w) { return w.img; }).concat(s.photos.gallery || []).slice(0, 6); fromShop = true; }
+    if (!items.length) { items = worksOfStore(s.slug).map(function (w) { return { img: w.img, src: w.source }; }).concat((s.photos.gallery || []).map(function (u) { return { img: u }; })).slice(0, 6); fromShop = true; }
+    function tile(it, i) {
+      var ig = it.src && /instagram\.com/.test(it.src);
+      var inner = '<img src="' + esc(it.img) + '" alt="' + esc(p.name) + ' の作品 ' + (i + 1) + '" loading="lazy">';
+      return ig ? '<a class="work stw" href="' + esc(it.src) + '" target="_blank" rel="noopener" aria-label="Instagram の元の投稿を開く">' + inner + '<span class="igmark">' + ic("ig") + "</span></a>"
+        : '<span class="work stw">' + inner + "</span>";
+    }
     var similar = named.filter(function (o) { return o.id !== p.id; }).map(function (o) {
       return { o: o, n: o.skills.filter(function (k) { return p.skills.indexOf(k) >= 0; }).length };
-    }).filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 3);
-    return crumb("スタイリスト一覧", "#/stylists") + kband("person", "スタイリストのページ") +
+    }).filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 4);
+    var career = p.careerYears != null ? esc(p.careerYears) + " 年" : '<span class="muted">準備中</span>';
+    return '<div class="st-me">' + crumb("スタイリスト一覧", "#/stylists") + kband("person", "スタイリストのページ") +
       '<section class="phead">' + face(p, "xl") + '<div class="ph-b"><h1>' + esc(p.name) + prov(p) + '</h1><p class="role">' + esc(p.role) + "</p>" +
+      '<a class="myshop k-store" href="#/salon/' + esc(s.slug) + '">' + ic("store") + "<span>" + esc(s.name) + "</span><small>" + esc(stnText(s)) + "</small>" + ic("arrow") + "</a>" +
       '<p class="one">' + esc(p.oneLiner) + "</p></div></section>" +
       '<dl class="facts">' +
       "<dt>得意" + prov(p) + "</dt><dd>" + tags(p.tags, [], 6) + "</dd>" +
       "<dt>話せる言葉" + prov(p) + "</dt><dd>" + esc(p.languages.join(" / ")) + "</dd>" +
-      "<dt>Instagram</dt><dd>" + (p.instagram ? '<a class="btn sub sm" href="' + esc(p.instagram) + '" target="_blank" rel="noopener">' + ic("ig") + "<span>Instagram を見る</span></a>" : '<span class="muted">準備中</span>') + "</dd></dl>" +
-      '<section class="sec">' + secHd("作品") + (fromShop ? '<p class="hint">本人の作品は準備中のため、所属店の写真を表示しています。</p>' : "") +
-      '<div class="works">' + pics.slice(0, 6).map(function (u) { return '<span class="work"><img src="' + esc(u) + '" alt="' + esc(p.name) + ' の作品" loading="lazy"></span>'; }).join("") + "</div></section>" +
-      '<section class="sec">' + secHd("所属店", null, null, "store") + storeRow(s) + "</section>" +
-      '<section class="sec">' + secHd("ご予約") + '<p class="hint">予約はお店の窓口で受け付けています。「' + esc(p.name) + ' さんを希望」とお伝えください。</p>' + btnRes(s) + "</section>" +
-      (similar.length ? '<section class="sec">' + secHd("同じ得意のスタイリスト", null, null, "person") + '<div class="plist">' + similar.map(function (x) { return stylistCard(x.o, p.skills); }).join("") + "</div></section>" : "") +
-      '<div class="sticky-res">' + btnRes(s, true) + "</div>" + foot();
+      "<dt>美容師歴</dt><dd>" + career + "</dd>" +
+      "<dt>Instagram</dt><dd>" + (p.instagram ? '<a class="btn sub sm" href="' + esc(p.instagram) + '" target="_blank" rel="noopener">' + ic("ig") + "<span>Instagram を見る</span></a>" : '<span class="muted">準備中</span>') + "</dd></dl></div>" +
+      '<div class="st-main">' +
+      '<section class="mainsec"><h2 class="main-h">作品</h2>' + (fromShop ? '<p class="hint">本人の作品は準備中のため、所属店の写真を表示しています。</p>' : "") +
+      '<div class="stworks">' + items.slice(0, 5).map(tile).join("") + "</div></section>" +
+      '<section class="mainsec"><h2 class="main-h">所属店</h2>' +
+      '<a class="bigshop k-store" href="#/salon/' + esc(s.slug) + '"><span class="bs-ph">' + storePhoto(s) + "</span>" +
+      '<span class="bs-b"><span class="sc-top">' + ktag("store") + moodBadge(s.type) + '</span><span class="bs-name">' + esc(s.name) + "</span>" +
+      '<span class="bs-m">' + ic("train") + esc(stnText(s)) + "</span>" +
+      '<span class="bs-go">店のページを見る' + ic("arrow") + "</span></span></a></section></div>" +
+      '<div class="st-sub">' +
+      '<section class="subsec"><h2 class="sub-h">ご予約</h2><p class="hint">予約はお店の窓口で受け付けています。「' + esc(p.name) + ' さんを希望」とお伝えください。</p>' + btnRes(s) + "</section>" +
+      (similar.length ? '<section class="subsec"><h2 class="sub-h">' + ic("person", "sk") + "同じ得意のスタイリスト</h2>" + '<div class="minis">' +
+        similar.map(function (x) { return '<a class="mini" href="#/stylist/' + esc(x.o.id) + '">' + face(x.o, "sm") + '<span class="nm">' + esc(x.o.name) + '</span><span class="st">' + esc(storeBy[x.o.storeSlug].name) + "</span></a>"; }).join("") +
+        "</div></section>" : "") + "</div>" + foot();
   }
 
   /* ---------- 画面: 店舗一覧 ---------- */

@@ -286,8 +286,6 @@ button { font: inherit; color: inherit; }
 .facts dd .btn { display: inline-flex; }
 .facts dd small { display: block; margin-top: 4px; font-size: 10px; }
 .facts a { color: var(--acc); }
-.sticky-res { position: sticky; bottom: 72px; margin-top: 24px; z-index: 5; }
-.sticky-res .btn { box-shadow: 0 4px 16px rgba(0,0,0,.16); }
 .cover { margin: 8px -16px 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--soft); }
 .cover img { width: 100%; height: 100%; object-fit: cover; }
 .cover .stile b { font-size: 40px; }
@@ -376,7 +374,6 @@ body[data-route="map"] .foot { margin-top: 32px; }
   .bpmap { height: calc(100vh - 240px); min-height: 480px; }
   .listcol { max-height: calc(100vh - 160px); overflow-y: auto; padding-right: 8px; }
   .pick { left: 16px; right: auto; width: 380px; bottom: 16px; }
-  .sticky-res { bottom: 16px; max-width: 400px; }
   .mapcard { flex-direction: row; }
   .mp-svg { flex: 0 0 40%; border-bottom: 0; border-right: 1px solid var(--line); }
   .mp-b { justify-content: center; }
@@ -387,4 +384,55 @@ body[data-route="map"] .foot { margin-top: 32px; }
   .mp-svg { flex: 0 0 420px; overflow: hidden; }
   .mp-b { padding-left: 32px; }
   .mp-t { font-size: 16px; letter-spacing: .08em; }
+}
+
+/* ===== スタイリストページ v2: 本人／メイン（作品と所属店）／予約とほかの人 ===== */
+.face.sm { width: 56px; height: 56px; }
+.st-me { padding-bottom: 32px; }
+.myshop { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 6px 10px; border: 1px solid var(--kc); color: var(--kc); font-size: 13px; font-weight: 500; max-width: 100%; }
+.myshop span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.myshop small { color: var(--sub); font-weight: 300; font-size: 11px; white-space: nowrap; }
+.myshop .ic { width: 15px; height: 15px; }
+.myshop .ic:last-child { width: 13px; height: 13px; color: var(--sub); }
+.st-me .one { margin-top: 12px; }
+/* メイン: 太い墨の罫線で始め、見出しを大きく */
+.st-main { border-top: 3px solid var(--ink); padding: 8px 0 40px; }
+.mainsec { margin-top: 32px; }
+.main-h { font-size: 22px; font-weight: 400; letter-spacing: .16em; margin-bottom: 16px; }
+.stworks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.stworks .stw { aspect-ratio: 1; }
+.stworks .stw:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+.igmark { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.92); color: var(--ink); }
+.igmark .ic { width: 18px; height: 18px; }
+.bigshop { display: block; border: 1px solid var(--ink); background: #fff; }
+.bigshop:hover .bs-name { text-decoration: underline; text-underline-offset: 4px; }
+.bs-ph { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--soft); }
+.bs-ph img { width: 100%; height: 100%; object-fit: cover; }
+.bs-ph .stile b { font-size: 40px; }
+.bs-b { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }
+.bs-name { font-size: 22px; font-weight: 500; letter-spacing: .06em; line-height: 1.35; }
+.bs-m { font-size: 12px; color: var(--sub); display: inline-flex; align-items: center; gap: 4px; }
+.bs-m .ic { width: 14px; height: 14px; }
+.bs-go { margin-top: 8px; align-self: stretch; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; letter-spacing: .06em; }
+.bs-go .ic { width: 16px; height: 16px; }
+/* 予約とほかの人: 灰色の地に小さい見出し */
+.st-sub { background: var(--soft); box-shadow: 0 0 0 100vmax var(--soft); clip-path: inset(0 -100vmax); padding: 24px 0 32px; }
+.st-sub + .foot { margin-top: 0; }
+.subsec + .subsec { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.sub-h { font-size: 12px; font-weight: 500; letter-spacing: .14em; color: var(--sub); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.sub-h .sk { width: 14px; height: 14px; color: var(--k-person); }
+.minis { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px; }
+.minis::-webkit-scrollbar { display: none; }
+.mini { flex: none; width: 72px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.mini .face { box-shadow: 0 0 0 2px var(--soft), 0 0 0 3px var(--k-person); }
+.mini .nm { font-size: 11px; font-weight: 500; margin-top: 6px; line-height: 1.3; }
+.mini .st { display: block; width: 100%; font-size: 9.5px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 720px) {
+  .st-main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 40px; }
+  .stworks { grid-template-columns: repeat(3, 1fr); }
+  .stworks .stw:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .bs-name { font-size: 26px; }
+  .st-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .subsec + .subsec { margin-top: 0; padding-top: 0; border-top: 0; padding-left: 40px; border-left: 1px solid var(--line); }
+  .st-sub .btn { max-width: 360px; }
 }
