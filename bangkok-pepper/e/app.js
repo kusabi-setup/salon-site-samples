@@ -1,4 +1,4 @@
-/* Bangkok Pepper（仮）案E「夜のバンコク」— T-1477
+/* Bangkok Japanese Beauty 案E「夜のバンコク」— T-1477
  * 画面は全部 window.BP から描く。ルーティングは #/... （クエリも hash 内に持つのでリロードで同じ画面）。 */
 (function () {
   'use strict';
@@ -263,7 +263,7 @@
       (s.instagram ? '<a class="rowlink" href="' + esc(s.instagram) + '" target="_blank" rel="noopener">' + ic('camera') + 'Instagram' + ic('ext', 'ic--s') + '</a>' : '') + '</section>';
     // 8 店の HP
     if (hp) h += '<section class="ssec o5 side"><a class="hpcard" href="' + esc(hp.href) + '" target="_blank" rel="noopener" style="--tc:' + TYPE_COLOR[s.type] + '">' +
-      '<span class="hpcard__lbl">型' + s.type + ' ' + esc(s.typeName) + '</span><b>店の HP を見る' + ic('ext') + '</b><span class="hpcard__note">' + esc(hp.note) + '。このページ（Bangkok Pepper の店舗ページ）とは別のページです。</span></a></section>';
+      '<span class="hpcard__lbl">型' + s.type + ' ' + esc(s.typeName) + '</span><b>店の HP を見る' + ic('ext') + '</b><span class="hpcard__note">' + esc(hp.note) + '。このページ（Bangkok Japanese Beauty の店舗ページ）とは別のページです。</span></a></section>';
     // 9 口コミ・おすすめ商品（空枠）
     h += '<section class="ssec ssec--p2 o6"><div class="slot">' + ic('star') + '<div><b>口コミ</b><small>準備中</small></div></div><div class="slot">' + ic('bag') + '<div><b>おすすめ商品</b><small>準備中</small></div></div></section>';
     h += '</div><aside class="sbody__side"></aside></div></article>' + footer();
@@ -322,7 +322,7 @@
   function notFound() { app.innerHTML = '<div class="phead"><h1>ページが見つかりません</h1><p><a class="rowlink" href="#/">ホームへ戻る</a></p></div>'; }
   function empty(t) { return '<div class="emptybox">' + ic('nophoto', 'ic--ph') + esc(t) + '</div>'; }
   function footer() {
-    return '<footer class="foot"><div class="foot__logo">Bangkok Pepper' + ic('pepper', 'logo__pep') + '</div>' +
+    return '<footer class="foot"><div class="foot__logo">Bangkok Japanese Beauty' + ic('pepper', 'logo__pep') + '</div>' +
       '<p>バンコクの日系美容院を、人と店から探せるサイト（仮称・モック）。</p><p class="small muted">店舗・作品の情報は beautybkk.net の掲載内容、型はポンさんの資料（11/27）より。「仮」はお店に未確認の情報です。</p></footer>';
   }
 

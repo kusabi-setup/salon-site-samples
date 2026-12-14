@@ -1,4 +1,4 @@
-/* Bangkok Pepper 案C v2 — 地図まわり（Leaflet 1.9 ＋ OpenStreetMap 標準タイル。API キー不要）
+/* Bangkok Japanese Beauty 案C v2 — 地図まわり（Leaflet 1.9 ＋ OpenStreetMap 標準タイル。API キー不要）
  * 画面を移るときは BPMap.destroyAll() でインスタンスを破棄してから次の画面を描く。 */
 (function () {
   "use strict";

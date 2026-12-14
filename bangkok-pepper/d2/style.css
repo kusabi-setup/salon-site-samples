@@ -1,4 +1,4 @@
-/* Bangkok Pepper 案D v2「白いカタログ」 — 白地・1px 罫線・深い緑を小さく。余白は 8 の倍数。
+/* Bangkok Japanese Beauty 案D v2「白いカタログ」 — 白地・1px 罫線・深い緑を小さく。余白は 8 の倍数。
  * 文字は減らし、写真と見出しで読ませる。人＝深い緑・丸／店＝墨・角／特集＝錆色・横長 */
 :root {
   --bg: #ffffff; --soft: #f7f5f2; --ink: #222222; --sub: #6f6a64; --mute: #9c968f; --line: #e6e2dc;
@@ -28,7 +28,7 @@ button { font: inherit; color: inherit; }
 /* ---------- ヘッダー・タブ ---------- */
 .hd { position: sticky; top: 0; z-index: 1000; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
 .hd-in { max-width: 1200px; margin: 0 auto; height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 24px; }
-.logo { font-weight: 300; font-size: 15px; letter-spacing: .24em; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.logo { font-weight: 300; font-size: 14px; letter-spacing: .12em; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
 .logo-dot { width: 8px; height: 8px; background: var(--acc); }
 .hd-nav { display: none; }
 .lang { margin-left: auto; display: flex; border: 1px solid var(--line); }

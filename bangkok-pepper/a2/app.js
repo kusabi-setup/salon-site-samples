@@ -1,4 +1,4 @@
-/* Bangkok Pepper 案A v2「雑誌」（機能は案C v3 と同じ） — window.BP から全画面を描く。ハッシュルーティング #/...
+/* Bangkok Japanese Beauty 案A v2「雑誌」（機能は案C v3 と同じ） — window.BP から全画面を描く。ハッシュルーティング #/...
  * 操作のかたち: 絞込 = .chip（button・複数選択・選択中は塗り＋件数）／画面移動 = カード（a）／外部 = .btn（a target=_blank） */
 (function () {
   "use strict";
@@ -91,8 +91,8 @@
   }
   function crumb(label, href) { return '<a class="back" href="' + href + '">' + ic("back") + esc(label) + "</a>"; }
   function foot() {
-    return '<footer class="foot"><span class="logo">Bangkok Pepper</span>' +
-      "<p>バンコクの日系美容院を探せるポータル（仮称・モック）。店舗情報の出どころ: beautybkk.net 掲載内容</p></footer>";
+    return '<footer class="foot"><span class="logo">Bangkok Japanese Beauty</span>' +
+      "<p>バンコクの日系美容院を探せるポータル（モック）。店舗情報の出どころ: beautybkk.net 掲載内容</p></footer>";
   }
 
   /* ---------- 絞込チップ（全画面で同じ部品） ---------- */
@@ -199,7 +199,7 @@
     var shops3 = shopPics.filter(function (s) { return SP[s.slug] !== sBg; }).slice(0, 3).map(function (s) { return '<span class="sq">' + storePhoto(s, "") + "</span>"; }).join("");
     return '<section class="mag" aria-label="新着の作品"><div class="fx hx">' + slides +
       (cov.length > 1 ? '<span class="dots">' + cov.map(function (w, i) { return '<i class="' + (i === 0 ? "on" : "") + '"></i>'; }).join("") + "</span>" : "") + "</div>" +
-      '<div class="mast" aria-hidden="true"><span class="mast-k">Hair &amp; Salon Guide — Bangkok</span><span class="mast-t">Bangkok Pepper</span></div>' +
+      '<div class="mast" aria-hidden="true"><span class="mast-k">Hair &amp; Salon Guide — Bangkok</span><span class="mast-t">Bangkok Japanese Beauty</span></div>' +
       '<div class="cvl"><p class="hero-k">New works ／ 新着の仕上がり</p><h1>日本語で相談できる<br>スタイリストと店</h1></div></section>' +
       '<p class="legendk"><span class="k-person">' + ic("person") + "丸い写真はスタイリスト</span><span class=\"k-store\">" + ic("store") + "四角い写真は店</span><span class=\"k-feature\">" + ic("article") + "横長は特集</span></p>" +
       '<section class="doors">' +

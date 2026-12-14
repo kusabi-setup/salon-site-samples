@@ -1,11 +1,11 @@
-/* Bangkok Pepper（仮）モック共通データ — T-1459。編集しない。v2.1（12/11: stylists[].careerYears 追加）: 雰囲気の特集文・得意・座標・作品と人のひも付けを追加（meta.changes_v2）。各案は window.BP から描く。
+/* Bangkok Japanese Beauty モック共通データ — T-1459。編集しない。v2.1（12/11: stylists[].careerYears 追加）: 雰囲気の特集文・得意・座標・作品と人のひも付けを追加（meta.changes_v2）。各案は window.BP から描く。
  * 出どころは BP.meta.sources。店の説明文・連絡先は beautybkk.net の掲載内容、型はポンさんの別紙（1127）。
  * stylists の provisional:true は店に未確認の仮値、placeholder:true は「この店のスタイリスト情報は準備中」の空枠。
  * 画像パスは <案フォルダ>/index.html からの相対（../_shared/img/...）。 */
 window.BP = {
  "meta": {
-  "siteName": "Bangkok Pepper",
-  "siteNameNote": "仮称。ロゴ・正式名称は今後決める",
+  "siteName": "Bangkok Japanese Beauty",
+  "siteNameNote": "12/14 に Bangkok Pepper（仮）から改名。ロゴは今後決める",
   "generatedAt": "2026-12-10",
   "sources": [
    "beautybkk.net（店舗紹介・ヘアスタイル、2026-12-04 取得）",

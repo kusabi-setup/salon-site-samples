@@ -1,4 +1,4 @@
-/* Bangkok Pepper 案C v2「人」 — window.BP から全画面を描く。ハッシュルーティング #/...
+/* Bangkok Japanese Beauty 案C v2「人」 — window.BP から全画面を描く。ハッシュルーティング #/...
  * 操作のかたち: 絞込 = .chip（button・複数選択・選択中は塗り＋件数）／画面移動 = カード（a）／外部 = .btn（a target=_blank） */
 (function () {
   "use strict";
@@ -91,8 +91,8 @@
   }
   function crumb(label, href) { return '<a class="back" href="' + href + '">' + ic("back") + esc(label) + "</a>"; }
   function foot() {
-    return '<footer class="foot"><span class="logo"><span class="logo-dot"></span>Bangkok Pepper</span>' +
-      "<p>バンコクの日系美容院を探せるポータル（仮称・モック）。店舗情報の出どころ: beautybkk.net 掲載内容</p></footer>";
+    return '<footer class="foot"><span class="logo"><span class="logo-dot"></span>Bangkok Japanese Beauty</span>' +
+      "<p>バンコクの日系美容院を探せるポータル（モック）。店舗情報の出どころ: beautybkk.net 掲載内容</p></footer>";
   }
 
   /* ---------- 絞込チップ（全画面で同じ部品） ---------- */

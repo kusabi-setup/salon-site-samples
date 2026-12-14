@@ -160,7 +160,7 @@
       '<span><span class="nm">' + esc(s.name) + '</span><br><span class="meta"><span>' + ic('i-pin') + esc(s.stationText || s.stations.map(stName).join('・')) + '</span></span>' + badge(s) + '</span>' + ic('i-arrow', 'arr') + '</a>';
   }
   function foot() {
-    return '<footer class="foot">Bangkok Pepper（仮称）モック 案B「路線図」。店の情報は beautybkk.net の掲載内容（' + esc(BP.meta.generatedAt) + ' 取得）。「仮」の印は店に未確認の内容。</footer>';
+    return '<footer class="foot">Bangkok Japanese Beauty モック 案B「路線図」。店の情報は beautybkk.net の掲載内容（' + esc(BP.meta.generatedAt) + ' 取得）。「仮」の印は店に未確認の内容。</footer>';
   }
 
   /* ---------- pages ---------- */
@@ -315,7 +315,7 @@
     h += '<section class="sec">' + secH('ご予約') + (bk ? '<a class="cta" href="' + esc(bk.href) + '" target="_blank" rel="noopener">' + ic(bk.sym) + esc(bk.label) + '</a><p class="cta-note">' + esc(bk.note) + '</p>' : '<div class="empty">予約先は準備中</div>') + '</section>';
     // 8 店の HP
     h += '<section class="sec">' + secH('店の HP') + '<div class="hpbox"><div class="top">' + (t ? '<span class="num">' + t.id + '</span>' : '') + '<span><b>' + (t ? esc(t.name) : '型は未定') + '</b><br><small>この店の型</small></span></div><div class="bd">' +
-      '<p>このページは Bangkok Pepper の共通の形です。店ごとの HP は「8 つの型」で別に作ります。</p>' +
+      '<p>このページは Bangkok Japanese Beauty の共通の形です。店ごとの HP は「8 つの型」で別に作ります。</p>' +
       (hp ? '<a class="cta ghost" href="' + esc(hp.href) + '" target="_blank" rel="noopener">' + ic('i-web') + '店の HP を見る</a><p class="cta-note">' + esc(hp.kind) + '</p>' : '<div class="empty">HP は準備中</div>') + '</div></div></section>';
     // 9 口コミ・おすすめ商品（空枠）
     h += '<section class="sec">' + secH('口コミ・おすすめ商品') + '<div class="soon"><div>' + ic('i-star') + '口コミ<small>準備中</small></div><div>' + ic('i-bag') + 'おすすめ商品<small>準備中</small></div></div></section>';

@@ -1,4 +1,4 @@
-/* Bangkok Pepper（仮）案E「夜のバンコク」 */
+/* Bangkok Japanese Beauty 案E「夜のバンコク」 */
 :root {
   --bg: #121212; --card: #1c1c1c; --card2: #242424; --line: #2e2e2e;
   --tx: #f2f2f2; --tx2: #a0a0a0; --pep: #e0432b; --pep-ink: #ff7a63;
@@ -31,7 +31,7 @@ img.is-broken { visibility: hidden; }
 /* ---------- ヘッダー ---------- */
 .top { position: sticky; top: 0; z-index: 30; background: rgba(18,18,18,.86); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid rgba(255,255,255,.06); }
 .top__in { max-width: var(--max); margin: 0 auto; height: 56px; padding: 0 var(--pad); display: flex; align-items: center; gap: 16px; }
-.logo { display: inline-flex; align-items: center; gap: 2px; font-family: var(--en); font-weight: 900; font-size: 21px; letter-spacing: -.035em; white-space: nowrap; }
+.logo { display: inline-flex; align-items: center; gap: 2px; font-family: var(--en); font-weight: 900; font-size: 15px; letter-spacing: -.035em; white-space: nowrap; }
 .logo__pep { width: 17px; height: 17px; color: var(--pep); transform: rotate(-18deg) translateY(-6px); }
 .topnav { display: none; }
 .lang { margin-left: auto; display: inline-flex; background: var(--card); border-radius: 999px; padding: 3px; border: 1px solid var(--line); }

@@ -1,4 +1,4 @@
-/* Bangkok Pepper 案A v2「雑誌」 — 紙色・墨・明朝。写真が先、罫線は細く、余白は多く。
+/* Bangkok Japanese Beauty 案A v2「雑誌」 — 紙色・墨・明朝。写真が先、罫線は細く、余白は多く。
  * 種別の色: 人＝赤 / 店＝墨 / 特集＝金茶。形: 人＝丸 / 店＝角のある四角 / 特集＝横長 */
 :root {
   --bg: #fbfaf7; --paper: #ffffff; --ink: #1a1816; --sub: #6f6a64; --line: #e4e0d9; --pale: #efece6;
@@ -27,7 +27,7 @@ button { font: inherit; color: inherit; }
 /* ---------- ヘッダー・タブ ---------- */
 .hd { position: sticky; top: 0; z-index: 1000; background: rgba(251, 250, 247, .95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .hd-in { max-width: 1160px; margin: 0 auto; padding: 0 var(--pad); height: 54px; display: flex; align-items: center; gap: 12px; }
-.logo { font-family: var(--serif); font-weight: 400; font-size: 16px; letter-spacing: .26em; white-space: nowrap; }
+.logo { font-family: var(--serif); font-weight: 400; font-size: 15px; letter-spacing: .1em; white-space: nowrap; }
 .hd-nav { display: none; }
 .lang { margin-left: auto; display: flex; gap: 10px; }
 .lang button { border: 0; background: none; padding: 2px 0; font-size: 10.5px; letter-spacing: .1em; color: var(--sub); cursor: pointer; border-bottom: 1px solid transparent; }
@@ -151,7 +151,7 @@ button { font: inherit; color: inherit; }
 .mag .sl::after { content: ""; position: absolute; inset: auto 0 0 0; height: 55%; z-index: 1; background: linear-gradient(rgba(20, 18, 16, 0), rgba(20, 18, 16, .72)); pointer-events: none; }
 .mast { position: absolute; z-index: 3; left: 0; right: 0; top: 18px; text-align: center; pointer-events: none; }
 .mast-k { display: block; font-family: var(--serif); font-size: 9.5px; letter-spacing: .36em; text-transform: uppercase; opacity: .9; }
-.mast-t { display: block; font-family: var(--serif); font-weight: 300; font-size: 33px; letter-spacing: .06em; line-height: 1.2; margin-top: 2px; text-shadow: 0 1px 12px rgba(0, 0, 0, .2); }
+.mast-t { display: block; font-family: var(--serif); font-weight: 300; font-size: 24px; letter-spacing: .08em; white-space: nowrap; line-height: 1.2; margin-top: 2px; text-shadow: 0 1px 12px rgba(0, 0, 0, .2); }
 .cvl { position: absolute; z-index: 3; left: var(--pad); right: var(--pad); bottom: 62px; pointer-events: none; }
 .hero-k { margin: 0; font-family: var(--serif); font-size: 11px; letter-spacing: .24em; opacity: .92; }
 .mag h1 { font-weight: 400; font-size: 25px; letter-spacing: .12em; line-height: 1.6; margin-top: 4px; text-shadow: 0 1px 10px rgba(0, 0, 0, .25); }
@@ -426,7 +426,7 @@ body[data-route="map"] .foot { margin-top: 32px; }
 @media (min-width: 720px) {
   :root { --pad: 28px; }
   .mag { margin: 0; height: 72vh; max-height: 720px; }
-  .mast-t { font-size: 64px; }
+  .mast-t { font-size: 48px; }
   .mag h1 { font-size: 32px; }
   .doors { margin: 0; gap: 3px; }
   .door { min-height: 300px; }
@@ -455,7 +455,7 @@ body[data-route="map"] .foot { margin-top: 32px; }
   body { padding-bottom: 0; }
   .tabbar { display: none; }
   .hd-in { height: 64px; }
-  .logo { font-size: 18px; }
+  .logo { font-size: 18px; letter-spacing: .22em; }
   .hd-nav { display: flex; gap: 26px; margin-left: 40px; }
   .hd-nav a { position: relative; padding: 6px 0; font-size: 13px; letter-spacing: .12em; color: var(--sub); }
   .hd-nav a.on { color: var(--ink); }
@@ -465,7 +465,7 @@ body[data-route="map"] .foot { margin-top: 32px; }
   .hd-nav a[data-tab="salons"].on::after, .hd-nav a[data-tab="map"].on::after { background: var(--k-store); }
   .mag { height: 78vh; max-height: 760px; }
   .mast { top: 34px; }
-  .mast-t { font-size: 84px; letter-spacing: .14em; }
+  .mast-t { font-size: 64px; letter-spacing: .12em; }
   .cvl { left: 44px; bottom: 76px; }
   .cred { left: 44px; bottom: 30px; }
   .mag .dots { right: 44px; bottom: 36px; }

@@ -1,4 +1,4 @@
-/* Bangkok Pepper 案C「人」 — window.BP から全画面を描く。ハッシュルーティング #/... */
+/* Bangkok Japanese Beauty 案C「人」 — window.BP から全画面を描く。ハッシュルーティング #/... */
 (function () {
   "use strict";
   var BP = window.BP;
@@ -94,7 +94,7 @@
   }
   function back(label, href) { return '<a class="back" href="' + (href || "#/") + '">' + ic("back") + esc(label) + "</a>"; }
   function foot() {
-    return '<footer class="foot"><a class="logo" href="#/"><span class="logo-dot"></span>Bangkok Pepper</a>' +
+    return '<footer class="foot"><a class="logo" href="#/"><span class="logo-dot"></span>Bangkok Japanese Beauty</a>' +
       "<p>バンコクの日系美容院とスタイリストを探せるポータル（仮称・モック）</p><p>店舗情報の出どころ: beautybkk.net 掲載内容</p></footer>";
   }
 
@@ -254,7 +254,7 @@
       staffHtml = '<div class="sbcard ph">' + face({ placeholder: true }) + '<span class="b"><h3 style="font-size:15px;color:var(--sub)">スタイリスト情報は準備中</h3><p class="one">名前・写真・得意なことは、お店の確認がとれしだい載せます。</p></span></div>';
     }
     var works = worksOf(slug);
-    var hp = s.sampleHp ? { url: s.sampleHp, k: "型 " + s.type + "「" + s.typeName + "」で作った店の HP", d: "Bangkok Pepper の定型ページとは別に、店の雰囲気に合わせて作る HP です。" }
+    var hp = s.sampleHp ? { url: s.sampleHp, k: "型 " + s.type + "「" + s.typeName + "」で作った店の HP", d: "Bangkok Japanese Beauty の定型ページとは別に、店の雰囲気に合わせて作る HP です。" }
       : s.web ? { url: s.web, k: "店の公式サイト", d: "8 つの型の HP ができるまでは、お店の公式サイトを開きます。" }
       : { url: s.bbUrl, k: "Beauty Bangkok の掲載ページ", d: "8 つの型の HP ができるまでは、これまでの掲載ページを開きます。" };
     var maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.address || s.name);

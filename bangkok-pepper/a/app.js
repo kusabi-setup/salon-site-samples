@@ -1,4 +1,4 @@
-/* Bangkok Pepper 案A「雑誌」 — すべて window.BP から描く */
+/* Bangkok Japanese Beauty 案A「雑誌」 — すべて window.BP から描く */
 (function () {
   'use strict';
   var BP = window.BP;
@@ -51,7 +51,7 @@
     return '<div class="sec-h"><h2><span class="en">' + en + '</span>' + ja + '</h2>' + (more ? '<a class="more" href="' + more[0] + '">' + more[1] + ic('arrow') + '</a>' : '') + '</div>';
   }
   function footer() {
-    return '<footer class="ft"><a class="logo" href="#/">Bangkok Pepper</a><p>バンコクの日系美容院とスタイリスト<br>名称・ロゴは仮です。掲載内容は beautybkk.net の情報をもとにしています。</p></footer>';
+    return '<footer class="ft"><a class="logo" href="#/">Bangkok Japanese Beauty</a><p>バンコクの日系美容院とスタイリスト<br>名称・ロゴは仮です。掲載内容は beautybkk.net の情報をもとにしています。</p></footer>';
   }
 
   /* ---------- parts ---------- */
@@ -236,7 +236,7 @@
       '<p class="small" style="margin-top:8px">' + esc(s.stationText || '') + '</p></div>' +
       '<div class="d-blk"><h3>' + o() + 'ご予約</h3>' + bookBtn(s) + '</div>' +
       '<div class="d-blk"><h3>' + o() + '店の HP</h3><a class="hp" href="' + esc(hpUrl) + '" target="_blank" rel="noopener"><span class="en">SALON WEBSITE</span><b>店の HP を見る' + ic('arrow') + '</b>' +
-      '<p>このページは Bangkok Pepper の共通の形式です。店ごとの HP は「8 つの型」（この店は' + esc(typeLabel(s)) + '）で別に作ります。</p><small>' + esc(hpKind) + '</small></a></div>' +
+      '<p>このページは Bangkok Japanese Beauty の共通の形式です。店ごとの HP は「8 つの型」（この店は' + esc(typeLabel(s)) + '）で別に作ります。</p><small>' + esc(hpKind) + '</small></a></div>' +
       '<div class="d-blk"><h3>' + o() + '口コミ・おすすめ商品</h3>' +
       '<div class="slot">' + ic('star') + '<div><b>口コミ</b>準備中</div></div>' +
       '<div class="slot">' + ic('bag') + '<div><b>おすすめ商品</b>準備中</div></div></div>' +
