@@ -111,6 +111,26 @@
     },
 
     /* トップのプレビュー（タイル無しの線画。駅と店の位置関係だけ） */
+    /* トップの地図カード: 操作しない小さな地図（タイルは薄く、店は点、主な駅は印） */
+    home: function (el, stores, stations) {
+      if (!ok()) return null;
+      var map = L.map(el, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, touchZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, tap: false });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, opacity: .45 }).addTo(map);
+      live.push(map);
+      var by = {}; stations.forEach(function (s) { by[s.slug] = s; });
+      function line(slugs, color, dash) {
+        var pts = slugs.filter(function (k) { return by[k]; }).map(function (k) { return [by[k].geo.lat, by[k].geo.lng]; });
+        L.polyline(pts, { color: color, weight: 3, opacity: .75, dashArray: dash || null, interactive: false }).addTo(map);
+      }
+      line(["siam", "chidlom", "asoke", "phromphong", "thonglo", "ekkamai", "phra-khanong", "onnut"], "#7fa387");
+      line(["siam", "silom"], "#7fa387");
+      line(["silom", "lumpini", "asoke"], "#b9a48c", "6 5");
+      stores.forEach(function (s) { L.circleMarker([s.geo.lat, s.geo.lng], { radius: 4.5, color: "#fff", weight: 1.5, fillColor: MOOD_COLOR[s.type], fillOpacity: .95, interactive: false }).addTo(map); });
+      stations.forEach(function (st) { if (["siam", "asoke", "phromphong", "thonglo", "onnut", "silom"].indexOf(st.slug) >= 0) L.marker([st.geo.lat, st.geo.lng], { icon: stationIcon(st, false), interactive: false, keyboard: false }).addTo(map); });
+      var b = L.latLngBounds(stores.map(function (s) { return [s.geo.lat, s.geo.lng]; }).concat(stations.map(function (s) { return [s.geo.lat, s.geo.lng]; })));
+      map.fitBounds(b, { padding: [14, 14] });
+      return map;
+    },
     previewSvg: function (stores, stations) {
       var W = 340, H = 150, pad = 14;
       var lats = stores.map(function (s) { return s.geo.lat; }).concat(stations.map(function (s) { return s.geo.lat; }));

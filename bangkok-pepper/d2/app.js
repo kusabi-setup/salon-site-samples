@@ -145,8 +145,9 @@
   function stylistCard(p, hit) {
     var s = storeBy[p.storeSlug];
     return '<a class="card pcard" href="#/stylist/' + esc(p.id) + '">' + face(p, "lg") +
-      '<span class="pc-b">' + ktag("person") + '<span class="pc-name">' + esc(p.name) + prov(p) + "</span>" +
+      '<span class="pc-b">' + ktag("person") + '<span class="pc-top"><span class="pc-name">' + esc(p.name) + prov(p) + '</span><span class="pc-lang">' + ic("lang") + esc(p.languages.join(" / ")) + "</span></span>" +
       '<span class="pc-shop">' + esc(s.name) + " ・ " + esc(stnText(s)) + "</span>" +
+      '<span class="pc-one">' + esc(p.oneLiner || "準備中") + "</span>" +
       tags(p.skills, hit, 3) + "</span>" + ic("arrow", "go") + "</a>";
   }
   function faceStack(slug, max) {
@@ -154,11 +155,12 @@
     if (!st.length) return '<span class="stack-empty">スタイリスト情報は準備中</span>';
     return '<span class="stack">' + st.slice(0, max || 4).map(function (p) { return face(p, "xs"); }).join("") + "</span><span class=\"stack-n\">" + st.length + " 人</span>";
   }
+  function storeOne(s) { return s.catch || (s.blurb || s.desc || "").split(/[。\n]/)[0].slice(0, 40) || "準備中"; }
   function storeCard(s, hit) {
     return '<a class="card scard" href="#/salon/' + esc(s.slug) + '"><span class="sc-ph">' + storePhoto(s) + "</span>" +
-      '<span class="sc-b"><span class="sc-top">' + ktag("store") + moodBadge(s.type) + '</span><span class="sc-name">' + esc(s.name) + "</span>" +
+      '<span class="sc-b"><span class="sc-top">' + ktag("store") + moodBadge(s.type) + '</span><span class="sc-name">' + esc(s.name) + "</span>" + '<span class="sc-one">' + esc(storeOne(s)) + "</span>" +
       '<span class="sc-m">' + ic("train") + esc(stnText(s)) + "</span>" +
-      tags(s.skills, hit, 2) + (staffOf(s.slug).length ? '<span class="sc-ppl">' + faceStack(s.slug, 3) + "</span>" : "") + "</span></a>";
+      tags(s.skills, hit, 2) + "</span></a>";
   }
   function storeRow(s, hit, extra) { /* 地図の横・0 件時の一覧で使う横長カード */
     return '<a class="card srow" href="#/salon/' + esc(s.slug) + '" data-slug="' + esc(s.slug) + '"><span class="sr-ph">' + storePhoto(s) + "</span>" +
@@ -194,7 +196,7 @@
       "</section>" +
       '<section class="sec">' + secHd("スタイリスト", "すべて見る", "#/stylists", "person") + '<div class="band" aria-label="スタイリスト">' + band + "</div></section>" +
       '<section class="sec">' + secHd("地図から探す") +
-      '<a class="card mapcard" href="#/map"><span class="mp-svg">' + M.previewSvg(BP.stores, BP.stations) + '</span><span class="mp-b"><span class="mp-t">' + ic("map") + "地図で近くの店を見る</span>" +
+      '<a class="card mapcard" href="#/map"><span class="mp-svg"><div id="homemap" class="homemap" role="img" aria-label="駅と店の位置"></div><span class="mp-attr">© OpenStreetMap</span></span><span class="mp-b"><span class="mp-t">' + ic("map") + "地図で近くの店を見る</span>" +
       "</span>" + ic("arrow", "go") + "</a></section>" +
       '<section class="sec">' + secHd("特集", null, null, "feature") + '<div class="moods">' + BP.types.map(moodCard).join("") + "</div></section>" +
             '<section class="sec">' + secHd("新着の作品", "すべて見る", "#/styles") + '<div class="works">' + works.map(workTile).join("") + "</div></section>" + foot();
@@ -460,6 +462,11 @@
 
   /* ---------- ルーター ---------- */
   var fxTimer = null, lastBase = null;
+  function afterHome() {
+    var el = document.getElementById("homemap");
+    if (!el) return;
+    if (!M.home(el, BP.stores, BP.stations)) el.parentNode.innerHTML = M.previewSvg(BP.stores, BP.stations);
+  }
   function render() {
     var r = parse(), p = r.parts, html, tab = "home", after = null;
     if (p[0] === "type" && p[1]) { history.replaceState(null, "", "#/mood/" + p[1]); r = parse(); p = r.parts; }
@@ -468,7 +475,7 @@
     if (fxTimer) { clearInterval(fxTimer); fxTimer = null; }
     var isMapView = (p[0] === "salons" && (r.q.view || [])[0] === "map");
     switch (p[0]) {
-      case undefined: html = viewTop(); break;
+      case undefined: html = viewTop(); after = afterHome; break;
       case "stylists": html = viewStylists(r.q); tab = "stylists"; break;
       case "stylist": html = viewStylist(p[1]); tab = "stylists"; break;
       case "salons": html = viewSalons(r.q); tab = "salons"; if (isMapView) after = function () { afterMap(r.q, "salons"); }; break;
