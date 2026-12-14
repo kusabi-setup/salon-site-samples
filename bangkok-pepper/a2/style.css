@@ -527,5 +527,5 @@ body[data-route="map"] .foot { margin-top: 32px; }
 
 /* 12/14 4回目: 表紙に流れる店名を大きく */
 .cred{font-size:16px;letter-spacing:.04em;font-weight:600;gap:8px;padding-bottom:4px}
-.cred .ic{width:17px;height:17px}
-@media (min-width:720px){.cred{font-size:19px}.cred .ic{width:20px;height:20px}}
+.cred .ic{width:28px;height:28px}
+@media (min-width:720px){.cred{font-size:19px}.cred .ic{width:32px;height:32px}}

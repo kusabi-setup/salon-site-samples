@@ -183,7 +183,10 @@
   /* ---------- 画面: トップ ---------- */
   /* 雑誌の表紙: 仕上がり写真（作品）を最初に大きく → すぐ下に「人で探す」「店で探す」を同じ重さで */
   function viewTop() {
-    var seen = {}, cov = BP.works.filter(function (w) { if (seen[w.storeSlug]) return false; seen[w.storeSlug] = 1; return true; }).slice(0, 5);
+    /* 最初の画面の写真: 文字入り・ビフォーアフター・集合写真を外し、ヘアモデルの写真だけを名前で指定（12/15 田中さん指摘） */
+    var HERO = ["white-beige-color-a-long-layer-cut-by-ch-7dbe6e", "bell/ig-7", "b-ex-seminar-in-chiang-mai", "sora20261124-640x640-da69c0", "ador/ig-3", "aaahighlight-coloraa-zanaafaafsafafaafaa-380422", "balcony20261112-640x640-fe8876"];
+    var cov = HERO.map(function (k) { return BP.works.filter(function (w) { return w.img.indexOf(k) >= 0; })[0]; }).filter(Boolean).slice(0, 5);
+    if (cov.length < 3) { var seen = {}; cov = BP.works.filter(function (w) { if (seen[w.storeSlug]) return false; seen[w.storeSlug] = 1; return true; }).slice(0, 5); }
     var slides = cov.map(function (w, i) {
       var p = w.stylistId ? stylistBy[w.stylistId] : null, s = storeBy[w.storeSlug] || {};
       var href = p ? "#/stylist/" + p.id : "#/salon/" + w.storeSlug;
