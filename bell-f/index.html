@@ -39,9 +39,9 @@
     <img src="img/cut-scene.webp" alt="カット中の手元" width="640" height="1136" fetchpriority="high">
   </figure>
   <div class="fv-body">
-    <p class="fv-en">Handwork</p>
-    <h1 class="fv-word">手で、整える。</h1>
-    <p class="fv-sub">一人ひとりの骨格と髪質に合わせて、ハサミで仕上げます。</p>
+    <p class="fv-en">ヘアサロン ― バンコク・プロンポン</p>
+    <h1 class="fv-word">切る前に、まずご希望を伺います</h1>
+    <p class="fv-sub">カウンセリングを重視した、大人のためのヘアサロンです。</p>
     <a class="fv-book" id="book" href="#access">ご予約・ご相談</a>
   </div>
 </section>
@@ -50,8 +50,9 @@
     <div class="craft-grid">
       <figure><img src="img/consultation.webp" alt="カウンセリング" loading="lazy" width="870" height="620"><figcaption><b>01</b>カウンセリング</figcaption></figure>
       <figure><img src="img/ig-9.webp" alt="カット" loading="lazy" width="480" height="480"><figcaption><b>02</b>カット</figcaption></figure>
-      <figure><img src="img/menu-care.webp" alt="トリートメント・ヘッドスパ" loading="lazy" width="800" height="800"><figcaption><b>03</b>ケア・スパ</figcaption></figure>
+      <figure><img src="img/menu-care.webp" alt="トリートメント・ヘッドスパ" loading="lazy" width="800" height="800"><figcaption><b>03</b>仕上げのケア</figcaption></figure>
     </div>
+    <p class="craft-lead">好きなスタイルを似合うスタイルにしていきます。</p>
     <p class="note">03 の写真は生成 AI のイメージです。ほかは店とお客さまの写真。</p>
   </div>
 </section>
@@ -60,21 +61,8 @@
 <section class="sec" id="change">
   <div class="in">
     <header class="sh"><p class="sh-en"><b>01</b>Before &amp; After</p><h2 id="ba-title">ビフォー・アフター</h2></header>
-    <p class="lead" id="ba-lead"></p>
-    <div class="ba">
-      <div class="ba-frame" id="ba-frame" role="button" tabindex="0" aria-label="タップで切り替え">
-        <span class="ba-state" id="ba-state">BEFORE</span>
-        <span class="ba-ai">AI イメージ</span>
-        <span class="ba-hint" id="ba-hint">タップで切り替え</span>
-      </div>
-      <div class="ba-side">
-        <ol class="ba-steps" id="ba-steps"></ol>
-        <p class="ba-text" id="ba-text"></p>
-        <p class="ba-note" id="ba-note"></p>
-      </div>
-    </div>
     <div class="real">
-      <h3 class="real-h">店で撮った施術前と施術後（2019 年）</h3>
+      <p class="lead" id="ba-lead"></p>
       <div class="real-grid" id="real"></div>
     </div>
   </div>
@@ -145,6 +133,7 @@
 </footer>
 
 <script src="../_shared/bell-data.js"></script>
+<script>(function(){var B=window.BELL;if(!B)return;B.booking.label='LINE で予約';})();</script>
 <script src="render.js"></script>
 </body>
 </html>

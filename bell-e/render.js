@@ -1,4 +1,4 @@
-/* BELL 案 E 質感 × クールビューティー — bell-a の render.js と同じ。window.BELL（../_shared/bell-data.js）から各節を描く */
+/* BELL 案 E 質感 × クールビューティー — bell-a の render.js を元に、AI の前後切替枠が無いページでも動くようにした。window.BELL（../_shared/bell-data.js）から各節を描く */
 (function () {
   var B = window.BELL;
   var $ = function (id) { return document.getElementById(id); };
@@ -61,7 +61,9 @@
   }
 
   /* 2. 同じ人の前後（自動切替＋タップ。スライダーは使わない） */
-  var BA = B.beforeAfter, frame = $('ba-frame');
+  var BA = B.beforeAfter;
+  if ($('ba-frame')) (function () {
+  var frame = $('ba-frame');
   var imgs = '<img class="on" src="' + esc(BA.base) + '" alt="ビフォー（施術前）" width="768" height="1024">';
   BA.steps.forEach(function (s, i) {
     imgs += '<img data-k="' + i + '" src="' + esc(s.after) + '" alt="' + esc(s.label) + '（アフター・AI イメージ）" width="768" height="1024" loading="lazy">';
@@ -101,6 +103,9 @@
     }, { threshold: 0.35 }).observe(frame);
   }
   draw();
+  })();
+  if ($('ba-title')) $('ba-title').textContent = BA.title;
+  if ($('ba-lead')) $('ba-lead').textContent = '店で撮った、同じお客さまの施術前と施術後です（2019 年）。';
   /* 本物の前後（2019 年ブログ。1 枚の写真に前後が並んでいる） */
   $('real').innerHTML = BA.real.map(function (r) {
     return '<figure><img src="' + esc(r.image) + '" alt="' + esc(r.label) + 'の施術前と施術後" loading="lazy" width="800" height="800">' +

@@ -34,13 +34,13 @@
 <section class="fv" id="top" aria-label="BELL otonagami salon">
   <a class="fv-half fv-l" href="#ladies">
     <img src="img/bb6.webp" alt="レディース" width="720" height="1280" fetchpriority="high">
-    <span class="fv-lbl"><b>Ladies</b><small>レディース</small></span>
+    <span class="fv-lbl"><b>Ladies</b><small>女性の方</small></span>
   </a>
   <a class="fv-half fv-m" href="#mens">
     <img src="img/hide.webp" alt="メンズ" width="660" height="990" fetchpriority="high">
-    <span class="fv-lbl"><b>Men's</b><small>メンズ</small></span>
+    <span class="fv-lbl"><b>Men's</b><small>男性の方</small></span>
   </a>
-  <span class="fv-brand"><b>BELL</b><small>otonagami salon · Phrom Phong</small></span>
+  <span class="fv-brand"><b>BELL</b><small>ヘアサロン ― バンコク・プロンポン</small></span>
   <div class="menu-top"><button class="bar-menu" id="menu-open" type="button" aria-controls="drawer" aria-expanded="false" style="color:#fff;font-family:var(--en);font-weight:600">MENU</button></div>
   <div class="fv-mid"><a class="fv-book" id="book" href="#access">ご予約</a></div>
 </section>
@@ -80,21 +80,8 @@
 <section class="sec sec-light" id="change">
   <div class="in">
     <header class="sh"><p class="sh-en"><b>05</b>Before &amp; After</p><h2 id="ba-title">ビフォー・アフター</h2></header>
-    <p class="lead" id="ba-lead"></p>
-    <div class="ba">
-      <div class="ba-frame" id="ba-frame" role="button" tabindex="0" aria-label="タップで切り替え">
-        <span class="ba-state" id="ba-state">BEFORE</span>
-        <span class="ba-ai">AI イメージ</span>
-        <span class="ba-hint" id="ba-hint">タップで切り替え</span>
-      </div>
-      <div class="ba-side">
-        <ol class="ba-steps" id="ba-steps"></ol>
-        <p class="ba-text" id="ba-text"></p>
-        <p class="ba-note" id="ba-note"></p>
-      </div>
-    </div>
     <div class="real">
-      <h3 class="real-h">店で撮った施術前と施術後（2019 年）</h3>
+      <p class="lead" id="ba-lead"></p>
       <div class="real-grid" id="real"></div>
     </div>
   </div>
@@ -135,6 +122,6 @@
 
 <script src="../_shared/bell-data.js"></script>
 <script src="render.js"></script>
-<script>(function(){var b=document.getElementById('book');if(b)b.textContent='ご予約';})();(function(){var sets=document.getElementById('sets');if(!sets)return;var w=document.createElement('div'),m=document.createElement('div');w.id='ladies';m.id='mens';w.className='sets-group';m.className='sets-group';w.innerHTML='<h3 class="sets-h"><b>Ladies</b>レディース</h3>';m.innerHTML='<h3 class="sets-h"><b>Men\'s</b>メンズ</h3>';[].slice.call(sets.children).forEach(function(el){(/FOR MEN/.test(el.textContent)?m:w).appendChild(el);});sets.appendChild(w);sets.appendChild(m);})();</script>
+<script>(function(){var b=document.getElementById('book');if(b)b.textContent='ご予約';})();(function(){var sets=document.getElementById('sets');if(!sets)return;var w=document.createElement('div'),m=document.createElement('div');w.id='ladies';m.id='mens';w.className='sets-group';m.className='sets-group';w.innerHTML='<h3 class="sets-h"><b>Ladies</b>女性の方</h3><p class="sets-lead">はじめての方のセットです。カット＋カラーの Otona color は 4,800B です。</p>';m.innerHTML='<h3 class="sets-h"><b>Men\'s</b>男性の方</h3><p class="sets-lead">カットとヘッドスパのセットで 1,800B です。dot. のミニシャンプーが付きます。</p>';[].slice.call(sets.children).forEach(function(el){(/FOR MEN/.test(el.textContent)?m:w).appendChild(el);});sets.appendChild(w);sets.appendChild(m);})();</script>
 </body>
 </html>

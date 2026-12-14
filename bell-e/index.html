@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>BELL otonagami salon — 髪質改善・艶（プロンポン）</title>
+<title>BELL otonagami salon — 髪質改善・トリートメント（プロンポン）</title>
 <meta name="description" content="BELL otonagami salon（バンコク・プロンポン）。大人のためのヘアサロンです。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,16 +31,16 @@
 </nav>
 
 <main>
-<!-- 1. 最初の画面：髪のアップ -->
+<!-- 1. 最初の画面: 施術後の髪が画面いっぱい -->
 <section class="fv" id="top" aria-label="BELL otonagami salon">
   <figure class="fv-photo">
     <img src="img/treatment-2019.webp" alt="トリートメント後の髪（2019 年に店で撮影）" width="800" height="800" fetchpriority="high">
   </figure>
   <div class="fv-body">
-    <h1 class="fv-word">艶</h1>
-    <p class="fv-en">TSUYA</p>
-    <p class="fv-sub">髪質改善で、まとまる髪に。<br>バンコクの湿度に合わせたケア。</p>
-    <a class="fv-book" id="book" href="#access">ご予約・ご相談</a>
+    <p class="fv-store">ヘアサロン ― バンコク・プロンポン</p>
+    <h1 class="fv-h">タイの水と湿度に合わせたヘアケア</h1>
+    <p class="fv-sub">髪の広がりやパサつきは、まずカウンセリングで伺います。</p>
+    <a class="fv-book" id="book" href="#access">ご予約</a>
   </div>
 </section>
 <noscript><p class="noscript">料金・スタイリスト・アクセスの表示には JavaScript を使っています。ご予約は LINE（@skk6845h）またはお電話でどうぞ。</p></noscript>
@@ -63,21 +63,8 @@
 <section class="sec sec-light" id="change">
   <div class="in">
     <header class="sh"><p class="sh-en"><b>03</b>Before &amp; After</p><h2 id="ba-title">ビフォー・アフター</h2></header>
-    <p class="lead" id="ba-lead"></p>
-    <div class="ba">
-      <div class="ba-frame" id="ba-frame" role="button" tabindex="0" aria-label="タップで切り替え">
-        <span class="ba-state" id="ba-state">BEFORE</span>
-        <span class="ba-ai">AI イメージ</span>
-        <span class="ba-hint" id="ba-hint">タップで切り替え</span>
-      </div>
-      <div class="ba-side">
-        <ol class="ba-steps" id="ba-steps"></ol>
-        <p class="ba-text" id="ba-text"></p>
-        <p class="ba-note" id="ba-note"></p>
-      </div>
-    </div>
     <div class="real">
-      <h3 class="real-h">店で撮った施術前と施術後（2019 年）</h3>
+      <p class="lead" id="ba-lead"></p>
       <div class="real-grid" id="real"></div>
     </div>
   </div>
@@ -133,7 +120,7 @@
 </footer>
 
 <script src="../_shared/bell-data.js"></script>
-<script>(function(){var B=window.BELL;if(!B)return;var g=B.menu.groups;g.sort(function(a,b){return (a.name==='Care & Spa'?-1:0)-(b.name==='Care & Spa'?-1:0);});B.firstVisit.sets.sort(function(a,b){return (/CARE/.test(a.tag)?-1:0)-(/CARE/.test(b.tag)?-1:0);});})();</script>
+<script>(function(){var B=window.BELL;if(!B)return;B.booking.label='LINE で予約';B.menu.lead='ケアとスパを先に載せました。初回セットには dot. のトリートメントが付きます。';var g=B.menu.groups;g.sort(function(a,b){return (a.name==='Care & Spa'?-1:0)-(b.name==='Care & Spa'?-1:0);});B.firstVisit.sets.sort(function(a,b){return (/CARE/.test(a.tag)?-1:0)-(/CARE/.test(b.tag)?-1:0);});})();</script>
 <script src="render.js"></script>
 </body>
 </html>

@@ -221,7 +221,7 @@ body{font-weight:400}
 .fv-mid{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:3}
 .fv-brand{position:absolute;z-index:3;left:22px;top:18px;top:max(18px,env(safe-area-inset-top));font-family:var(--en);font-weight:600;font-size:26px;letter-spacing:.32em;color:#fff;line-height:1;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .fv-brand b{font-weight:600}
-.fv-brand small{display:block;margin-top:6px;font-family:var(--en);font-weight:400;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.fv-brand small{display:block;margin-top:7px;font-family:var(--sa);font-weight:500;font-size:10px;letter-spacing:.16em}
 .fv-book{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;background:#fff;color:#000;font-family:var(--mi);font-weight:700;font-size:12.5px;letter-spacing:.24em;padding-left:calc(24px + .24em);border-radius:999px;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.4)}
 .fv-book:hover{background:#ddd}
 .menu-top{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:flex-end;padding:14px 18px}
@@ -229,6 +229,7 @@ body{font-weight:400}
 .sets-group{scroll-margin-top:24px}
 .sets-h{font-family:var(--en);font-weight:600;font-size:12px;letter-spacing:.3em;text-transform:uppercase;padding:22px 0 10px;border-bottom:1px solid var(--line2);display:flex;align-items:baseline;gap:12px;color:var(--mute)}
 .sets-h b{font-size:26px;color:var(--ink);letter-spacing:.14em}
+.sets-lead{font-size:12.5px;color:var(--sub);padding:12px 0 4px;line-height:1.8}
 .set-name,.person-name,.menu td,.set-price strong{font-weight:500}
 .mg-img img{filter:grayscale(1)}
 .person-photo img{filter:grayscale(1)}

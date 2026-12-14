@@ -22,9 +22,9 @@
   <button class="drawer-close" id="menu-close" type="button" aria-label="閉じる">CLOSE</button>
   <ol>
 <li><a href="#stylist"><span>Stylist</span>スタイリスト</a></li>
-<li><a href="#change"><span>Before &amp; After</span>ビフォー・アフター</a></li>
 <li><a href="#first"><span>First visit</span>はじめての方へ</a></li>
 <li><a href="#menu"><span>Menu</span>メニュー・料金</a></li>
+<li><a href="#change"><span>Before &amp; After</span>ビフォー・アフター</a></li>
 <li><a href="#products"><span>dot.</span>オリジナル製品</a></li>
 <li><a href="#instagram"><span>Instagram</span>最新の投稿</a></li>
 <li><a href="#access"><span>Access</span>アクセス・ご予約</a></li>
@@ -32,14 +32,14 @@
 </nav>
 
 <main>
-<!-- 1. 最初の画面：スタイリスト全員が並ぶ -->
+<!-- 1. 最初の画面: スタイリスト 3 人の写真が画面いっぱいに並ぶ -->
 <section class="fv" id="top" aria-label="BELL otonagami salon のスタイリスト">
-  <p class="fv-kicker">BELL otonagami salon · Phrom Phong</p>
-  <h1 class="fv-h">この人に、<br>お願いしたい。</h1>
   <div class="fv-team" id="fv-team"></div>
   <div class="fv-body">
-    <p class="fv-sub">担当を選んでご予約いただけます。言語は日本語・英語・タイ語。</p>
-    <a class="fv-book" id="book" href="#access">ご予約・ご相談</a>
+    <p class="fv-store">ヘアサロン ― バンコク・プロンポン</p>
+    <h1 class="fv-h">オトナのためのヘアサロン</h1>
+    <p class="fv-sub">Hina・Airy・hide が、日本語でご相談を伺います。</p>
+    <a class="fv-book" id="book" href="#access">ご予約</a>
   </div>
 </section>
 <noscript><p class="noscript">料金・スタイリスト・アクセスの表示には JavaScript を使っています。ご予約は LINE（@skk6845h）またはお電話でどうぞ。</p></noscript>
@@ -47,45 +47,33 @@
 <section class="sec" id="stylist">
   <div class="in">
     <header class="sh"><p class="sh-en"><b>01</b>Stylist</p><h2>スタイリスト</h2></header>
+    <p class="lead">3 人とも日本語で相談できます。はじめての方は、得意なことを見て選んでください。</p>
     <div class="people" id="people"></div>
   </div>
 </section>
-<!-- 2. 同じ人の前後 -->
-<section class="sec sec-light" id="change">
-  <div class="in">
-    <header class="sh"><p class="sh-en"><b>02</b>Before &amp; After</p><h2 id="ba-title">ビフォー・アフター</h2></header>
-    <p class="lead" id="ba-lead"></p>
-    <div class="ba">
-      <div class="ba-frame" id="ba-frame" role="button" tabindex="0" aria-label="タップで切り替え">
-        <span class="ba-state" id="ba-state">BEFORE</span>
-        <span class="ba-ai">AI イメージ</span>
-        <span class="ba-hint" id="ba-hint">タップで切り替え</span>
-      </div>
-      <div class="ba-side">
-        <ol class="ba-steps" id="ba-steps"></ol>
-        <p class="ba-text" id="ba-text"></p>
-        <p class="ba-note" id="ba-note"></p>
-      </div>
-    </div>
-    <div class="real">
-      <h3 class="real-h">店で撮った施術前と施術後（2019 年）</h3>
-      <div class="real-grid" id="real"></div>
-    </div>
-  </div>
-</section>
 <!-- 3. はじめての方へ＋メニュー・料金 -->
-<section class="sec" id="first">
+<section class="sec sec-light" id="first">
   <div class="in">
-    <header class="sh"><p class="sh-en"><b>03</b>First visit</p><h2>はじめての方へ</h2></header>
+    <header class="sh"><p class="sh-en"><b>02</b>First visit</p><h2>はじめての方へ</h2></header>
     <p class="lead" id="first-lead"></p>
     <div class="sets" id="sets"></div>
     <p class="note" id="first-note"></p>
 
-    <header class="sh sh-sub" id="menu"><p class="sh-en"><b>04</b>Menu &amp; Price</p><h2>メニュー・料金</h2></header>
+    <header class="sh sh-sub" id="menu"><p class="sh-en"><b>03</b>Menu &amp; Price</p><h2>メニュー・料金</h2></header>
     <p class="lead" id="menu-lead"></p>
     <div class="menu" id="menu-tables"></div>
     <p class="note" id="menu-note"></p>
     <p class="note note-img" id="menu-imgnote"></p>
+  </div>
+</section>
+<!-- 2. 同じ人の前後 -->
+<section class="sec" id="change">
+  <div class="in">
+    <header class="sh"><p class="sh-en"><b>04</b>Before &amp; After</p><h2 id="ba-title">ビフォー・アフター</h2></header>
+    <div class="real">
+      <p class="lead" id="ba-lead"></p>
+      <div class="real-grid" id="real"></div>
+    </div>
   </div>
 </section>
 <!-- 5. オリジナル製品 dot. -->
@@ -132,7 +120,7 @@
 </footer>
 
 <script src="../_shared/bell-data.js"></script>
-<script>(function(){var B=window.BELL;if(!B)return;document.getElementById('fv-team').innerHTML=B.stylists.map(function(p){return '<a class="fv-p" href="#stylist"><span class="fv-pp"><img src="'+p.photo+'" alt="'+p.name+'" width="660" height="880" fetchpriority="high"></span><b>'+p.name+'</b><small>'+p.role+'</small><em>'+p.tags.items[0]+'</em></a>';}).join('');})();</script>
+<script>(function(){var B=window.BELL;if(!B)return;B.booking.label='LINE で予約';document.getElementById('fv-team').innerHTML=B.stylists.map(function(p,i){var pos={hina:'46% 10%',airy:'50% 10%',hide:'50% 12%'}[p.id]||'50% 12%';return '<a class="fv-p" href="#stylist"><img src="'+p.photo+'" alt="'+p.name+'" width="660" height="990" style="object-position:'+pos+'"'+(i?' loading="eager"':' fetchpriority="high"')+'><span><b>'+p.name+'</b><small>'+p.role+'</small></span></a>';}).join('');})();</script>
 <script src="render.js"></script>
 </body>
 </html>

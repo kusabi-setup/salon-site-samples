@@ -200,27 +200,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 
 /* ---- 案 E 質感 × クールビューティー ---- */
+.bar{color:#fff}
+.bar.solid{color:var(--ink)}
 .bar-logo{font-weight:400;letter-spacing:.36em}
 .bar-menu{letter-spacing:.3em}
 .drawer a{font-weight:300}.drawer a span{font-style:normal;text-transform:uppercase}
 .sh-en{font-style:normal;text-transform:uppercase;letter-spacing:.2em;font-size:12px}
 .sh h2{font-weight:300;letter-spacing:.2em}
-.fv{position:relative;min-height:100svh;background:var(--bg);display:flex;flex-direction:column}
-.fv-photo{height:56svh;min-height:360px;overflow:hidden}
-.fv-photo img{width:200%;max-width:none;height:100%;object-fit:cover;object-position:50% 45%;margin-left:-100%;filter:saturate(.8) contrast(1.06) brightness(1.02)}
-.fv-body{padding:28px 24px 40px;flex:1;display:flex;flex-direction:column}
-.fv-word{font-family:var(--mi);font-weight:200;font-size:84px;line-height:1;letter-spacing:.02em;animation:rise 1.2s .1s both}
-.fv-en{font-family:var(--en);font-weight:300;font-size:12px;letter-spacing:.5em;color:var(--brass);margin-top:6px;animation:rise 1.2s .25s both}
-.fv-sub{margin-top:18px;font-size:13px;line-height:1.9;letter-spacing:.12em;color:var(--sub);animation:rise 1.2s .4s both}
-.fv-book{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 26px;background:var(--ink);color:#fff;font-size:11.5px;letter-spacing:.3em;padding-left:calc(26px + .3em);animation:rise 1.2s .55s both}
+.fv{position:relative;height:100svh;min-height:600px;max-height:980px;overflow:hidden;background:#2a3442}
+.fv-photo{position:absolute;inset:0;overflow:hidden}
+.fv-photo img{width:200%;max-width:none;height:100%;object-fit:cover;object-position:50% 40%;margin-left:-100%;filter:saturate(.8) contrast(1.06)}
+.fv-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,36,48,.3) 0%,rgba(28,36,48,0) 24%,rgba(28,36,48,0) 50%,rgba(244,246,248,.78) 72%,var(--bg) 88%)}
+.fv-body{position:absolute;left:24px;right:24px;bottom:max(30px,env(safe-area-inset-bottom));z-index:2}
+.fv-store{font-size:11px;letter-spacing:.2em;color:var(--brass);animation:rise 1.2s .1s both}
+.fv-h{margin-top:8px;font-family:var(--mi);font-weight:300;font-size:24px;line-height:1.5;letter-spacing:.06em;animation:rise 1.2s .25s both}
+.fv-sub{margin-top:10px;font-size:12.5px;line-height:1.9;letter-spacing:.1em;color:var(--sub);animation:rise 1.2s .4s both}
+.fv-book{margin-top:22px;display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 28px;background:var(--ink);color:#fff;font-size:11.5px;letter-spacing:.3em;padding-left:calc(28px + .3em);animation:rise 1.2s .55s both}
 .fv-book:hover{background:#3a4a5e}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .set-name,.set-price strong,.person-name,.menu td,.prod h3,.prod strong,.mg-head h3{font-weight:300}
 .fab{background:var(--ink);color:#fff}.fab svg{color:#fff}
 @media (min-width:900px){
-  .fv{min-height:100vh;flex-direction:row}
-  .fv-photo{height:auto;flex:1 1 56%;min-height:100vh}
-  .fv-body{flex:1 1 44%;padding:0 clamp(48px,7vw,120px);justify-content:center}
-  .fv-word{font-size:clamp(120px,13vw,200px)}
-  .fv-book{margin-top:56px}
+  .fv{height:100vh;max-height:none;min-height:640px;display:grid;grid-template-columns:1.1fr 1fr;background:var(--bg)}
+  .bar .bar-menu{color:var(--ink)}
+  .fv-photo{position:relative;inset:auto;height:100%}
+  .fv-photo img{width:200%;margin-left:-100%;object-position:50% 45%}
+  .fv-photo::after{background:linear-gradient(90deg,rgba(244,246,248,0) 80%,var(--bg) 100%)}
+  .fv-body{position:relative;left:auto;right:auto;bottom:auto;align-self:center;padding:0 clamp(48px,7vw,120px)}
+  .fv-h{font-size:34px}.fv-sub{font-size:14px;margin-top:16px}
+  .fv-book{margin-top:40px}
 }

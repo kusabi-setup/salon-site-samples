@@ -206,8 +206,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .fv-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;filter:saturate(.7) contrast(1.05) brightness(.9)}
 .fv-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 48%,rgba(20,17,15,.75) 74%,var(--bg) 96%)}
 .fv-body{position:absolute;left:24px;right:24px;bottom:max(36px,env(safe-area-inset-bottom));z-index:2;color:var(--ink)}
-.fv-en{font-family:var(--en);font-style:italic;font-size:16px;letter-spacing:.14em;color:var(--brass);animation:rise 1.2s .1s both}
-.fv-word{margin-top:8px;font-family:var(--mi);font-weight:400;font-size:34px;line-height:1.3;letter-spacing:.14em;animation:rise 1.2s .25s both}
+.fv-en{font-size:11px;letter-spacing:.2em;color:var(--brass);animation:rise 1.2s .1s both}
+.fv-word{margin-top:8px;font-family:var(--mi);font-weight:400;font-size:26px;line-height:1.5;letter-spacing:.1em;animation:rise 1.2s .25s both}
 .fv-sub{margin-top:14px;font-size:12px;letter-spacing:.14em;line-height:1.9;color:var(--sub);animation:rise 1.2s .4s both}
 .fv-book{margin-top:30px;display:flex;align-items:center;justify-content:center;height:54px;border:1px solid var(--brass);color:var(--ink);font-family:var(--mi);font-size:13px;letter-spacing:.34em;padding-left:.34em;transition:background .3s,color .3s;animation:rise 1.2s .55s both}
 .fv-book:hover{background:var(--brass);color:var(--bg)}
@@ -217,7 +217,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .craft-grid img{width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.75) sepia(.1)}
 .craft-grid figcaption{margin-top:8px;font-family:var(--mi);font-size:11px;letter-spacing:.12em;display:flex;gap:8px;align-items:baseline}
 .craft-grid figcaption b{font-family:var(--en);font-weight:400;color:var(--brass);font-size:12px}
-.craft .note{margin-top:12px}
+.craft-lead{margin-top:18px;font-family:var(--mi);font-size:14px;letter-spacing:.08em;line-height:1.9}
+.craft .note{margin-top:8px}
 .ba-ai{background:rgba(20,17,15,.78);color:var(--ink)}
 .real-grid .tags span{color:var(--ink)}
 .acc-map iframe{filter:grayscale(.9) invert(.92) contrast(.9)}
@@ -228,9 +229,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .fv-photo img{object-position:50% 40%}
   .fv-photo::after{background:linear-gradient(90deg,rgba(20,17,15,.85) 0%,rgba(20,17,15,.55) 38%,rgba(0,0,0,0) 70%)}
   .fv-body{left:clamp(48px,8vw,128px);right:auto;bottom:auto;top:50%;transform:translateY(-50%);max-width:520px}
-  .fv-word{font-size:56px}.fv-sub{font-size:14px}
+  .fv-word{font-size:40px}.fv-sub{font-size:14px}
   .fv-book{margin-top:48px;max-width:360px}
   .craft{padding:72px 40px 0}
   .craft-grid{gap:20px;max-width:1080px;margin:0 auto}
-  .craft .note{max-width:1080px;margin:16px auto 0}
+  .craft-lead{max-width:1080px;margin:24px auto 0;font-size:16px}
+  .craft .note{max-width:1080px;margin:8px auto 0}
 }
