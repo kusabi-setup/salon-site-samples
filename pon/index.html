@@ -6,50 +6,88 @@
 <meta name="robots" content="noindex, nofollow">
 <title>サロン HP のテンプレート 7 つ と Bangkok Japanese Beauty（仮）3 案</title>
 <style>
-  :root { --bg:#f6f3ee; --ink:#2a2622; --muted:#6d665e; --line:#ddd6cb; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.8 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 40px 16px 64px; }
-  h1 { font: 500 24px/1.5 "Hiragino Mincho ProN","Yu Mincho",serif; margin: 0 0 6px; letter-spacing:.04em; }
-  p.lead { color: var(--muted); margin: 0 0 28px; font-size: 14px; }
-  h2 { font: 500 17px/1.5 "Hiragino Mincho ProN","Yu Mincho",serif; margin: 36px 0 6px; letter-spacing:.04em; }
-  p.note { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
-  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  li a { display:flex; justify-content:space-between; align-items:center; gap:16px; padding: 16px 4px; border-bottom: 1px solid var(--line); text-decoration:none; color:inherit; }
-  li a:hover { background: #fff; }
-  li b { display:block; font: 500 18px/1.5 "Hiragino Mincho ProN","Yu Mincho",serif; }
-  li span { color: var(--muted); font-size: 13px; }
-  li em { flex:none; font-style: normal; color: var(--muted); font-size: 13px; }
-  footer { margin-top: 40px; color: var(--muted); font-size: 12px; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#f4f1ec;color:#1f1d1a;font-family:"Hiragino Sans","Noto Sans JP","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1300px;margin:0 auto;padding:28px 18px 64px}
+h1{font-size:21px;font-weight:600;line-height:1.45;letter-spacing:.02em}
+p.lead{font-size:13.5px;line-height:1.8;color:#4a4540;margin:10px 0 8px;max-width:760px}
+section{margin-top:34px}
+h2{font-size:16px;font-weight:600;letter-spacing:.04em;padding-bottom:8px;border-bottom:1px solid #d9d3c8;margin-bottom:6px}
+p.note{font-size:12.5px;color:#6b655d;line-height:1.7;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:#fff;border:1px solid #e3ddd3;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:124px 1fr;text-decoration:none;color:inherit}
+.card .thumb{display:block;background:#ddd;aspect-ratio:390/664}
+.card .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.card .body{padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px}
+.card .tag{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.4}
+.card .tag b{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#1f1d1a;color:#fff;align-items:center;justify-content:center;font-size:12px;flex:none}
+.card .desc{font-size:12.5px;line-height:1.7;color:#4a4540}
+.card .open{margin-top:auto;align-self:flex-start;padding:8px 16px;border:1px solid #1f1d1a;border-radius:999px;font-size:12.5px;letter-spacing:.06em}
+.frames{display:none}
+footer{font-size:11.5px;color:#8a8378;line-height:1.7;margin-top:34px}
+@media (min-width:900px){
+  .cards{display:none}
+  .frames{display:grid;grid-template-columns:repeat(auto-fill,390px);justify-content:start;gap:26px;margin-top:14px}
+  .frame h3{font-size:14px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .frame h3 b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#1f1d1a;color:#fff;align-items:center;justify-content:center;font-size:12px;flex:none}
+  .frame p{font-size:12px;color:#4a4540;line-height:1.7;min-height:40px;margin-bottom:10px}
+  .frame .phone{width:390px;height:844px;border:1px solid #d9d3c8;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.08)}
+  .frame iframe{width:390px;height:844px;border:0;display:block}
+  .frame a.open{display:inline-block;margin-top:10px;font-size:12px;color:#1f1d1a;text-decoration:underline}
+}
 </style>
 </head>
 <body>
-<main>
-  <h1>サロン HP のテンプレート 7 つ と Bangkok Japanese Beauty（仮）3 案</h1>
-  <p class="lead">ポンさんへ。スマホで開いてご覧ください。</p>
-
-  <h2>1. サロン HP のテンプレート（BELL で作った 7 つ）</h2>
-  <p class="note">A〜C は 12/10 にお送りしたもの、D〜G は 12/14 の追加です。</p>
-  <ul>
-    <li><a href="../bell-a/"><div><b>A 人物＋ひとこと</b><span>お客さまの写真 1 枚と英字のひとこと</span></div><em>開く</em></a></li>
-    <li><a href="../bell-b/"><div><b>B 作品集</b><span>仕上がりの写真が画面いっぱいに切り替わる</span></div><em>開く</em></a></li>
-    <li><a href="../bell-c/"><div><b>C 店内</b><span>暗めの店内写真に店名だけ</span></div><em>開く</em></a></li>
-    <li><a href="../bell-d/"><div><b>D チーム</b><span>スタイリスト 3 人の写真が画面いっぱいに並ぶ</span></div><em>開く</em></a></li>
-    <li><a href="../bell-e/"><div><b>E 質感</b><span>店で撮った髪のアップを画面いっぱいに</span></div><em>開く</em></a></li>
-    <li><a href="../bell-f/"><div><b>F 手仕事</b><span>カット中の手元とひとこと</span></div><em>開く</em></a></li>
-    <li><a href="../bell-g/"><div><b>G 二択</b><span>女性の方・男性の方の入口を上下 2 枚で分ける</span></div><em>開く</em></a></li>
-    <li><a href="../bell-7/"><div><b>7 つを並べて見比べる</b><span>最初の画面を横に並べたページ</span></div><em>開く</em></a></li>
-  </ul>
-
-  <h2>2. Bangkok Japanese Beauty（仮）のデザイン 3 案</h2>
-  <p class="note">バンコクの日系美容室を「人」と「店」から探せるポータルのモックです。機能は同じで、見た目だけ違います。</p>
-  <ul>
-    <li><a href="../bangkok-pepper/c3/"><div><b>案 C 人（テラコッタ＋緑）</b><span>スタイリストから探す作り。本命の案</span></div><em>開く</em></a></li>
-    <li><a href="../bangkok-pepper/a2/"><div><b>案 A 雑誌（紙色＋墨＋明朝）</b><span>雑誌のような落ち着いた見た目</span></div><em>開く</em></a></li>
-    <li><a href="../bangkok-pepper/d2/"><div><b>案 D 白いカタログ（白地＋罫線＋深い緑）</b><span>白地に罫線で整理した見た目</span></div><em>開く</em></a></li>
-  </ul>
-
-  <footer>どれも提案用のサンプルです。写真は BELL や各店の公開素材をもとにしています。</footer>
-</main>
+<div class="wrap">
+<h1>サロン HP のテンプレート 7 つ と Bangkok Japanese Beauty（仮）3 案</h1>
+<p class="lead">ポンさんへ。スマホで開くと最初の画面の写真、PC で開くとスマホサイズのプレビューが並びます。気になるものをタップすると開きます。</p>
+<section>
+<h2>1. サロン HP のテンプレート（BELL で作った 7 つ）</h2>
+<p class="note">A〜C は 12/10 にお送りしたもの、D〜G は 12/14 の追加です。料金・スタイリスト・Instagram・アクセスの中身は 7 つとも同じで、見せ方だけが違います。7 つを横に並べたページは <a href="../bell-7/">こちら</a>。</p>
+<div class="cards">
+  <a class="card" href="../bell-a/"><span class="thumb"><img src="thumb-a.jpg" alt="人物＋ひとこと の最初の画面" loading="lazy"></span><span class="body"><span class="tag"><b>A</b>人物＋ひとこと</span><span class="desc">お客さまの写真 1 枚と英字のひとこと。予約は黒い線のボタン 1 つ。</span><span class="open">開く →</span></span></a>
+  <a class="card" href="../bell-b/"><span class="thumb"><img src="thumb-b.jpg" alt="作品集 の最初の画面" loading="lazy"></span><span class="body"><span class="tag"><b>B</b>作品集</span><span class="desc">仕上がりの写真が画面いっぱいに数秒ごとに替わり、下に作品が続きます。</span><span class="open">開く →</span></span></a>
+  <a class="card" href="../bell-c/"><span class="thumb"><img src="thumb-c.jpg" alt="店内 の最初の画面" loading="lazy"></span><span class="body"><span class="tag"><b>C</b>店内</span><span class="desc">暗めの店内写真に店名だけ。半個室の静けさを余白で見せます。</span><span class="open">開く →</span></span></a>
+  <a class="card" href="../bell-d/"><span class="thumb"><img src="thumb-d.jpg" alt="チーム の最初の画面" loading="lazy"></span><span class="body"><span class="tag"><b>D</b>チーム</span><span class="desc">スタイリスト 3 人の写真が画面いっぱいに並び、チームでお迎えします。</span><span class="open">開く →</span></span></a>
+  <a class="card" href="../bell-e/"><span class="thumb"><img src="thumb-e.jpg" alt="質感 の最初の画面" loading="lazy"></span><span class="body"><span class="tag"><b>E</b>質感</span><span class="desc">店で撮った施術後の髪を画面いっぱいに。白灰と墨、細い書体。</span><span class="open">開く →</span></span></a>
+  <a class="card" href="../bell-f/"><span class="thumb"><img src="thumb-f.jpg" alt="手仕事 の最初の画面" loading="lazy"></span><span class="body"><span class="tag"><b>F</b>手仕事</span><span class="desc">カット中の手元とひとこと。黒と生成り、差し色は金。</span><span class="open">開く →</span></span></a>
+  <a class="card" href="../bell-g/"><span class="thumb"><img src="thumb-g.jpg" alt="二択 の最初の画面" loading="lazy"></span><span class="body"><span class="tag"><b>G</b>二択</span><span class="desc">上下 2 枚のモノクロ写真で、女性の方・男性の方の入口を分けます。</span><span class="open">開く →</span></span></a>
+</div>
+<div class="frames">
+  <div class="frame"><h3><b>A</b>人物＋ひとこと</h3><p>お客さまの写真 1 枚と英字のひとこと。予約は黒い線のボタン 1 つ。</p><div class="phone"><iframe src="../bell-a/" title="人物＋ひとこと" loading="lazy"></iframe></div><a class="open" href="../bell-a/" target="_blank" rel="noopener">別タブで開く</a></div>
+  <div class="frame"><h3><b>B</b>作品集</h3><p>仕上がりの写真が画面いっぱいに数秒ごとに替わり、下に作品が続きます。</p><div class="phone"><iframe src="../bell-b/" title="作品集" loading="lazy"></iframe></div><a class="open" href="../bell-b/" target="_blank" rel="noopener">別タブで開く</a></div>
+  <div class="frame"><h3><b>C</b>店内</h3><p>暗めの店内写真に店名だけ。半個室の静けさを余白で見せます。</p><div class="phone"><iframe src="../bell-c/" title="店内" loading="lazy"></iframe></div><a class="open" href="../bell-c/" target="_blank" rel="noopener">別タブで開く</a></div>
+  <div class="frame"><h3><b>D</b>チーム</h3><p>スタイリスト 3 人の写真が画面いっぱいに並び、チームでお迎えします。</p><div class="phone"><iframe src="../bell-d/" title="チーム" loading="lazy"></iframe></div><a class="open" href="../bell-d/" target="_blank" rel="noopener">別タブで開く</a></div>
+  <div class="frame"><h3><b>E</b>質感</h3><p>店で撮った施術後の髪を画面いっぱいに。白灰と墨、細い書体。</p><div class="phone"><iframe src="../bell-e/" title="質感" loading="lazy"></iframe></div><a class="open" href="../bell-e/" target="_blank" rel="noopener">別タブで開く</a></div>
+  <div class="frame"><h3><b>F</b>手仕事</h3><p>カット中の手元とひとこと。黒と生成り、差し色は金。</p><div class="phone"><iframe src="../bell-f/" title="手仕事" loading="lazy"></iframe></div><a class="open" href="../bell-f/" target="_blank" rel="noopener">別タブで開く</a></div>
+  <div class="frame"><h3><b>G</b>二択</h3><p>上下 2 枚のモノクロ写真で、女性の方・男性の方の入口を分けます。</p><div class="phone"><iframe src="../bell-g/" title="二択" loading="lazy"></iframe></div><a class="open" href="../bell-g/" target="_blank" rel="noopener">別タブで開く</a></div>
+</div>
+</section>
+<section>
+<h2>2. Bangkok Japanese Beauty（仮）のデザイン 3 案</h2>
+<p class="note">バンコクの日系美容室を「人」と「店」から探せるポータルのモックです。機能は同じで、見た目だけ違います。</p>
+<div class="cards">
+  <a class="card" href="../bangkok-pepper/c3/"><span class="thumb"><img src="thumb-c3.jpg" alt="人（テラコッタ＋緑） の最初の画面" loading="lazy"></span><span class="body"><span class="tag"><b>C</b>人（テラコッタ＋緑）</span><span class="desc">スタイリストから探す作り。本命の案。</span><span class="open">開く →</span></span></a>
+  <a class="card" href="../bangkok-pepper/a2/"><span class="thumb"><img src="thumb-a2.jpg" alt="雑誌（紙色＋墨＋明朝） の最初の画面" loading="lazy"></span><span class="body"><span class="tag"><b>A</b>雑誌（紙色＋墨＋明朝）</span><span class="desc">雑誌のような落ち着いた見た目。</span><span class="open">開く →</span></span></a>
+  <a class="card" href="../bangkok-pepper/d2/"><span class="thumb"><img src="thumb-d2.jpg" alt="白いカタログ（白地＋罫線＋深い緑） の最初の画面" loading="lazy"></span><span class="body"><span class="tag"><b>D</b>白いカタログ（白地＋罫線＋深い緑）</span><span class="desc">白地に罫線で整理した見た目。</span><span class="open">開く →</span></span></a>
+</div>
+<div class="frames">
+  <div class="frame"><h3><b>C</b>人（テラコッタ＋緑）</h3><p>スタイリストから探す作り。本命の案。</p><div class="phone"><iframe src="../bangkok-pepper/c3/" title="人（テラコッタ＋緑）" loading="lazy"></iframe></div><a class="open" href="../bangkok-pepper/c3/" target="_blank" rel="noopener">別タブで開く</a></div>
+  <div class="frame"><h3><b>A</b>雑誌（紙色＋墨＋明朝）</h3><p>雑誌のような落ち着いた見た目。</p><div class="phone"><iframe src="../bangkok-pepper/a2/" title="雑誌（紙色＋墨＋明朝）" loading="lazy"></iframe></div><a class="open" href="../bangkok-pepper/a2/" target="_blank" rel="noopener">別タブで開く</a></div>
+  <div class="frame"><h3><b>D</b>白いカタログ（白地＋罫線＋深い緑）</h3><p>白地に罫線で整理した見た目。</p><div class="phone"><iframe src="../bangkok-pepper/d2/" title="白いカタログ（白地＋罫線＋深い緑）" loading="lazy"></iframe></div><a class="open" href="../bangkok-pepper/d2/" target="_blank" rel="noopener">別タブで開く</a></div>
+</div>
+</section>
+<section>
+<h2>3. 店舗の管理画面のイメージ</h2>
+<p class="note">掲載店が自分のページを直す画面です。保存は画面の中だけで、再読み込みすると元に戻ります。</p>
+<div class="cards">
+  <a class="card" href="../bangkok-pepper/admin/"><span class="thumb"><img src="thumb-admin.jpg" alt="店舗の管理画面 の最初の画面" loading="lazy"></span><span class="body"><span class="tag"><b>管</b>店舗の管理画面</span><span class="desc">店の担当者が店舗情報・写真・料金・スタッフ・作品・公開の可否を自分で直す画面。BELL 1 店分のモックです。</span><span class="open">開く →</span></span></a>
+</div>
+<div class="frames">
+  <div class="frame"><h3><b>管</b>店舗の管理画面</h3><p>店の担当者が店舗情報・写真・料金・スタッフ・作品・公開の可否を自分で直す画面。BELL 1 店分のモックです。</p><div class="phone"><iframe src="../bangkok-pepper/admin/" title="店舗の管理画面" loading="lazy"></iframe></div><a class="open" href="../bangkok-pepper/admin/" target="_blank" rel="noopener">別タブで開く</a></div>
+</div>
+</section>
+<footer>どれも提案用のサンプルです。写真は BELL や各店の公開素材をもとにしています。</footer>
+</div>
 </body>
 </html>
