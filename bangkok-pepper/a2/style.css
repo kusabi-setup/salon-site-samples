@@ -505,3 +505,6 @@ body[data-route="map"] .foot { margin-top: 32px; }
   .moods:not(.sm) .mcard:first-child { grid-column: 1 / -1; }
   .moods:not(.sm) .mcard:first-child .mc-b { padding: 12px var(--pad) 0; }
 }
+
+.nw{white-space:nowrap}
+.plist .ktag,.slist .ktag{display:none}

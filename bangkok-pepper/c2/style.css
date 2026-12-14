@@ -400,3 +400,6 @@ body[data-route="map"] .foot { margin-top: 28px; }
 .tabbar a[data-tab="stylists"].on, .hd-nav a[data-tab="stylists"].on { color: var(--k-person); }
 .tabbar a[data-tab="salons"].on, .tabbar a[data-tab="map"].on, .hd-nav a[data-tab="salons"].on, .hd-nav a[data-tab="map"].on { color: var(--k-store); }
 @media (min-width: 720px) { .cover { border-radius: 4px; } }
+
+.nw{white-space:nowrap}
+.plist .ktag,.slist .ktag{display:none}

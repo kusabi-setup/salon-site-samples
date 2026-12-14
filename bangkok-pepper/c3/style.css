@@ -641,3 +641,6 @@ body[data-route="stylist"] .foot { margin-top: 0; }
   .zo-sim { margin-top: 0; padding-top: 0; border-top: 0; padding-left: 32px; border-left: 1px dashed rgba(43, 36, 32, .18); }
 }
 @media (min-width: 720px) { .bs-b { flex: 1; } }
+
+.nw{white-space:nowrap}
+.plist .ktag,.slist .ktag{display:none}

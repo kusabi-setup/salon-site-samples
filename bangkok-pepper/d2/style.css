@@ -436,3 +436,6 @@ body[data-route="map"] .foot { margin-top: 32px; }
   .subsec + .subsec { margin-top: 0; padding-top: 0; border-top: 0; padding-left: 40px; border-left: 1px solid var(--line); }
   .st-sub .btn { max-width: 360px; }
 }
+
+.nw{white-space:nowrap}
+.plist .ktag,.slist .ktag{display:none}
