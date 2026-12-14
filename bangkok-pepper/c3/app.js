@@ -197,10 +197,7 @@
     var shopPh = storesSorted.map(function (s) { return SP[s.slug]; }).filter(Boolean);
     var collage = withPh.slice(0, 4).map(function (p) { return '<img src="' + esc(p.photo) + '" alt="" loading="lazy">'; }).join("");
     var heroShop = SP["bell"] || shopPh[0], entryShop = SP["canna"] || shopPh[1] || shopPh[0];
-    return '<section class="hero"><div class="hero-tx"><p class="hero-k"><span class="hk-dot" aria-hidden="true"></span>Hair salons in Bangkok</p>' +
-      '<h1>バンコクで見つける日系美容室</h1></div>' +
-      "</section>" +
-      '<section class="two">' +
+    return '<section class="two">' +
       '<a class="card big people" href="#/stylists"><span class="big-bg collage" aria-hidden="true">' + collage + '</span><span class="big-in"><span class="big-k">Find a stylist</span><span class="big-ic">' + ic("person") + '</span><span class="big-t">人で探す</span><span class="big-s">得意や話せる言葉から、担当してほしい人を選ぶ</span><span class="big-n">' + named.length + " 人" + ic("arrow") + "</span></span></a>" +
       '<a class="card big shops" href="#/salons"><span class="big-bg" aria-hidden="true"><img src="' + esc(entryShop) + '" alt="" loading="lazy"></span><span class="big-in"><span class="big-k">Find a salon</span><span class="big-ic">' + ic("store") + '</span><span class="big-t">店で探す</span><span class="big-s">雰囲気・得意・駅から、通いやすい店を選ぶ</span><span class="big-n">' + BP.stores.length + " 店" + ic("arrow") + "</span></span></a>" +
       "</section>" +

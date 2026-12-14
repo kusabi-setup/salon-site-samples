@@ -201,7 +201,7 @@
     var shops3 = shopPics.filter(function (s) { return SP[s.slug] !== sBg; }).slice(0, 3).map(function (s) { return '<span class="sq">' + storePhoto(s, "") + "</span>"; }).join("");
     return '<section class="mag" aria-label="新着の作品"><div class="fx hx">' + slides +
       (cov.length > 1 ? '<span class="dots">' + cov.map(function (w, i) { return '<i class="' + (i === 0 ? "on" : "") + '"></i>'; }).join("") + "</span>" : "") + "</div>" +
-      '<div class="cvl"><p class="hero-k">New works ／ 新着の仕上がり</p><h1>バンコクで見つける<br>日系美容室</h1></div></section>' +
+      '<div class="cvl"><p class="hero-k">New works ／ 新着の仕上がり</p><h1>バンコクの日系美容室</h1></div></section>' +
       "" +
       '<section class="doors">' +
       '<a class="door k-person" href="#/stylists"><span class="door-bg">' + (pBg ? '<img src="' + esc(pBg) + '" alt="">' : "") + '</span><span class="door-t">' +

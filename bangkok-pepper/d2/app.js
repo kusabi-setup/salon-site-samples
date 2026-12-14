@@ -188,9 +188,7 @@
     var works = BP.works.filter(function (w) { return !w.fromStylist; }).slice(0, 4).concat(BP.works.filter(function (w) { return w.fromStylist; }).slice(0, 4));
     var pplPics = named.filter(function (p) { return p.photo; }).slice(0, 3).map(function (p) { return '<img src="' + esc(p.photo) + '" alt="">'; }).join("");
     var shopPic = (storesSorted.filter(function (s) { return SP[s.slug]; })[0] || {}).slug;
-    return '<section class="hero"><h1>バンコクで見つける日系美容室</h1>' +
-      "</section>" +
-      '<section class="two">' +
+    return '<section class="two">' +
       '<a class="big people k-person" href="#/stylists"><span class="big-bg" aria-hidden="true">' + pplPics + '</span><span class="big-in"><span class="big-ic">' + ic("person") + '</span><span class="big-t">人で探す</span><span class="big-n">' + named.length + " 人" + ic("arrow") + "</span></span></a>" +
       '<a class="big shops k-store" href="#/salons"><span class="big-bg" aria-hidden="true">' + (shopPic ? '<img src="' + esc(SP[shopPic]) + '" alt="">' : "") + '</span><span class="big-in"><span class="big-ic">' + ic("store") + '</span><span class="big-t">店で探す</span><span class="big-n">' + BP.stores.length + " 店" + ic("arrow") + "</span></span></a>" +
       "</section>" +

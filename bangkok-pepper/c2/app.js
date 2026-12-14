@@ -186,9 +186,7 @@
       return '<a class="bandi" href="#/stylist/' + esc(p.id) + '">' + face(p, "ring") + '<span class="nm">' + esc(p.name) + '</span><span class="st">' + esc(storeBy[p.storeSlug].name) + "</span></a>";
     }).join("");
     var works = BP.works.filter(function (w) { return !w.fromStylist; }).slice(0, 4).concat(BP.works.filter(function (w) { return w.fromStylist; }).slice(0, 4));
-    return '<section class="hero"><h1>バンコクで見つける日系美容室</h1>' +
-      "</section>" +
-      '<section class="two">' +
+    return '<section class="two">' +
       '<a class="card big people" href="#/stylists"><span class="big-ic">' + ic("person") + '</span><span class="big-t">人で探す</span><span class="big-s">得意や話せる言葉から、担当してほしい人を選ぶ</span><span class="big-n">' + named.length + " 人" + ic("arrow") + "</span></a>" +
       '<a class="card big shops" href="#/salons"><span class="big-ic">' + ic("store") + '</span><span class="big-t">店で探す</span><span class="big-s">雰囲気・得意・駅から、通いやすい店を選ぶ</span><span class="big-n">' + BP.stores.length + " 店" + ic("arrow") + "</span></a>" +
       "</section>" +
