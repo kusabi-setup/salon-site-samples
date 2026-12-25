@@ -1,0 +1,23 @@
+/* 見た目の差し替え口。案 1（ポータル直系＝案 C v4 の生成り・テラコッタ・緑）の値。
+   案 2 や案 3 に覆るときはこのファイルの値だけ入れ替える（style.css は変数しか使っていない）。 */
+:root {
+  --bg: #f7f1e8;        /* 地 */
+  --paper: #fffdf9;     /* カード */
+  --ink: #2b2420;       /* 文字 */
+  --mute: #7a6e64;      /* 補助の文字 */
+  --line: #e8dccb;      /* 罫線 */
+  --ac: #c2603c;        /* 主の色（押すもの） */
+  --ac-d: #a54d2d;
+  --ac-l: #f6e3d8;
+  --sub: #9fb8a2;       /* 副の色（棚・場所） */
+  --sub-d: #5f7d64;
+  --sub-l: #e6efe5;
+  --hatch1: #efe6d9; --hatch2: #f3ebdf;   /* 写真が無いときの斜線 */
+  --line-d: #d8c8b2; --off: #ece4d8;          /* 区画の枠・押せないボタン */
+  --map-bg: #f1ebe1; --map-floor: #fbf7f0;     /* 配置図 */
+  --hero-k: #f3c9b5;                           /* 写真の上の小見出し */
+  --r-s: 12px; --r: 16px; --r-l: 24px; --r-btn: 999px;
+  --hd: "Zen Maru Gothic", "Noto Sans Thai", "Hiragino Maru Gothic ProN", sans-serif;
+  --tx: "Noto Sans JP", "Noto Sans Thai", "Hiragino Sans", sans-serif;
+  --shadow: 0 1px 2px rgba(43, 36, 32, .05), 0 4px 14px rgba(43, 36, 32, .05);
+}

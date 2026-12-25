@@ -1,0 +1,283 @@
+{
+  "_about": "J-Beauty Hub（仮）完成版モックのデータ。画面はすべてこの 1 ファイルから描く（元ポータルの bp-data.json 方式）。出どころは Pon さんの構想 PDF（2026-12-25）。写真は PDF から抽出した各社公式サイトの写真（見本用に借りたもの、本番で差し替え）。タイ語は AI の訳で、訳は未確認。_note で始まる項目は画面に出さないメモ。",
+  "event": {
+    "name": { "ja": "JAPAN EXPO THAILAND 2027", "en": "JAPAN EXPO THAILAND 2027", "th": "JAPAN EXPO THAILAND 2027" },
+    "dates": { "ja": "2027年2月26日〜28日", "en": "Feb 26–28, 2027", "th": "26–28 ก.พ. 2027" },
+    "venue": { "ja": "セントラルワールド（バンコク）", "en": "centralwOrld, Bangkok", "th": "เซ็นทรัลเวิลด์ กรุงเทพฯ" },
+    "booth": "J-BEAUTY HUB",
+    "_note": "展示会の名前・会期・会場を入れ替えれば 6 月のコスモプロフにも使える"
+  },
+  "ui": {
+    "ja": {
+      "hubLead": "日本の美容メーカーが集まる共同ブース", "byCat": "カテゴリーで探す", "byBrand": "ブランドで探す", "all": "すべて",
+      "brands": "ブランド", "boothMap": "ブースの配置図", "boothMapSub": "棚の記号を押すと、そこにあるブランドが出ます", "byWorry": "悩みで探す",
+      "today": "今日ブースにある商品", "about": "このブランドについて", "media": "使った写真・動画", "where": "ブースのどこにあるか",
+      "shelf": "棚", "area": "区画", "buyAt": "買える場所", "follow": "フォロー", "askLine": "LINE で聞く", "backHub": "J-BEAUTY のメインのページへ",
+      "features": "特長", "howto": "使い方", "forWho": "こんな人に合う", "buyBooth": "ブースで買う", "buyLater": "あとで買える場所",
+      "sameCat": "同じカテゴリーのほかの商品", "price": "価格", "priceTbd": "価格は会場でご確認ください", "products": "商品", "items": "点",
+      "soon": "準備中", "home": "メイン", "cats": "カテゴリー", "map": "配置図", "hair": "髪", "skin": "肌", "makeup": "メイク",
+      "notLinked": "見本のため、つながっていません", "askProducts": "商品について聞く", "askThis": "この商品について聞く",
+      "chatTitle": "ブースの商品に相談", "chatHint": "気になることを選んでください", "chatPh": "質問を入力", "chatDemo": "デモ版では候補から選んでください",
+      "chatSend": "送る", "close": "閉じる", "sampleBand": "あなたの悩みに合うサンプルを 1 つ差し上げます", "sampleBtn": "サンプルを受け取る",
+      "brandsHere": "ここにあるブランド", "tapZone": "棚・区画を押してください", "noBrand": "まだ割り当てがありません", "worryLead": "悩みを選ぶと、ブースにある商品が出ます",
+      "openProduct": "商品を見る", "report": "メーカーへの報告", "langLabel": "言語"
+    },
+    "en": {
+      "hubLead": "A shared booth of Japanese beauty brands", "byCat": "Browse by category", "byBrand": "Browse by brand", "all": "All",
+      "brands": "Brands", "boothMap": "Booth map", "boothMapSub": "Tap a shelf letter to see the brands there", "byWorry": "Find by concern",
+      "today": "At the booth today", "about": "About the brand", "media": "Photos & videos", "where": "Where to find it",
+      "shelf": "Shelf", "area": "Area", "buyAt": "Where to buy", "follow": "Follow", "askLine": "Ask on LINE", "backHub": "Back to J-BEAUTY main page",
+      "features": "Highlights", "howto": "How to use", "forWho": "Good for", "buyBooth": "Buy at the booth", "buyLater": "Where to buy later",
+      "sameCat": "More in this category", "price": "Price", "priceTbd": "Please check the price at the booth", "products": "Products", "items": "items",
+      "soon": "Coming soon", "home": "Main", "cats": "Categories", "map": "Map", "hair": "Hair", "skin": "Skin", "makeup": "Makeup",
+      "notLinked": "Not connected in this sample", "askProducts": "Ask about products", "askThis": "Ask about this product",
+      "chatTitle": "Ask about booth products", "chatHint": "Pick what you'd like to know", "chatPh": "Type a question", "chatDemo": "In this demo, please pick one of the suggestions",
+      "chatSend": "Send", "close": "Close", "sampleBand": "Get one free sample that suits you", "sampleBtn": "Get a sample",
+      "brandsHere": "Brands here", "tapZone": "Tap a shelf or area", "noBrand": "Not assigned yet", "worryLead": "Pick a concern to see products at the booth",
+      "openProduct": "View product", "report": "Report for brands", "langLabel": "Language"
+    },
+    "th": {
+      "hubLead": "บูธรวมแบรนด์ความงามจากญี่ปุ่น", "byCat": "ค้นหาตามหมวดหมู่", "byBrand": "ค้นหาตามแบรนด์", "all": "ทั้งหมด",
+      "brands": "แบรนด์", "boothMap": "แผนผังบูธ", "boothMapSub": "แตะรหัสชั้นวางเพื่อดูแบรนด์ที่อยู่ตรงนั้น", "byWorry": "ค้นหาตามปัญหา",
+      "today": "สินค้าที่บูธวันนี้", "about": "เกี่ยวกับแบรนด์", "media": "รูปและวิดีโอจากผู้ใช้", "where": "อยู่ตรงไหนในบูธ",
+      "shelf": "ชั้นวาง", "area": "โซน", "buyAt": "ซื้อได้ที่ไหน", "follow": "ติดตาม", "askLine": "สอบถามทาง LINE", "backHub": "กลับไปหน้าหลัก J-BEAUTY",
+      "features": "จุดเด่น", "howto": "วิธีใช้", "forWho": "เหมาะกับใคร", "buyBooth": "ซื้อที่บูธ", "buyLater": "ซื้อภายหลังได้ที่",
+      "sameCat": "สินค้าอื่นในหมวดเดียวกัน", "price": "ราคา", "priceTbd": "กรุณาสอบถามราคาที่บูธ", "products": "สินค้า", "items": "รายการ",
+      "soon": "เร็วๆ นี้", "home": "หน้าหลัก", "cats": "หมวดหมู่", "map": "แผนผัง", "hair": "ผม", "skin": "ผิว", "makeup": "เมคอัพ",
+      "notLinked": "ตัวอย่างนี้ยังไม่ได้เชื่อมต่อ", "askProducts": "สอบถามเรื่องสินค้า", "askThis": "สอบถามเรื่องสินค้านี้",
+      "chatTitle": "ปรึกษาเรื่องสินค้าในบูธ", "chatHint": "เลือกเรื่องที่อยากรู้", "chatPh": "พิมพ์คำถาม", "chatDemo": "ในเวอร์ชันสาธิต กรุณาเลือกจากคำถามที่แนะนำ",
+      "chatSend": "ส่ง", "close": "ปิด", "sampleBand": "รับตัวอย่างสินค้าที่เหมาะกับคุณฟรี 1 ชิ้น", "sampleBtn": "รับตัวอย่างสินค้า",
+      "brandsHere": "แบรนด์ที่อยู่ตรงนี้", "tapZone": "แตะชั้นวางหรือโซน", "noBrand": "ยังไม่มีแบรนด์", "worryLead": "เลือกปัญหาเพื่อดูสินค้าในบูธ",
+      "openProduct": "ดูสินค้า", "report": "รายงานสำหรับแบรนด์", "langLabel": "ภาษา"
+    }
+  },
+  "categories": [
+    { "id": "skin", "ja": "スキンケア", "en": "Skincare", "th": "สกินแคร์", "ic": "drop" },
+    { "id": "makeup", "ja": "メイク", "en": "Makeup", "th": "เมคอัพ", "ic": "lip" },
+    { "id": "hair", "ja": "ヘアケア", "en": "Hair care", "th": "ดูแลเส้นผม", "ic": "comb" },
+    { "id": "lashnail", "ja": "まつげ・ネイル", "en": "Lashes & nails", "th": "ขนตาและเล็บ", "ic": "lash" },
+    { "id": "device", "ja": "美容家電", "en": "Beauty devices", "th": "เครื่องใช้ความงาม", "ic": "dryer" },
+    { "id": "acc", "ja": "ヘア小物", "en": "Hair accessories", "th": "เครื่องประดับผม", "ic": "ribbon" }
+  ],
+  "_categoriesNote": "カテゴリー案は構想 PDF のもの（Pon さん側で置いた案）",
+  "booth": {
+    "_note": "区画 A〜F・棚 G〜L は 12/14 の割り当て表（構想 PDF）。H・I は割り当てなし。並び・大きさ・入口は未確認のため模式図",
+    "zones": [
+      { "id": "A", "kind": "area" }, { "id": "B", "kind": "area" }, { "id": "C", "kind": "area" },
+      { "id": "D", "kind": "area" }, { "id": "E", "kind": "area" }, { "id": "F", "kind": "area" },
+      { "id": "G", "kind": "shelf" }, { "id": "H", "kind": "shelf" }, { "id": "I", "kind": "shelf" },
+      { "id": "J", "kind": "shelf" }, { "id": "K", "kind": "shelf" }, { "id": "L", "kind": "shelf" }
+    ]
+  },
+  "brands": [
+    {
+      "id": "dot", "name": "dot.", "kana": { "ja": "ドット", "en": "", "th": "ดอท" }, "zones": ["L"], "cats": ["hair"],
+      "one": { "ja": "カラーした髪のためのヘアケア", "en": "Hair care made for color-treated hair", "th": "ผลิตภัณฑ์ดูแลผมสำหรับผมทำสี" },
+      "about": {
+        "ja": ["サロンでカラーをした髪のために作ったヘアケアです。", "シャンプーとヘアオイルで、毎日の手入れを続けやすくしています。", "日本のブランドで、タイでの販売はこれからです。"],
+        "en": ["Hair care created for hair colored at the salon.", "A shampoo and a hair oil that make daily care easy to keep up.", "A Japanese brand, now starting out in Thailand."],
+        "th": ["ผลิตภัณฑ์ดูแลผมที่ออกแบบมาสำหรับผมที่ทำสีจากร้านทำผม", "แชมพูและแฮร์ออยล์ที่ช่วยให้ดูแลผมได้ง่ายทุกวัน", "แบรนด์ญี่ปุ่นที่เพิ่งเริ่มต้นในประเทศไทย"]
+      },
+      "_aboutNote": "仮の文（PDF の「カラーした髪のためのヘアケア」から起こした）。dot. の素材で差し替え",
+      "cover": "dot-cover", "web": "https://psmakuake.com", "ig": "dot.care_official", "tiktok": null,
+      "media": ["dot-cover", "dot-ccs", "dot-mas", "dot-oil"],
+      "_mediaNote": "使った写真・動画は見本（PDF の写真で代用）。Instagram/TikTok の投稿は未収集",
+      "products": [
+        {
+          "id": "dot-ccs", "name": "Color Care Shampoo", "img": "dot-ccs", "cat": "hair", "price": null,
+          "short": { "ja": "カラー後の髪を洗うシャンプー", "en": "Shampoo for color-treated hair", "th": "แชมพูสำหรับผมทำสี" },
+          "features": {
+            "ja": ["カラーをした髪のために作ったシャンプー", "泡立ちがよく、毎日使える", "dot. のシリーズで最初に使う 1 本"],
+            "en": ["Made for hair that has been colored", "Rich lather, gentle enough for every day", "The first step in the dot. series"],
+            "th": ["ออกแบบมาเพื่อผมที่ทำสี", "ฟองนุ่ม ใช้ได้ทุกวัน", "ขั้นตอนแรกของซีรีส์ dot."]
+          },
+          "howto": { "ja": "髪をぬらして手に適量をとり、泡立てて地肌から洗い、よくすすぎます。", "en": "Wet your hair, lather a small amount, wash from the scalp, then rinse well.", "th": "ทำผมให้เปียก ใช้แชมพูปริมาณพอเหมาะ ตีฟองแล้วสระจากหนังศีรษะ จากนั้นล้างออกให้สะอาด" },
+          "forWho": { "ja": ["サロンでカラーをしている人", "色が抜けるのが気になる人"], "en": ["People who color their hair at a salon", "People who worry about color fading"], "th": ["คนที่ทำสีผมที่ร้าน", "คนที่กังวลว่าสีผมจะซีดเร็ว"] },
+          "_note": "特長・使い方・合う人は仮の文。価格・容量は未確認"
+        },
+        {
+          "id": "dot-mas", "name": "Murasaki Ash Shampoo", "img": "dot-mas", "cat": "hair", "price": null,
+          "short": { "ja": "アッシュ系のカラー向けのシャンプー", "en": "Shampoo for ash-toned color", "th": "แชมพูสำหรับผมสีโทนแอช" },
+          "features": {
+            "ja": ["アッシュ系のカラーをした髪に", "紫（ムラサキ）のシャンプー", "Color Care Shampoo と使い分けられる"],
+            "en": ["For ash-toned hair color", "A purple (murasaki) shampoo", "Use in turn with Color Care Shampoo"],
+            "th": ["สำหรับผมทำสีโทนแอช", "แชมพูสีม่วง (มุราซากิ)", "ใช้สลับกับ Color Care Shampoo ได้"]
+          },
+          "howto": { "ja": "髪をぬらして泡立て、全体になじませてからすすぎます。", "en": "Lather into wet hair, spread evenly, then rinse.", "th": "ตีฟองบนผมที่เปียก ให้ทั่วทั้งศีรษะ แล้วล้างออก" },
+          "forWho": { "ja": ["アッシュやベージュ系のカラーの人", "黄みが出るのが気になる人"], "en": ["People with ash or beige hair color", "People who don't want brassy tones"], "th": ["คนที่ทำสีผมโทนแอชหรือเบจ", "คนที่ไม่อยากให้ผมออกสีเหลือง"] },
+          "_note": "仮の文。化粧品の言い回しは Pon さん側で確認"
+        },
+        {
+          "id": "dot-oil", "name": "Hair Oil Serum", "img": "dot-oil", "cat": "hair", "price": null,
+          "short": { "ja": "洗い流さないヘアオイル", "en": "Leave-in hair oil", "th": "แฮร์ออยล์แบบไม่ต้องล้างออก" },
+          "features": {
+            "ja": ["乾かす前にも、乾かしたあとにも使える", "毛先のまとまりに", "カラーした髪の手ざわりを整える"],
+            "en": ["Use before or after drying", "Helps tame the ends", "Smooths the feel of colored hair"],
+            "th": ["ใช้ได้ทั้งก่อนและหลังเป่าผม", "ช่วยให้ปลายผมเรียบ", "ช่วยให้ผมทำสีสัมผัสนุ่มขึ้น"]
+          },
+          "howto": { "ja": "タオルで水気をとった髪の毛先を中心になじませます。", "en": "After towel-drying, smooth through the ends.", "th": "หลังเช็ดผมหมาด ๆ ชโลมที่ปลายผม" },
+          "forWho": { "ja": ["毛先のパサつきが気になる人", "カラーした髪の手ざわりを整えたい人"], "en": ["People with dry ends", "People who want smoother colored hair"], "th": ["คนที่ปลายผมแห้ง", "คนที่อยากให้ผมทำสีนุ่มขึ้น"] },
+          "_note": "仮の文"
+        }
+      ]
+    },
+    { "id": "kose", "name": "KOSE", "kana": { "ja": "コーセー" }, "zones": ["A"], "cats": ["skin"], "one": { "ja": "スキンケア・メイク。タイに公式サイトがあります" }, "cover": "kose", "web": "https://kose-th.com", "ig": "kosethailand.official",
+      "products": [
+        { "id": "kose-1", "name": "雪肌精 クリアウェルネス ナチュラル ドリップ", "img": "kose-p1", "cat": "skin" },
+        { "id": "kose-2", "name": "雪肌精 クリアウェルネス ピュア コンク", "img": "kose-p2", "cat": "skin" },
+        { "id": "kose-3", "name": "ONE BY KOSÉ メラノショット W", "img": "kose-p3", "cat": "skin" }
+      ], "_note": "商品はタイの公式サイトの Best Sellers から（PDF）。会場に出す商品は未確認" },
+    { "id": "canmake", "name": "CANMAKE", "kana": { "ja": "キャンメイク" }, "zones": ["B", "E"], "cats": ["makeup"], "one": { "ja": "プチプラのメイク。チーク・アイシャドウ・リップ" }, "cover": "canmake", "web": "https://canmake.com", "ig": "canmaketokyo", "tiktok": "canmaketokyo_official",
+      "products": [
+        { "id": "canmake-1", "name": "チーク", "img": "canmake", "cat": "makeup" },
+        { "id": "canmake-2", "name": "アイメイク", "img": "canmake-p2", "cat": "makeup" },
+        { "id": "canmake-3", "name": "リップ", "img": "canmake-p3", "cat": "makeup" }
+      ], "_note": "写真は種類ごとの代表。会場に出す商品は未確認" },
+    { "id": "cezanne", "name": "CEZANNE", "kana": { "ja": "セザンヌ" }, "zones": ["B", "E"], "cats": ["makeup"], "one": { "ja": "プチプラのベースメイクとメイク" }, "cover": "cezanne", "web": "https://cezanne.co.jp", "ig": "cezannecosmetics",
+      "products": [
+        { "id": "cezanne-1", "name": "セラムクッションファンデーション", "img": "cezanne", "cat": "makeup" },
+        { "id": "cezanne-2", "name": "皮脂テカリ防止下地 50", "img": "cezanne-p2", "cat": "makeup" },
+        { "id": "cezanne-3", "name": "影色リップメイカー", "img": "cezanne-p3", "cat": "makeup" }
+      ] },
+    { "id": "dup", "name": "D-UP", "kana": { "ja": "ディーアップ" }, "zones": ["B", "E"], "cats": ["makeup", "lashnail"], "one": { "ja": "アイメイクとネイル" }, "cover": "dup-logo", "web": "https://d-up.co.jp", "ig": "dupbeauty",
+      "products": [
+        { "id": "dup-1", "name": "マスカラ", "img": "dup-p1", "cat": "makeup" },
+        { "id": "dup-2", "name": "アイライナー", "img": "dup-p2", "cat": "makeup" },
+        { "id": "dup-3", "name": "二重コスメ（アイテープ）", "img": "dup-p3", "cat": "lashnail" }
+      ] },
+    { "id": "kinujo", "name": "KINUJO", "kana": { "ja": "絹女" }, "zones": ["D", "F"], "cats": ["device"], "one": { "ja": "ヘアアイロンとドライヤー" }, "cover": "kinujo-p2", "web": "https://kinujo.jp", "ig": "kinujo.jp",
+      "products": [
+        { "id": "kinujo-1", "name": "ストレートアイロン", "img": "kinujo", "cat": "device" },
+        { "id": "kinujo-2", "name": "ヘアドライヤー", "img": "kinujo-p2", "cat": "device" },
+        { "id": "kinujo-3", "name": "カールアイロン", "img": "kinujo-p3", "cat": "device" }
+      ] },
+    { "id": "roland", "name": "Cosmetex Roland", "kana": { "ja": "コスメテックスローランド" }, "zones": ["G"], "cats": ["hair", "skin"], "one": { "ja": "ヘアケア・スキンケア・ボディケアを多くのブランドで" }, "cover": "roland", "web": "https://c-roland.co.jp", "ig": "cosmetexroland", "tiktok": "cosmetexroland.japan",
+      "products": [
+        { "id": "roland-1", "name": "AIRY & EASY", "img": "roland-p1", "cat": "hair" },
+        { "id": "roland-2", "name": "B:ample", "img": "roland-p2", "cat": "skin" },
+        { "id": "roland-3", "name": "美容原液", "img": "roland-p3", "cat": "skin" }
+      ], "_note": "3 つはブランド名（12/16 資料の例）。対象の商品は先方と相談中。各ブランドのカテゴリーは写真からの推測で未確認" },
+    { "id": "historic", "name": "HISTORIC", "kana": { "ja": "Miss eye d'or／oui nails" }, "zones": ["J"], "cats": ["lashnail"], "one": { "ja": "まつげとネイル。使い切りの商品が入口" }, "cover": "historic", "web": "https://historic.jp", "ig": "historic_official",
+      "products": [
+        { "id": "historic-1", "name": "1 秒まつエク", "img": "historic-p1", "cat": "lashnail" },
+        { "id": "historic-2", "name": "ピールオフマニキュア", "img": "historic-p3", "cat": "lashnail" },
+        { "id": "historic-3", "name": "oui nails", "img": "historic-p2", "cat": "lashnail" }
+      ] },
+    { "id": "kamipita", "name": "KAMIPITA", "kana": { "ja": "カミピタ" }, "zones": ["K"], "cats": ["acc"], "one": { "ja": "あとがつきにくい髪留め。日本製" }, "cover": "kamipita-p1", "web": "https://kamipita.com", "ig": "kamipitajapan",
+      "products": [
+        { "id": "kamipita-1", "name": "ベロア カチューシャ", "img": "kamipita", "cat": "acc" },
+        { "id": "kamipita-2", "name": "ベロア クロス X", "img": "kamipita-p2", "cat": "acc" },
+        { "id": "kamipita-3", "name": "ベロア ミドルリボン", "img": "kamipita-p3", "cat": "acc" }
+      ] },
+    { "id": "poho", "name": "Pure et Pro", "kana": { "ja": "POHO+" }, "zones": ["K"], "cats": ["skin"], "one": { "ja": "塗り直しやすい日焼け止め。スティックとリップ" }, "cover": "poho-cover", "web": "https://pureetpro.com", "ig": "poho_plus",
+      "products": [
+        { "id": "poho-1", "name": "POHO+ UV CUT スティック", "img": "poho-p1", "cat": "skin" },
+        { "id": "poho-2", "name": "POHO+ UV リップヴァーム", "img": "poho-p2", "cat": "skin" },
+        { "id": "poho-3", "name": "UV ケアセット", "img": "poho", "cat": "skin" }
+      ] },
+    { "id": "hono", "name": "HONO", "kana": { "ja": "ホノヲヲ" }, "zones": ["L"], "cats": ["skin"], "one": { "ja": "サロン専売のスキンケア" }, "cover": "hono-p2", "web": "https://hono.co.jp", "ig": "hono_wowo",
+      "products": [
+        { "id": "hono-1", "name": "MC クレンジングマッサージジェル", "img": "hono", "cat": "skin" }
+      ] },
+    { "id": "st", "name": "S.T. Thailand", "kana": { "ja": "" }, "zones": ["L"], "cats": [], "one": { "ja": "準備中" }, "cover": null, "web": null, "ig": null, "soon": true, "products": [],
+      "_note": "エステーのタイの会社と見ている（未確認）。公式サイト・Instagram・商品は未確認" }
+  ],
+  "worries": [
+    { "id": "hair", "ic": "comb", "items": [
+      { "label": { "ja": "カラーの色が抜ける", "en": "My hair color fades fast", "th": "สีผมหลุดเร็ว" }, "products": ["dot-ccs", "dot-mas"] },
+      { "label": { "ja": "毛先がパサつく", "en": "Dry ends", "th": "ปลายผมแห้ง" }, "products": ["dot-oil"] },
+      { "label": { "ja": "髪にあとがつく", "en": "Hair ties leave marks", "th": "ที่รัดผมทิ้งรอย" }, "products": ["kamipita-1", "kamipita-3"] },
+      { "label": { "ja": "まっすぐに整えたい", "en": "I want straighter hair", "th": "อยากให้ผมตรง" }, "products": ["kinujo-1"] }
+    ] },
+    { "id": "skin", "ic": "drop", "items": [
+      { "label": { "ja": "日焼けが気になる", "en": "I worry about sunburn", "th": "กังวลเรื่องแดด" }, "products": ["poho-1", "poho-2"] },
+      { "label": { "ja": "メイクをきちんと落としたい", "en": "I want to remove makeup well", "th": "อยากล้างเมคอัพให้สะอาด" }, "products": ["hono-1"] }
+    ] },
+    { "id": "makeup", "ic": "lip", "items": [
+      { "label": { "ja": "テカリが気になる", "en": "Shiny skin", "th": "หน้ามัน" }, "products": ["cezanne-2"] },
+      { "label": { "ja": "目元をはっきり見せたい", "en": "I want defined eyes", "th": "อยากให้ดวงตาดูชัด" }, "products": ["dup-1", "dup-2", "historic-1"] },
+      { "label": { "ja": "血色を足したい", "en": "I want a bit more color", "th": "อยากเพิ่มสีให้หน้า" }, "products": ["canmake-1", "canmake-3"] },
+      { "label": { "ja": "ネイルをすぐ落としたい", "en": "Nails that come off easily", "th": "ยาทาเล็บที่ลอกออกง่าย" }, "products": ["historic-2"] }
+    ] }
+  ],
+  "_worriesNote": "悩みと商品の結び付けは、PDF の商品名・ブランドのひとことから置いた見本。メーカーに確認していない",
+  "join": {
+    "_note": "T-1689 contact_journey.html §5 の ①〜⑤。LINE の緑とロゴは使わない仮画面。3 言語は ②〜④ まで、⑤ は日本語。どのメーカーが何のサンプルを出すかは未確認",
+    "text": {
+      "ja": { "step": "ステップ", "addTitle": "J-BEAUTY HUB", "addSub": "日本の美容ブランド 12 社の公式窓口", "addBtn": "友だちに追加", "lineNote": "本番では LINE アプリが開きます",
+        "thanks": "追加ありがとうございます。3 つだけ教えてください（30 秒）", "q1": "今日は何のために？", "q2": "気になるもの", "q3": "髪・肌の悩み（任意）",
+        "c1": "20 歳以上です", "c2": "サンプルの引換に使うことに同意します", "c3": "J-BEAUTY からのお知らせを受け取る（任意）", "send": "送る", "need": "20 歳以上と、サンプル引換への同意にチェックしてください",
+        "codeLead": "ありがとうございます。ブースの受付でこの番号を見せてください", "rec": "おすすめのサンプル", "howtoLink": "使い方はこちら", "next": "帰ったあとに届くものを見る", "back": "ブランドのページへ戻る" },
+      "en": { "step": "Step", "addTitle": "J-BEAUTY HUB", "addSub": "Official contact for 12 Japanese beauty brands", "addBtn": "Add friend", "lineNote": "In the real version, the LINE app opens",
+        "thanks": "Thanks for adding us. Just 3 quick questions (30 sec)", "q1": "What brings you here today?", "q2": "What are you interested in?", "q3": "Hair or skin concerns (optional)",
+        "c1": "I am 20 or older", "c2": "I agree to use this for the sample exchange", "c3": "Send me news from J-BEAUTY (optional)", "send": "Send", "need": "Please check the age and sample consent boxes",
+        "codeLead": "Thank you. Show this number at the booth reception", "rec": "Recommended sample", "howtoLink": "How to use", "next": "See what you'll receive later", "back": "Back to the brand page" },
+      "th": { "step": "ขั้นตอน", "addTitle": "J-BEAUTY HUB", "addSub": "ช่องทางติดต่อทางการของ 12 แบรนด์ความงามญี่ปุ่น", "addBtn": "เพิ่มเพื่อน", "lineNote": "ในเวอร์ชันจริง แอป LINE จะเปิดขึ้น",
+        "thanks": "ขอบคุณที่เพิ่มเพื่อน ขอถามแค่ 3 ข้อ (30 วินาที)", "q1": "วันนี้มาเพื่ออะไร?", "q2": "สนใจอะไร", "q3": "ปัญหาผมหรือผิว (ไม่บังคับ)",
+        "c1": "อายุ 20 ปีขึ้นไป", "c2": "ยินยอมให้ใช้ข้อมูลเพื่อแลกรับตัวอย่างสินค้า", "c3": "รับข่าวสารจาก J-BEAUTY (ไม่บังคับ)", "send": "ส่ง", "need": "กรุณาติ๊กช่องอายุและความยินยอมรับตัวอย่าง",
+        "codeLead": "ขอบคุณค่ะ กรุณาแสดงหมายเลขนี้ที่จุดต้อนรับของบูธ", "rec": "ตัวอย่างที่แนะนำ", "howtoLink": "วิธีใช้", "next": "ดูสิ่งที่จะได้รับภายหลัง", "back": "กลับไปหน้าแบรนด์" }
+    },
+    "q1": [ { "ja": "自分用に買う", "en": "Buying for myself", "th": "ซื้อใช้เอง" }, { "ja": "試してみたい", "en": "Want to try", "th": "อยากลองใช้" }, { "ja": "お仕事で", "en": "For work", "th": "เพื่องาน" }, { "ja": "付き添い", "en": "Accompanying someone", "th": "มาเป็นเพื่อน" } ],
+    "q3": [
+      { "id": "color", "ja": "カラーの色落ち", "en": "Color fading", "th": "สีผมซีด", "sample": "dot-mas" },
+      { "id": "dryends", "ja": "パサつき", "en": "Dry hair", "th": "ผมแห้ง", "sample": "dot-oil" },
+      { "id": "shine", "ja": "テカリ", "en": "Oily shine", "th": "หน้ามัน", "sample": "cezanne-2" },
+      { "id": "sun", "ja": "日焼け", "en": "Sunburn", "th": "แดด", "sample": "poho-1" }
+    ],
+    "menu": [ { "ja": "引換コード", "en": "Code", "th": "รหัสแลก", "ic": "bag" }, { "ja": "気になる", "en": "Saved", "th": "ที่สนใจ", "ic": "sparkle" }, { "ja": "買える店", "en": "Stores", "th": "ร้านค้า", "ic": "store" }, { "ja": "言語", "en": "Language", "th": "ภาษา", "ic": "lang" } ],
+    "after": [
+      { "when": "3 日後", "text": "先日はブースに来てくださりありがとうございました。{product} の使い方を 30 秒の動画にしました" },
+      { "when": "2 週間後", "text": "{brand} はバンコクのこの 3 店で買えます" },
+      { "when": "5 月", "text": "6 月のコスモプロフにも出ます。登録の方は先に入れる時間帯があります" }
+    ],
+    "_afterNote": "文面は T-1689 §5 の見本。店名・時間帯は未確認（月 2 回まで、来たメーカーと答えで中身を変える想定）"
+  },
+  "chat": {
+    "_note": "T-1690 案 A を方式 (a) 台本の疑似応答で。返事はデータにある商品だけ、効く・治ると言わない。タイ語・英語は AI の訳で未確認。特長は Pon さんの表が届いたら書き直す",
+    "q": {
+      "color": { "q": { "ja": "カラーしたけど色がすぐ抜ける。何を使えばいい？", "en": "I color my hair but it fades fast. What should I use?", "th": "ทำสีผมมา แต่สีหลุดเร็ว ควรใช้อะไรดี" },
+        "a": { "ja": "カラーした髪のためのシャンプーが dot. に 2 つあります。毎日の洗髪には Color Care Shampoo、アッシュ系の色なら Murasaki Ash Shampoo が合います。どちらも棚 L にあります。", "en": "dot. has two shampoos made for colored hair. Color Care Shampoo is for everyday washing, and Murasaki Ash Shampoo suits ash-toned colors. Both are on shelf L.", "th": "dot. มีแชมพูสำหรับผมทำสี 2 แบบ Color Care Shampoo สำหรับสระทุกวัน และ Murasaki Ash Shampoo เหมาะกับผมสีโทนแอช ทั้งสองอยู่ที่ชั้นวาง L" },
+        "products": ["dot-ccs", "dot-mas"] },
+      "sundry": { "q": { "ja": "乾燥肌でも使いやすい日焼け止めは？", "en": "Any sunscreen that's easy to use for dry skin?", "th": "ครีมกันแดดที่ใช้ง่ายสำหรับผิวแห้งมีไหม" },
+        "a": { "ja": "塗り直しやすいスティックの日焼け止めなら、Pure et Pro の POHO+ UV CUT スティックがあります。唇用の UV リップヴァームも同じ棚 K です。使い心地はブースで試してみてください。", "en": "For an easy-to-reapply stick, there's the POHO+ UV CUT Stick by Pure et Pro. The UV Lip Balm is on the same shelf K. Try how they feel at the booth.", "th": "ถ้าต้องการกันแดดแบบแท่งที่ทาซ้ำง่าย มี POHO+ UV CUT Stick ของ Pure et Pro และ UV Lip Balm สำหรับริมฝีปากอยู่ที่ชั้นวาง K เดียวกัน ลองสัมผัสได้ที่บูธ" },
+        "products": ["poho-1", "poho-2"] },
+      "lash": { "q": { "ja": "まつげを長く見せたい", "en": "I want my lashes to look longer", "th": "อยากให้ขนตาดูยาวขึ้น" },
+        "a": { "ja": "まつげを長く見せるものなら、D-UP のマスカラ（区画 B・E）と、HISTORIC の 1 秒まつエク（棚 J）があります。", "en": "For longer-looking lashes, there's D-UP Mascara (areas B and E) and HISTORIC's 1-second lash extensions (shelf J).", "th": "ถ้าอยากให้ขนตาดูยาว มีมาสคาร่าของ D-UP (โซน B และ E) และขนตาปลอม 1 วินาทีของ HISTORIC (ชั้นวาง J)" },
+        "products": ["dup-1", "historic-1"] },
+      "ends": { "q": { "ja": "毛先のパサつきが気になる", "en": "My hair ends feel dry", "th": "ปลายผมแห้ง" },
+        "a": { "ja": "毛先には dot. の Hair Oil Serum があります。洗い流さないヘアオイルで、棚 L にあります。", "en": "For the ends, there's dot. Hair Oil Serum, a leave-in hair oil on shelf L.", "th": "สำหรับปลายผม มี Hair Oil Serum ของ dot. เป็นแฮร์ออยล์แบบไม่ต้องล้างออก อยู่ที่ชั้นวาง L" },
+        "products": ["dot-oil"] },
+      "mark": { "q": { "ja": "髪にあとがつかない髪留めはある？", "en": "Any hair accessories that don't leave marks?", "th": "มีที่ติดผมที่ไม่ทิ้งรอยไหม" },
+        "a": { "ja": "あとがつきにくい髪留めなら KAMIPITA です。ベロア カチューシャとミドルリボンが棚 K にあります。", "en": "KAMIPITA makes hair accessories that are less likely to leave marks. The velour headband and middle ribbon are on shelf K.", "th": "KAMIPITA มีที่ติดผมที่ไม่ค่อยทิ้งรอย ที่คาดผมกำมะหยี่และโบว์ขนาดกลางอยู่ที่ชั้นวาง K" },
+        "products": ["kamipita-1", "kamipita-3"] },
+      "straight": { "q": { "ja": "髪をまっすぐに整えたい", "en": "I want to straighten my hair", "th": "อยากจัดผมให้ตรง" },
+        "a": { "ja": "KINUJO のストレートアイロンがあります。区画 D・F で実物を見られます。", "en": "There's the KINUJO straight iron. You can see it in areas D and F.", "th": "มีเครื่องหนีบผมตรงของ KINUJO ดูของจริงได้ที่โซน D และ F" },
+        "products": ["kinujo-1"] },
+      "shine": { "q": { "ja": "テカリが気になる", "en": "I get shiny during the day", "th": "หน้ามันระหว่างวัน" },
+        "a": { "ja": "CEZANNE の皮脂テカリ防止下地 50 があります。区画 B・E にあります。", "en": "There's CEZANNE's anti-shine primer 50, in areas B and E.", "th": "มีไพรเมอร์ลดความมัน 50 ของ CEZANNE อยู่ที่โซน B และ E" },
+        "products": ["cezanne-2"] },
+      "cleanse": { "q": { "ja": "メイク落としを探している", "en": "I'm looking for a makeup remover", "th": "กำลังหาเจลล้างเมคอัพ" },
+        "a": { "ja": "HONO の MC クレンジングマッサージジェルがあります。サロン専売のスキンケアで、棚 L にあります。", "en": "There's HONO MC Cleansing Massage Gel, a salon-exclusive skincare item on shelf L.", "th": "มี MC Cleansing Massage Gel ของ HONO สกินแคร์ที่ขายเฉพาะในซาลอน อยู่ที่ชั้นวาง L" },
+        "products": ["hono-1"] },
+      "nail": { "q": { "ja": "すぐ落とせるネイルはある？", "en": "Any nail polish that comes off easily?", "th": "มียาทาเล็บที่ลอกออกง่ายไหม" },
+        "a": { "ja": "HISTORIC のピールオフマニキュアがあります。棚 J にあります。", "en": "There's HISTORIC Peel-off Manicure on shelf J.", "th": "มียาทาเล็บแบบลอกได้ของ HISTORIC อยู่ที่ชั้นวาง J" },
+        "products": ["historic-2"] },
+      "cheek": { "q": { "ja": "血色を足したい", "en": "I want to add a bit of color", "th": "อยากเพิ่มสีให้หน้า" },
+        "a": { "ja": "CANMAKE のチークとリップがあります。区画 B・E にあります。", "en": "There are CANMAKE cheeks and lips in areas B and E.", "th": "มีบลัชออนและลิปของ CANMAKE อยู่ที่โซน B และ E" },
+        "products": ["canmake-1", "canmake-3"] }
+    },
+    "sets": {
+      "dot": ["color", "sundry", "lash"],
+      "hair": ["color", "ends", "mark"], "skin": ["sundry", "cleanse", "shine"], "makeup": ["shine", "lash", "cheek"],
+      "lashnail": ["lash", "nail", "cheek"], "device": ["straight", "ends", "mark"], "acc": ["mark", "straight", "ends"]
+    },
+    "_setsNote": "dot. の 3 問は T-1687 の指示どおり。他はカテゴリーに合わせた 3 問"
+  },
+  "reportSample": {
+    "_note": "T-1690 案 H の見本。数字はすべて架空",
+    "brand": "dot.",
+    "top": [ { "label": "カラーの色がすぐ抜ける", "n": 48 }, { "label": "毛先のパサつき", "n": 31 }, { "label": "アッシュの色を長くもたせたい", "n": 19 } ],
+    "unanswered": [ "タイのどの店で買える？", "ブリーチした髪にも使える？", "子どもに使ってもいい？" ],
+    "chats": 112, "toProduct": 64
+  }
+}
