@@ -16,7 +16,10 @@
   --line-d: #d8c8b2; --off: #ece4d8;          /* 区画の枠・押せないボタン */
   --map-bg: #f1ebe1; --map-floor: #fbf7f0;     /* 配置図 */
   --hero-k: #f3c9b5;                           /* 写真の上の小見出し */
-  --r-s: 12px; --r: 16px; --r-l: 24px; --r-btn: 999px;
+  --on-ac: #fff; --on-ink: #fff;               /* 色の上の文字 */
+  --hd-bg: rgba(247, 241, 232, .94);           /* 上の帯 */
+  --hd-w: 700; --logo-w: 900;                  /* 見出しの太さ */
+  --r-s: 12px; --r: 16px; --r-l: 24px; --r-btn: 999px; --r-pill: 999px;
   --hd: "Zen Maru Gothic", "Noto Sans Thai", "Hiragino Maru Gothic ProN", sans-serif;
   --tx: "Noto Sans JP", "Noto Sans Thai", "Hiragino Sans", sans-serif;
   --shadow: 0 1px 2px rgba(43, 36, 32, .05), 0 4px 14px rgba(43, 36, 32, .05);

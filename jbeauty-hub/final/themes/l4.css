@@ -1,0 +1,34 @@
+/* 外観 L4: 白×黒（写真が主役のミニマル）。final/theme.css と同じ変数の値だけを入れ替える */
+:root {
+  --bg: #fafafa;
+  --paper: #ffffff;
+  --ink: #111111;
+  --mute: #737373;
+  --line: #e6e6e6;
+  --ac: #111111;
+  --ac-d: #000000;
+  --ac-l: #efefef;
+  --sub: #bdbdbd;
+  --sub-d: #444444;
+  --sub-l: #f1f1f1;
+  --hatch1: #eeeeee;
+  --hatch2: #f6f6f6;
+  --line-d: #d4d4d4;
+  --off: #ededed;
+  --map-bg: #f2f2f2;
+  --map-floor: #fbfbfb;
+  --hero-k: #dddddd;
+  --on-ac: #fff;
+  --on-ink: #fff;
+  --hd-bg: rgba(255, 255, 255, .96);
+  --hd-w: 500;
+  --logo-w: 700;
+  --r-s: 0px;
+  --r: 0px;
+  --r-l: 0px;
+  --r-btn: 0px;
+  --r-pill: 0px;
+  --hd: "Noto Sans JP", "Noto Sans Thai", "Hiragino Sans", sans-serif;
+  --tx: "Noto Sans JP", "Noto Sans Thai", "Hiragino Sans", sans-serif;
+  --shadow: none;
+}

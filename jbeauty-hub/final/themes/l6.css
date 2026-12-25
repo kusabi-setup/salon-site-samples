@@ -1,0 +1,34 @@
+/* 外観 L6: 深い緑×金（上質なサロン）。final/theme.css と同じ変数の値だけを入れ替える */
+:root {
+  --bg: #f3f1ea;
+  --paper: #ffffff;
+  --ink: #1f2a24;
+  --mute: #67706a;
+  --line: #dfe2d8;
+  --ac: #2f5d4a;
+  --ac-d: #1f4434;
+  --ac-l: #e1ece6;
+  --sub: #c2a45d;
+  --sub-d: #8a6d23;
+  --sub-l: #f4ecd8;
+  --hatch1: #e9e7de;
+  --hatch2: #f1efe7;
+  --line-d: #cfd3c6;
+  --off: #e6e6de;
+  --map-bg: #ecebe3;
+  --map-floor: #f9f8f3;
+  --hero-k: #e3cf96;
+  --on-ac: #fff;
+  --on-ink: #fff;
+  --hd-bg: rgba(243, 241, 234, .95);
+  --hd-w: 700;
+  --logo-w: 800;
+  --r-s: 8px;
+  --r: 10px;
+  --r-l: 14px;
+  --r-btn: 8px;
+  --r-pill: 6px;
+  --hd: "Shippori Mincho", "Noto Sans Thai", "Hiragino Mincho ProN", serif;
+  --tx: "Noto Sans JP", "Noto Sans Thai", "Hiragino Sans", sans-serif;
+  --shadow: 0 1px 2px rgba(31, 42, 36, .05), 0 4px 14px rgba(31, 42, 36, .05);
+}

@@ -1,0 +1,34 @@
+/* 外観 L3: 和紙×藍×朱（共同ブースらしく）。final/theme.css と同じ変数の値だけを入れ替える */
+:root {
+  --bg: #f6f2ea;
+  --paper: #fffdf8;
+  --ink: #1d2433;
+  --mute: #6b6a66;
+  --line: #e2dccf;
+  --ac: #c8402c;
+  --ac-d: #a3301f;
+  --ac-l: #f7e2dc;
+  --sub: #8aa0bf;
+  --sub-d: #23395b;
+  --sub-l: #e4e9f1;
+  --hatch1: #ece6da;
+  --hatch2: #f3eee4;
+  --line-d: #cfc6b6;
+  --off: #e9e3d8;
+  --map-bg: #efeadf;
+  --map-floor: #faf7f0;
+  --hero-k: #f2c7bd;
+  --on-ac: #fff;
+  --on-ink: #fff;
+  --hd-bg: rgba(246, 242, 234, .95);
+  --hd-w: 700;
+  --logo-w: 800;
+  --r-s: 3px;
+  --r: 4px;
+  --r-l: 6px;
+  --r-btn: 4px;
+  --r-pill: 3px;
+  --hd: "Shippori Mincho", "Noto Sans Thai", "Hiragino Mincho ProN", serif;
+  --tx: "Noto Sans JP", "Noto Sans Thai", "Hiragino Sans", sans-serif;
+  --shadow: none;
+}

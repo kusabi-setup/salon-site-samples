@@ -415,7 +415,7 @@
     var qs = new URLSearchParams(location.search);
     if (qs.get("brand") && brandBy[qs.get("brand")]) {
       count("qr:" + qs.get("brand"));
-      history.replaceState(null, "", location.pathname + "#/brand/" + qs.get("brand"));
+      history.replaceState(null, "", location.pathname + (qs.get("theme") ? "?theme=" + qs.get("theme") : "") + "#/brand/" + qs.get("brand"));
     }
     render();
   }).catch(function () { app.innerHTML = '<p class="noscript">データを読み込めませんでした（http で開いてください）。</p>'; });
