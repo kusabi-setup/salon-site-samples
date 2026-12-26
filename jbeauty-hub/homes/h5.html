@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>J-BEAUTY HUB ホーム H5 ショート動画風</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{overflow-x:hidden;-webkit-text-size-adjust:100%}body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}img{display:block;max-width:100%}
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+body{background:#000;color:#fff;font:14px/1.6 "Noto Sans JP","Noto Sans Thai",sans-serif}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(#000 60%,transparent)}
+.logo{font:900 19px/1 Archivo,sans-serif;letter-spacing:-.01em}.logo span{color:#ff3b5c}
+.lang{display:flex;gap:2px;background:#1c1c1e;border-radius:999px;padding:3px}.lang button{border:0;background:none;border-radius:999px;padding:4px 9px;font:700 11px Archivo,"Noto Sans Thai",sans-serif;color:#9a9a9f;cursor:pointer}.lang button.on{background:#fff;color:#000}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:4px 14px 14px;scrollbar-width:none}.stories::-webkit-scrollbar{display:none}
+.st{flex:none;width:66px;text-align:center;font:600 11px/1.3 Archivo,sans-serif;color:#ddd}
+.st i{display:block;width:66px;height:66px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#ff3b5c,#ff9f0a,#ff3b5c);margin-bottom:5px}
+.st img,.st em{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #000;display:block;background:#222}
+.st span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;border:1px solid #333;border-radius:999px;padding:6px 12px;font:700 12px "Noto Sans JP","Noto Sans Thai",sans-serif;display:inline-flex;gap:5px;align-items:center}
+.chips a.on{background:#fff;color:#000;border-color:#fff}
+.feed{display:flex;flex-direction:column;gap:10px;padding:0 8px 90px}
+.reel{position:relative;height:76svh;min-height:500px;border-radius:18px;overflow:hidden;background:#111;display:block}
+.reel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14) translate(-3%,-2%)}}
+.reel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 45%,rgba(0,0,0,.88))}
+.badge{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;gap:5px;align-items:center;background:#ff3b5c;border-radius:999px;padding:5px 10px;font:800 12px Archivo,"Noto Sans JP",sans-serif}
+.play{position:absolute;right:12px;top:12px;z-index:2;display:inline-flex;gap:5px;align-items:center;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);border-radius:999px;padding:5px 10px;font:700 12px "Noto Sans JP","Noto Sans Thai",sans-serif}
+.side{position:absolute;right:10px;bottom:120px;z-index:2;display:flex;flex-direction:column;gap:14px;align-items:center}
+.side span{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);display:grid;place-items:center}
+.side .ic{width:22px;height:22px}
+.info{position:absolute;left:14px;right:70px;bottom:16px;z-index:2}
+.info h2{font:900 30px/1.05 Archivo,"Noto Sans JP",sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+.info p{margin:0 0 10px;color:#e5e5ea;font-size:13px}
+.thumbs{display:flex;gap:6px}
+.thumbs img{width:52px;height:52px;border-radius:10px;object-fit:cover;border:2px solid rgba(255,255,255,.8)}
+.prog{position:absolute;left:12px;right:12px;bottom:6px;z-index:2;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.prog i{display:block;height:100%;width:40%;background:#fff;animation:pg 6s linear infinite}
+@keyframes pg{from{width:0}to{width:100%}}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:#000;border-top:1px solid #1c1c1e}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 12px;font-size:10px;color:#8e8e93}.nav a.on{color:#fff}
+.nav .ic{width:22px;height:22px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="../_shared/icons.js"></script>
+<script src="h.js?v=1"></script>
+<script>
+function render(){
+  var D=H.D;
+  return '<header class="top"><span class="logo">J-BEAUTY<span>.</span>HUB</span>'+H.lang()+'</header>'+
+  '<div class="stories">'+D.brands.map(function(b){return '<a class="st" href="'+H.brand(b.id)+'"><i>'+(b.cover?'<img src="'+H.img(b.cover)+'" alt="">':'<em></em>')+'</i><span>'+b.name+'</span></a>';}).join("")+'</div>'+
+  '<nav class="chips"><a class="on" href="#">'+H.s("all")+'</a>'+D.categories.map(function(c){return '<a href="'+H.catUrl(c.id)+'">'+H.ic(c.ic)+H.t(c)+'</a>';}).join("")+'</nav>'+
+  '<div class="feed">'+D.brands.filter(function(b){return b.cover;}).map(function(b){
+    return '<a class="reel" href="'+H.brand(b.id)+'"><img src="'+H.img(b.cover)+'" alt="" loading="lazy"><span class="badge">'+H.ic("shelf")+b.zones.map(H.zoneLabel).join(" · ")+'</span><span class="play">'+H.ic("play")+H.s("watch")+'</span>'+
+    '<span class="side"><span>'+H.ic("ig")+'</span><span>'+H.ic("chat")+'</span><span>'+H.ic("bag")+'</span></span>'+
+    '<div class="info"><h2>'+b.name+'</h2><p>'+H.t(b.one)+'</p><div class="thumbs">'+(b.products||[]).map(function(p){return '<img src="'+H.img(p.img)+'" alt="">';}).join("")+'</div></div><span class="prog"><i></i></span></a>';
+  }).join("")+'</div>'+
+  '<nav class="nav"><a class="on" href="#">'+H.ic("home")+H.s("home")+'</a><a href="../final/#/cat">'+H.ic("grid")+H.s("cat")+'</a><a href="../final/#/map">'+H.ic("map")+H.s("map")+'</a><a href="../final/#/worry/hair">'+H.ic("sparkle")+H.s("worry")+'</a></nav>';
+}
+H.boot(render);
+</script>
+</body>
+</html>

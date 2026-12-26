@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>J-BEAUTY HUB ホーム H4 質問から</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{overflow-x:hidden;-webkit-text-size-adjust:100%}body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}img{display:block;max-width:100%}
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+body{min-height:100vh;background:linear-gradient(170deg,#efe9ff 0%,#fdf0f4 45%,#fff7ec 100%);background-attachment:fixed;color:#2d2640;font:15px/1.75 "M PLUS Rounded 1c","Noto Sans Thai",sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.logo{display:flex;align-items:center;gap:8px;font:800 16px/1 "M PLUS Rounded 1c",sans-serif;letter-spacing:.04em}
+.av{width:34px;height:34px;border-radius:50%;background:conic-gradient(#b79cff,#ff9cbc,#ffc98a,#b79cff);display:grid;place-items:center;color:#fff}
+.av .ic{width:18px;height:18px}
+.lang{display:flex;background:rgba(255,255,255,.7);border-radius:999px;padding:3px}.lang button{border:0;background:none;border-radius:999px;padding:4px 10px;font:700 12px "M PLUS Rounded 1c","Noto Sans Thai",sans-serif;cursor:pointer;color:#7b7192}.lang button.on{background:#2d2640;color:#fff}
+.ev{margin:4px 16px 0;font-size:12px;color:#7b7192}
+.talk{padding:10px 16px 0;display:flex;flex-direction:column;gap:12px}
+.b{max-width:86%;padding:14px 16px;border-radius:22px;background:#fff;box-shadow:0 6px 24px rgba(90,60,150,.08);animation:in .35s ease both}
+.b.ai{border-bottom-left-radius:6px}.b.me{align-self:flex-end;background:#2d2640;color:#fff;border-bottom-right-radius:6px}
+.b.big{font:800 24px/1.45 "M PLUS Rounded 1c","Noto Sans Thai",sans-serif;padding:18px 18px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;animation:in .4s .1s ease both}
+.ch{border:0;border-radius:24px;background:#fff;padding:16px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;font:800 15px "M PLUS Rounded 1c","Noto Sans Thai",sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(90,60,150,.08)}
+.ch i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.ch i .ic{width:28px;height:28px}
+.ch:nth-child(1) i{background:#b79cff}.ch:nth-child(2) i{background:#ff9cbc}.ch:nth-child(3) i{background:#ffb169}
+.opts{display:flex;flex-direction:column;gap:8px;animation:in .4s .1s ease both}
+.op{border:2px solid #fff;background:rgba(255,255,255,.75);border-radius:18px;padding:13px 16px;text-align:left;font:700 15px "M PLUS Rounded 1c","Noto Sans Thai",sans-serif;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.op:hover{border-color:#b79cff}
+.res{display:flex;flex-direction:column;gap:10px;animation:in .4s .1s ease both}
+.card{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;padding:10px;box-shadow:0 6px 24px rgba(90,60,150,.08)}
+.card img{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none}
+.card small{display:block;color:#7b7192;font-size:12px}.card b{display:block;font:800 16px/1.35 "M PLUS Rounded 1c","Noto Sans Thai",sans-serif}
+.tag{display:inline-flex;align-items:center;gap:4px;margin-top:4px;background:#efe9ff;color:#5b3fc4;border-radius:999px;padding:2px 10px;font:800 12px "M PLUS Rounded 1c",sans-serif}
+.re{align-self:center;border:0;background:none;color:#5b3fc4;font:800 14px "M PLUS Rounded 1c","Noto Sans Thai",sans-serif;cursor:pointer;padding:8px;display:inline-flex;gap:6px;align-items:center}
+.gift{margin:22px 16px 0;border-radius:24px;padding:16px;background:#2d2640;color:#fff;display:flex;gap:12px;align-items:center}
+.gift i{width:46px;height:46px;border-radius:50%;background:#ff9cbc;display:grid;place-items:center;flex:none}
+.gift b{font:800 15px/1.5 "M PLUS Rounded 1c","Noto Sans Thai",sans-serif}
+.h{margin:30px 16px 10px;font:800 15px "M PLUS Rounded 1c","Noto Sans Thai",sans-serif;color:#7b7192}
+.logos{margin:0 16px 60px;display:flex;flex-wrap:wrap;gap:8px}
+.logos a{background:rgba(255,255,255,.8);border-radius:999px;padding:8px 14px;font:800 13px "M PLUS Rounded 1c",sans-serif}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="../_shared/icons.js"></script>
+<script src="h.js?v=1"></script>
+<script>
+var st={area:null,item:null};
+function render(){
+  var D=H.D, W=D.worries, out='<header class="top"><span class="logo"><span class="av">'+H.ic("sparkle")+'</span>J-BEAUTY HUB</span>'+H.lang()+'</header>'+
+  '<div class="ev">'+H.t(D.event.name)+' ・ '+H.t(D.event.dates)+'</div><section class="talk" aria-live="polite">'+
+  '<div class="b ai big">'+H.s("hello")+'</div>';
+  if(!st.area){out+='<div class="choices">'+W.map(function(w){return '<button type="button" class="ch" data-area="'+w.id+'"><i>'+H.ic(w.ic)+'</i>'+H.u(w.id)+'</button>';}).join("")+'</div>';}
+  else{var w=W.filter(function(x){return x.id===st.area;})[0];
+    out+='<div class="b me">'+H.u(w.id)+'</div><div class="b ai">'+H.s("pick")+'</div>';
+    if(st.item==null){out+='<div class="opts">'+w.items.map(function(it,i){return '<button type="button" class="op" data-item="'+i+'">'+H.t(it.label)+H.ic("arrow")+'</button>';}).join("")+'</div>';}
+    else{var it=w.items[st.item];
+      out+='<div class="b me">'+H.t(it.label)+'</div><div class="b ai">'+H.s("result")+'</div><div class="res">'+it.products.map(function(id){var p=H.pById(id);if(!p)return"";return '<a class="card" href="'+H.prod(p.id)+'"><img src="'+H.img(p.img)+'" alt=""><span><small>'+p.brand.name+'</small><b>'+p.name+'</b><span class="tag">'+H.ic("shelf")+H.zoneLabel(p.brand.zones[0])+'</span></span></a>';}).join("")+'</div>';
+    }
+    out+='<button type="button" class="re" data-reset>'+H.ic("back")+H.s("again")+'</button>';
+  }
+  out+='</section><div class="gift"><i>'+H.ic("bag")+'</i><b>'+H.s("sample")+'</b></div>'+
+  '<div class="h">'+H.s("seeAll")+'</div><div class="logos">'+D.brands.map(function(b){return '<a href="'+H.brand(b.id)+'">'+b.name+'</a>';}).join("")+'</div>';
+  return out;
+}
+H.boot(render);
+function re(){document.getElementById("app").innerHTML=render();}
+document.addEventListener("click",function(e){var a=e.target.closest("[data-area]"),i=e.target.closest("[data-item]"),r=e.target.closest("[data-reset]");
+ if(a){st.area=a.getAttribute("data-area");st.item=null;re();}
+ else if(i){st.item=+i.getAttribute("data-item");re();}
+ else if(r){st={area:null,item:null};re();}});
+</script>
+</body>
+</html>
