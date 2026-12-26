@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>J-BEAUTY HUB ホーム P2 地図が表紙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="p.css?v=1">
+<style>
+
+.cover{position:relative;height:100svh;min-height:680px;overflow:hidden}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 22%,rgba(0,0,0,.2) 40%,rgba(10,10,10,.92) 58%)}
+.cv-top{position:absolute;left:18px;right:18px;top:64px;z-index:2}
+.cv-top .h1{font-size:34px}
+.cv-map{position:absolute;left:14px;right:14px;bottom:76px;z-index:2}
+.cv-map .lbl{margin-bottom:8px}
+.cv-map .pmap{background:rgba(14,14,14,.55);backdrop-filter:blur(6px)}
+.cv-name{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:8px}
+.cv-name b{font:300 22px/1.2 Jost,"Noto Sans JP",sans-serif;letter-spacing:.06em}.cv-name span{font:300 12px Jost,"Noto Sans JP",sans-serif;letter-spacing:.2em;opacity:.8;white-space:nowrap;flex:none}.cv-name{gap:10px}
+#zone{padding:24px 18px 0}
+.zl{border-top:1px solid #2a2a2a}.zl a{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #2a2a2a}
+.zl em{font:normal 300 24px Jost,sans-serif;text-align:center;border:1px solid #444;line-height:40px}.zl b{font:400 16px Jost,"Noto Sans JP",sans-serif;letter-spacing:.04em}.zl small{display:block;font-size:12px;opacity:.65}
+
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="../_shared/icons.js"></script>
+<script src="h.js?v=1"></script>
+<script src="p.js?v=1"></script>
+<script>
+function nav(){return '<nav class="nav">'+[["cover","home",0],["map","map",1],["worry","sparkle",2],["ask","chat",3],["brands","grid",5]].map(function(n){return '<a data-jump="'+n[0]+'">'+H.ic(n[1])+P.x("ch")[n[2]]+'</a>';}).join("")+'</nav>';}
+P.hold=false;
+function nameRow(){var bs=P.inZone(P.zone);return "<div class=\"cv-name\"><b>"+(bs.length?bs.map(function(b){return b.name;}).join(" · "):"—")+"</b><span>"+H.zoneLabel(P.zone)+"</span></div>";}
+function render(){
+  var D=H.D;
+  return P.top()+
+  "<section class=\"cover\" id=\"cover\">"+P.slidesHtml()+"<div class=\"cv-top\">"+P.evLine()+"<h1 class=\"h1\">J-BEAUTY HUB</h1></div>"+
+  "<div class=\"cv-map\" id=\"map\"><div id=\"cvname\">"+nameRow()+"</div>"+"<div id=\"pmapw\">"+P.mapGrid()+"</div></div></section>"+
+  "<section id=\"zone\"><div class=\"ppane\" id=\"ppane\" aria-live=\"polite\">"+P.mapPane()+"</div></section>"+
+  P.sec("worry","Concern","worryT",null,"<div id=\"pworry\">"+P.worry()+"</div>")+
+  P.sec("ask","Ask","askT","askS","<div id=\"pchat\">"+P.chat()+"</div>")+
+  P.sec("sample","Sample","sampleT",null,P.sample())+
+  P.sec("brands","Brands","byZone",null,"<nav class=\"zl\">"+D.brands.map(function(b){return "<a href=\""+H.brand(b.id)+"\"><em>"+b.zones[0]+"</em><span><b>"+b.name+"</b><small>"+H.t(b.one)+"</small></span>"+H.ic("arrow")+"</a>";}).join("")+"</nav>")+
+  P.sec("cats","Category","catT",null,P.cats())+
+  "<div class=\"foot\">"+H.t(D.event.name)+"<br>"+H.t(D.event.venue)+"</div>"+nav();
+}
+P.onZone=function(z){P.hold=true;var bs=P.inZone(z).filter(function(b){return P.slides.indexOf(b.id)>=0;});if(bs.length)P.showBrandSlide(bs[0].id);document.getElementById("cvname").innerHTML=nameRow();};
+P.goMap=function(){document.getElementById("cover").scrollIntoView({behavior:"smooth"});};
+H.boot(render,function(){P.startCover(function(){var b=P.slideBrands()[P.slide];P.zone=b.zones[0];document.getElementById("pmapw").innerHTML=P.mapGrid();document.getElementById("ppane").innerHTML=P.mapPane();document.getElementById("cvname").innerHTML=nameRow();});});
+</script>
+</body>
+</html>

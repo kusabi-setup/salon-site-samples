@@ -1,0 +1,49 @@
+*{box-sizing:border-box}html{overflow-x:hidden;-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{margin:0;background:#0e0e0e;color:#f4f1ec;font:15px/1.8 "Noto Sans JP","Noto Sans Thai",sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}img{display:block;max-width:100%}
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;mix-blend-mode:difference}
+.logo{font:400 15px/1 Jost,sans-serif;letter-spacing:.38em}
+.lang{display:flex;gap:12px}.lang button{background:none;border:0;padding:4px 0;font:400 12px Jost,"Noto Sans Thai",sans-serif;letter-spacing:.1em;opacity:.55;cursor:pointer}.lang button.on{opacity:1;border-bottom:1px solid}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 6s linear}.slide.on img{transform:scale(1)}
+.ev{font:300 11px/1.6 Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.h1{font:300 40px/1.1 Jost,"Noto Sans JP",sans-serif;letter-spacing:.06em;margin:10px 0 6px}
+.now{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid rgba(255,255,255,.35);padding-top:12px}
+.now a{display:inline-flex;gap:8px;align-items:center;font:400 14px Jost,"Noto Sans JP",sans-serif;letter-spacing:.12em}
+.cnt{font:300 26px/1 Jost,sans-serif}.cnt small{font-size:12px;opacity:.6}
+.bar{display:flex;gap:4px;margin-top:12px}.bar i{flex:1;height:2px;background:rgba(255,255,255,.25)}.bar i.on{background:#fff}
+.lbl{font:400 11px Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.32em;text-transform:uppercase;opacity:.6;margin:0 0 12px}
+.psec{padding:52px 18px 0}.psub{margin:-4px 0 14px;font-size:13px;opacity:.75}
+.pmap{border:1px solid #3a3a3a;padding:10px}
+.pm-sh{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.pm-ar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pm-walk{height:18px;margin:8px 0;background:repeating-linear-gradient(90deg,#333 0 10px,transparent 10px 20px);opacity:.7}
+.pz{min-width:0;background:none;border:1px solid #555;color:#f4f1ec;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;transition:.25s}
+.pz.shelf{height:58px}.pz.area{height:76px}
+.pz b{font:300 24px/1 Jost,sans-serif}.pz span{font:400 9.5px/1.2 Jost,"Noto Sans JP",sans-serif;letter-spacing:.04em;opacity:.7;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px}
+.pz.empty{border-style:dashed;opacity:.4}.pz.on{background:#f4f1ec;color:#0e0e0e;border-color:#f4f1ec}.pz.on span{opacity:.9}
+.ppane{margin-top:10px;border-top:1px solid #2a2a2a}
+.pp-h{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 6px}.pp-h span{font:300 22px Jost,"Noto Sans JP",sans-serif;letter-spacing:.08em}.pp-h em{font:normal 300 11px Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.2em;opacity:.6}
+.pp-b{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #2a2a2a}
+.pp-b img,.pp-b .noimg{width:62px;height:62px;object-fit:cover;flex:none;background:#1c1c1c;display:grid;place-items:center}
+.pp-b b{display:block;font:400 17px/1.3 Jost,"Noto Sans JP",sans-serif;letter-spacing:.04em}.pp-b small{display:block;font-size:12px;opacity:.7;line-height:1.5}.pp-b>.ic{margin-left:auto}
+.pp-none{padding:14px 0;opacity:.6;font-size:13px}
+.pw-tabs{display:flex;border-bottom:1px solid #2a2a2a}.pw-tabs button{flex:1;background:none;border:0;border-bottom:1px solid transparent;padding:10px 0;display:inline-flex;gap:6px;justify-content:center;align-items:center;font-size:14px;opacity:.55;cursor:pointer}.pw-tabs button.on{opacity:1;border-bottom-color:#f4f1ec}
+.pw-items{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.pw-items button{background:none;border:1px solid #444;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}.pw-items button.on{background:#f4f1ec;color:#0e0e0e;border-color:#f4f1ec}
+.pw-p{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #2a2a2a}.pw-p img{width:76px;height:76px;object-fit:cover;flex:none}
+.pw-p small{display:block;font:300 11px Jost,sans-serif;letter-spacing:.2em;opacity:.6;text-transform:uppercase}.pw-p b{display:block;font-weight:500;font-size:15px;line-height:1.4}
+.pw-go{margin-top:4px;background:none;border:0;padding:0;display:inline-flex;gap:5px;align-items:center;font:400 12px Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.08em;border-bottom:1px solid rgba(255,255,255,.5);cursor:pointer}
+.pc-log{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.pc-m{max-width:88%;padding:12px 14px;font-size:14px;line-height:1.7}.pc-m.me{align-self:flex-end;background:#f4f1ec;color:#0e0e0e}.pc-m.ai{border:1px solid #444}
+.pc-cards{display:flex;flex-direction:column;gap:8px;margin-top:10px}.pc-cards a{display:flex;gap:10px;align-items:center}.pc-cards img{width:52px;height:52px;object-fit:cover}.pc-cards span{font-size:13px;line-height:1.4}.pc-cards em{display:block;font:normal 300 11px Jost,"Noto Sans JP",sans-serif;letter-spacing:.15em;opacity:.7}
+.pc-sug{display:flex;flex-direction:column;gap:6px}.pc-sug button{background:none;border:1px solid #444;text-align:left;padding:11px 14px;font-size:14px;cursor:pointer;display:flex;justify-content:space-between}.pc-sug button:hover{border-color:#f4f1ec}
+.psample{display:flex;gap:14px;align-items:center;border:1px solid #f4f1ec;padding:16px}.ps-ic{width:44px;height:44px;border-radius:50%;border:1px solid #f4f1ec;display:grid;place-items:center;flex:none}
+.psample b{display:block;font-weight:500;font-size:15px}.psample small{display:block;font-size:12px;opacity:.75;line-height:1.6}.psample>.ic{margin-left:auto}
+.strip{display:block;position:relative;height:62vw;max-height:420px;overflow:hidden;border-top:1px solid #222}
+.strip img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) brightness(.8);transition:.4s}.strip:hover img{filter:none}.noimg2{height:100%;background:#1c1c1c}
+.strip .t{position:absolute;left:18px;bottom:14px;right:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.strip b{font:400 24px/1.1 Jost,"Noto Sans JP",sans-serif;letter-spacing:.06em;display:block}.strip span{font-size:12px;opacity:.85}
+.strip em{font:normal 300 12px Jost,"Noto Sans JP",sans-serif;letter-spacing:.2em;opacity:.85;white-space:nowrap}
+.cats{border-top:1px solid #2a2a2a}.cats a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #2a2a2a;font-size:16px}.cats a span{font:300 12px Jost,sans-serif;opacity:.55;letter-spacing:.15em}
+.foot{padding:48px 18px 110px;font:300 11px/2 Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.2em;opacity:.55}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(14,14,14,.92);backdrop-filter:blur(8px);border-top:1px solid #222}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 12px;font-size:10px;opacity:.6;cursor:pointer}.nav a.on{opacity:1}

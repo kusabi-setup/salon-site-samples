@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>J-BEAUTY HUB ホーム P3 縦にめくる</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="p.css?v=1">
+<style>
+
+html{scroll-snap-type:y proximity}
+.ch{position:relative;min-height:100svh;scroll-snap-align:start;padding:88px 44px 90px 18px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.ch>.bg{position:absolute;inset:0;z-index:0}.ch>.bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.32) grayscale(.3)}
+.ch>*:not(.bg){position:relative;z-index:1}
+.ch .no{font:300 64px/1 Jost,sans-serif;opacity:.25;margin-bottom:6px}
+.ch h2{font:300 28px/1.3 Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.06em;margin:0 0 6px}
+.ch .psub{margin:0 0 16px}
+#cover{padding:0}#cover .slide{position:absolute}#cover .cv-in{position:absolute;left:18px;right:18px;bottom:84px;z-index:2}#cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 50%,rgba(0,0,0,.75));z-index:1}
+#cover p{margin:0 0 16px;font-size:13px;opacity:.85}
+.pager{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:14px}
+.pager a{display:flex;align-items:center;justify-content:flex-end;gap:6px;font:300 11px Jost,sans-serif;letter-spacing:.1em;opacity:.45;cursor:pointer;width:34px;color:transparent}.pager a.on{color:inherit}
+.pager a i{display:block;width:14px;height:1px;background:#fff;transition:.3s}.pager a.on{opacity:1}.pager a.on i{width:26px}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.bgrid a{position:relative;aspect-ratio:3/4;overflow:hidden;background:#1c1c1c}.bgrid img{width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+.bgrid span{position:absolute;left:6px;right:6px;bottom:5px;font:400 11px/1.2 Jost,sans-serif;letter-spacing:.05em}
+.bgrid em{position:absolute;right:5px;top:4px;font:normal 300 11px Jost,sans-serif;opacity:.85}
+.end{padding:18px;font:300 11px/2 Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.2em;opacity:.55}
+
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="../_shared/icons.js"></script>
+<script src="h.js?v=1"></script>
+<script src="p.js?v=1"></script>
+<script>
+
+var chs=[["cover"],["map","mapT","mapS","dot-cover"],["worry","worryT",null,"kose"],["ask","askT","askS","dot-ccs"],["sample","sampleT","sampleS","canmake"],["brands","brandsT",null,null]];
+function chap(i,body){var c=chs[i];return "<section class=\"ch\" id=\""+c[0]+"\" data-i=\""+i+"\">"+(c[3]?"<div class=\"bg\"><img src=\""+H.img(c[3])+"\" alt=\"\"></div>":"")+"<div class=\"no\">"+String(i+1).padStart(2,"0")+"</div><h2>"+P.x(c[1])+"</h2>"+(c[2]?"<p class=\"psub\">"+P.x(c[2])+"</p>":"")+body+"</section>";}
+function render(){
+  var D=H.D;
+  return P.top()+
+  "<section class=\"ch\" id=\"cover\" data-i=\"0\">"+P.slidesHtml()+"<div class=\"cv-in\">"+P.evLine()+"<h1 class=\"h1\">J-BEAUTY<br>HUB</h1><p>"+H.u("hubLead")+"</p>"+P.nowRow()+"</div></section>"+
+  chap(1,P.map())+chap(2,"<div id=\"pworry\">"+P.worry()+"</div>")+chap(3,"<div id=\"pchat\">"+P.chat()+"</div>")+chap(4,P.sample())+
+  chap(5,"<div class=\"bgrid\">"+D.brands.map(function(b){return "<a href=\""+H.brand(b.id)+"\">"+(b.cover?"<img src=\""+H.img(b.cover)+"\" alt=\"\">":"")+"<em>"+b.zones[0]+"</em><span>"+b.name+"</span></a>";}).join("")+"</div><div style=\"margin-top:18px\">"+P.cats()+"</div>")+
+  "<div class=\"end\">"+H.t(D.event.name)+"<br>"+H.t(D.event.venue)+"</div>"+
+  "<nav class=\"pager\">"+chs.map(function(c,i){return "<a data-jump=\""+c[0]+"\""+(i?"":" class=\"on\"")+" aria-label=\""+P.x("ch")[i]+"\">"+String(i+1).padStart(2,"0")+"<i></i></a>";}).join("")+"</nav>";
+}
+H.boot(render,function(){P.startCover();
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=+e.target.getAttribute("data-i");document.querySelectorAll(".pager a").forEach(function(a,k){a.classList.toggle("on",k===i);});}});},{threshold:.45});
+  document.querySelectorAll(".ch").forEach(function(s){io.observe(s);});});
+</script>
+</body>
+</html>

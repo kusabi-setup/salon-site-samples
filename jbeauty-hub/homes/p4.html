@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>J-BEAUTY HUB ホーム P4 写真の上のパネル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="p.css?v=1">
+<style>
+
+body{overflow:hidden;height:100svh}
+.cover{position:fixed;inset:0;overflow:hidden}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 30%,rgba(0,0,0,.55) 70%)}
+.cv-in{position:absolute;left:18px;right:18px;top:64px;z-index:2}
+.cv-in .now{margin-top:14px}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(14,14,14,.86);backdrop-filter:blur(14px);border-top:1px solid #333;height:214px;transition:height .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.sheet.open{height:76svh}
+.sh-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #2a2a2a;flex:none}
+.sh-tabs button{background:none;border:0;padding:14px 0 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;opacity:.55;cursor:pointer;border-bottom:1px solid transparent}
+.sh-tabs button .ic{width:22px;height:22px;stroke-width:1.4}.sh-tabs button.on{opacity:1;border-bottom-color:#f4f1ec}
+.sh-close{position:absolute;right:12px;top:-44px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.4);display:none;place-items:center;cursor:pointer}.sheet.open .sh-close{display:grid}
+.sh-body{flex:1;overflow-y:auto;padding:16px 18px 30px}
+.sheet:not(.open) .sh-body{overflow:hidden}
+.peek{display:flex;flex-direction:column;gap:10px}
+.peek .psample{padding:12px}
+.sh-body .lbl{margin-bottom:10px}.sh-body .psub{margin:-4px 0 12px;font-size:13px;opacity:.75}
+.blist a{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #2a2a2a}.blist img,.blist .noimg{width:54px;height:54px;object-fit:cover;flex:none;background:#1c1c1c}
+.blist b{display:block;font:400 16px Jost,"Noto Sans JP",sans-serif}.blist small{display:block;font-size:12px;opacity:.65;line-height:1.4}.blist em{margin-left:auto;font:normal 300 12px Jost,"Noto Sans JP",sans-serif;letter-spacing:.15em;opacity:.8;white-space:nowrap}
+
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="../_shared/icons.js"></script>
+<script src="h.js?v=1"></script>
+<script src="p.js?v=1"></script>
+<script>
+
+var tab=null;
+var tabs=[["map","map",1],["worry","sparkle",2],["ask","chat",3],["brands","grid",5]];
+function body(){
+  if(!tab) return "<div class=\"peek\"><div class=\"lbl\">"+P.x("quick")+"</div>"+P.sample()+"</div>";
+  if(tab==="map") return "<div class=\"lbl\">Map — "+P.x("mapT")+"</div><p class=\"psub\">"+P.x("mapS")+"</p>"+P.map();
+  if(tab==="worry") return "<div class=\"lbl\">Concern — "+P.x("worryT")+"</div><div id=\"pworry\">"+P.worry()+"</div>";
+  if(tab==="ask") return "<div class=\"lbl\">Ask — "+P.x("askT")+"</div><p class=\"psub\">"+P.x("askS")+"</p><div id=\"pchat\">"+P.chat()+"</div><div style=\"margin-top:18px\">"+P.sample()+"</div>";
+  return "<div class=\"lbl\">Brands — "+P.x("brandsT")+"</div><nav class=\"blist\">"+H.D.brands.map(function(b){return "<a href=\""+H.brand(b.id)+"\">"+(b.cover?"<img src=\""+H.img(b.cover)+"\" alt=\"\">":"<span class=\"noimg\"></span>")+"<span><b>"+b.name+"</b><small>"+H.t(b.one)+"</small></span><em>"+b.zones.join("·")+"</em></a>";}).join("")+"</nav><div style=\"margin-top:18px\">"+P.cats()+"</div>";
+}
+function render(){
+  return P.top()+"<section class=\"cover\" id=\"cover\">"+P.slidesHtml()+"<div class=\"cv-in\">"+P.evLine()+"<h1 class=\"h1\">J-BEAUTY<br>HUB</h1>"+P.nowRow()+"</div></section>"+
+  "<section class=\"sheet"+(tab?" open":"")+"\" id=\"sheet\"><button type=\"button\" class=\"sh-close\" data-close aria-label=\""+H.u("close")+"\">"+H.ic("x")+"</button><div class=\"sh-tabs\" role=\"tablist\">"+tabs.map(function(t){return "<button type=\"button\" role=\"tab\" data-tab=\""+t[0]+"\""+(tab===t[0]?" class=\"on\" aria-selected=\"true\"":" aria-selected=\"false\"")+">"+H.ic(t[1])+P.x("ch")[t[2]]+"</button>";}).join("")+"</div><div class=\"sh-body\" id=\"shb\">"+body()+"</div></section>";
+}
+function paint(){var s=document.getElementById("sheet");s.classList.toggle("open",!!tab);document.querySelectorAll("[data-tab]").forEach(function(b){var on=b.getAttribute("data-tab")===tab;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});document.getElementById("shb").innerHTML=body();document.getElementById("shb").scrollTop=0;}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-tab]"),c=e.target.closest("[data-close]");if(t){tab=t.getAttribute("data-tab");paint();}else if(c){tab=null;paint();}});
+P.goMap=function(){tab="map";paint();};
+P.onZone=function(z){var bs=P.inZone(z).filter(function(b){return P.slides.indexOf(b.id)>=0;});if(bs.length){P.hold=true;P.showBrandSlide(bs[0].id);}};
+H.boot(render,function(){P.startCover();});
+</script>
+</body>
+</html>
