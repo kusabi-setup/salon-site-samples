@@ -16,10 +16,12 @@
     return n.indexOf("th") === 0 ? "th" : n.indexOf("ja") === 0 ? "ja" : "en";
   })();
   var X = {
-    ja: { quick: "すぐ使う", mapT: "会場の地図", mapS: "棚・区画を押すと、そこにあるブランドが出ます", worryT: "悩みから探す", brandsT: "ブランド", catT: "カテゴリー", onMap: "地図で見る", here: "ここにあるブランド", none: "まだ割り当てがありません", sampleT: "サンプルを 1 つ差し上げます", sampleS: "LINE で 3 つの質問に答えると、受付で引き換えられます", homeTabs: ["地図", "悩み", "相談", "ブランド"], brandTabs: ["商品", "相談", "サンプル", "お店"], storeT: "買える場所とフォロー", web: "公式サイト", noOwn: "{brand} の商品には合うものがありませんでした。ほかのブランドから 1 点出します。", j1steps: ["LINE で J-BEAUTY HUB を友だちに追加", "3 つの質問に答える（30 秒）", "受付で番号を見せて受け取る"], j1btn: "はじめる", photos: "写真", allBrands: "すべてのブランド", openShelf: "棚の場所", reportT: "メーカーへの報告" },
-    en: { quick: "Quick", mapT: "Booth map", mapS: "Tap a shelf or area to see its brands", worryT: "Find by concern", brandsT: "Brands", catT: "Categories", onMap: "Show on map", here: "Brands here", none: "Nothing assigned yet", sampleT: "Get one free sample", sampleS: "Answer 3 questions on LINE and pick it up at the desk", homeTabs: ["Map", "Concern", "Ask", "Brands"], brandTabs: ["Items", "Ask", "Sample", "Store"], storeT: "Where to buy & follow", web: "Official site", noOwn: "No {brand} product fits this. Here is one item from another brand.", j1steps: ["Add J-BEAUTY HUB as a friend on LINE", "Answer 3 questions (30 sec)", "Show your number at the desk"], j1btn: "Start", photos: "Photos", allBrands: "All brands", openShelf: "Shelf location", reportT: "Report for brands" },
-    th: { quick: "ใช้งานด่วน", mapT: "แผนผังบูธ", mapS: "แตะชั้นวางหรือโซนเพื่อดูแบรนด์", worryT: "ค้นหาตามปัญหา", brandsT: "แบรนด์", catT: "หมวดหมู่", onMap: "ดูบนแผนผัง", here: "แบรนด์ที่นี่", none: "ยังไม่มีแบรนด์", sampleT: "รับตัวอย่างฟรี 1 ชิ้น", sampleS: "ตอบ 3 คำถามใน LINE แล้วรับที่เคาน์เตอร์", homeTabs: ["แผนผัง", "ปัญหา", "ถาม", "แบรนด์"], brandTabs: ["สินค้า", "ถาม", "ตัวอย่าง", "ร้าน"], storeT: "ซื้อได้ที่ไหนและติดตาม", web: "เว็บไซต์ทางการ", noOwn: "ไม่มีสินค้าของ {brand} ที่เหมาะกับคำถามนี้ ขอแนะนำ 1 ชิ้นจากแบรนด์อื่น", j1steps: ["เพิ่ม J-BEAUTY HUB เป็นเพื่อนใน LINE", "ตอบ 3 คำถาม (30 วินาที)", "แสดงหมายเลขที่เคาน์เตอร์เพื่อรับ"], j1btn: "เริ่ม", photos: "รูปภาพ", allBrands: "แบรนด์ทั้งหมด", openShelf: "ตำแหน่งชั้นวาง", reportT: "รายงานสำหรับแบรนด์" }
+    ja: { welcome: "J-BEAUTY ブースへようこそ", welcomeS: "出展ブランドの商品の説明と、棚の場所が見られます", guide: "まずは会場の配置図から", sampleLine: "LINE で 3 問答えるとサンプルを 1 つ差し上げます", quick: "すぐ使う", mapT: "会場の地図", mapS: "棚・区画を押すと、そこにあるブランドが出ます", worryT: "悩みから探す", brandsT: "ブランド", catT: "カテゴリー", onMap: "地図で見る", here: "ここにあるブランド", none: "まだ割り当てがありません", sampleT: "サンプルを 1 つ差し上げます", sampleS: "LINE で 3 つの質問に答えると、受付で引き換えられます", homeTabs: ["地図", "悩み", "相談", "ブランド"], brandTabs: ["商品", "相談", "サンプル", "お店"], storeT: "買える場所とフォロー", web: "公式サイト", noOwn: "{brand} の商品には合うものがありませんでした。ほかのブランドから 1 点出します。", j1steps: ["LINE で J-BEAUTY HUB を友だちに追加", "3 つの質問に答える（30 秒）", "受付で番号を見せて受け取る"], j1btn: "はじめる", photos: "写真", allBrands: "すべてのブランド", openShelf: "棚の場所", reportT: "メーカーへの報告" },
+    en: { welcome: "Welcome to the J-BEAUTY booth", welcomeS: "See product details and shelf locations for every brand", guide: "Start with the booth map", sampleLine: "Answer 3 questions on LINE for a free sample", quick: "Quick", mapT: "Booth map", mapS: "Tap a shelf or area to see its brands", worryT: "Find by concern", brandsT: "Brands", catT: "Categories", onMap: "Show on map", here: "Brands here", none: "Nothing assigned yet", sampleT: "Get one free sample", sampleS: "Answer 3 questions on LINE and pick it up at the desk", homeTabs: ["Map", "Concern", "Ask", "Brands"], brandTabs: ["Items", "Ask", "Sample", "Store"], storeT: "Where to buy & follow", web: "Official site", noOwn: "No {brand} product fits this. Here is one item from another brand.", j1steps: ["Add J-BEAUTY HUB as a friend on LINE", "Answer 3 questions (30 sec)", "Show your number at the desk"], j1btn: "Start", photos: "Photos", allBrands: "All brands", openShelf: "Shelf location", reportT: "Report for brands" },
+    th: { welcome: "ยินดีต้อนรับสู่บูธ J-BEAUTY", welcomeS: "ดูรายละเอียดสินค้าและตำแหน่งชั้นวางของทุกแบรนด์ได้ที่นี่", guide: "เริ่มจากแผนผังบูธ", sampleLine: "ตอบ 3 คำถามใน LINE รับตัวอย่างฟรี 1 ชิ้น", quick: "ใช้งานด่วน", mapT: "แผนผังบูธ", mapS: "แตะชั้นวางหรือโซนเพื่อดูแบรนด์", worryT: "ค้นหาตามปัญหา", brandsT: "แบรนด์", catT: "หมวดหมู่", onMap: "ดูบนแผนผัง", here: "แบรนด์ที่นี่", none: "ยังไม่มีแบรนด์", sampleT: "รับตัวอย่างฟรี 1 ชิ้น", sampleS: "ตอบ 3 คำถามใน LINE แล้วรับที่เคาน์เตอร์", homeTabs: ["แผนผัง", "ปัญหา", "ถาม", "แบรนด์"], brandTabs: ["สินค้า", "ถาม", "ตัวอย่าง", "ร้าน"], storeT: "ซื้อได้ที่ไหนและติดตาม", web: "เว็บไซต์ทางการ", noOwn: "ไม่มีสินค้าของ {brand} ที่เหมาะกับคำถามนี้ ขอแนะนำ 1 ชิ้นจากแบรนด์อื่น", j1steps: ["เพิ่ม J-BEAUTY HUB เป็นเพื่อนใน LINE", "ตอบ 3 คำถาม (30 วินาที)", "แสดงหมายเลขที่เคาน์เตอร์เพื่อรับ"], j1btn: "เริ่ม", photos: "รูปภาพ", allBrands: "แบรนด์ทั้งหมด", openShelf: "ตำแหน่งชั้นวาง", reportT: "รายงานสำหรับแบรนด์" }
   };
+  /* ホームの表紙はハブ専用の絵。仮の絵（出展ブランドの写真 6 枚を暗く敷き詰めたモザイク: KOSÉ・CANMAKE・CEZANNE・Roland・HISTORIC・HONO）。ブースの写真が撮れたら差し替え */
+  var HUB_COVER = "hub-mosaic";
   var HOME_SLIDES = ["dot", "kose", "canmake", "cezanne", "kinujo", "roland", "historic", "kamipita", "poho", "hono"];
   var HOME_TABS = [["map", "map"], ["worry", "sparkle"], ["ask", "chat"], ["brands", "grid"]];
   var BRAND_TABS = [["items", "grid"], ["ask", "chat"], ["sample", "bag"], ["store", "store"]];
@@ -112,10 +114,10 @@
 
   /* 下のパネル（メイン・メーカーのページ） */
   function sheetHtml(tabs, names, bodyHtml, cls) {
-    return '<section class="sheet ' + cls + (tab ? " open" : "") + '" id="sheet"><button type="button" class="sh-close" data-close aria-label="' + esc(t("close")) + '">' + ic("x") + "</button>" +
-      '<div class="sh-tabs" role="tablist" style="grid-template-columns:repeat(' + tabs.length + ',1fr)">' + tabs.map(function (q, i) {
+    return '<section class="sheet ' + cls + (tab ? " open" : "") + '" id="sheet">' +
+      '<div class="sh-tabs" role="tablist" style="--n:' + tabs.length + '">' + tabs.map(function (q, i) {
         return '<button type="button" role="tab" data-tab="' + q[0] + '" aria-selected="' + (tab === q[0]) + '"' + (tab === q[0] ? ' class="on"' : "") + ">" + ic(q[1]) + "<span>" + esc(names[i]) + "</span></button>";
-      }).join("") + '</div><div class="sh-body" id="shb">' + bodyHtml + "</div></section>";
+      }).join("") + '<button type="button" class="sh-close" data-close aria-label="' + esc(t("close")) + '">' + ic("x") + "</button>" + '</div><div class="sh-body" id="shb">' + bodyHtml + "</div></section>";
   }
   function setTab(v) {
     tab = v || null;
@@ -149,7 +151,6 @@
     zone = z;
     var w = document.getElementById("pmapw"); if (w) w.outerHTML = mapGrid([z], "data-pz");
     var p = document.getElementById("ppane"); if (p) p.innerHTML = mapPane([z]);
-    if (cur.name === "home") { var i = homeBrands().map(function (b) { return b.zones.indexOf(z) >= 0; }).indexOf(true); if (i >= 0) { hold = true; slideI = i; paintSlide(); } }
   }
 
   /* 悩み（AI を使わずに探す、にも使う） */
@@ -299,16 +300,19 @@
 
   /* ---------- メイン（P4） ---------- */
   function homeBody() {
-    if (!tab) return '<div class="peek">' + lbl("Quick", x("quick")) + sampleBand("dot") + "</div>";
+    if (!tab) return "";
     if (tab === "map") return lbl("Map", x("mapT")) + '<p class="psub">' + esc(x("mapS")) + "</p>" + mapBox([zone]);
     if (tab === "worry") return lbl("Concern", x("worryT")) + worryBox();
     if (tab === "ask") return lbl("Ask", au("title")) + chatBox(null) + '<div class="gap">' + sampleBand("dot") + "</div>";
     return lbl("Brands", x("brandsT")) + '<nav class="blist">' + D.brands.map(brandRow).join("") + "</nav>" + '<div class="gap">' + lbl("Category", x("catT")) + catsList() + "</div>";
   }
+  function guided() { try { return sessionStorage.getItem("jbh-guided") === "1"; } catch (q) { return false; } }
   function viewHome() {
-    var bs = homeBrands(), b = bs[slideI] || bs[0];
-    return '<section class="cover" id="cover">' + slidesHtml(bs.map(function (q) { return q.cover; })) + '<div class="cv-in">' + evLine() + '<h1 class="h1">J-BEAUTY<br>HUB</h1><p class="cv-s">' + esc(t("hubLead")) + "</p>" +
-      '<div class="now"><a id="nowa" href="#/brand/' + b.id + '"><span id="nown">' + esc(b.name) + "</span>" + ic("arrow") + '</a><span class="cnt"><span id="nowi">' + pad2(slideI + 1) + "</span> <small>/ " + pad2(bs.length) + "</small></span></div>" + barHtml(bs.length) + "</div></section>" +
+    var arrow = '<svg class="g-ar" viewBox="0 0 24 40" aria-hidden="true"><path d="M12 2v34M4 28l8 9 8-9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    return '<section class="cover hub" id="cover">' + slidesHtml([HUB_COVER]) + '<div class="cv-in">' + evLine() + '<h1 class="h1">J-BEAUTY<br>HUB</h1>' +
+      '<p class="wel">' + esc(x("welcome")) + '</p><p class="cv-s">' + esc(x("welcomeS")) + "</p></div>" +
+      '<div class="cv-foot"><a class="sline" href="#/join/dot/1" data-act="sample" data-brand="dot">' + ic("bag") + "<span>" + esc(x("sampleLine")) + "</span>" + ic("arrow") + "</a>" +
+      (guided() || tab ? "" : '<div class="guide" id="guide"><span>' + esc(x("guide")) + "</span>" + arrow + "</div>") + "</div></section>" +
       sheetHtml(HOME_TABS, x("homeTabs"), homeBody(), "home");
   }
   function catsList() {
@@ -321,8 +325,7 @@
     return k.filter(function (v, i) { return k.indexOf(v) === i; }).slice(0, 5);
   }
   function brandBody(b) {
-    if (!tab) return '<div class="peek">' + lbl("Today", t("today")) + '<div class="thumbs">' + b.products.slice(0, 3).map(function (p) {
-      return '<a href="#/product/' + p.id + '">' + photo(p.img, "") + "<span>" + esc(p.name) + "</span></a>"; }).join("") + "</div></div>";
+    if (!tab) return "";
     if (tab === "items") {
       var about = L(b.about);
       return lbl("Items", t("today") + " · " + b.products.length + " " + t("items")) + '<div class="rows">' + b.products.map(function (p) { return prodRow(p); }).join("") + "</div>" +
@@ -506,7 +509,7 @@
     app.innerHTML = html + (navOn ? nav(navOn) : "");
     document.documentElement.lang = lang;
     if (!keep) window.scrollTo(0, 0);
-    if (cur.name === "home") startSlides(homeBrands().length);
+    if (cur.name === "home") startSlides(1);
     else if (cur.name === "brand" && brandBy[cur.id] && !brandBy[cur.id].soon) startSlides(brandPics(brandBy[cur.id]).length);
     else clearInterval(slideT);
   }
@@ -519,7 +522,11 @@
       render(true); if (reopen != null) openOverlayChat(reopen || null);
       return;
     }
-    if ((el = e.target.closest("[data-tab]"))) { setTab(el.getAttribute("data-tab")); return; }
+    if ((el = e.target.closest("[data-tab]"))) {
+      try { sessionStorage.setItem("jbh-guided", "1"); } catch (q) {}
+      var gd = document.getElementById("guide"); if (gd) gd.parentNode.removeChild(gd);
+      setTab(el.getAttribute("data-tab")); return;
+    }
     if ((el = e.target.closest("[data-close]"))) { setTab(null); return; }
     if ((el = e.target.closest("[data-ovchat]"))) { openOverlayChat(el.getAttribute("data-ovchat") || null); return; }
     if ((el = e.target.closest("[data-ovclose]"))) { closeOverlay(); return; }

@@ -31,19 +31,32 @@ body.noscroll{overflow:hidden}
 .cnt{font:300 26px/1 Jost,sans-serif}.cnt small{font-size:12px;opacity:.6}
 .bar{display:flex;gap:4px;margin-top:12px}.bar i{flex:1;height:2px;background:rgba(255,255,255,.25)}.bar i.on{background:#fff}
 
+/* ホームの表紙（ハブ専用の絵・歓迎文・地図タブへの誘導） */
+.cover.hub:after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.25) 40%,rgba(0,0,0,.7) 80%)}
+.wel{margin:4px 0 4px;font:400 19px/1.45 Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.04em}
+.cv-foot{position:absolute;left:0;right:0;bottom:calc(var(--tabh) + var(--sab) + 6px);z-index:2;padding:0 18px}
+.sline{display:flex;align-items:center;gap:8px;border-top:1px solid rgba(255,255,255,.35);padding:10px 0;font-size:12.5px;line-height:1.4}
+.sline span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.guide{position:relative;height:66px;font:400 13px/1.4 Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.06em}
+.guide span{display:block;padding-top:4px}
+.g-ar{position:absolute;left:calc(12.5vw - 18px - 9px);bottom:0;width:18px;height:30px;animation:gbob 2s ease-in-out infinite}
+@keyframes gbob{0%,100%{transform:translateY(-6px)}50%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.g-ar{animation:none}}
+
 /* 下のパネル */
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(14,14,14,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #333;height:214px;transition:height .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
-.sheet.open{height:76svh}
-.sheet.brand{bottom:calc(62px + env(safe-area-inset-bottom));height:226px}
-.sheet.brand.open{height:calc(100svh - 176px - env(safe-area-inset-bottom))}
-.sh-tabs{display:grid;border-bottom:1px solid #2a2a2a;flex:none}
+/* 第 4 段階: 開くと上の帯の直下まで、畳むとタブの行だけ。--toph は帯の実測高さ、--tabh はタブ行の実測高さ */
+:root{--toph:60px;--tabh:66px;--sab:env(safe-area-inset-bottom)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(14,14,14,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #333;height:calc(var(--tabh) + var(--sab));padding-bottom:var(--sab);transition:height .45s cubic-bezier(.2,.8,.2,1),bottom .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.sheet.open{height:calc(100svh - var(--toph))}
+.sheet.brand{bottom:calc(62px + var(--sab));height:var(--tabh);padding-bottom:0}
+.sheet.brand.open{bottom:0;height:calc(100svh - var(--toph));padding-bottom:var(--sab)}
+.sheet.brand.open+.dock{display:none}
+.sh-tabs{display:grid;grid-template-columns:repeat(var(--n),1fr);border-bottom:1px solid #2a2a2a;flex:none}.sheet.open .sh-tabs{grid-template-columns:repeat(var(--n),1fr) 48px}
 .sh-tabs button{background:none;border:0;padding:13px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:1.3;opacity:.55;cursor:pointer;border-bottom:1px solid transparent;min-width:0}
 .sh-tabs button .ic{width:22px;height:22px;stroke-width:1.4}.sh-tabs button.on{opacity:1;border-bottom-color:#f4f1ec}
-.sh-close{position:absolute;right:12px;top:-44px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.45);display:none;place-items:center;cursor:pointer}.sheet.open .sh-close{display:grid}
+.sh-tabs .sh-close{display:none;align-self:center;justify-self:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:none;place-items:center;cursor:pointer;padding:0;opacity:1}.sh-tabs .sh-close .ic{width:18px;height:18px}.sheet.open .sh-tabs .sh-close{display:grid}
 .sh-body{flex:1;overflow-y:auto;padding:16px 18px 30px;overscroll-behavior:contain}
 .sheet:not(.open) .sh-body{overflow:hidden}
-.peek{display:flex;flex-direction:column}
-.peek .psample{padding:12px}
 .gap{margin-top:24px}
 
 /* 見出しと文 */
