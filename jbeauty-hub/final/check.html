@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>J-BEAUTY HUB 背景の動きの診断</title>
+<!-- 本番と同じ style.css を読む。下の見本は表紙の背景（.mz）と同じクラス・同じアニメーション -->
+<link rel="stylesheet" href="style.css?v=53">
+<style>
+body{overflow:auto;height:auto;padding:20px 16px 40px;font-size:15px}
+h1{font-size:20px;font-weight:500;margin:0 0 4px}
+p.s{font-size:13px;opacity:.7;margin:0 0 16px}
+.box{position:relative;height:180px;overflow:hidden;border:1px solid #555;margin:0 0 16px;background:#151515}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 16px;font-size:14px}
+dt{opacity:.7}dd{margin:0;overflow-wrap:anywhere;font-weight:500}
+dd.ok{color:#9fe3a1}dd.ng{color:#ff9a8a}
+textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px solid #555;font:12px/1.5 ui-monospace,Menlo,monospace;padding:10px}
+.row{display:flex;gap:8px;margin:10px 0}
+.row button{flex:1;height:48px;border:0;background:#f4f1ec;color:#0e0e0e;font-size:16px;font-weight:500;cursor:pointer}
+.row button.sub{background:none;color:#f4f1ec;border:1px solid #555}
+</style>
+</head>
+<body>
+<h1>背景の動きの診断</h1>
+<p class="s">このページを開いて 3 秒ほど待ち、「コピー」を押して結果を貼ってください。</p>
+<div class="box"><div class="mz" id="mz" style="background-image:url(../_shared/img/hub-mosaic.webp)"></div></div>
+<dl id="out"><dt>状態</dt><dd>測っています…</dd></dl>
+<textarea id="txt" readonly></textarea>
+<div class="row"><button type="button" id="copy">コピー</button><button type="button" class="sub" id="again">もう一度測る</button></div>
+<script>
+(function () {
+  var out = document.getElementById("out"), txt = document.getElementById("txt"), mz = document.getElementById("mz");
+  function px(v) { return String(v).split(" ").map(function (q) { return parseFloat(q) || 0; }); }
+  function measure() {
+    out.innerHTML = "<dt>状態</dt><dd>測っています…</dd>";
+    var rows = [], an = mz.getAnimations ? mz.getAnimations() : null;
+    var p0 = px(getComputedStyle(mz).backgroundPosition), t0 = performance.now();
+    var rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var add = function (k, v, cls) { rows.push([k, v, cls || ""]); };
+    add("時刻", new Date().toString());
+    add("UA", navigator.userAgent);
+    add("画面", window.innerWidth + " × " + window.innerHeight + "（screen " + screen.width + " × " + screen.height + "、dpr " + (window.devicePixelRatio || 1) + "）");
+    add("動きを減らす設定", rm ? "reduce（オン）" : "no-preference（オフ）", rm ? "ng" : "ok");
+    add("style.css の版", (getComputedStyle(document.documentElement).getPropertyValue("--jbh-css") || "（読めない）").replace(/"/g, "").trim());
+    add("アニメーション名", getComputedStyle(mz).animationName + " / " + getComputedStyle(mz).animationDuration);
+    add("getAnimations の数", an ? String(an.length) : "未対応");
+    add("playState", an && an[0] ? an[0].playState : "（無し）", an && an[0] && an[0].playState === "running" ? "ok" : "ng");
+    add("省データ（saveData）", navigator.connection && "saveData" in navigator.connection ? String(navigator.connection.saveData) : "不明");
+    var done = function (sw, ver) {
+      var p1 = px(getComputedStyle(mz).backgroundPosition), dt = (performance.now() - t0) / 1000;
+      var dx = p1[0] - p0[0], dy = p1[1] - p0[1], sp = Math.sqrt(dx * dx + dy * dy) / dt;
+      add("1 秒の移動量", "x " + dx.toFixed(1) + "px / y " + dy.toFixed(1) + "px（" + sp.toFixed(1) + " px/秒）", sp > 5 ? "ok" : "ng");
+      add("Service Worker", sw);
+      add("index.html の版", ver);
+      out.innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd class=\"" + r[2] + "\">" + String(r[1]).replace(/</g, "&lt;") + "</dd>"; }).join("");
+      txt.value = rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
+    };
+    var swP = navigator.serviceWorker && navigator.serviceWorker.getRegistrations ? navigator.serviceWorker.getRegistrations().then(function (r) { return r.length ? r.length + " 件あり" : "無し"; }) : Promise.resolve("未対応");
+    var verP = fetch("index.html?check=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (h) {
+      var a = h.match(/style\.css\?v=(\d+)/), b = h.match(/app\.js\?v=(\d+)/);
+      return "style.css?v=" + (a ? a[1] : "?") + " / app.js?v=" + (b ? b[1] : "?");
+    }).catch(function () { return "読めない"; });
+    Promise.all([swP, verP, new Promise(function (ok) { setTimeout(ok, 1000); })]).then(function (r) { done(r[0], r[1]); });
+  }
+  document.getElementById("copy").addEventListener("click", function () {
+    var b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt.value) : Promise.reject()).then(function () { b.textContent = "コピーしました"; }, function () { txt.select(); document.execCommand("copy"); b.textContent = "コピーしました"; });
+    setTimeout(function () { b.textContent = "コピー"; }, 2000);
+  });
+  document.getElementById("again").addEventListener("click", measure);
+  setTimeout(measure, 1500);
+})();
+</script>
+</body>
+</html>

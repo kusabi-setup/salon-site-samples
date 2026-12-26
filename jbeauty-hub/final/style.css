@@ -33,21 +33,30 @@ body.noscroll{overflow:hidden}
 
 /* ホームの表紙（第 5 段階）: 目の順は 帯 → ようこそ＋1 文 → 主ボタン → サンプルの案内 → タブ行。塗りは主ボタンだけ */
 .cover.hub:after{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.1) 30%,rgba(0,0,0,.35))}
-/* 背景: 540×960 のタイルを繰り返し、72 秒で右へ 1080px・上へ 960px（2 タイル×1 タイル）進めて頭に戻す＝継ぎ目なしで一方向に流れ続ける。速さ √(1080²+960²)/72 ≒ 20px/秒 */
-.mz{position:absolute;left:-1080px;top:0;width:calc(100% + 1080px);height:calc(100% + 960px);background-repeat:repeat;background-size:540px 960px;animation:mzflow 72s linear infinite;will-change:transform}
-@keyframes mzflow{from{transform:translate3d(0,0,0)}to{transform:translate3d(1080px,-960px,0)}}
-.cv-foot{position:absolute;left:12px;right:12px;bottom:calc(var(--tabh) + var(--sab) + 12px);z-index:2}
+/* 背景（第 7 段階）: 要素は表紙と同じ大きさのまま、background-position を 72 秒で右へ 1080px・上へ 960px（タイル 2×1 枚分）動かして頭に戻す＝継ぎ目なしで一方向に流れる。約 20px/秒。
+   巨大な要素＋transform をやめたのは WebKit で描かれない疑いがあるため。CSS が動かない端末では app.js の保険（requestAnimationFrame）が同じ速さで動かす。
+   この背景だけは「動きを減らす」設定でも止めない（毎秒 20px の一方向のゆっくりした流れで、点滅・急な動きは無い） */
+:root{--jbh-css:"53"}
+.mz{position:absolute;inset:0;background-repeat:repeat;background-size:540px 960px;background-position:0 0;animation:mzflow 72s linear infinite}
+@keyframes mzflow{from{background-position:0 0}to{background-position:1080px -960px}}
+/* 歓迎の板は上の帯のすぐ下に上寄せ。収まらない端末では板の中だけ縦にスクロール（下に吹き出しの分を空ける） */
+.cv-foot{position:absolute;left:12px;right:12px;top:calc(var(--toph) + 8px);z-index:2;max-height:calc(100svh - var(--toph) - var(--tabh) - var(--sab) - 92px);overflow-y:auto;overscroll-behavior:contain}
 .wel{margin:0;font:300 48px/1.1 Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.04em;overflow-wrap:anywhere}
 .wel-s{margin:10px 0 20px;font-size:16px;line-height:1.6;word-break:auto-phrase}
-.cta{display:flex;align-items:center;gap:10px;width:100%;height:56px;padding:0 18px;border:0;background:#f4f1ec;color:#0e0e0e;font-size:16px;font-weight:500;cursor:pointer;text-align:left}
-.cta span{flex:1;min-width:0}.cta .ic{width:20px;height:20px}
-.g-ar{width:14px;height:22px;flex:none}.cta.bob .g-ar{animation:gbob 2s ease-in-out infinite}
-@keyframes gbob{0%,100%{transform:translateY(-4px)}50%{transform:translateY(3px)}}
-.psample.sm{margin-top:12px;padding:9px 12px;gap:10px;border-color:rgba(244,241,236,.45)}
+.psample.sm{margin-top:4px;padding:9px 12px;gap:10px;border-color:rgba(244,241,236,.45)}
 .psample.sm .ps-ic{width:30px;height:30px;border-color:rgba(244,241,236,.45)}.psample.sm .ps-ic .ic{width:16px;height:16px}
 .psample.sm b{font-size:13px;font-weight:500}.psample.sm small{font-size:12px;line-height:1.45}
 .ev-s{margin:12px 0 0;font:300 11px/1.5 Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.12em;opacity:.6}
-@media (prefers-reduced-motion:reduce){.mz,.cta.bob .g-ar{animation:none}}
+/* 浮いた案内（コーチマーク）: 地図タブの真上。ホームだけ */
+.coach{position:fixed;left:10px;bottom:calc(var(--tabh) + var(--sab) + 12px);z-index:25;display:flex;align-items:stretch;max-width:calc(100% - 20px);background:#f4f1ec;color:#0e0e0e;box-shadow:0 6px 24px rgba(0,0,0,.45);opacity:0;animation:coachIn .45s ease-out .8s forwards,coachBob 2.4s ease-in-out 1.25s infinite}
+.coach:after{content:"";position:absolute;left:calc(12.5vw - 10px - 8px);bottom:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#f4f1ec}
+.coach .co-go{display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;font-size:16px;font-weight:500;padding:12px 6px 12px 14px;cursor:pointer;text-align:left}
+.coach .co-go .ic{width:18px;height:18px}
+.coach .co-x{background:none;border:0;border-left:1px solid rgba(0,0,0,.15);color:inherit;width:44px;display:grid;place-items:center;cursor:pointer;padding:0}.coach .co-x .ic{width:16px;height:16px}
+@keyframes coachIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes coachBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.coach{animation:coachIn .01s linear .8s forwards}}
+
 
 /* 下のパネル */
 /* 第 4 段階: 開くと上の帯の直下まで、畳むとタブの行だけ。--toph は帯の実測高さ、--tabh はタブ行の実測高さ */
@@ -255,3 +264,32 @@ body.gb .toast{bottom:calc(var(--tabh) + var(--sab) + 16px)}
 .mb-b{padding:0 0 8px 14px;border-left:1px solid #555;margin:6px 0 10px}.mb-b .prow small+small{opacity:.55}
 .mb-go{margin-top:6px}
 .ph-in.plate{left:12px;right:12px;bottom:12px;padding:14px 16px}
+
+/* ===== 第 7 段階: LINE の画面を模したモック（登録 ②〜⑤）。LINE 緑 #06C755 はこの中だけ。ロゴ・アイコンは使わない ===== */
+.ln-mock{font-size:12px;opacity:.7;margin:0 0 8px;text-align:center}
+.ln-av{width:34px;height:34px;border-radius:50%;background:#e9e6e0;color:#3a3a3a;display:grid;place-items:center;font:500 11px Jost,sans-serif;flex:none}
+.ln-av.big{width:88px;height:88px;font-size:22px;margin:0 auto 12px}
+.ln-add{background:#fff;color:#111;text-align:center;padding:28px 20px 22px;border-radius:14px}
+.ln-name{display:block;font-size:18px;font-weight:700;margin-bottom:4px}.ln-add p{margin:0 0 18px;font-size:13px;color:#666}
+.ln-btn{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border:0;border-radius:8px;background:#06C755;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.ln-note{margin:12px 0 0 !important;font-size:11px !important;color:#888 !important}
+.ln-talk{border-radius:14px;overflow:hidden;background:#8cabd8;color:#111}
+.ln-hd{display:flex;align-items:center;gap:10px;background:#fff;padding:12px 14px;border-bottom:1px solid #ddd}.ln-hd b{flex:1;font-size:16px}.ln-hd .ic{width:18px;height:18px}
+.ln-body{padding:14px 12px 6px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+.ln-row{display:flex;gap:8px;align-items:flex-start}.ln-row.r{justify-content:flex-end}
+.ln-bub{background:#fff;color:#111;border-radius:16px;padding:9px 13px;font-size:15px;line-height:1.55;max-width:78%;overflow-wrap:anywhere}
+.ln-bub.me{background:#06C755;color:#0b2d16}
+.ln-code{display:block;font:500 34px/1.2 Jost,sans-serif;letter-spacing:.1em;margin-top:6px}
+.ln-card{background:#fff;color:#111;border-radius:14px;padding:12px;max-width:82%;min-width:0;flex:1}
+.ln-card .consent label{color:#222}.ln-card .jerr{color:#c0392b;font-size:12px;margin:8px 0}
+.ln-card .prow{border-bottom:1px solid #eee}.ln-card .prow small{color:#666;opacity:1}.ln-cap{display:block;font-size:12px;color:#666;margin-bottom:2px}
+.ln-act{display:block;text-align:center;color:#06893b;font-size:14px;font-weight:700;padding:11px 0;border-top:1px solid #eee}
+.ln-day{align-self:center;background:rgba(0,0,0,.18);color:#fff;font-size:11px;padding:2px 10px;border-radius:10px;margin:4px 0 0}
+.ln-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#8cabd8}
+.ln-chip{background:#fff;color:#06893b;border:1px solid #06C755;border-radius:18px;padding:7px 13px;font-size:14px;cursor:pointer}
+.ln-in{background:#fff;padding:10px 14px;border-top:1px solid #ddd}.ln-in span{display:block;background:#f2f2f2;border-radius:18px;padding:6px 14px;color:#999;font-size:14px}
+.ln-menu{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #ddd}.ln-menu span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;font-size:11px;color:#333}
+/* 商品の特徴を先に（第 7 段階） */
+.ppage{padding-top:16px}.ppage .lead{margin:0 0 16px}
+.tc-f{display:block;font-size:13px;line-height:1.6;margin:4px 0 2px}.tc-f.tbd{opacity:.6}
+.tc-tx em{margin:2px 0 6px}
