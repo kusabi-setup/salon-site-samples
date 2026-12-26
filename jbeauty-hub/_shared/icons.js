@@ -25,6 +25,8 @@
     shelf: '<rect x="4" y="3.5" width="16" height="17" rx="1.5" ' + P + '/><path d="M4 9.5h16M4 15h16" ' + P + '/>',
     store: '<path d="M5 9l1.5-4.5h11L19 9M5 9v10.5h14V9M5 9h14M10 19.5v-5h4v5" ' + P + '/>',
     x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" ' + P + ' stroke-width="2"/>',
+    user: '<circle cx="12" cy="8" r="3.6" ' + P + '/><path d="M5 20c.8-3.8 3.6-5.8 7-5.8s6.2 2 7 5.8" ' + P + '/>',
+    list: '<path d="M8.5 7h11M8.5 12h11M8.5 17h11" ' + P + '/><circle cx="4.8" cy="7" r=".9" fill="currentColor"/><circle cx="4.8" cy="12" r=".9" fill="currentColor"/><circle cx="4.8" cy="17" r=".9" fill="currentColor"/>',
     clock: '<circle cx="12" cy="12" r="8.5" ' + P + '/><path d="M12 7.5V12l3 2" ' + P + '/>'
   };
   var s = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>';

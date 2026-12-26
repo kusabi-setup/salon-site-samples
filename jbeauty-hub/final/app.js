@@ -1,10 +1,13 @@
-/* J-BEAUTY HUB 完成版モック（案 1 ポータル直系＋メーカー・商品のページに下固定ボタン）
+/* J-BEAUTY HUB 完成版モック（第 3 段階: ホーム P4「写真の上のパネル」、H1 の雰囲気）
    データは ../_shared/jbh-data.json の 1 か所だけ。画面はここで描く。
-   経路: #/ メイン ・ #/cat ・ #/cat/<id> ・ #/map ・ #/worry/<id> ・ #/brand/<id> ・ #/product/<id> ・ #/join/<brand>/<2〜5> ・ #/report
-   QR の模擬: ?brand=<id> で開くとメーカーのページへ（読み取りを 1 回数える） */
+   経路: #/ メイン（?tab=map|worry|ask|brands）・#/brand/<id>（?tab=items|ask|sample|store）・#/product/<id>
+         #/cat ・#/cat/<id> ・#/map?z=<棚> ・#/worry/<id>?i=<n> ・#/join/<brand>/<1〜5> ・#/report
+   QR の模擬: ?brand=<id> で開くとメーカーのページへ（読み取りを 1 回数える）
+   相談: askAI（台本。本物の Claude に替えるときはこの関数だけ）→ cleanText と rankIds（決まり 1〜5）→ 画面 */
 (function () {
-  var app = document.getElementById("app"), top = document.getElementById("top"), sheet = document.getElementById("sheet");
-  var D, brandBy = {}, productBy = {}, catBy = {};
+  "use strict";
+  var app = document.getElementById("app"), topEl = document.getElementById("top"), ov = document.getElementById("ov");
+  var D, brandBy = {}, productBy = {}, catBy = {}, tableOrder = {};
   var LANGS = ["th", "en", "ja"], LABEL = { th: "ไทย", en: "EN", ja: "日本語" };
   var lang = (function () {
     var s = null; try { s = localStorage.getItem("jbh-lang"); } catch (e) {}
@@ -12,26 +15,44 @@
     var n = (navigator.language || "en").toLowerCase();
     return n.indexOf("th") === 0 ? "th" : n.indexOf("ja") === 0 ? "ja" : "en";
   })();
-  var homeCat = null;
+  var X = {
+    ja: { quick: "すぐ使う", mapT: "会場の地図", mapS: "棚・区画を押すと、そこにあるブランドが出ます", worryT: "悩みから探す", brandsT: "ブランド", catT: "カテゴリー", onMap: "地図で見る", here: "ここにあるブランド", none: "まだ割り当てがありません", sampleT: "サンプルを 1 つ差し上げます", sampleS: "LINE で 3 つの質問に答えると、受付で引き換えられます", homeTabs: ["地図", "悩み", "相談", "ブランド"], brandTabs: ["商品", "相談", "サンプル", "お店"], storeT: "買える場所とフォロー", web: "公式サイト", noOwn: "{brand} の商品には合うものがありませんでした。ほかのブランドから 1 点出します。", j1steps: ["LINE で J-BEAUTY HUB を友だちに追加", "3 つの質問に答える（30 秒）", "受付で番号を見せて受け取る"], j1btn: "はじめる", photos: "写真", allBrands: "すべてのブランド", openShelf: "棚の場所", reportT: "メーカーへの報告" },
+    en: { quick: "Quick", mapT: "Booth map", mapS: "Tap a shelf or area to see its brands", worryT: "Find by concern", brandsT: "Brands", catT: "Categories", onMap: "Show on map", here: "Brands here", none: "Nothing assigned yet", sampleT: "Get one free sample", sampleS: "Answer 3 questions on LINE and pick it up at the desk", homeTabs: ["Map", "Concern", "Ask", "Brands"], brandTabs: ["Items", "Ask", "Sample", "Store"], storeT: "Where to buy & follow", web: "Official site", noOwn: "No {brand} product fits this. Here is one item from another brand.", j1steps: ["Add J-BEAUTY HUB as a friend on LINE", "Answer 3 questions (30 sec)", "Show your number at the desk"], j1btn: "Start", photos: "Photos", allBrands: "All brands", openShelf: "Shelf location", reportT: "Report for brands" },
+    th: { quick: "ใช้งานด่วน", mapT: "แผนผังบูธ", mapS: "แตะชั้นวางหรือโซนเพื่อดูแบรนด์", worryT: "ค้นหาตามปัญหา", brandsT: "แบรนด์", catT: "หมวดหมู่", onMap: "ดูบนแผนผัง", here: "แบรนด์ที่นี่", none: "ยังไม่มีแบรนด์", sampleT: "รับตัวอย่างฟรี 1 ชิ้น", sampleS: "ตอบ 3 คำถามใน LINE แล้วรับที่เคาน์เตอร์", homeTabs: ["แผนผัง", "ปัญหา", "ถาม", "แบรนด์"], brandTabs: ["สินค้า", "ถาม", "ตัวอย่าง", "ร้าน"], storeT: "ซื้อได้ที่ไหนและติดตาม", web: "เว็บไซต์ทางการ", noOwn: "ไม่มีสินค้าของ {brand} ที่เหมาะกับคำถามนี้ ขอแนะนำ 1 ชิ้นจากแบรนด์อื่น", j1steps: ["เพิ่ม J-BEAUTY HUB เป็นเพื่อนใน LINE", "ตอบ 3 คำถาม (30 วินาที)", "แสดงหมายเลขที่เคาน์เตอร์เพื่อรับ"], j1btn: "เริ่ม", photos: "รูปภาพ", allBrands: "แบรนด์ทั้งหมด", openShelf: "ตำแหน่งชั้นวาง", reportT: "รายงานสำหรับแบรนด์" }
+  };
+  var HOME_SLIDES = ["dot", "kose", "canmake", "cezanne", "kinujo", "roland", "historic", "kamipita", "poho", "hono"];
+  var HOME_TABS = [["map", "map"], ["worry", "sparkle"], ["ask", "chat"], ["brands", "grid"]];
+  var BRAND_TABS = [["items", "grid"], ["ask", "chat"], ["sample", "bag"], ["store", "store"]];
+
+  /* 画面の状態 */
+  var cur = { name: "home", id: null }, tab = null, zone = "L", warea = "hair", witem = 0;
+  var slideI = 0, slideN = 0, slideT = null, hold = false;
+  var chats = {}, typing = null;
 
   /* ---------- 小道具 ---------- */
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function ic(id, cls) { return '<svg class="ic' + (cls ? " " + cls : "") + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>'; }
   function t(k) { return (D.ui[lang] && D.ui[lang][k]) || D.ui.ja[k] || k; }
+  function x(k) { return X[lang][k]; }
+  function au(k) { return D.ask.ui[lang][k] || D.ask.ui.ja[k]; }
   function L(o) { if (o == null) return ""; if (typeof o === "string" || Array.isArray(o)) return o; return o[lang] != null && o[lang] !== "" ? o[lang] : (o.ja || ""); }
   function jt(k) { return D.join.text[lang][k] || D.join.text.ja[k]; }
   function img(key) { return "../_shared/img/" + key + ".webp"; }
-  function photo(key, alt) { return key ? '<img src="' + img(key) + '" alt="' + esc(alt || "") + '" loading="lazy">' : '<div class="noimg">' + ic("store") + "<span>" + esc(t("soon")) + "</span></div>"; }
+  function photo(key, alt) { return key ? '<img src="' + img(key) + '" alt="' + esc(alt || "") + '" loading="lazy">' : '<span class="noimg">' + ic("store") + "</span>"; }
   function catName(id) { var c = catBy[id]; return c ? (c[lang] || c.ja) : ""; }
-  function zoneKind(z) { var k = D.booth.zones.filter(function (x) { return x.id === z; })[0]; return k ? k.kind : "area"; }
+  function zoneKind(z) { var k = D.booth.zones.filter(function (q) { return q.id === z; })[0]; return k ? k.kind : "area"; }
   function zoneText(zs) { return zs.map(function (z) { return (zoneKind(z) === "shelf" ? t("shelf") : t("area")) + " " + z; }).join("・"); }
-  function brandsIn(cat) { return D.brands.filter(function (b) { return !cat || b.cats.indexOf(cat) >= 0; }); }
-  function allProducts() { return Object.keys(productBy).map(function (k) { return productBy[k]; }); }
   function brandsAt(z) { return D.brands.filter(function (b) { return b.zones.indexOf(z) >= 0; }); }
+  function brandsIn(cat) { return D.brands.filter(function (b) { return b.cats.indexOf(cat) >= 0; }); }
+  function allProducts() { return Object.keys(productBy).map(function (k) { return productBy[k]; }); }
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function desc(p) { return L(p.short) || catName(p.cat); }
 
   /* 計測の模擬（localStorage） */
   function counts() { try { return JSON.parse(localStorage.getItem("jbh-count") || "{}"); } catch (e) { return {}; } }
   function count(k) { try { var s = counts(); s[k] = (s[k] || 0) + 1; localStorage.setItem("jbh-count", JSON.stringify(s)); } catch (e) {} }
+  function unans() { try { return JSON.parse(localStorage.getItem("jbh-unans") || "[]"); } catch (e) { return []; } }
+  function saveUnans(q, k) { try { var a = unans(); a.push({ q: q, s: k, at: new Date().toISOString() }); localStorage.setItem("jbh-unans", JSON.stringify(a.slice(-100))); } catch (e) {} }
 
   function toast(msg) {
     var el = document.getElementById("toast");
@@ -40,49 +61,29 @@
   }
 
   /* ---------- 共通の部品 ---------- */
-  function header() {
-    return '<header class="hd"><div class="hd-in"><a class="logo" href="#/"><span class="logo-dot" aria-hidden="true"></span>J-BEAUTY HUB</a>' +
-      '<div class="lang" role="group" aria-label="' + esc(t("langLabel")) + '">' + LANGS.map(function (l) {
-        return '<button type="button" data-lang="' + l + '" aria-pressed="' + (l === lang) + '"' + (l === lang ? ' class="on"' : "") + ">" + LABEL[l] + "</button>";
-      }).join("") + "</div></div></header>";
+  function langBtns() {
+    return '<div class="lang" role="group" aria-label="' + esc(t("langLabel")) + '">' + LANGS.map(function (l) {
+      return '<button type="button" data-lang="' + l + '" aria-pressed="' + (l === lang) + '"' + (l === lang ? ' class="on"' : "") + ">" + LABEL[l] + "</button>";
+    }).join("") + "</div>";
   }
-  function tabbar(on) {
-    var it = [["home", "#/", "home", t("home")], ["cat", "#/cat", "grid", t("cats")], ["map", "#/map", "map", t("map")], ["worry", "#/worry/hair", "sparkle", t("byWorry")]];
-    return '<nav class="tabbar" aria-label="menu">' + it.map(function (x) { return '<a href="' + x[1] + '"' + (on === x[0] ? ' class="on" aria-current="page"' : "") + ">" + ic(x[2]) + "<span>" + esc(x[3]) + "</span></a>"; }).join("") + "</nav>";
-  }
-  function secHd(title, k, extra) { return '<div class="sec-hd"><div class="sh-t">' + (k ? '<span class="sh-k">' + esc(k) + "</span>" : "") + "<h2>" + esc(title) + "</h2></div>" + (extra || "") + "</div>"; }
-  function catTag(id) { return catBy[id] ? '<span class="ktag">' + ic(catBy[id].ic) + "<span>" + esc(catName(id)) + "</span></span>" : ""; }
+  function header(solid) { return '<header class="top' + (solid ? " solid" : "") + '"><a class="logo" href="#/">J-BEAUTY HUB</a>' + langBtns() + "</header>"; }
+  function lbl(en, ja) { return '<div class="lbl">' + esc(en) + (ja && lang !== "en" ? " — " + esc(ja) : "") + "</div>"; }
   function back(href, label) { return '<a class="back" href="' + href + '">' + ic("back") + esc(label) + "</a>"; }
-  function brandCard(b) {
-    return '<a class="card scard' + (b.soon ? " soon" : "") + '" href="#/brand/' + b.id + '"><span class="sc-ph">' + photo(b.cover, b.name) + '<span class="zone">' + ic("shelf") + esc(zoneText(b.zones)) + "</span></span>" +
-      '<span class="sc-b"><span class="sc-top">' + b.cats.map(catTag).join("") + '</span><span class="sc-name">' + esc(b.name) + (L(b.kana) ? "<small>" + esc(L(b.kana)) + "</small>" : "") + '</span><span class="sc-one">' + esc(L(b.one)) + "</span></span>" + ic("arrow", "go") + "</a>";
+  function evLine() { return '<div class="ev">' + esc(L(D.event.name)) + "<br>" + esc(L(D.event.dates)) + " / " + esc(L(D.event.venue)) + "</div>"; }
+  function nav(on) {
+    var it = [["home", "#/", "home", t("home")], ["map", "#/map", "map", t("map")], ["worry", "#/worry/hair", "sparkle", t("byWorry")], ["cat", "#/cat", "grid", t("cats")]];
+    return '<nav class="nav" aria-label="menu">' + it.map(function (q) { return '<a href="' + q[1] + '"' + (on === q[0] ? ' class="on" aria-current="page"' : "") + ">" + ic(q[2]) + "<span>" + esc(q[3]) + "</span></a>"; }).join("") + "</nav>";
   }
-  function prodCard(p, showBrand) {
+  function foot() { return '<footer class="foot">J-BEAUTY HUB<br>' + esc(L(D.event.name)) + " / " + esc(L(D.event.dates)) + " / " + esc(L(D.event.venue)) + '<br><a href="#/report">' + esc(x("reportT")) + "</a></footer>"; }
+  function sampleBand(bid) {
+    return '<a class="psample" href="#/join/' + bid + '/1" data-act="sample" data-brand="' + bid + '"><span class="ps-ic">' + ic("bag") + "</span><span><b>" + esc(x("sampleT")) + "</b><small>" + esc(x("sampleS")) + "</small></span>" + ic("arrow") + "</a>";
+  }
+  function brandRow(b) {
+    return '<a class="prow" href="#/brand/' + b.id + '">' + photo(b.cover, "") + "<span><b>" + esc(b.name) + "</b><small>" + esc(L(b.one)) + "</small></span><em>" + esc(b.zones.join("·")) + "</em></a>";
+  }
+  function prodRow(p, showBrand) {
     var b = brandBy[p.brand];
-    return '<a class="card pcard" href="#/product/' + p.id + '"><span class="pc-ph">' + photo(p.img, p.name) + '</span><span class="pc-nm">' + esc(p.name) + "</span>" +
-      '<span class="pc-s">' + esc(showBrand ? b.name + " ・ " + zoneText(b.zones) : (L(p.short) || catName(p.cat))) + "</span></a>";
-  }
-  function prodRow(p) {
-    var b = brandBy[p.brand];
-    return '<a class="card srow" href="#/product/' + p.id + '"><span class="sr-ph">' + photo(p.img, p.name) + '</span><span class="sr-b"><span class="sr-br">' + esc(b.name) + '</span><span class="sr-name">' + esc(p.name) + '</span><span class="sr-m">' + ic("shelf") + esc(zoneText(b.zones)) + "</span></span>" + ic("arrow", "go") + "</a>";
-  }
-  function foot() { return '<footer class="foot"><span class="logo"><span class="logo-dot"></span>J-BEAUTY HUB</span><span>' + esc(L(D.event.name)) + " ・ " + esc(L(D.event.dates)) + " ・ " + esc(L(D.event.venue)) + '</span><a href="#/report">' + esc(t("report")) + "</a></footer>"; }
-
-  function boothSvg(hl, opt) {
-    opt = opt || {}; hl = hl || [];
-    function cell(id, x, y, w, h) {
-      var kind = zoneKind(id), on = hl.indexOf(id) >= 0, names = brandsAt(id).map(function (b) { return b.name; });
-      var nm = kind === "shelf" ? (names[0] || "").split(" ")[0].slice(0, 8) : names.slice(0, 2).join(" / ");
-      var g = '<g class="bz ' + kind + (on ? " on" : "") + (names.length ? "" : " empty") + '"' + (opt.tap ? ' data-zone="' + id + '" role="button" tabindex="0" aria-label="' + esc(zoneText([id])) + '"' : "") + ">" +
-        '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6"/><text class="bz-id" x="' + (x + 8) + '" y="' + (y + 20) + '">' + id + "</text>" +
-        (opt.names && nm ? '<text class="bz-nm" x="' + (x + 7) + '" y="' + (y + h - 9) + '">' + esc(nm) + "</text>" : "") + "</g>";
-      return g;
-    }
-    var s = '<svg class="booth" viewBox="0 0 340 236" role="img" aria-label="' + esc(t("boothMap")) + '"><rect class="bz-floor" x="1" y="1" width="338" height="234" rx="10"/>';
-    ["G", "H", "I", "J", "K", "L"].forEach(function (z, i) { s += cell(z, 10 + i * 54, 10, 50, 60); });
-    ["A", "B", "C"].forEach(function (z, i) { s += cell(z, 10 + i * 108, 84, 104, 66); });
-    ["D", "E", "F"].forEach(function (z, i) { s += cell(z, 10 + i * 108, 158, 104, 66); });
-    return s + "</svg>";
+    return '<a class="prow" href="#/product/' + p.id + '">' + photo(p.img, "") + "<span>" + (showBrand ? "<i>" + esc(b.name) + "</i>" : "") + "<b>" + esc(p.name) + "</b><small>" + esc(desc(p)) + "</small></span>" + ic("arrow") + "</a>";
   }
   function extLink(href, act, brand, cls, iconId, label) {
     if (!href) return '<span class="' + cls + ' off">' + ic(iconId) + "<span>" + esc(label) + "</span></span>";
@@ -91,237 +92,385 @@
   }
   function brandDock(b) {
     return '<nav class="dock" aria-label="' + esc(b.name) + '">' + extLink(b.web, "buy", b.id, "d-main", "bag", t("buyAt")) +
-      '<div class="d-sub">' + extLink(b.ig ? "https://www.instagram.com/" + b.ig + "/" : null, "follow", b.id, "d-btn", "ig", t("follow")) + extLink(b.soon ? null : "#line", "line", b.id, "d-btn", "chat", t("askLine")) + "</div></nav>";
-  }
-  function sampleBand(b) {
-    return '<a class="card sband" href="#/join/' + b.id + '/2" data-act="sample" data-brand="' + b.id + '"><span class="sb-ic">' + ic("bag") + '</span><span class="sb-b"><b>' + esc(t("sampleBand")) + '</b><span class="sb-go">' + esc(t("sampleBtn")) + ic("arrow") + "</span></span></a>";
-  }
-  function askBtn(key, brand, label) { return '<button type="button" class="ask" data-chat="' + key + '" data-brand="' + brand + '">' + ic("chat") + "<span>" + esc(label) + "</span></button>"; }
-  function setFor(b, p) {
-    if (D.chat.sets[b.id]) return b.id;
-    return (p && p.cat) || b.cats[0] || "hair";
+      extLink(b.ig ? "https://www.instagram.com/" + b.ig + "/" : null, "follow", b.id, "d-btn", "ig", t("follow")) + extLink(b.soon ? null : "#line", "line", b.id, "d-btn", "chat", t("askLine")) + "</nav>";
   }
 
-  /* ---------- メイン ---------- */
+  /* 写真の切り替え（メインとメーカーのページの表紙） */
+  function slidesHtml(keys) { return keys.map(function (k, i) { return '<div class="slide' + (i === slideI ? " on" : "") + '"><img src="' + img(k) + '" alt=""></div>'; }).join(""); }
+  function barHtml(n) { return '<div class="bar">' + Array.apply(null, Array(n)).map(function (_, i) { return "<i" + (i === slideI ? ' class="on"' : "") + "></i>"; }).join("") + "</div>"; }
+  function startSlides(n) {
+    clearInterval(slideT); slideN = n; if (n < 2) return;
+    slideT = setInterval(function () { if (hold) return; slideI = (slideI + 1) % slideN; paintSlide(); }, 3800);
+  }
+  function paintSlide() {
+    document.querySelectorAll(".slide").forEach(function (s, k) { s.classList.toggle("on", k === slideI); });
+    document.querySelectorAll(".bar i").forEach(function (s, k) { s.classList.toggle("on", k === slideI); });
+    var a = document.getElementById("nowa");
+    if (a) { var b = homeBrands()[slideI]; a.href = "#/brand/" + b.id; document.getElementById("nown").textContent = b.name; document.getElementById("nowi").textContent = pad2(slideI + 1); }
+  }
+  function homeBrands() { return HOME_SLIDES.map(function (id) { return brandBy[id]; }).filter(function (b) { return b && b.cover; }); }
+
+  /* 下のパネル（メイン・メーカーのページ） */
+  function sheetHtml(tabs, names, bodyHtml, cls) {
+    return '<section class="sheet ' + cls + (tab ? " open" : "") + '" id="sheet"><button type="button" class="sh-close" data-close aria-label="' + esc(t("close")) + '">' + ic("x") + "</button>" +
+      '<div class="sh-tabs" role="tablist" style="grid-template-columns:repeat(' + tabs.length + ',1fr)">' + tabs.map(function (q, i) {
+        return '<button type="button" role="tab" data-tab="' + q[0] + '" aria-selected="' + (tab === q[0]) + '"' + (tab === q[0] ? ' class="on"' : "") + ">" + ic(q[1]) + "<span>" + esc(names[i]) + "</span></button>";
+      }).join("") + '</div><div class="sh-body" id="shb">' + bodyHtml + "</div></section>";
+  }
+  function setTab(v) {
+    tab = v || null;
+    var h = "#/" + (cur.name === "brand" ? "brand/" + cur.id : "") + (tab ? "?tab=" + tab : "");
+    history.replaceState(null, "", location.pathname + location.search + h);
+    var s = document.getElementById("sheet"); if (!s) return;
+    s.classList.toggle("open", !!tab);
+    document.querySelectorAll("[data-tab]").forEach(function (b) { var on = b.getAttribute("data-tab") === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    var shb = document.getElementById("shb"); shb.innerHTML = cur.name === "brand" ? brandBody(brandBy[cur.id]) : homeBody(); shb.scrollTop = 0;
+    if (tab === "ask") count("askopen:" + (cur.name === "brand" ? cur.id : "hub"));
+  }
+
+  /* 地図 */
+  function zbtn(z, sel, attr) {
+    var bs = brandsAt(z.id), on = sel.indexOf(z.id) >= 0;
+    return '<button type="button" class="pz ' + z.kind + (bs.length ? "" : " empty") + (on ? " on" : "") + '" ' + attr + '="' + z.id + '" aria-pressed="' + on + '"><b>' + z.id + "</b><span>" + esc(bs.length ? bs.map(function (b) { return b.name; }).join(" · ") : "—") + "</span></button>";
+  }
+  function mapGrid(sel, attr) {
+    var zs = D.booth.zones;
+    return '<div class="pmap" id="pmapw"><div class="pm-sh">' + zs.filter(function (z) { return z.kind === "shelf"; }).map(function (z) { return zbtn(z, sel, attr); }).join("") + '</div><div class="pm-walk"></div><div class="pm-ar">' +
+      zs.filter(function (z) { return z.kind === "area"; }).map(function (z) { return zbtn(z, sel, attr); }).join("") + "</div></div>";
+  }
+  function mapPane(sel) {
+    var bs = D.brands.filter(function (b) { return b.zones.some(function (z) { return sel.indexOf(z) >= 0; }); });
+    return '<div class="pp-h"><span>' + esc(sel.length ? zoneText(sel) : t("tapZone")) + "</span><em>" + esc(sel.length ? x("here") : "") + "</em></div>" +
+      (!sel.length ? "" : bs.length ? bs.map(brandRow).join("") : '<div class="pp-none">' + esc(x("none")) + "</div>");
+  }
+  function mapBox(sel) { return mapGrid(sel, "data-pz") + '<div class="ppane" id="ppane" aria-live="polite">' + mapPane(sel) + "</div>"; }
+  function setZone(z) {
+    if (cur.name === "map") { history.replaceState(null, "", location.pathname + location.search + "#/map?z=" + z); }
+    zone = z;
+    var w = document.getElementById("pmapw"); if (w) w.outerHTML = mapGrid([z], "data-pz");
+    var p = document.getElementById("ppane"); if (p) p.innerHTML = mapPane([z]);
+    if (cur.name === "home") { var i = homeBrands().map(function (b) { return b.zones.indexOf(z) >= 0; }).indexOf(true); if (i >= 0) { hold = true; slideI = i; paintSlide(); } }
+  }
+
+  /* 悩み（AI を使わずに探す、にも使う） */
+  function worryBox() {
+    var W = D.worries, w = W.filter(function (q) { return q.id === warea; })[0] || W[0], it = w.items[witem] || w.items[0];
+    return '<div id="pworry"><div class="pw-tabs" role="group">' + W.map(function (q) { return '<button type="button" data-pw="' + q.id + '"' + (q.id === w.id ? ' class="on"' : "") + ">" + ic(q.ic) + esc(t(q.id)) + "</button>"; }).join("") + "</div>" +
+      '<div class="pw-items">' + w.items.map(function (q, i) { return '<button type="button" data-pi="' + i + '"' + (q === it ? ' class="on"' : "") + ">" + esc(L(q.label)) + "</button>"; }).join("") + "</div>" +
+      '<div class="pw-res">' + it.products.map(function (id) {
+        var p = productBy[id]; if (!p) return ""; var b = brandBy[p.brand], z = b.zones[0];
+        return '<div class="pw-p"><a href="#/product/' + p.id + '">' + photo(p.img, "") + "</a><span><small>" + esc(b.name) + '</small><a href="#/product/' + p.id + '"><b>' + esc(p.name) + "</b></a>" +
+          '<button type="button" class="pw-go" data-goz="' + z + '">' + ic("map") + esc(zoneText([z])) + " · " + esc(x("onMap")) + "</button></span></div>";
+      }).join("") + "</div></div>";
+  }
+  function paintWorry() { var e = document.getElementById("pworry"); if (e) e.outerHTML = worryBox(); }
+
+  /* ======================================================================
+     相談チャット
+     AI は「合う候補」と 1〜3 文を返すだけ。並べる順番・数・ブランドの配分は rankIds（決まり 1〜5）で決める。
+     ====================================================================== */
+
+  function norm(s) { return String(s || "").toLowerCase().replace(/[\s　?？!！。、,.・]/g, ""); }
+  function scriptsFor(brandId) {
+    var S = D.ask.scripts, own = brandId ? (S[brandId] || []) : [];
+    return own.concat(S.hub);
+  }
+
+  /* ===== ここを差し替える =====================================================
+     いまは台本（jbh-data.json の ask.scripts）から返す。本物の Claude に替えるときは、この関数の中身だけを
+     Vercel Function の呼び出しに替える。例:
+       return fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+         body: JSON.stringify({ question: question, scope: scope }) }).then(function (r) { return r.json(); });
+     API キーは Vercel Function（サーバー）側だけに置く。ブラウザのコードには絶対に置かない。
+     受け取る形: { text: "1〜3 文", ids: [{ id: "商品 ID", fit: 2 | 1 }] }   fit 2 = よく合う、1 = 合う
+     表に無い質問は { text: "", ids: [] }。並べる順番はこのあと rankIds が決める（AI には決めさせない）。
+     ========================================================================== */
+  function askAI(question, scope) {
+    var n = norm(question);
+    var hit = scriptsFor(scope.brand).filter(function (s) { return ["ja", "en", "th"].some(function (l) { return s.q[l] && norm(s.q[l]) === n; }); })[0];
+    var res = hit ? { text: L(hit.text), ids: hit.ids.map(function (c) { return { id: c.id, fit: c.fit }; }) } : { text: "", ids: [] };
+    return new Promise(function (ok) { setTimeout(function () { ok(res); }, 380); });
+  }
+
+  /* 禁止語（データの ask.banned。3 言語まとめて見る） */
+  function hasBanned(s) {
+    var low = String(s || "").toLowerCase(), B = D.ask.banned;
+    return ["ja", "en", "th"].some(function (l) { return B[l].some(function (w) { return low.indexOf(w.toLowerCase()) >= 0; }); });
+  }
+  /* AI の文: 禁止語を含む文を外し、3 文までにする */
+  function cleanText(text) {
+    var parts = String(text || "").split(/(?<=[。！？])|(?<=[.!?])\s+(?=[A-Z"])|\s{2,}/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var kept = parts.filter(function (s) { return !hasBanned(s); }).slice(0, 3);
+    return kept.join(/[\u3040-\u30ff\u4e00-\u9fff]/.test(kept.join("")) ? "" : " ");
+  }
+  function views(bid) { return counts()["show:" + bid] || 0; }
+
+  /* 並べる決まり 1〜5。scope.brand があればメーカーのページ */
+  function rankIds(cands, scope) {
+    // 1. 表に無い ID・禁止語を含む商品を外す
+    var c = (cands || []).filter(function (q) { var p = productBy[q.id]; return p && !hasBanned(p.name + " " + desc(p)); });
+    // 2. 開いたページのブランドを先に。メーカーのページではそのブランド以外は 0 点、合うものが 0 のときだけ他ブランド 1 点
+    var other = false;
+    if (scope.brand) {
+      var own = c.filter(function (q) { return productBy[q.id].brand === scope.brand; });
+      if (own.length) c = own; else other = c.length > 0;
+    }
+    // 4 で使う並べ方: 合い方（fit）が高い順 → 同じなら表示回数の少ないブランド → 同じなら表の順
+    var key = function (a, b) {
+      return (b.fit - a.fit) || (views(productBy[a.id].brand) - views(productBy[b.id].brand)) || (tableOrder[a.id] - tableOrder[b.id]);
+    };
+    c.sort(key);
+    // 3. 1 ブランド 1 点まで（メーカーのページは 1 ブランドしか残らないので、全体のページとほかのブランドの 1 点に効く）
+    if (!scope.brand || other) {
+      var seen = {};
+      c = c.filter(function (q) { var b = productBy[q.id].brand; if (seen[b]) return false; seen[b] = 1; return true; });
+    }
+    // 5. 上から 3 点（ほかのブランドの 1 点のときは 1 点）
+    return { ids: c.slice(0, other ? 1 : 3).map(function (q) { return q.id; }), other: other };
+  }
+
+  function chatKey(scope) { return scope || "hub"; }
+  function chatState(k) { return chats[k] || (chats[k] = { log: [], asked: [], mode: "ai", busy: false }); }
+  function whereFor(scope) {
+    var w = scope ? zoneText(brandBy[scope].zones) : au("whereHub");
+    return lang === "ja" && /[A-Za-z0-9]$/.test(w) ? w + " " : w;
+  }
+  function cardHtml(id) {
+    var p = productBy[id], b = brandBy[p.brand];
+    return '<a class="pc-card" href="#/product/' + p.id + '" data-c2p="' + p.id + '">' + photo(p.img, "") + "<span><small>" + esc(b.name) + " · " + esc(zoneText(b.zones)) + "</small><b>" + esc(p.name) + "</b><em>" + esc(desc(p)) + "</em></span>" + ic("arrow") + "</a>";
+  }
+  function msgHtml(m) {
+    if (m.me != null) return '<div class="pc-m me">' + esc(m.me) + "</div>";
+    if (!m.done) return '<div class="pc-m ai typing" id="typing">' + esc(m.text || "") + "</div>";
+    var h = '<div class="pc-m ai">' + esc(m.text) + "</div>";
+    if (m.ids.length) h += (m.other ? '<p class="pc-other">' + esc(au("other")) + "</p>" : "") + '<div class="pc-cards">' + m.ids.map(cardHtml).join("") + "</div>";
+    if (m.unk) h += '<button type="button" class="pc-staff" data-cmode="staff">' + ic("user") + "<span>" + esc(au("staff")) + "</span></button>";
+    return h;
+  }
+  function sugList(scope, s) {
+    var list = scriptsFor(scope), fresh = list.filter(function (q) { return s.asked.indexOf(norm(L(q.q))) < 0 && s.asked.indexOf(norm(q.q.ja)) < 0; });
+    return (fresh.length >= 3 ? fresh : fresh.concat(list.filter(function (q) { return fresh.indexOf(q) < 0; }))).slice(0, 3);
+  }
+  function chatBox(scope) {
+    var k = chatKey(scope), s = chatState(k), b = scope ? brandBy[scope] : null, inner;
+    if (s.mode === "staff") {
+      inner = '<div class="staff"><span class="st-ic">' + ic("user") + "</span><b>" + esc(au("staffT")) + "</b><p>" + esc(au("staffS").replace("{where}", whereFor(scope))) + "</p><small>" + esc(au("staffWho").replace("{where}", whereFor(scope).trim())) + "</small></div>" +
+        mapGrid(b ? b.zones : [], "data-pzgo") + '<button type="button" class="pc-back" data-cmode="ai">' + ic("back") + esc(au("backAI")) + "</button>";
+    } else if (s.mode === "noai") {
+      inner = '<p class="psub">' + esc(au("noAIlead")) + "</p>" + worryBox() + '<button type="button" class="pc-back" data-cmode="ai">' + ic("back") + esc(au("backAI")) + "</button>";
+    } else {
+      inner = '<div class="pc-log" id="clog" aria-live="polite">' + s.log.map(msgHtml).join("") + "</div>" +
+        (s.busy ? "" : '<div class="pc-sug"><div class="lbl">' + esc(s.log.length ? au("again") : au("tryQ")) + "</div>" + sugList(scope, s).map(function (q) { return '<button type="button" data-cq="' + esc(L(q.q)) + '">' + esc(L(q.q)) + ic("arrow") + "</button>"; }).join("") + "</div>") +
+        '<form class="pc-in" id="cform"><input type="text" id="ctext" maxlength="120" autocomplete="off" placeholder="' + esc(au("ph")) + '" aria-label="' + esc(au("ph")) + '"><button type="submit" aria-label="' + esc(au("send")) + '">' + ic("arrow") + "</button></form>" +
+        '<div class="pc-alt"><button type="button" data-cmode="staff">' + ic("user") + "<span>" + esc(au("staff")) + '</span></button><button type="button" data-cmode="noai">' + ic("list") + "<span>" + esc(au("noAI")) + "</span></button></div>";
+    }
+    return '<div class="cb" id="chat" data-scope="' + (scope || "") + '"><p class="psub">' + esc(b ? au("leadBrand").replace("{brand}", b.name) : au("lead")) + "</p>" + inner + "</div>";
+  }
+  function paintChat() { var el = document.getElementById("chat"); if (el) el.outerHTML = chatBox(el.getAttribute("data-scope") || null); }
+  function finishTyping() { if (typing) { clearInterval(typing.tm); typing.m.text = typing.m.full; typing.m.done = true; typing.s.busy = false; typing = null; } }
+  function send(scope, q) {
+    q = String(q || "").trim(); if (!q) return;
+    var k = chatKey(scope), s = chatState(k); if (s.busy) return;
+    s.busy = true; s.log.push({ me: q }); s.asked.push(norm(q));
+    var m = { text: "", ids: [], done: false }; s.log.push(m);
+    count("ask:" + k); paintChat();
+    askAI(q, { brand: scope || null, lang: lang }).then(function (res) {
+      var r = rankIds(res.ids, { brand: scope || null }), text = cleanText(res.text);
+      if (r.other) text = x("noOwn").replace("{brand}", brandBy[scope].name);
+      if (!text && !r.ids.length) { text = au("unknown").replace("{where}", whereFor(scope)); m.unk = true; saveUnans(q, k); count("unans:" + k); }
+      r.ids.forEach(function (id) { count("show:" + productBy[id].brand); });
+      m.full = text; m.ids = r.ids; m.other = r.other;
+      var i = 0;
+      typing = { m: m, s: s, tm: setInterval(function () {
+        var el = document.getElementById("typing"); i += 1;
+        if (el) { el.textContent = m.full.slice(0, i); if (i === 1 || i % 12 === 0) el.scrollIntoView({ block: "nearest" }); }
+        if (!el || i >= m.full.length) { finishTyping(); paintChat(); var lg = document.getElementById("clog"); if (lg && lg.lastElementChild) lg.lastElementChild.scrollIntoView({ block: "nearest" }); }
+      }, 30) };
+    });
+  }
+  function openOverlayChat(scope) {
+    var b = scope ? brandBy[scope] : null;
+    ov.innerHTML = '<div class="ovw"><div class="ov-bk" data-ovclose></div><section class="ovp" role="dialog" aria-modal="true" aria-label="' + esc(b ? au("titleBrand").replace("{brand}", b.name) : au("title")) + '">' +
+      '<header class="ov-hd"><b>' + ic("chat") + esc(b ? au("titleBrand").replace("{brand}", b.name) : au("title")) + '</b><button type="button" class="ov-x" data-ovclose aria-label="' + esc(t("close")) + '">' + ic("x") + "</button></header>" +
+      '<div class="ov-b">' + chatBox(scope) + "</div></section></div>";
+    document.body.classList.add("noscroll"); count("askopen:" + chatKey(scope));
+  }
+  function closeOverlay() { if (!ov.innerHTML) return; ov.innerHTML = ""; document.body.classList.remove("noscroll"); }
+
+  /* ---------- メイン（P4） ---------- */
+  function homeBody() {
+    if (!tab) return '<div class="peek">' + lbl("Quick", x("quick")) + sampleBand("dot") + "</div>";
+    if (tab === "map") return lbl("Map", x("mapT")) + '<p class="psub">' + esc(x("mapS")) + "</p>" + mapBox([zone]);
+    if (tab === "worry") return lbl("Concern", x("worryT")) + worryBox();
+    if (tab === "ask") return lbl("Ask", au("title")) + chatBox(null) + '<div class="gap">' + sampleBand("dot") + "</div>";
+    return lbl("Brands", x("brandsT")) + '<nav class="blist">' + D.brands.map(brandRow).join("") + "</nav>" + '<div class="gap">' + lbl("Category", x("catT")) + catsList() + "</div>";
+  }
   function viewHome() {
-    var chips = '<div class="chips" role="group" aria-label="' + esc(t("byCat")) + '">' + ['<button type="button" class="chip' + (!homeCat ? " on" : "") + '" data-hcat="">' + esc(t("all")) + '<b class="n">' + D.brands.length + "</b></button>"].concat(D.categories.map(function (c) {
-      return '<button type="button" class="chip' + (homeCat === c.id ? " on" : "") + '" data-hcat="' + c.id + '">' + ic(c.ic) + "<span>" + esc(c[lang] || c.ja) + '</span><b class="n">' + brandsIn(c.id).length + "</b></button>";
-    })).join("") + "</div>";
-    var list = brandsIn(homeCat).concat(homeCat ? [] : []);
-    if (!homeCat) list = D.brands.filter(function (b) { return !b.soon; }).concat(D.brands.filter(function (b) { return b.soon; }));
-    var collage = ["dot-cover", "cezanne", "kinujo", "roland"].map(function (k) { return '<img src="' + img(k) + '" alt="">'; }).join("");
-    var worry = D.worries.map(function (w, i) {
-      var pics = ["dot-oil", "poho-cover", "cezanne-p2"];
-      return '<a class="card mcard" href="#/worry/' + w.id + '"><span class="mc-ph"><img src="' + img(pics[i]) + '" alt="" loading="lazy"><span class="mc-no">0' + (i + 1) + '</span></span><span class="mc-b"><span class="mc-kicker">' + ic(w.ic) + esc(t(w.id)) + '</span><span class="mc-h">' + esc(L(w.items[0].label)) + '</span><span class="mc-t">' + esc(w.items.slice(1).map(function (x) { return L(x.label); }).join("・")) + "</span></span></a>";
-    }).join("");
-    return '<section class="hero"><div class="hero-ph" aria-hidden="true">' + collage + '</div><div class="hero-in"><p class="hero-k">' + esc(L(D.event.name)) + '</p><h1>J-BEAUTY HUB</h1><p class="hero-s">' + esc(t("hubLead")) + '</p><p class="hero-m">' + ic("clock") + esc(L(D.event.dates)) + "　" + ic("pin") + esc(L(D.event.venue)) + "</p></div></section>" +
-      '<section class="sec" id="s-cat">' + secHd(t("byCat"), "Category") + '<div class="catbar">' + chips + "</div>" +
-      '<p class="result"><b>' + list.length + "</b> " + esc(t("brands")) + (homeCat ? ' <a class="more" href="#/cat/' + homeCat + '">' + esc(catName(homeCat)) + " " + esc(t("products")) + ic("arrow") + "</a>" : "") + '</p><div class="slist">' + list.map(brandCard).join("") + "</div></section>" +
-      '<section class="sec">' + secHd(t("boothMap"), "Booth map") + '<a class="card mapcard" href="#/map"><span class="mp-svg">' + boothSvg([], { names: true }) + '</span><span class="mp-b"><span class="mp-t">' + ic("map") + esc(t("boothMapSub")) + "</span>" + ic("arrow", "go") + "</span></a></section>" +
-      '<section class="sec">' + secHd(t("byWorry"), "Concerns") + '<div class="moods">' + worry + "</div></section>" + foot();
+    var bs = homeBrands(), b = bs[slideI] || bs[0];
+    return '<section class="cover" id="cover">' + slidesHtml(bs.map(function (q) { return q.cover; })) + '<div class="cv-in">' + evLine() + '<h1 class="h1">J-BEAUTY<br>HUB</h1><p class="cv-s">' + esc(t("hubLead")) + "</p>" +
+      '<div class="now"><a id="nowa" href="#/brand/' + b.id + '"><span id="nown">' + esc(b.name) + "</span>" + ic("arrow") + '</a><span class="cnt"><span id="nowi">' + pad2(slideI + 1) + "</span> <small>/ " + pad2(bs.length) + "</small></span></div>" + barHtml(bs.length) + "</div></section>" +
+      sheetHtml(HOME_TABS, x("homeTabs"), homeBody(), "home");
+  }
+  function catsList() {
+    return '<nav class="cats">' + D.categories.map(function (c) { return '<a href="#/cat/' + c.id + '">' + ic(c.ic) + "<b>" + esc(c[lang] || c.ja) + "</b><span>" + pad2(brandsIn(c.id).length) + "</span></a>"; }).join("") + "</nav>";
   }
 
-  /* ---------- カテゴリー ---------- */
-  function viewCats() {
-    return '<div class="pagehd"><h1>' + esc(t("byCat")) + "</h1></div>" + '<div class="cgrid">' + D.categories.map(function (c) {
-      var bs = brandsIn(c.id), ps = allProducts().filter(function (p) { return p.cat === c.id; });
-      var ph = ps[0] ? ps[0].img : null;
-      return '<a class="card ccard" href="#/cat/' + c.id + '"><span class="cc-ph">' + photo(ph, "") + '</span><span class="cc-b"><span class="cc-t">' + ic(c.ic) + esc(c[lang] || c.ja) + '</span><span class="cc-n">' + bs.length + " " + esc(t("brands")) + " ・ " + ps.length + " " + esc(t("items")) + "</span></span></a>";
-    }).join("") + "</div>" + foot();
+  /* ---------- メーカーのページ（QR から最初に開く） ---------- */
+  function brandPics(b) {
+    var k = (b.media && b.media.length ? b.media : [b.cover].concat(b.products.map(function (p) { return p.img; }))).filter(Boolean);
+    return k.filter(function (v, i) { return k.indexOf(v) === i; }).slice(0, 5);
   }
-  function viewCat(id) {
-    var c = catBy[id]; if (!c) return viewCats();
-    var ps = allProducts().filter(function (p) { return p.cat === id; });
-    var chips = '<div class="chips">' + D.categories.map(function (x) { return '<a class="chip' + (x.id === id ? " on" : "") + '" href="#/cat/' + x.id + '">' + ic(x.ic) + "<span>" + esc(x[lang] || x.ja) + "</span></a>"; }).join("") + "</div>";
-    return back("#/cat", t("byCat")) + '<div class="catbar">' + chips + "</div>" + '<div class="pagehd"><h1>' + ic(c.ic, "h1ic") + esc(c[lang] || c.ja) + "</h1></div>" +
-      '<section class="sec">' + secHd(t("brands")) + '<div class="rows">' + brandsIn(id).map(function (b) {
-        return '<a class="card srow" href="#/brand/' + b.id + '"><span class="sr-ph">' + photo(b.cover, b.name) + '</span><span class="sr-b"><span class="sr-name">' + esc(b.name) + '</span><span class="sr-one">' + esc(L(b.one)) + '</span><span class="sr-m">' + ic("shelf") + esc(zoneText(b.zones)) + "</span></span>" + ic("arrow", "go") + "</a>";
-      }).join("") + "</div></section>" +
-      '<section class="sec">' + secHd(t("products")) + '<div class="pgrid">' + ps.map(function (p) { return prodCard(p, true); }).join("") + "</div></section>" + foot();
+  function brandBody(b) {
+    if (!tab) return '<div class="peek">' + lbl("Today", t("today")) + '<div class="thumbs">' + b.products.slice(0, 3).map(function (p) {
+      return '<a href="#/product/' + p.id + '">' + photo(p.img, "") + "<span>" + esc(p.name) + "</span></a>"; }).join("") + "</div></div>";
+    if (tab === "items") {
+      var about = L(b.about);
+      return lbl("Items", t("today") + " · " + b.products.length + " " + t("items")) + '<div class="rows">' + b.products.map(function (p) { return prodRow(p); }).join("") + "</div>" +
+        (about && about.length ? '<div class="gap">' + lbl("About", t("about")) + '<div class="about">' + about.map(function (q) { return "<p>" + esc(q) + "</p>"; }).join("") + "</div></div>" : "") +
+        '<div class="gap"><button type="button" class="pline" data-tab="ask">' + ic("chat") + "<span>" + esc(au("titleBrand").replace("{brand}", b.name)) + "</span>" + ic("arrow") + "</button></div>";
+    }
+    if (tab === "ask") return lbl("Ask", au("titleBrand").replace("{brand}", b.name)) + chatBox(b.id);
+    if (tab === "sample") return lbl("Sample", x("sampleT")) + '<ol class="j1">' + x("j1steps").map(function (s, i) { return "<li><b>" + (i + 1) + "</b><span>" + esc(s) + "</span></li>"; }).join("") + "</ol>" + sampleBand(b.id);
+    var media = b.media || [];
+    return lbl("Store", x("storeT")) + '<div class="links">' +
+      extLink(b.web, "buy", b.id, "plink", "web", t("buyAt") + (b.web ? " · " + b.web.replace(/^https?:\/\//, "") : "")) +
+      extLink(b.ig ? "https://www.instagram.com/" + b.ig + "/" : null, "follow", b.id, "plink", "ig", t("follow") + (b.ig ? " · @" + b.ig : "")) +
+      extLink("#line", "line", b.id, "plink", "chat", t("askLine")) + "</div>" +
+      '<div class="gap">' + lbl("Booth", t("where") + " · " + zoneText(b.zones)) + mapGrid(b.zones, "data-pzgo") + "</div>" +
+      (media.length ? '<div class="gap">' + lbl("Photos", t("media")) + '<div class="works">' + media.map(function (k) {
+        return '<a href="https://www.instagram.com/' + esc(b.ig) + '/" target="_blank" rel="noopener">' + photo(k, "") + "</a>"; }).join("") + "</div></div>" : "");
   }
-
-  /* ---------- 配置図 ---------- */
-  function viewMap(q) {
-    var z = q.get("z");
-    var hl = z ? z.split(",") : [];
-    var list = hl.length ? D.brands.filter(function (b) { return b.zones.some(function (x) { return hl.indexOf(x) >= 0; }); }) : [];
-    return '<div class="pagehd"><h1>' + esc(t("boothMap")) + '</h1><p class="lead1">' + esc(L(D.event.booth)) + " ・ " + esc(L(D.event.venue)) + "</p></div>" +
-      '<div class="card mapcard big"><div class="mp-svg">' + boothSvg(hl, { names: true, tap: true }) + "</div></div>" +
-      '<section class="sec">' + secHd(hl.length ? zoneText(hl) + " ・ " + t("brandsHere") : t("tapZone")) +
-      (hl.length ? (list.length ? '<div class="rows">' + list.map(function (b) {
-        return '<a class="card srow" href="#/brand/' + b.id + '"><span class="sr-ph">' + photo(b.cover, b.name) + '</span><span class="sr-b"><span class="sr-name">' + esc(b.name) + '</span><span class="sr-one">' + esc(L(b.one)) + '</span><span class="sr-m">' + ic("shelf") + esc(zoneText(b.zones)) + "</span></span>" + ic("arrow", "go") + "</a>";
-      }).join("") + "</div>" : '<p class="empty">' + esc(t("noBrand")) + "</p>") :
-        '<div class="zlist">' + D.booth.zones.filter(function (x) { return brandsAt(x.id).length; }).map(function (x) {
-          return '<a class="zl" href="#/map?z=' + x.id + '"><b>' + x.id + "</b><span>" + esc(brandsAt(x.id).map(function (b) { return b.name; }).join("・")) + "</span></a>";
-        }).join("") + "</div>") + "</section>" + foot();
-  }
-
-  /* ---------- 悩みで探す ---------- */
-  function viewWorry(id, q) {
-    var w = D.worries.filter(function (x) { return x.id === id; })[0] || D.worries[0];
-    var sel = parseInt(q.get("i") || "0", 10); if (!w.items[sel]) sel = 0;
-    var it = w.items[sel];
-    return '<div class="pagehd"><h1>' + esc(t("byWorry")) + '</h1><p class="lead1">' + esc(t("worryLead")) + "</p></div>" +
-      '<div class="seg3">' + D.worries.map(function (x) { return '<a href="#/worry/' + x.id + '"' + (x.id === w.id ? ' class="on"' : "") + ">" + ic(x.ic) + esc(t(x.id)) + "</a>"; }).join("") + "</div>" +
-      '<div class="chips wrap">' + w.items.map(function (x, i) { return '<a class="chip' + (i === sel ? " on" : "") + '" href="#/worry/' + w.id + "?i=" + i + '">' + esc(L(x.label)) + "</a>"; }).join("") + "</div>" +
-      '<section class="sec">' + secHd(L(it.label)) + '<div class="rows">' + it.products.map(function (pid) { return productBy[pid] ? prodRow(productBy[pid]) : ""; }).join("") + "</div>" +
-      '<button type="button" class="ask wide" data-chat="' + w.id + '" data-brand="">' + ic("chat") + "<span>" + esc(t("chatTitle")) + "</span></button></section>" + foot();
-  }
-
-  /* ---------- メーカー ---------- */
   function viewBrand(id) {
     var b = brandBy[id]; if (!b) return viewHome();
-    var about = L(b.about), media = b.media || [];
     if (b.soon) {
-      return back("#/", t("backHub")) + '<section class="shero"><span class="sh-ph">' + photo(null) + '</span><div class="sh-b"><h1>' + esc(b.name) + '</h1><p class="lead1">' + esc(t("soon")) + '</p><p class="zoneline">' + ic("shelf") + "<b>" + esc(zoneText(b.zones)) + "</b></p></div></section>" +
-        '<section class="sec">' + secHd(t("where"), "Booth") + '<a class="card mapcard" href="#/map?z=' + b.zones.join(",") + '"><span class="mp-svg">' + boothSvg(b.zones) + "</span></a></section>" +
-        '<section class="sec"><a class="card morecard" href="#/">' + ic("home") + "<span>" + esc(t("backHub")) + "</span>" + ic("arrow") + "</a></section>" + foot() + brandDock(b);
+      return '<section class="pg pg-top">' + back("#/", "J-BEAUTY HUB") + lbl("Brand", t("soon")) + '<h1 class="h1 sm">' + esc(b.name) + '</h1><p class="psub">' + esc(t("soon")) + "</p>" +
+        '<div class="gap">' + lbl("Booth", t("where") + " · " + zoneText(b.zones)) + mapGrid(b.zones, "data-pzgo") + "</div>" +
+        '<div class="gap"><a class="pline" href="#/">' + ic("home") + "<span>" + esc(t("backHub")) + "</span>" + ic("arrow") + "</a></div></section>" + foot() + brandDock(b);
     }
-    return back("#/", t("backHub")) +
-      '<section class="shero"><span class="sh-ph">' + photo(b.cover, b.name) + '</span><div class="sh-b"><span class="sc-top">' + b.cats.map(catTag).join("") + "</span><h1>" + esc(b.name) + "</h1>" +
-      '<p class="lead1">' + esc(L(b.one)) + '</p><p class="zoneline">' + ic("shelf") + "<b>" + esc(zoneText(b.zones)) + "</b></p></div></section>" +
-      (about && about.length ? '<section class="sec">' + secHd(t("about"), "About") + '<div class="card about">' + about.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div></section>" : "") +
-      '<section class="sec">' + secHd(t("today"), "Today", '<span class="cnt">' + b.products.length + " " + esc(t("items")) + "</span>") + askBtn(setFor(b), b.id, t("askProducts")) +
-      '<div class="band">' + b.products.map(function (p) { return prodCard(p); }).join("") + "</div>" + sampleBand(b) + "</section>" +
-      (media.length ? '<section class="sec">' + secHd(t("media"), "Photos & videos") + '<div class="works">' + media.map(function (k, i) {
-        return '<a class="work" href="https://www.instagram.com/' + esc(b.ig) + '/" target="_blank" rel="noopener"><img src="' + img(k) + '" alt="" loading="lazy"><span class="cap">' + ic(i % 2 ? "play" : "ig") + "@" + esc(b.ig) + "</span></a>";
-      }).join("") + "</div></section>" : "") +
-      '<section class="sec">' + secHd(t("where"), "Booth") + '<a class="card mapcard" href="#/map?z=' + b.zones.join(",") + '"><span class="mp-svg">' + boothSvg(b.zones) + '</span><span class="mp-b"><span class="mp-t">' + ic("shelf") + esc(zoneText(b.zones)) + "</span>" + ic("arrow", "go") + "</span></a></section>" +
-      '<section class="sec"><a class="card morecard" href="#/">' + ic("home") + "<span>" + esc(t("backHub")) + "</span>" + ic("arrow") + "</a></section>" + foot() + brandDock(b);
+    var pics = brandPics(b);
+    return '<section class="cover" id="cover">' + slidesHtml(pics) + '<div class="cv-in">' +
+      '<a class="cv-back" href="#/">' + ic("back") + "J-BEAUTY HUB</a>" +
+      '<div class="ev">' + b.cats.map(catName).map(esc).join(" · ") + "</div>" +
+      '<h1 class="h1 bn">' + esc(b.name) + "</h1>" + (L(b.kana) ? '<p class="kana">' + esc(L(b.kana)) + "</p>" : "") +
+      '<p class="cv-s">' + esc(L(b.one)) + "</p>" +
+      '<div class="now"><a href="#/map?z=' + b.zones.join(",") + '">' + ic("shelf") + "<span>" + esc(zoneText(b.zones)) + "</span></a>" + '<a class="sm" href="#/map?z=' + b.zones.join(",") + '">' + esc(x("onMap")) + ic("arrow") + "</a></div>" +
+      (pics.length > 1 ? barHtml(pics.length) : "") + "</div></section>" +
+      sheetHtml(BRAND_TABS, x("brandTabs"), brandBody(b), "brand") + brandDock(b);
   }
 
   /* ---------- 商品 ---------- */
   function viewProduct(id) {
     var p = productBy[id]; if (!p) return viewHome();
-    var b = brandBy[p.brand], feats = L(p.features), who = L(p.forWho), same = allProducts().filter(function (x) { return x.cat === p.cat && x.id !== p.id; }).slice(0, 8);
+    var b = brandBy[p.brand], feats = L(p.features), who = L(p.forWho), same = allProducts().filter(function (q) { return q.cat === p.cat && q.id !== p.id; }).slice(0, 6);
     var boothHref = "#/map?z=" + b.zones.join(",");
-    return back("#/brand/" + b.id, b.name) +
-      '<section class="phero"><span class="pp-ph">' + photo(p.img, p.name) + '</span><div class="pp-b">' + catTag(p.cat) + '<a class="pp-br" href="#/brand/' + b.id + '">' + esc(b.name) + "</a><h1>" + esc(p.name) + "</h1>" +
-      (L(p.short) ? '<p class="lead1">' + esc(L(p.short)) + "</p>" : "") + '<p class="price">' + esc(t("price")) + "　<b>" + (p.price ? "฿" + esc(p.price) : esc(t("priceTbd"))) + "</b></p>" +
-      askBtn(setFor(b, p), b.id, t("askThis")) + "</div></section>" +
-      (feats && feats.length ? '<section class="sec">' + secHd(t("features"), "Highlights") + '<ol class="feats">' + feats.map(function (f, i) { return '<li><span class="fn">' + (i + 1) + "</span>" + esc(f) + "</li>"; }).join("") + "</ol></section>" : "") +
-      (L(p.howto) ? '<section class="sec">' + secHd(t("howto"), "How to use") + '<div class="card howto"><span class="ht-ph">' + photo(b.cover, "") + ic("play", "pl") + "</span><p>" + esc(L(p.howto)) + "</p></div></section>" : "") +
-      (who && who.length ? '<section class="sec">' + secHd(t("forWho"), "Good for") + '<div class="tags">' + who.map(function (w) { return '<span class="tag">' + ic("check") + esc(w) + "</span>"; }).join("") + "</div></section>" : "") +
-      '<section class="sec"><div class="acts">' + extLink(boothHref, "buybooth", b.id, "btn main", "shelf", t("buyBooth") + " ・ " + zoneText(b.zones)) + extLink(b.web, "buy", b.id, "btn sub", "bag", t("buyLater")) + "</div>" + sampleBand(b) + "</section>" +
-      (same.length ? '<section class="sec">' + secHd(t("sameCat"), catName(p.cat)) + '<div class="band">' + same.map(function (x) { return prodCard(x, true); }).join("") + "</div></section>" : "") +
-      '<section class="sec"><a class="card morecard" href="#/">' + ic("home") + "<span>" + esc(t("backHub")) + "</span>" + ic("arrow") + "</a></section>" + foot() +
-      '<nav class="dock">' + extLink(boothHref, "buybooth", b.id, "d-main", "shelf", t("buyBooth") + " ・ " + zoneText(b.zones)) + '<div class="d-sub one">' + extLink(b.web, "buy", b.id, "d-btn", "bag", t("buyLater")) + "</div></nav>";
+    return '<section class="phero">' + photo(p.img, p.name) + '<div class="ph-in"><a class="cv-back" href="#/brand/' + b.id + '">' + ic("back") + esc(b.name) + "</a>" +
+      '<div class="ev">' + esc(catName(p.cat)) + " · " + esc(zoneText(b.zones)) + '</div><h1 class="h1 pn">' + esc(p.name) + "</h1></div></section>" +
+      '<section class="pg">' + (L(p.short) ? '<p class="lead">' + esc(L(p.short)) + "</p>" : "") +
+      '<p class="price"><span>' + esc(t("price")) + "</span><b>" + (p.price ? "฿" + esc(p.price) : esc(t("priceTbd"))) + "</b></p>" +
+      '<button type="button" class="pline" data-ovchat="' + b.id + '">' + ic("chat") + "<span>" + esc(t("askThis")) + "</span>" + ic("arrow") + "</button>" +
+      (feats && feats.length ? '<div class="gap">' + lbl("Highlights", t("features")) + '<ol class="feats">' + feats.map(function (f, i) { return "<li><b>" + pad2(i + 1) + "</b><span>" + esc(f) + "</span></li>"; }).join("") + "</ol></div>" : "") +
+      (L(p.howto) ? '<div class="gap">' + lbl("How to use", t("howto")) + '<p class="howto">' + esc(L(p.howto)) + "</p></div>" : "") +
+      (who && who.length ? '<div class="gap">' + lbl("Good for", t("forWho")) + '<div class="tags">' + who.map(function (w) { return "<span>" + ic("check") + esc(w) + "</span>"; }).join("") + "</div></div>" : "") +
+      '<div class="gap">' + sampleBand(b.id) + "</div>" +
+      (same.length ? '<div class="gap">' + lbl("Same category", t("sameCat")) + '<div class="pgrid">' + same.map(function (q) {
+        return '<a href="#/product/' + q.id + '">' + photo(q.img, "") + "<small>" + esc(brandBy[q.brand].name) + "</small><b>" + esc(q.name) + "</b></a>"; }).join("") + "</div></div>" : "") +
+      '<div class="gap"><a class="pline" href="#/">' + ic("home") + "<span>" + esc(t("backHub")) + "</span>" + ic("arrow") + "</a></div></section>" + foot() +
+      '<nav class="dock two">' + extLink(boothHref, "buybooth", b.id, "d-main", "shelf", t("buyBooth") + " · " + zoneText(b.zones)) + extLink(b.web, "buy", b.id, "d-btn", "bag", t("buyLater")) + "</nav>";
   }
 
-  /* ---------- 登録の流れ ②〜⑤（①はメーカー・商品のページの帯） ---------- */
+  /* ---------- カテゴリー・配置図・悩み ---------- */
+  function viewCats() {
+    return '<section class="pg pg-top">' + lbl("Category", x("catT")) + '<h1 class="h1 sm">' + esc(t("byCat")) + "</h1>" + catsList() + "</section>" + foot();
+  }
+  function viewCat(id) {
+    var c = catBy[id]; if (!c) return viewCats();
+    var ps = allProducts().filter(function (p) { return p.cat === id; });
+    return '<section class="pg pg-top">' + back("#/cat", t("byCat")) +
+      '<div class="pw-items">' + D.categories.map(function (q) { return '<a href="#/cat/' + q.id + '"' + (q.id === id ? ' class="on"' : "") + ">" + esc(q[lang] || q.ja) + "</a>"; }).join("") + "</div>" +
+      lbl("Category", x("catT")) + '<h1 class="h1 sm">' + esc(c[lang] || c.ja) + "</h1>" +
+      '<div class="gap">' + lbl("Brands", x("brandsT") + " · " + brandsIn(id).length) + '<div class="rows">' + brandsIn(id).map(brandRow).join("") + "</div></div>" +
+      '<div class="gap">' + lbl("Items", t("products") + " · " + ps.length) + '<div class="pgrid">' + ps.map(function (q) {
+        return '<a href="#/product/' + q.id + '">' + photo(q.img, "") + "<small>" + esc(brandBy[q.brand].name + " · " + zoneText(brandBy[q.brand].zones)) + "</small><b>" + esc(q.name) + "</b></a>"; }).join("") + "</div></div></section>" + foot();
+  }
+  function viewMap(q) {
+    var sel = (q.get("z") || "").split(",").filter(function (z) { return D.booth.zones.some(function (k) { return k.id === z; }); });
+    return '<section class="pg pg-top">' + lbl("Map", x("mapT")) + '<h1 class="h1 sm">' + esc(t("boothMap")) + '</h1><p class="psub">' + esc(L(D.event.booth)) + " · " + esc(L(D.event.venue)) + "</p>" +
+      '<p class="psub">' + esc(x("mapS")) + "</p>" + mapGrid(sel, "data-pz") + '<div class="ppane" id="ppane" aria-live="polite">' + mapPane(sel) + "</div></section>" + foot();
+  }
+  function viewWorry(id, q) {
+    var w = D.worries.filter(function (k) { return k.id === id; })[0] || D.worries[0];
+    warea = w.id; witem = parseInt(q.get("i") || "0", 10) || 0; if (!w.items[witem]) witem = 0;
+    return '<section class="pg pg-top">' + lbl("Concern", x("worryT")) + '<h1 class="h1 sm">' + esc(t("byWorry")) + '</h1><p class="psub">' + esc(t("worryLead")) + "</p>" + worryBox() +
+      '<div class="gap"><button type="button" class="pline" data-ovchat="">' + ic("chat") + "<span>" + esc(au("title")) + "</span>" + ic("arrow") + "</button></div></section>" + foot();
+  }
+
+  /* ---------- 登録の流れ ①〜⑤ ---------- */
   function joinState() { try { return JSON.parse(sessionStorage.getItem("jbh-join") || "{}"); } catch (e) { return {}; } }
   function saveJoin(s) { try { sessionStorage.setItem("jbh-join", JSON.stringify(s)); } catch (e) {} }
-  function steps(n) {
-    return '<ol class="steps" aria-label="' + esc(jt("step")) + '">' + [1, 2, 3, 4, 5].map(function (i) { return '<li class="' + (i < n ? "done" : i === n ? "on" : "") + '">' + i + "</li>"; }).join("") + "</ol>";
+  function steps(n) { return '<ol class="steps" aria-label="' + esc(jt("step")) + '">' + [1, 2, 3, 4, 5].map(function (i) { return '<li class="' + (i < n ? "done" : i === n ? "on" : "") + '">' + i + "</li>"; }).join("") + "</ol>"; }
+  function pickSample(b, s) {
+    var pick = (s.q3 || []).map(function (id) { return D.join.q3.filter(function (o) { return o.id === id; })[0]; }).filter(Boolean)[0];
+    return productBy[pick ? pick.sample : ""] || (b.id === "dot" ? productBy["dot-mas"] : b.products[0]) || productBy["dot-mas"];
   }
-  function chatTop() { return '<div class="lchat-hd"><span class="lc-av">J-B</span><span class="lc-nm"><b>' + esc(jt("addTitle")) + "</b><small>" + esc(jt("addSub")) + "</small></span></div>"; }
   function viewJoin(bid, step) {
     var b = brandBy[bid] || brandBy.dot, s = joinState();
-    step = Math.min(5, Math.max(2, parseInt(step, 10) || 2));
-    var out = back("#/brand/" + b.id, b.name) + steps(step) + '<div class="lphone">' + chatTop();
+    step = Math.min(5, Math.max(1, parseInt(step, 10) || 1));
+    var out = '<section class="pg pg-top">' + back("#/brand/" + b.id, b.name) + steps(step);
+    if (step === 1) {
+      return out + lbl("Sample", b.name) + '<h1 class="h1 sm">' + esc(x("sampleT")) + '</h1><p class="psub">' + esc(x("sampleS")) + "</p>" +
+        '<ol class="j1">' + x("j1steps").map(function (q, i) { return "<li><b>" + (i + 1) + "</b><span>" + esc(q) + "</span></li>"; }).join("") + "</ol>" +
+        '<a class="btn main" href="#/join/' + b.id + '/2" data-act="sample" data-brand="' + b.id + '">' + esc(x("j1btn")) + ic("arrow") + "</a></section>";
+    }
+    out += '<div class="lphone"><div class="lp-hd"><span class="lp-av">J-B</span><span><b>' + esc(jt("addTitle")) + "</b><small>" + esc(jt("addSub")) + "</small></span></div>";
     if (step === 2) {
-      out += '<div class="lc-body center"><span class="lc-big">J-B</span><h1>' + esc(jt("addTitle")) + "</h1><p>" + esc(jt("addSub")) + '</p><a class="btn main" href="#/join/' + b.id + '/3" data-act="friend" data-brand="' + b.id + '">' + ic("check") + "<span>" + esc(jt("addBtn")) + '</span></a><p class="lc-note">' + esc(jt("lineNote")) + "</p></div>";
+      out += '<div class="lp-b center"><span class="lp-big">J-B</span><h2>' + esc(jt("addTitle")) + "</h2><p>" + esc(jt("addSub")) + '</p><a class="btn main" href="#/join/' + b.id + '/3" data-act="friend" data-brand="' + b.id + '">' + ic("check") + "<span>" + esc(jt("addBtn")) + '</span></a><p class="lp-note">' + esc(jt("lineNote")) + "</p></div>";
     } else if (step === 3) {
-      var opt = function (k, v, label, on) { return '<button type="button" class="chip' + (on ? " on" : "") + '" data-jq="' + k + '" data-jv="' + esc(v) + '" aria-pressed="' + !!on + '">' + (on ? ic("check") : "") + "<span>" + esc(label) + "</span></button>"; };
-      out += '<div class="lc-body"><p class="bubble">' + esc(jt("thanks")) + "</p>" +
-        '<div class="jq"><h2>1. ' + esc(jt("q1")) + '</h2><div class="chips wrap">' + D.join.q1.map(function (o, i) { return opt("q1", i, L(o), s.q1 === String(i)); }).join("") + "</div></div>" +
-        '<div class="jq"><h2>2. ' + esc(jt("q2")) + '</h2><div class="chips wrap">' + D.categories.map(function (c) { return opt("q2", c.id, c[lang] || c.ja, (s.q2 || []).indexOf(c.id) >= 0); }).join("") + "</div></div>" +
-        '<div class="jq"><h2>3. ' + esc(jt("q3")) + '</h2><div class="chips wrap">' + D.join.q3.map(function (o) { return opt("q3", o.id, L(o), (s.q3 || []).indexOf(o.id) >= 0); }).join("") + "</div></div>" +
+      var opt = function (k, v, label, on) { return '<button type="button" class="' + (on ? "on" : "") + '" data-jq="' + k + '" data-jv="' + esc(v) + '" aria-pressed="' + !!on + '">' + (on ? ic("check") : "") + esc(label) + "</button>"; };
+      out += '<div class="lp-b"><p class="bubble">' + esc(jt("thanks")) + "</p>" +
+        '<div class="jq"><h2>1. ' + esc(jt("q1")) + '</h2><div class="pw-items">' + D.join.q1.map(function (o, i) { return opt("q1", i, L(o), s.q1 === String(i)); }).join("") + "</div></div>" +
+        '<div class="jq"><h2>2. ' + esc(jt("q2")) + '</h2><div class="pw-items">' + D.categories.map(function (c) { return opt("q2", c.id, c[lang] || c.ja, (s.q2 || []).indexOf(c.id) >= 0); }).join("") + "</div></div>" +
+        '<div class="jq"><h2>3. ' + esc(jt("q3")) + '</h2><div class="pw-items">' + D.join.q3.map(function (o) { return opt("q3", o.id, L(o), (s.q3 || []).indexOf(o.id) >= 0); }).join("") + "</div></div>" +
         '<div class="consent">' + ["c1", "c2", "c3"].map(function (k) { return '<label><input type="checkbox" data-jc="' + k + '"' + (s[k] ? " checked" : "") + "><span>" + esc(jt(k)) + "</span></label>"; }).join("") + "</div>" +
         '<p class="jerr" id="jerr" role="alert"></p><button type="button" class="btn main" data-jsend="' + b.id + '">' + esc(jt("send")) + "</button></div>";
     } else if (step === 4) {
-      var pick = (s.q3 || []).map(function (id) { return D.join.q3.filter(function (o) { return o.id === id; })[0]; }).filter(Boolean)[0];
-      var rec = productBy[pick ? pick.sample : ""] || (b.id === "dot" ? productBy["dot-mas"] : b.products[0]) || productBy["dot-mas"];
-      var rb = brandBy[rec.brand];
-      out += '<div class="lc-body"><p class="bubble">' + esc(jt("codeLead")) + '</p><div class="code"><span>' + esc(s.code || "L-0427") + "</span></div>" +
-        '<p class="rec-k">' + esc(jt("rec")) + '</p><a class="card srow" href="#/product/' + rec.id + '"><span class="sr-ph">' + photo(rec.img, rec.name) + '</span><span class="sr-b"><span class="sr-br">' + esc(rb.name) + '</span><span class="sr-name">' + esc(rec.name) + '</span><span class="sr-m">' + ic("shelf") + esc(zoneText(rb.zones)) + "</span></span>" + ic("arrow", "go") + "</a>" +
-        '<a class="lc-link" href="#/product/' + rec.id + '">' + ic("play") + esc(jt("howtoLink")) + "</a>" +
-        '<a class="btn sub" href="#/join/' + b.id + '/5">' + esc(jt("next")) + ic("arrow") + "</a></div>" +
-        '<nav class="lmenu">' + D.join.menu.map(function (m) { return '<span>' + ic(m.ic) + esc(L(m)) + "</span>"; }).join("") + "</nav>";
+      var rec = pickSample(b, s);
+      out += '<div class="lp-b"><p class="bubble">' + esc(jt("codeLead")) + '</p><div class="code">' + esc(s.code || "L-0427") + "</div>" +
+        lbl("Sample", jt("rec")) + prodRow(rec, true) + '<a class="btn sub" href="#/join/' + b.id + '/5">' + esc(jt("next")) + ic("arrow") + "</a></div>" +
+        '<nav class="lmenu">' + D.join.menu.map(function (m) { return "<span>" + ic(m.ic) + esc(L(m)) + "</span>"; }).join("") + "</nav>";
     } else {
-      var pick5 = (s.q3 || []).map(function (id) { return D.join.q3.filter(function (o) { return o.id === id; })[0]; }).filter(Boolean)[0];
-      var rec5 = productBy[pick5 ? pick5.sample : ""] || (b.id === "dot" ? productBy["dot-mas"] : b.products[0]) || productBy["dot-mas"];
-      out += '<div class="lc-body"><h2 class="after-t">帰ったあとに届くもの</h2>' + D.join.after.map(function (a) {
-        return '<div class="after"><span class="when">' + esc(a.when) + '</span><p class="bubble">' + esc(a.text.replace("{product}", rec5.name).replace("{brand}", brandBy[rec5.brand].name)) + "</p></div>";
+      var r5 = pickSample(b, s);
+      out += '<div class="lp-b"><h2>帰ったあとに届くもの</h2>' + D.join.after.map(function (a) {
+        return '<div class="after"><span class="when">' + esc(a.when) + '</span><p class="bubble">' + esc(a.text.replace("{product}", r5.name).replace("{brand}", brandBy[r5.brand].name)) + "</p></div>";
       }).join("") + '<a class="btn sub" href="#/brand/' + b.id + '">' + ic("back") + esc(jt("back")) + "</a></div>";
     }
-    return out + "</div>";
+    return out + "</div></section>";
   }
 
-  /* ---------- メーカーへの報告（計測の模擬＋案 H の見本） ---------- */
+  /* ---------- メーカーへの報告 ---------- */
   function viewReport() {
-    var c = counts();
+    var c = counts(), U = unans();
     function n(k) { return c[k] || 0; }
-    function sumPrefix(pre) { return Object.keys(c).filter(function (k) { return k.indexOf(pre) === 0; }).reduce(function (a, k) { return a + c[k]; }, 0); }
+    var head = ["QR", "ページ", "商品", "買える場所", "フォロー", "LINE", "登録", "相談で表示", "相談", "答えられず"];
     var rows = D.brands.map(function (b) {
       var pv = b.products.reduce(function (a, p) { return a + n("productview:" + p.id); }, 0);
-      return { b: b, v: [n("qr:" + b.id), n("brandview:" + b.id), pv, n("btn:" + b.id + ":buy") + n("btn:" + b.id + ":buybooth"), n("btn:" + b.id + ":follow"), n("btn:" + b.id + ":line"), n("joined:" + b.id), sumPrefix("chat:" + b.id + ":")] };
+      return { b: b, v: [n("qr:" + b.id), n("brandview:" + b.id), pv, n("btn:" + b.id + ":buy") + n("btn:" + b.id + ":buybooth"), n("btn:" + b.id + ":follow"), n("btn:" + b.id + ":line"), n("joined:" + b.id), n("show:" + b.id), n("ask:" + b.id), n("unans:" + b.id)] };
     });
-    var head = ["QR", "ページ", "商品", "買える場所", "フォロー", "LINE", "登録", "相談"];
-    var catV = D.categories.map(function (cat) { return { c: cat, v: allProducts().filter(function (p) { return p.cat === cat.id; }).reduce(function (a, p) { return a + n("productview:" + p.id); }, 0) }; }).sort(function (a, b) { return b.v - a.v; });
-    var topP = allProducts().map(function (p) { return { p: p, v: n("productview:" + p.id) }; }).filter(function (x) { return x.v; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 5);
+    var hub = [n("ask:hub"), n("unans:hub")];
     var R = D.reportSample, maxTop = R.top[0].n;
-    return '<div class="pagehd"><h1>メーカーへの報告</h1><p class="lead1">このスマホで開いた回数・押した回数を数えています。</p></div>' +
-      '<section class="sec">' + secHd("ブランド別の数", "Counts") + '<div class="tw"><table class="rtable"><thead><tr><th>ブランド</th>' + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" +
-      rows.map(function (r) { return '<tr><th><a href="#/brand/' + r.b.id + '">' + esc(r.b.name) + "</a></th>" + r.v.map(function (x) { return '<td class="' + (x ? "hit" : "") + '">' + x + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>" +
-      '<div class="rbtns"><button type="button" class="btn sub sm" data-rep="fill">デモ用に数を入れる</button><button type="button" class="btn sub sm" data-rep="reset">数を 0 に戻す</button></div></section>' +
-      '<section class="sec">' + secHd("よく見られたカテゴリー・商品", "Views") + '<div class="bars">' + catV.map(function (x) {
-        var mx = catV[0].v || 1; return '<div class="bar"><span class="bl">' + esc(x.c.ja) + '</span><span class="bt"><i style="width:' + Math.round(100 * x.v / mx) + '%"></i></span><b>' + x.v + "</b></div>";
-      }).join("") + "</div>" + (topP.length ? '<ol class="topp">' + topP.map(function (x) { return "<li>" + esc(brandBy[x.p.brand].name + " " + x.p.name) + " <b>" + x.v + "</b></li>"; }).join("") + "</ol>" : "") + "</section>" +
-      '<section class="sec">' + secHd("来場者の声（" + esc(R.brand) + "）", "Voices") + '<div class="card hrep"><p class="mihon">見本（架空の数字）</p>' +
-      '<h3>よく聞かれた悩み 上位 3</h3><div class="bars">' + R.top.map(function (x) { return '<div class="bar"><span class="bl">' + esc(x.label) + '</span><span class="bt"><i style="width:' + Math.round(100 * x.n / maxTop) + '%"></i></span><b>' + x.n + "</b></div>"; }).join("") + "</div>" +
-      "<h3>答えられなかった質問</h3><ul>" + R.unanswered.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-      '<h3>相談から商品のページへ進んだ数</h3><p class="conv"><b>' + R.toProduct + "</b> / " + R.chats + " 件の相談（" + Math.round(100 * R.toProduct / R.chats) + "%）</p></div></section>" + foot();
-  }
-
-  /* ---------- 相談（案 A・台本の疑似応答） ---------- */
-  var chatCtx = null;
-  function langBtns() {
-    return '<div class="lang" role="group" aria-label="' + esc(t("langLabel")) + '">' + LANGS.map(function (l) {
-      return '<button type="button" data-lang="' + l + '" aria-pressed="' + (l === lang) + '"' + (l === lang ? ' class="on"' : "") + ">" + LABEL[l] + "</button>";
-    }).join("") + "</div>";
-  }
-  function cardsHtml(item) {
-    return item.products.map(function (pid) {
-      var p = productBy[pid], b = brandBy[p.brand];
-      return '<a class="ccard2" href="#/product/' + p.id + '" data-c2p="' + p.id + '"><img src="' + img(p.img) + '" alt=""><span><small>' + esc(b.name) + "</small><b>" + esc(p.name) + '</b><em>' + ic("shelf") + esc(zoneText(b.zones)) + "</em></span>" + ic("arrow", "go") + "</a>";
-    }).join("");
-  }
-  function openChat(setKey, brandId, hist) {
-    var ids = D.chat.sets[setKey] || D.chat.sets.hair;
-    chatCtx = { key: setKey, ids: ids, brand: brandId || "hub", busy: false, hist: hist || [] };
-    sheet.innerHTML = '<div class="sh-back" data-close="1"></div><section class="chat" role="dialog" aria-modal="true" aria-label="' + esc(t("chatTitle")) + '">' +
-      '<header class="ch-hd">' + ic("chat") + "<b>" + esc(t("chatTitle")) + "</b>" + langBtns() + '<button type="button" class="ch-x" data-close="1" aria-label="' + esc(t("close")) + '">' + ic("x") + "</button></header>" +
-      '<div class="ch-log" id="chlog"><p class="msg bot">' + esc(t("chatHint")) + "</p></div>" +
-      '<div class="ch-sug" id="chsug"></div>' +
-      '<form class="ch-in" id="chform"><input type="text" id="chtext" placeholder="' + esc(t("chatPh")) + '" aria-label="' + esc(t("chatPh")) + '"><button type="submit" aria-label="' + esc(t("chatSend")) + '">' + ic("arrow") + "</button></form></section>";
-    document.body.classList.add("noscroll");
-    chatCtx.hist.forEach(function (h) {
-      if (h.q) { addMsg("me", esc(L(D.chat.q[h.q].q))); addMsg("bot", esc(L(D.chat.q[h.q].a))); addMsg("cards", cardsHtml(D.chat.q[h.q])); }
-      else { addMsg("me", esc(h.free)); addMsg("bot", esc(t("chatDemo"))); }
-    });
-    renderSug();
-  }
-  function renderSug() {
-    document.getElementById("chsug").innerHTML = chatCtx.ids.map(function (q) { return '<button type="button" class="sug" data-q="' + q + '">' + esc(L(D.chat.q[q].q)) + "</button>"; }).join("");
-  }
-  function closeChat() { sheet.innerHTML = ""; document.body.classList.remove("noscroll"); chatCtx = null; }
-  function addMsg(cls, html) { var log = document.getElementById("chlog"); var p = document.createElement("div"); p.className = "msg " + cls; p.innerHTML = html; log.appendChild(p); log.scrollTop = log.scrollHeight; return p; }
-  function ask(qid) {
-    if (!chatCtx || chatCtx.busy) return;
-    var item = D.chat.q[qid]; chatCtx.busy = true;
-    count("chat:" + chatCtx.brand + ":" + qid);
-    document.getElementById("chsug").innerHTML = "";
-    addMsg("me", esc(L(item.q)));
-    var el = addMsg("bot typing", ""), txt = L(item.a), i = 0, log = document.getElementById("chlog");
-    (function tick() {
-      if (!document.getElementById("chlog")) return;
-      i += 2; el.textContent = txt.slice(0, i); log.scrollTop = log.scrollHeight;
-      if (i < txt.length) return setTimeout(tick, 28);
-      el.classList.remove("typing");
-      addMsg("cards", cardsHtml(item));
-      chatCtx.hist.push({ q: qid }); chatCtx.busy = false; renderSug();
-    })();
+    var scopeName = function (k) { return k === "hub" ? "メイン" : (brandBy[k] ? brandBy[k].name : k); };
+    return '<section class="pg pg-top">' + lbl("Report", "このスマホの計測") + '<h1 class="h1 sm">メーカーへの報告</h1><p class="psub">このスマホで開いた回数・押した回数・相談の数を数えています。「相談で表示」は相談の答えに商品が出た回数で、相談の並べ方（同じ合い方なら表示の少ないブランドを先に）にも使います。</p>' +
+      '<div class="tw"><table class="rtable"><thead><tr><th>ブランド</th>' + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (r) { return '<tr><th><a href="#/brand/' + r.b.id + '">' + esc(r.b.name) + "</a></th>" + r.v.map(function (q) { return '<td class="' + (q ? "hit" : "") + '">' + q + "</td>"; }).join("") + "</tr>"; }).join("") +
+      '<tr class="hubrow"><th>メイン（全体）</th>' + head.map(function (h, i) { return i === 8 ? '<td class="' + (hub[0] ? "hit" : "") + '">' + hub[0] + "</td>" : i === 9 ? '<td class="' + (hub[1] ? "hit" : "") + '">' + hub[1] + "</td>" : "<td>—</td>"; }).join("") + "</tr>" +
+      "</tbody></table></div>" +
+      '<div class="rbtns"><button type="button" class="btn sub sm" data-rep="fill">デモ用に数を入れる</button><button type="button" class="btn sub sm" data-rep="reset">数を 0 に戻す</button></div>' +
+      '<div class="gap">' + lbl("Unanswered", "答えられなかった質問 · " + U.length + " 件") +
+      (U.length ? '<ul class="unans">' + U.slice().reverse().map(function (u) { return "<li><span>" + esc(u.q) + "</span><small>" + esc(scopeName(u.s)) + " · " + esc((u.at || "").slice(5, 16).replace("T", " ")) + "</small></li>"; }).join("") + "</ul>"
+        : '<p class="psub">まだありません。相談で台本に無い質問を入れると、ここに残ります。</p>') + "</div>" +
+      '<div class="gap">' + lbl("Voices", "来場者の声（" + R.brand + "）") + '<div class="hrep"><p class="mihon">見本（架空の数字）</p>' +
+      '<h3>よく聞かれた悩み 上位 3</h3><div class="bars">' + R.top.map(function (q) { return '<div class="rbar"><span>' + esc(q.label) + '</span><i><s style="width:' + Math.round(100 * q.n / maxTop) + '%"></s></i><b>' + q.n + "</b></div>"; }).join("") + "</div>" +
+      "<h3>答えられなかった質問</h3><ul>" + R.unanswered.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ul>" +
+      '<h3>相談から商品のページへ進んだ数</h3><p class="conv"><b>' + R.toProduct + "</b> / " + R.chats + " 件の相談（" + Math.round(100 * R.toProduct / R.chats) + "%）</p></div></div></section>" + foot();
   }
 
   /* ---------- 描画と操作 ---------- */
@@ -330,61 +479,95 @@
     var parts = h.split("?")[0].split("/").filter(Boolean);
     return { name: parts[0] || "home", id: parts[1] || null, sub: parts[2] || null, q: new URLSearchParams(h.split("?")[1] || "") };
   }
-  function render() {
-    var r = route(), html, tab = null, docked = false;
-    if (r.name === "brand") { html = viewBrand(r.id); count("brandview:" + r.id); docked = true; }
-    else if (r.name === "product") { html = viewProduct(r.id); count("productview:" + r.id); docked = true; }
-    else if (r.name === "cat") { html = r.id ? viewCat(r.id) : viewCats(); tab = "cat"; }
-    else if (r.name === "map") { html = viewMap(r.q); tab = "map"; }
-    else if (r.name === "worry") { html = viewWorry(r.id, r.q); tab = "worry"; }
+  function render(keep) {
+    var r = route(), html, navOn = null, mode = "scroll";
+    finishTyping(); closeOverlay();
+    var changed = r.name !== cur.name || r.id !== cur.id;
+    if (changed) { slideI = 0; hold = false; }
+    cur = { name: r.name, id: r.id };
+    tab = r.q.get("tab");
+    if (r.name === "brand") {
+      var b = brandBy[r.id]; if (b && !keep) count("brandview:" + r.id);
+      if (tab && BRAND_TABS.map(function (q) { return q[0]; }).indexOf(tab) < 0) tab = null;
+      html = viewBrand(r.id); mode = b && !b.soon ? "cov docked" : "scroll docked";
+    } else if (r.name === "product") { html = viewProduct(r.id); if (!keep) count("productview:" + r.id); mode = "scroll docked"; }
+    else if (r.name === "cat") { html = r.id ? viewCat(r.id) : viewCats(); navOn = "cat"; }
+    else if (r.name === "map") { html = viewMap(r.q); navOn = "map"; }
+    else if (r.name === "worry") { html = viewWorry(r.id, r.q); navOn = "worry"; }
     else if (r.name === "join") { html = viewJoin(r.id, r.sub); }
     else if (r.name === "report") { html = viewReport(); }
-    else { html = viewHome(); tab = "home"; }
-    top.innerHTML = header();
-    document.body.className = docked ? "docked" : (tab ? "tabbed" : "plain");
-    app.innerHTML = html + (tab ? tabbar(tab) : "");
+    else {
+      cur = { name: "home", id: null };
+      if (tab && HOME_TABS.map(function (q) { return q[0]; }).indexOf(tab) < 0) tab = null;
+      html = viewHome(); mode = "cov";
+    }
+    document.body.className = mode + (navOn ? " navd" : "");
+    topEl.innerHTML = header(mode.indexOf("cov") < 0);
+    app.innerHTML = html + (navOn ? nav(navOn) : "");
     document.documentElement.lang = lang;
-    if (!render.keep) window.scrollTo(0, 0);
-    render.keep = false;
+    if (!keep) window.scrollTo(0, 0);
+    if (cur.name === "home") startSlides(homeBrands().length);
+    else if (cur.name === "brand" && brandBy[cur.id] && !brandBy[cur.id].soon) startSlides(brandPics(brandBy[cur.id]).length);
+    else clearInterval(slideT);
   }
 
   document.addEventListener("click", function (e) {
     var el;
     if ((el = e.target.closest("[data-lang]"))) {
-      lang = el.getAttribute("data-lang"); try { localStorage.setItem("jbh-lang", lang); } catch (x) {}
-      var keep = chatCtx && !chatCtx.busy ? { k: chatCtx.key, b: chatCtx.brand, h: chatCtx.hist } : null;
-      closeChat(); render.keep = true; render();
-      if (keep) openChat(keep.k, keep.b === "hub" ? "" : keep.b, keep.h);
+      lang = el.getAttribute("data-lang"); try { localStorage.setItem("jbh-lang", lang); } catch (q) {}
+      var reopen = ov.innerHTML ? document.querySelector("#ov #chat").getAttribute("data-scope") : null;
+      render(true); if (reopen != null) openOverlayChat(reopen || null);
       return;
     }
-    if ((el = e.target.closest("[data-hcat]"))) { homeCat = el.getAttribute("data-hcat") || null; render.keep = true; render(); return; }
-    if ((el = e.target.closest("[data-chat]"))) { openChat(el.getAttribute("data-chat"), el.getAttribute("data-brand")); return; }
-    if ((el = e.target.closest("[data-close]"))) { closeChat(); return; }
-    if ((el = e.target.closest("[data-q]"))) { ask(el.getAttribute("data-q")); return; }
-    if ((el = e.target.closest("[data-c2p]"))) { count("chat2prod:" + el.getAttribute("data-c2p")); closeChat(); return; }
-    if ((el = e.target.closest("[data-zone]"))) { location.hash = "#/map?z=" + el.getAttribute("data-zone"); return; }
+    if ((el = e.target.closest("[data-tab]"))) { setTab(el.getAttribute("data-tab")); return; }
+    if ((el = e.target.closest("[data-close]"))) { setTab(null); return; }
+    if ((el = e.target.closest("[data-ovchat]"))) { openOverlayChat(el.getAttribute("data-ovchat") || null); return; }
+    if ((el = e.target.closest("[data-ovclose]"))) { closeOverlay(); return; }
+    if ((el = e.target.closest("[data-cq]"))) { var cb = el.closest("#chat"); send(cb.getAttribute("data-scope") || null, el.getAttribute("data-cq")); return; }
+    if ((el = e.target.closest("[data-cmode]"))) {
+      var box = el.closest("#chat"), sc = box.getAttribute("data-scope") || null, st = chatState(chatKey(sc));
+      if (st.busy) return; st.mode = el.getAttribute("data-cmode"); if (st.mode === "staff") count("staff:" + chatKey(sc)); if (st.mode === "noai") count("noai:" + chatKey(sc));
+      paintChat(); var nb = document.getElementById("chat"); if (nb) nb.scrollIntoView({ block: "start" }); return;
+    }
+    if ((el = e.target.closest("[data-c2p]"))) { count("chat2prod:" + el.getAttribute("data-c2p")); return; }
+    if ((el = e.target.closest("[data-pz]"))) { setZone(el.getAttribute("data-pz")); return; }
+    if ((el = e.target.closest("[data-pzgo]"))) { location.hash = "#/map?z=" + el.getAttribute("data-pzgo"); return; }
+    if ((el = e.target.closest("[data-pw]"))) { warea = el.getAttribute("data-pw"); witem = 0; paintWorry(); return; }
+    if ((el = e.target.closest("[data-pi]"))) { witem = +el.getAttribute("data-pi"); paintWorry(); return; }
+    if ((el = e.target.closest("[data-goz]"))) {
+      var z = el.getAttribute("data-goz");
+      if (cur.name === "home" && !ov.innerHTML) { zone = z; setTab("map"); setZone(z); } else location.hash = "#/map?z=" + z;
+      return;
+    }
     if ((el = e.target.closest("[data-jq]"))) {
       var s = joinState(), k = el.getAttribute("data-jq"), v = el.getAttribute("data-jv");
       if (k === "q1") s.q1 = s.q1 === v ? null : v;
       else { s[k] = s[k] || []; var i = s[k].indexOf(v); if (i >= 0) s[k].splice(i, 1); else s[k].push(v); }
-      saveJoin(s); render.keep = true; render(); return;
+      saveJoin(s); render(true); return;
     }
     if ((el = e.target.closest("[data-jsend]"))) {
-      var st = joinState(), bid = el.getAttribute("data-jsend");
-      if (!st.c1 || !st.c2) { document.getElementById("jerr").textContent = jt("need"); return; }
-      var b = brandBy[bid], c = counts(), seq = 427 + (c["joined:" + bid] || 0);
-      st.code = (b.zones[0] || "J") + "-" + ("000" + seq).slice(-4); saveJoin(st); count("joined:" + bid);
+      var js = joinState(), bid = el.getAttribute("data-jsend");
+      if (!js.c1 || !js.c2) { document.getElementById("jerr").textContent = jt("need"); return; }
+      var bb = brandBy[bid], cc = counts(), seq = 427 + (cc["joined:" + bid] || 0);
+      js.code = (bb.zones[0] || "J") + "-" + ("000" + seq).slice(-4); saveJoin(js); count("joined:" + bid);
       location.hash = "#/join/" + bid + "/4"; return;
     }
     if ((el = e.target.closest("[data-rep]"))) {
-      if (el.getAttribute("data-rep") === "reset") { try { localStorage.removeItem("jbh-count"); } catch (x) {} }
+      if (el.getAttribute("data-rep") === "reset") { try { localStorage.removeItem("jbh-count"); localStorage.removeItem("jbh-unans"); } catch (q) {} }
       else {
-        var cc = counts(), seed = 7;
-        function rnd(m) { seed = (seed * 9301 + 49297) % 233280; return Math.floor(seed / 233280 * m); }
-        D.brands.forEach(function (b) { if (b.soon) return; cc["qr:" + b.id] = (cc["qr:" + b.id] || 0) + 20 + rnd(60); cc["brandview:" + b.id] = (cc["brandview:" + b.id] || 0) + 30 + rnd(80); cc["btn:" + b.id + ":buy"] = (cc["btn:" + b.id + ":buy"] || 0) + rnd(25); cc["btn:" + b.id + ":follow"] = (cc["btn:" + b.id + ":follow"] || 0) + rnd(20); cc["btn:" + b.id + ":line"] = (cc["btn:" + b.id + ":line"] || 0) + rnd(10); cc["joined:" + b.id] = (cc["joined:" + b.id] || 0) + rnd(15); b.products.forEach(function (p) { cc["productview:" + p.id] = (cc["productview:" + p.id] || 0) + rnd(40); }); });
-        try { localStorage.setItem("jbh-count", JSON.stringify(cc)); } catch (x) {}
+        var c2 = counts(), seed = 7;
+        var rnd = function (m) { seed = (seed * 9301 + 49297) % 233280; return Math.floor(seed / 233280 * m); };
+        var add = function (key, v) { c2[key] = (c2[key] || 0) + v; };
+        D.brands.forEach(function (b) {
+          if (b.soon) return;
+          add("qr:" + b.id, 20 + rnd(60)); add("brandview:" + b.id, 30 + rnd(80)); add("btn:" + b.id + ":buy", rnd(25)); add("btn:" + b.id + ":follow", rnd(20)); add("btn:" + b.id + ":line", rnd(10));
+          add("joined:" + b.id, rnd(15)); add("show:" + b.id, 5 + rnd(40)); add("ask:" + b.id, rnd(30)); add("unans:" + b.id, rnd(4));
+          b.products.forEach(function (p) { add("productview:" + p.id, rnd(40)); });
+        });
+        add("ask:hub", 40 + rnd(40)); add("unans:hub", 3 + rnd(5));
+        try { localStorage.setItem("jbh-count", JSON.stringify(c2)); } catch (q) {}
       }
-      render.keep = true; render(); return;
+      render(true); return;
     }
     if ((el = e.target.closest("[data-act]"))) {
       count("btn:" + el.getAttribute("data-brand") + ":" + el.getAttribute("data-act"));
@@ -396,27 +579,25 @@
     var s = joinState(); s[el.getAttribute("data-jc")] = el.checked; saveJoin(s);
   });
   document.addEventListener("submit", function (e) {
-    if (e.target.id !== "chform") return; e.preventDefault();
-    var inp = document.getElementById("chtext"), v = inp.value.trim(); if (!v || !chatCtx || chatCtx.busy) return;
-    addMsg("me", esc(v)); inp.value = ""; count("chatfree:" + chatCtx.brand); chatCtx.hist.push({ free: v });
-    setTimeout(function () { if (document.getElementById("chlog")) addMsg("bot", esc(t("chatDemo"))); }, 400);
+    if (e.target.id !== "cform") return; e.preventDefault();
+    var inp = document.getElementById("ctext"), box = e.target.closest("#chat");
+    send(box.getAttribute("data-scope") || null, inp.value);
   });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && chatCtx) closeChat();
-    var z = e.target.closest && e.target.closest("[data-zone]");
-    if (z && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.hash = "#/map?z=" + z.getAttribute("data-zone"); }
-  });
-  window.addEventListener("hashchange", function () { closeChat(); render(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (ov.innerHTML) closeOverlay(); else if (tab) setTab(null); } });
+  window.addEventListener("hashchange", function () { render(false); });
 
   fetch("../_shared/jbh-data.json").then(function (r) { return r.json(); }).then(function (data) {
     D = data;
-    D.brands.forEach(function (b) { brandBy[b.id] = b; b.products.forEach(function (p) { p.brand = b.id; productBy[p.id] = p; }); });
+    var n = 0;
+    D.brands.forEach(function (b) { brandBy[b.id] = b; b.products.forEach(function (p) { p.brand = b.id; productBy[p.id] = p; tableOrder[p.id] = n++; }); });
     D.categories.forEach(function (c) { catBy[c.id] = c; });
     var qs = new URLSearchParams(location.search);
     if (qs.get("brand") && brandBy[qs.get("brand")]) {
       count("qr:" + qs.get("brand"));
-      history.replaceState(null, "", location.pathname + (qs.get("theme") ? "?theme=" + qs.get("theme") : "") + "#/brand/" + qs.get("brand"));
+      history.replaceState(null, "", location.pathname + "#/brand/" + qs.get("brand"));
     }
-    render();
-  }).catch(function () { app.innerHTML = '<p class="noscript">データを読み込めませんでした（http で開いてください）。</p>'; });
+    /* 確かめ用（画面からは使わない） */
+    window.JBH = { askAI: askAI, rankIds: rankIds, cleanText: cleanText, data: D };
+    render(false);
+  }).catch(function () { app.innerHTML = '<p class="pg">データを読み込めませんでした（http で開いてください）。</p>'; });
 })();
