@@ -8,17 +8,24 @@
   "use strict";
   var app = document.getElementById("app"), topEl = document.getElementById("top"), ov = document.getElementById("ov");
   var D, brandBy = {}, productBy = {}, catBy = {}, tableOrder = {};
-  var LANGS = ["th", "en", "ja"], LABEL = { th: "ไทย", en: "EN", ja: "日本語" };
+  /* 言語の一覧。繁体字を足すときは LANGS・LABEL・HTML_LANG・PREFIX に zht を足す（判断 H 待ち。T-1698） */
+  var LANGS = ["th", "en", "ja", "zh"], LABEL = { th: "ไทย", en: "EN", ja: "日本語", zh: "中文" };
+  var HTML_LANG = { zh: "zh-Hans" };
+  var PREFIX = [["th", "th"], ["ja", "ja"], ["zh", "zh"]];
   var lang = (function () {
-    var s = null; try { s = localStorage.getItem("jbh-lang"); } catch (e) {}
+    var s = null; try { s = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (LANGS.indexOf(s) >= 0) { try { localStorage.setItem("jbh-lang", s); } catch (e) {} return s; }
+    try { s = localStorage.getItem("jbh-lang"); } catch (e) {}
     if (LANGS.indexOf(s) >= 0) return s;
     var n = (navigator.language || "en").toLowerCase();
-    return n.indexOf("th") === 0 ? "th" : n.indexOf("ja") === 0 ? "ja" : "en";
+    for (var i = 0; i < PREFIX.length; i++) if (n.indexOf(PREFIX[i][0]) === 0) return PREFIX[i][1];
+    return "en";
   })();
   var X = {
     ja: { lineMock: "LINE の画面のイメージ（モック）", qNone: "特になし", featTbd: "特徴は準備中", aboutT: "このブランドについて", aboutTbd: "紹介文は準備中です。", toc: "このページの中", buyT: "買う・フォロー・LINE", buyBoothT: "ブースで買う", buyBoothS: "{z} で販売中（会期中）", webT: "公式サイト", webS: "{d}（会期後はタイで買える店に差し替え）", igT: "Instagram", lineT: "LINE で聞く", lineS: "J-BEAUTY HUB の LINE に移動（仮の画面）", tbd: "準備中", seeBrand: "メーカーのページを見る", howtoS: "使い方", nItems: "{n} 点", welcome: "ようこそ", welcomeS: "出展ブランドの商品の説明と、棚の場所が見られます", cta: "まずは会場の配置図を見る", areaH: "区画 A〜F", shelfH: "棚 G〜L", aisle: "通路", entry: "入口（位置は仮）", quick: "すぐ使う", mapT: "会場の地図", mapS: "棚・区画を押すと、そこにあるブランドが出ます", worryT: "悩みから探す", brandsT: "ブランド", catT: "カテゴリー", onMap: "地図で見る", here: "ここにあるブランド", none: "まだ割り当てがありません", sampleT: "サンプルを 1 つ差し上げます", sampleS: "LINE で 3 つの質問に答えると、受付で引き換えられます", homeTabs: ["地図", "悩み", "相談", "ブランド"], brandTabs: ["商品", "相談", "サンプル", "お店"], storeT: "買える場所とフォロー", web: "公式サイト", noOwn: "{brand} の商品には合うものがありませんでした。ほかのブランドから 1 点出します。", j1steps: ["LINE で J-BEAUTY HUB を友だちに追加", "3 つの質問に答える（30 秒）", "受付で番号を見せて受け取る"], j1btn: "はじめる", photos: "写真", allBrands: "すべてのブランド", openShelf: "棚の場所", reportT: "メーカーへの報告" },
     en: { lineMock: "Image of the LINE screen (mock)", qNone: "None", featTbd: "Features coming soon", aboutT: "About the brand", aboutTbd: "Full introduction coming soon.", toc: "On this page", buyT: "Buy · Follow · LINE", buyBoothT: "Buy at the booth", buyBoothS: "On sale at {z} (during the fair)", webT: "Official site", webS: "{d} (after the fair: shops in Thailand)", igT: "Instagram", lineT: "Ask on LINE", lineS: "Opens the J-BEAUTY HUB LINE (mock screen)", tbd: "Coming soon", seeBrand: "See the brand page", howtoS: "How to use", nItems: "{n} items", welcome: "Welcome", welcomeS: "See product details and shelf locations for every brand here", cta: "See the booth map first", areaH: "Areas A–F", shelfH: "Shelves G–L", aisle: "Aisle", entry: "Entrance (position tentative)", quick: "Quick", mapT: "Booth map", mapS: "Tap a shelf or area to see its brands", worryT: "Find by concern", brandsT: "Brands", catT: "Categories", onMap: "Show on map", here: "Brands here", none: "Nothing assigned yet", sampleT: "Get one free sample", sampleS: "Answer 3 questions on LINE and pick it up at the desk", homeTabs: ["Map", "Concern", "Ask", "Brands"], brandTabs: ["Items", "Ask", "Sample", "Store"], storeT: "Where to buy & follow", web: "Official site", noOwn: "No {brand} product fits this. Here is one item from another brand.", j1steps: ["Add J-BEAUTY HUB as a friend on LINE", "Answer 3 questions (30 sec)", "Show your number at the desk"], j1btn: "Start", photos: "Photos", allBrands: "All brands", openShelf: "Shelf location", reportT: "Report for brands" },
-    th: { lineMock: "ภาพจำลองหน้าจอ LINE (ม็อก)", qNone: "ไม่มี", featTbd: "รายละเอียดจุดเด่นกำลังจัดเตรียม", aboutT: "เกี่ยวกับแบรนด์", aboutTbd: "คำแนะนำแบรนด์กำลังจัดเตรียม", toc: "ในหน้านี้", buyT: "ซื้อ · ติดตาม · LINE", buyBoothT: "ซื้อที่บูธ", buyBoothS: "วางขายที่ {z} (ช่วงงาน)", webT: "เว็บไซต์ทางการ", webS: "{d} (หลังงาน: ร้านในไทย)", igT: "Instagram", lineT: "ถามทาง LINE", lineS: "ไปที่ LINE ของ J-BEAUTY HUB (หน้าจอจำลอง)", tbd: "กำลังเตรียม", seeBrand: "ดูหน้าแบรนด์", howtoS: "วิธีใช้", nItems: "{n} ชิ้น", welcome: "ยินดีต้อนรับ", welcomeS: "ดูรายละเอียดสินค้าและตำแหน่งชั้นวางของทุกแบรนด์ได้ที่นี่", cta: "ดูแผนผังบูธก่อน", areaH: "โซน A–F", shelfH: "ชั้นวาง G–L", aisle: "ทางเดิน", entry: "ทางเข้า (ตำแหน่งชั่วคราว)", quick: "ใช้งานด่วน", mapT: "แผนผังบูธ", mapS: "แตะชั้นวางหรือโซนเพื่อดูแบรนด์", worryT: "ค้นหาตามปัญหา", brandsT: "แบรนด์", catT: "หมวดหมู่", onMap: "ดูบนแผนผัง", here: "แบรนด์ที่นี่", none: "ยังไม่มีแบรนด์", sampleT: "รับตัวอย่างฟรี 1 ชิ้น", sampleS: "ตอบ 3 คำถามใน LINE แล้วรับที่เคาน์เตอร์", homeTabs: ["แผนผัง", "ปัญหา", "ถาม", "แบรนด์"], brandTabs: ["สินค้า", "ถาม", "ตัวอย่าง", "ร้าน"], storeT: "ซื้อได้ที่ไหนและติดตาม", web: "เว็บไซต์ทางการ", noOwn: "ไม่มีสินค้าของ {brand} ที่เหมาะกับคำถามนี้ ขอแนะนำ 1 ชิ้นจากแบรนด์อื่น", j1steps: ["เพิ่ม J-BEAUTY HUB เป็นเพื่อนใน LINE", "ตอบ 3 คำถาม (30 วินาที)", "แสดงหมายเลขที่เคาน์เตอร์เพื่อรับ"], j1btn: "เริ่ม", photos: "รูปภาพ", allBrands: "แบรนด์ทั้งหมด", openShelf: "ตำแหน่งชั้นวาง", reportT: "รายงานสำหรับแบรนด์" }
+    th: { lineMock: "ภาพจำลองหน้าจอ LINE (ม็อก)", qNone: "ไม่มี", featTbd: "รายละเอียดจุดเด่นกำลังจัดเตรียม", aboutT: "เกี่ยวกับแบรนด์", aboutTbd: "คำแนะนำแบรนด์กำลังจัดเตรียม", toc: "ในหน้านี้", buyT: "ซื้อ · ติดตาม · LINE", buyBoothT: "ซื้อที่บูธ", buyBoothS: "วางขายที่ {z} (ช่วงงาน)", webT: "เว็บไซต์ทางการ", webS: "{d} (หลังงาน: ร้านในไทย)", igT: "Instagram", lineT: "ถามทาง LINE", lineS: "ไปที่ LINE ของ J-BEAUTY HUB (หน้าจอจำลอง)", tbd: "กำลังเตรียม", seeBrand: "ดูหน้าแบรนด์", howtoS: "วิธีใช้", nItems: "{n} ชิ้น", welcome: "ยินดีต้อนรับ", welcomeS: "ดูรายละเอียดสินค้าและตำแหน่งชั้นวางของทุกแบรนด์ได้ที่นี่", cta: "ดูแผนผังบูธก่อน", areaH: "โซน A–F", shelfH: "ชั้นวาง G–L", aisle: "ทางเดิน", entry: "ทางเข้า (ตำแหน่งชั่วคราว)", quick: "ใช้งานด่วน", mapT: "แผนผังบูธ", mapS: "แตะชั้นวางหรือโซนเพื่อดูแบรนด์", worryT: "ค้นหาตามปัญหา", brandsT: "แบรนด์", catT: "หมวดหมู่", onMap: "ดูบนแผนผัง", here: "แบรนด์ที่นี่", none: "ยังไม่มีแบรนด์", sampleT: "รับตัวอย่างฟรี 1 ชิ้น", sampleS: "ตอบ 3 คำถามใน LINE แล้วรับที่เคาน์เตอร์", homeTabs: ["แผนผัง", "ปัญหา", "ถาม", "แบรนด์"], brandTabs: ["สินค้า", "ถาม", "ตัวอย่าง", "ร้าน"], storeT: "ซื้อได้ที่ไหนและติดตาม", web: "เว็บไซต์ทางการ", noOwn: "ไม่มีสินค้าของ {brand} ที่เหมาะกับคำถามนี้ ขอแนะนำ 1 ชิ้นจากแบรนด์อื่น", j1steps: ["เพิ่ม J-BEAUTY HUB เป็นเพื่อนใน LINE", "ตอบ 3 คำถาม (30 วินาที)", "แสดงหมายเลขที่เคาน์เตอร์เพื่อรับ"], j1btn: "เริ่ม", photos: "รูปภาพ", allBrands: "แบรนด์ทั้งหมด", openShelf: "ตำแหน่งชั้นวาง", reportT: "รายงานสำหรับแบรนด์" },
+    zh: { lineMock: "LINE 画面示意（样例）", qNone: "没有", featTbd: "特点准备中", aboutT: "关于这个品牌", aboutTbd: "品牌介绍准备中。", toc: "本页内容", buyT: "购买 · 关注 · LINE", buyBoothT: "在展位购买", buyBoothS: "在 {z} 销售（展会期间）", webT: "官方网站", webS: "{d}（展会结束后改为泰国可购买的店铺）", igT: "Instagram", lineT: "在 LINE 上咨询", lineS: "前往 J-BEAUTY HUB 的 LINE（示意画面）", tbd: "准备中", seeBrand: "查看品牌页面", howtoS: "使用方法", nItems: "{n} 件", welcome: "欢迎光临", welcomeS: "在这里可以查看各参展品牌的商品介绍和货架位置", cta: "先看展位平面图", areaH: "区域 A–F", shelfH: "货架 G–L", aisle: "通道", entry: "入口（位置暂定）", quick: "常用", mapT: "展位平面图", mapS: "点击货架或区域，查看那里的品牌", worryT: "按烦恼查找", brandsT: "品牌", catT: "类别", onMap: "在平面图上查看", here: "这里的品牌", none: "尚未分配品牌", sampleT: "送您一份小样", sampleS: "在 LINE 上回答 3 个问题，即可在前台领取", homeTabs: ["平面图", "烦恼", "咨询", "品牌"], brandTabs: ["商品", "咨询", "小样", "店铺"], storeT: "购买地点与关注", web: "官方网站", noOwn: "{brand} 没有适合这个问题的商品。为您推荐 1 件其他品牌的商品。", j1steps: ["在 LINE 上把 J-BEAUTY HUB 加为好友", "回答 3 个问题（30 秒）", "在前台出示号码领取"], j1btn: "开始", photos: "照片", allBrands: "全部品牌", openShelf: "货架位置", reportT: "给品牌的报告" }
   };
   /* ホームの表紙はハブ専用の絵。仮の絵（出展ブランドの写真 6 枚を暗く敷き詰めたモザイク: KOSÉ・CANMAKE・CEZANNE・Roland・HISTORIC・HONO）。ブースの写真が撮れたら差し替え */
   var HUB_COVER = "hub-mosaic";
@@ -204,15 +211,15 @@
      ========================================================================== */
   function askAI(question, scope) {
     var n = norm(question);
-    var hit = scriptsFor(scope.brand).filter(function (s) { return ["ja", "en", "th"].some(function (l) { return s.q[l] && norm(s.q[l]) === n; }); })[0];
+    var hit = scriptsFor(scope.brand).filter(function (s) { return LANGS.some(function (l) { return s.q[l] && norm(s.q[l]) === n; }); })[0];
     var res = hit ? { text: L(hit.text), ids: hit.ids.map(function (c) { return { id: c.id, fit: c.fit }; }) } : { text: "", ids: [] };
     return new Promise(function (ok) { setTimeout(function () { ok(res); }, 380); });
   }
 
-  /* 禁止語（データの ask.banned。3 言語まとめて見る） */
+  /* 禁止語（データの ask.banned。全言語まとめて見る） */
   function hasBanned(s) {
     var low = String(s || "").toLowerCase(), B = D.ask.banned;
-    return ["ja", "en", "th"].some(function (l) { return B[l].some(function (w) { return low.indexOf(w.toLowerCase()) >= 0; }); });
+    return LANGS.some(function (l) { return (B[l] || []).some(function (w) { return low.indexOf(w.toLowerCase()) >= 0; }); });
   }
   /* AI の文: 禁止語を含む文を外し、3 文までにする */
   function cleanText(text) {
@@ -250,7 +257,7 @@
   function chatState(k) { return chats[k] || (chats[k] = { log: [], asked: [], mode: "ai", busy: false }); }
   function whereFor(scope) {
     var w = scope ? zoneText(brandBy[scope].zones) : au("whereHub");
-    return lang === "ja" && /[A-Za-z0-9]$/.test(w) ? w + " " : w;
+    return (lang === "ja" || lang === "zh") && /[A-Za-z0-9]$/.test(w) ? w + " " : w;
   }
   function cardHtml(id) {
     var p = productBy[id], b = brandBy[p.brand];
@@ -525,7 +532,7 @@
         '<a class="ln-act" href="#/product/' + rec.id + '">' + esc(jt("howtoLink")) + '</a><a class="ln-act" href="#/join/' + b.id + '/5">' + esc(jt("next")) + "</a></div></div>";
     } else {
       var r5 = pickSample(b, s);
-      talk += D.join.after.map(function (a) { return '<p class="ln-day">' + esc(a.when) + "</p>" + left(esc(a.text.replace("{product}", r5.name).replace("{brand}", brandBy[r5.brand].name))); }).join("");
+      talk += D.join.after.map(function (a) { return '<p class="ln-day">' + esc(L(a.when)) + "</p>" + left(esc(L(a.text).replace("{product}", r5.name).replace("{brand}", brandBy[r5.brand].name))); }).join("");
     }
     var menu = step >= 4 ? '<nav class="ln-menu">' + D.join.menu.map(function (m) { return "<span>" + ic(m.ic) + esc(L(m)) + "</span>"; }).join("") + "</nav>" : "";
     return out + mock + '<div class="ln-talk">' + talkHd + '<div class="ln-body">' + talk + "</div>" +
@@ -591,7 +598,7 @@
     document.body.className = mode + (mode === "cov" ? "" : " gb");
     topEl.innerHTML = header(mode.indexOf("cov") < 0);
     app.innerHTML = html + (mode === "cov" ? "" : gbar(navOn));
-    document.documentElement.lang = lang;
+    document.documentElement.lang = HTML_LANG[lang] || lang;
     if (!keep) window.scrollTo(0, 0);
     if (cur.name === "brand" && tab && !keep) { var tk = tab; setTimeout(function () { goSec(tk, false); }, 60); }
     if (cur.name === "home") { clearInterval(slideT); watchBg(); }
@@ -692,7 +699,7 @@
       history.replaceState(null, "", location.pathname + "#/brand/" + qs.get("brand"));
     }
     /* 確かめ用（画面からは使わない） */
-    window.JBH = { ver: "53", askAI: askAI, rankIds: rankIds, cleanText: cleanText, data: D };
+    window.JBH = { ver: "54", askAI: askAI, rankIds: rankIds, cleanText: cleanText, data: D };
     render(false);
   }).catch(function () { app.innerHTML = '<p class="pg">データを読み込めませんでした（http で開いてください）。</p>'; });
 })();

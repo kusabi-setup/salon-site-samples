@@ -293,3 +293,7 @@ body.gb .toast{bottom:calc(var(--tabh) + var(--sab) + 16px)}
 .ppage{padding-top:16px}.ppage .lead{margin:0 0 16px}
 .tc-f{display:block;font-size:13px;line-height:1.6;margin:4px 0 2px}.tc-f.tbd{opacity:.6}
 .tc-tx em{margin:2px 0 6px}
+
+/* 中国語（簡体字）: 日本語のフォントより先に中国語のフォントを当てる（T-1698）。英字は Jost のまま */
+html:lang(zh) body,html:lang(zh) body *:not(svg):not(use){font-family:Jost,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Noto Sans JP",sans-serif!important}
+html:lang(zh) .lang button{font-family:Jost,"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif!important}
