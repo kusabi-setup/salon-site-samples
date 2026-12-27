@@ -36,7 +36,7 @@ body.noscroll{overflow:hidden}
 /* 背景（第 7 段階）: 要素は表紙と同じ大きさのまま、background-position を 72 秒で右へ 1080px・上へ 960px（タイル 2×1 枚分）動かして頭に戻す＝継ぎ目なしで一方向に流れる。約 20px/秒。
    巨大な要素＋transform をやめたのは WebKit で描かれない疑いがあるため。CSS が動かない端末では app.js の保険（requestAnimationFrame）が同じ速さで動かす。
    この背景だけは「動きを減らす」設定でも止めない（毎秒 20px の一方向のゆっくりした流れで、点滅・急な動きは無い） */
-:root{--jbh-css:"64"}
+:root{--jbh-css:"65"}
 .mz{position:absolute;inset:0;background-repeat:repeat;background-size:540px 960px;background-position:0 0;animation:mzflow 72s linear infinite}
 @keyframes mzflow{from{background-position:0 0}to{background-position:1080px -960px}}
 /* 歓迎の板は上の帯のすぐ下に上寄せ。収まらない端末では板の中だけ縦にスクロール（下に吹き出しの分を空ける） */
@@ -325,81 +325,29 @@ html:lang(zh) .lang button{font-family:Jost,"PingFang SC","Hiragino Sans GB","No
 .pc-why li+li{margin-top:2px}
 .pc-why li:before{content:"";position:absolute;left:2px;top:.62em;width:4px;height:4px;border-radius:50%;background:currentColor}
 .pc-card:has(.pc-why){align-items:flex-start}
-/* 第 16 段階: 図面どおりの配置図（白い地図）と棚の正面図 */
-.pmap.fm{background:#fff;border:0;padding:6px;color:#1d1c1a}
-.fmap{display:block;width:100%;height:auto}
-.fm-floor{fill:#f2f0ec;stroke:#bdb9b1;stroke-width:.35}
-.fm-sp.green{fill:#e3edd8}.fm-sp.blue{fill:#dde9f3}
-.fm-room{fill:#f4f2ec;stroke:#b3aea5;stroke-width:.3}.fm-store{fill:#e2ddd2;stroke:#b3aea5;stroke-width:.2}.fm-cash{fill:#3a3835}
-.fm-pil{fill:#e0dad1;stroke:#8f8a81;stroke-width:.35}
-.fm-tb{fill:#3a3835}.fm-ch{fill:#fff;stroke:#3a3835;stroke-width:.5}
-.fm-t{fill:#1d1c1a;font-family:Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;font-size:2.5px;letter-spacing:.06px;dominant-baseline:central}
-.fm-t.c{text-anchor:middle}.fm-t.b{font-size:3.6px;font-weight:600}.fm-t.w{fill:#fff;font-size:2.4px}.fm-t.s{font-size:1.9px;fill:#5b5750}.fm-t.e{text-anchor:end;font-size:2.6px}
-.fm-in{stroke:#1d1c1a;stroke-width:.55;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.fm-z{cursor:pointer;outline:none}.fm-z .hit{fill:transparent}
-.fm-z .bx{fill:#fbf6e3;stroke:#8f8a81;stroke-width:.3;transition:fill .2s}
-.fm-z.gondola .bx{fill:#fff;stroke:#5b5750;stroke-width:.3}.fm-z.gondola .bx.ec{fill:#f1eee8}
-.fm-z.wall .bx{fill:#3a3835;stroke:none}.fm-z .sep{stroke:#fff;stroke-width:.3}
-.fm-z .lt{font:600 7px Jost,"Noto Sans JP",sans-serif;fill:#1d1c1a;text-anchor:middle;dominant-baseline:central}.fm-z .lt.sm{font-size:5px}
-.fm-z .nb{font:500 3px Jost,sans-serif;fill:#3a3835;text-anchor:middle;dominant-baseline:central}
-.fm-z .bn{font:400 2.5px Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;fill:#5b5750;text-anchor:middle;dominant-baseline:central}
-.fm-z.empty .lt{fill:#a09a90}
-.fm-z.on .bx{fill:#f8dccd;stroke:#b5452c;stroke-width:.6}.fm-z.gondola.on .bx.ec{fill:#f3cdb9}.fm-z.wall.on .bx{fill:#b5452c}.fm-z.on .lt{fill:#b5452c}
-.fm-z:focus-visible .bx{stroke:#b5452c;stroke-width:.8}
-.fv{background:#fff;color:#1d1c1a;padding:12px 10px 10px;margin-top:12px}
-.fv h3{font:500 15px Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.04em;margin:0 0 8px}
-.fv-hit{font-size:13px;line-height:1.5;margin:0 0 8px;color:#b5452c;font-weight:500}
-.fv-g{display:grid;gap:3px}
-.fv-hd{font:500 11px Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;text-align:center;color:#5b5750;padding:2px 0;white-space:nowrap;overflow:hidden}.fv-hd.ec{background:#f1eee8}.fv-hd.hi{color:#b5452c}
-.fv-lv{display:flex;flex-direction:column;align-items:center;justify-content:center;font:500 13px Jost,sans-serif;color:#5b5750;line-height:1}.fv-lv small{font-size:9px;margin-top:2px}.fv-lv.hi{color:#b5452c}
-.fv-c{min-height:42px;border:1px solid #d6d1c7;background:#faf9f6;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;padding:3px}.fv-c.ec{background:#f4f1eb}
-.fv-c a{display:block;width:30px;height:30px;overflow:hidden;background:#fff}.fv-c a img,.fv-c a .noimg{width:30px;height:30px;object-fit:cover;display:block}
-.fv-g.wall .fv-c{justify-content:flex-start;padding:4px 6px}.fv-g.wall .fv-c a{width:auto;height:auto;display:flex;align-items:center;gap:8px;color:#1d1c1a;text-decoration:none;font-size:13px}.fv-g.wall .fv-c a img{flex:none}
-.fv-c.hi{background:#fde6da;border-color:#b5452c;animation:fvp 1.6s ease-in-out infinite}
-@keyframes fvp{0%,100%{box-shadow:0 0 0 0 rgba(181,69,44,.55)}50%{box-shadow:0 0 0 4px rgba(181,69,44,.12)}}
-.fv-n{font-size:12px;line-height:1.6;color:#6f6a62;margin:8px 0 0}
+/* 第 17 段階: 配置図をサイトの世界観で（黒い地・細い罫・薄いクリームの面・見ている区画はローズ）。線は 1 種類（1px・クリームの半透明） */
+.pmap.m{background:#121212;border:1px solid #2a2a2a;padding:6px 4px 4px}
+.mapsvg{display:block;width:100%;height:auto}
+.mapsvg text{font-family:Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;fill:#f4f1ec;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.m-fr{fill:none;stroke:rgba(244,241,236,.22);stroke-width:1}
+.m-fx{fill:rgba(244,241,236,.035);stroke:rgba(244,241,236,.3);stroke-width:1}
+.m-pl{fill:none;stroke:rgba(244,241,236,.5);stroke-width:1}
+.m-tb,.m-ch{fill:none;stroke:rgba(244,241,236,.55);stroke-width:1}
+.m-ar{fill:none;stroke:rgba(244,241,236,.6);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.m-t{font-size:2.3px;font-weight:300;letter-spacing:.55px;opacity:.6}.m-t.s{font-size:1.9px}.m-t.e{text-anchor:end;opacity:.75}
+.m-l{font-size:6.4px;font-weight:300;letter-spacing:.3px}.m-l.sm{font-size:4.6px;opacity:.85}.m-l.on{fill:#b4606b;opacity:1}
+.m-b{font-size:2.2px;font-weight:300;letter-spacing:.3px;opacity:.7}
+.m-n{font-size:2.6px;font-weight:400}
+.m-z,.m-c{cursor:pointer;outline:none}
+.m-s{stroke:rgba(244,241,236,.38);stroke-width:1;transition:fill .2s}
+.vac .m-s{fill:rgba(244,241,236,.03)}.vac .m-n{opacity:.45}.vac .m-l{opacity:.5}
+.br .m-s{fill:rgba(244,241,236,.16)}
+.on .m-s{fill:#b4606b;stroke:#b4606b}.on .m-n,.on .m-l,.on .m-b{fill:#fff;opacity:1}
+.m-z.wall.br .m-s{fill:rgba(244,241,236,.34)}.m-z.wall .m-l{fill:#f4f1ec}.m-z.wall.on .m-l{fill:#b4606b}
+.m-z:hover .m-s,.m-c:hover .m-s,.m-z:focus-visible .m-s,.m-c:focus-visible .m-s{fill:rgba(244,241,236,.28)}
+.m-z.on:hover .m-s,.m-c.on:hover .m-s{fill:#c27079}
+.m-leg{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 6px 2px;font:300 11px/1.4 Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.06em;opacity:.8}
+.m-leg span{display:inline-flex;align-items:center;gap:6px}.m-leg i{display:inline-block;width:9px;height:9px;flex:none;border:1px solid rgba(244,241,236,.38)}
+.m-leg .lg-on{background:#b4606b;border-color:#b4606b}.m-leg .lg-br{background:rgba(244,241,236,.16)}.m-leg .lg-tb{border-radius:50%;border-color:rgba(244,241,236,.55)}
+@media (min-width:700px){.pg.pg-map{max-width:900px}}
 .pc-card small,.pgrid small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* 第 16 段階の見た目を T-1697 スライド 7 枚目に合わせる: 地図のページは明るい地、棚は黒に白い数字、見ている面はローズ、位置のカード */
-body:has(.pg-map){background:#f6f2eb}
-.pg-map{color:#1d1c1a}
-.pg-map+.foot,body:has(.pg-map) .foot{color:#1d1c1a}
-.pg-map .pp-h{background:#efe9df;border-color:#e2dbcf;color:#1d1c1a}
-.pg-map .prow,.pg-map .mb-h{border-bottom-color:#e2dbcf;color:#1d1c1a}.pg-map .prow img,.pg-map .prow .noimg{background:#ebe5db}
-.pg-map .mb-b{border-left-color:#cfc6b8}.pg-map .pline{border-color:#1d1c1a;color:#1d1c1a}
-.pg-map .pmap.fm{border:1px solid #e2dbcf}
-.pmap.fm{border-radius:12px;padding:8px 8px 6px}
-.fm-z .bx{fill:#fbf6e3;stroke:#1d1c1a;stroke-width:.35}
-.fm-z.gondola .bx,.fm-z.gondola .bx.ec{fill:#1d1c1a;stroke:#fff;stroke-width:.25}
-.fm-z.gondola .nb{fill:#fff}
-.fm-z.gondola .bx.hf,.fm-z.gondola.on .bx.hf{fill:#b4606b}
-.fm-z.gondola.on .bx{fill:#1d1c1a}.fm-z.gondola.on .bx.ec{fill:#1d1c1a}
-.fm-z.gondola.on .hit{fill:none;stroke:#b4606b;stroke-width:.6}
-.fm-z.wall .bx{fill:#1d1c1a}.fm-z.wall.on .bx{fill:#b4606b}
-.fm-z.on .bx{stroke:#b4606b}.fm-z.area.on .bx{fill:#f6e3e2;stroke:#b4606b;stroke-width:.6}.fm-z.on .lt{fill:#b4606b}
-.fm-pil{fill:#e9cfd3;stroke:none}
-.fm-tb{fill:#1d1c1a}.fm-ch{fill:#fff;stroke:#1d1c1a;stroke-width:.45}
-.fm-room{fill:#fbf6e3;stroke:#1d1c1a;stroke-width:.3}
-.fm-leg{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 4px 2px;font-size:11px;color:#3a3835;line-height:1.4}
-.fm-leg span{display:inline-flex;align-items:center;gap:5px}.fm-leg i{display:inline-block;width:10px;height:10px;flex:none}
-.fm-leg .lg-h{background:#b4606b;border-radius:2px}.fm-leg .lg-s{background:#1d1c1a;border-radius:2px}.fm-leg .lg-t{border:1px solid #1d1c1a;border-radius:50%}
-.pmap.fm:not(:has(.hf)) .lg-h{background:#f6e3e2;border:1px solid #b4606b}
-.spot{background:#fff;color:#1d1c1a;border:1.5px solid #c98d94;border-radius:14px;padding:14px 14px 12px;margin-top:12px}
-.sc-p{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
-.sc-p img,.sc-p .noimg{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none;background:#ebe5db}
-.sc-p b{display:block;font:500 17px/1.3 Jost,"Noto Sans JP","Noto Sans Thai",sans-serif}.sc-p small{display:block;font-size:12px;color:#6f6a62;margin-top:2px}
-.sc-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}.sc-pills span{background:#b4606b;color:#fff;border-radius:999px;padding:3px 11px;font-size:13px;line-height:1.5}
-.sc-fig{display:flex;align-items:flex-start;gap:18px;padding:0 4px}
-.sc-top{flex:none;display:grid;grid-template-columns:repeat(2,20px);gap:2px}
-.sc-top b{display:grid;place-items:center;height:24px;background:#1d1c1a;color:#fff;font:500 12px Jost,sans-serif}.sc-top b.ec{grid-column:1/3}.sc-top b.on{background:#b4606b}
-.sc-top.wall{grid-template-columns:14px;gap:2px}.sc-top.wall i{display:block;height:44px;background:#b4606b}
-.sc-front{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;border:2px solid #1d1c1a;border-radius:4px;padding:6px;position:relative;margin-right:62px}
-.sc-row{display:flex;align-items:center;position:relative}
-.sc-sh{flex:1;display:flex;justify-content:space-around;align-items:flex-end;height:46px;padding:4px 6px 0;border-bottom:3px solid #1d1c1a;background:#fbfaf7}
-.sc-sh i{display:block;width:12%;height:32px;border-radius:4px 4px 2px 2px;background:#d8d0c5}
-.sc-row span{position:absolute;left:calc(100% + 16px);white-space:nowrap;font-size:12px;color:#5b5750}
-.sc-row.on .sc-sh{background:#b4606b}.sc-row.on .sc-sh i{background:#fff;outline:1.5px solid #1d1c1a}.sc-row.on span{color:#b4606b;font-weight:600}
-.sc-row.on .sc-sh{animation:fvp 1.6s ease-in-out infinite}
-.sc-cap{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:11px;color:#6f6a62}
-.sc-more{font-size:12px;color:#5b5750;margin:8px 0 0}
-.sc-note{font-size:11px;color:#8d877c;margin:6px 0 0}

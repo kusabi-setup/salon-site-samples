@@ -296,7 +296,7 @@
  ],
  "_categoriesNote": "カテゴリー案は構想 PDF のもの（Pon さん側で置いた案）",
  "booth": {
-  "_note": "12/28 第 16 段階: Pon さんの図面（12/27 Gmail「JAPAN EXPO 2027 J-BEAUTY HUB レイアウトイメージ」、T-1697/ref/2_図面_上から.png）どおり。座標は図面を横 258 × 縦 91 に縮めた値（左上が原点）。段数は図面に無いため仮（段は上から 1・2・3…と数える。T-1697 のスライド 7 枚目に合わせた）（ゴンドラ・エンドキャップ 4 段、壁棚 5 段。立体図の見た目から）。入口は図面の右端（弧の側）を通路側とみた仮",
+  "_note": "12/28 第 17 段階: Pon さんの図面（T-1697/ref/2_図面_上から.png）の配置を保ち、絵はサイトの世界観で描き直した。座標は図面を横 258 × 縦 91 に縮めた値（左上が原点）。画面では通路の間を少し詰め、中央の通路を少し広げて描く（app.js の tx・ty）。段（level）は使わない。位置の単位は区画（ゴンドラは G-3 のように棚の文字＋面の番号、壁棚は J、区画は A）",
   "zones": [
    {
     "id": "A",
@@ -369,7 +369,6 @@
      ],
      "bottom": 5
     },
-    "levels": 4,
     "endcaps": [
      1,
      5
@@ -396,7 +395,6 @@
      ],
      "bottom": 5
     },
-    "levels": 4,
     "endcaps": [
      1,
      5
@@ -423,7 +421,6 @@
      ],
      "bottom": 1
     },
-    "levels": 4,
     "endcaps": [
      1,
      5
@@ -450,7 +447,6 @@
      ],
      "bottom": 1
     },
-    "levels": 4,
     "endcaps": [
      1,
      5
@@ -462,8 +458,7 @@
     "x": 140,
     "y": 7.3,
     "w": 6,
-    "h": 21,
-    "levels": 5
+    "h": 21
    },
    {
     "id": "M",
@@ -471,8 +466,7 @@
     "x": 140,
     "y": 62.6,
     "w": 6,
-    "h": 21,
-    "levels": 5
+    "h": 21
    }
   ],
   "view": {
@@ -613,7 +607,7 @@
     "y": 45.5
    }
   },
-  "_posNote": "位置は仮。Pon さんの棚割りが来たら差し替え。段（level）は上から数える（1 が最上段）。ゴンドラはブランドの棚の中で面 1→2→3→4→8→7→6→5 の順に上から 2 段目（目の高さ）から、壁棚は上から 2 段目から下へ順に割り振った。dot. Murasaki Ash（dot-mas）はスライド 7 枚目の例に合わせて棚 L・3 番の面・上から 2 段目。区画（A〜F）の商品は面・段なし（ブランドの区画が 2 つのときは交互）"
+  "_posNote": "位置は仮。Pon さんの棚割りが来たら差し替え。各ブランドの sections（区画の単位: G-3・J・A）と、商品の pos.section（ブランドの sections の中で仮に割り振り、1 面に 1〜3 品）"
  },
  "brands": [
   {
@@ -746,9 +740,7 @@
       "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
      ],
      "pos": {
-      "zone": "L",
-      "face": 1,
-      "level": 2
+      "section": "L-3"
      }
     },
     {
@@ -824,9 +816,7 @@
       "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
      ],
      "pos": {
-      "zone": "L",
-      "face": 3,
-      "level": 2
+      "section": "L-3"
      }
     },
     {
@@ -902,9 +892,7 @@
       "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
      ],
      "pos": {
-      "zone": "L",
-      "face": 2,
-      "level": 2
+      "section": "L-3"
      }
     },
     {
@@ -987,9 +975,7 @@
       "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
      ],
      "pos": {
-      "zone": "L",
-      "face": 4,
-      "level": 2
+      "section": "L-4"
      }
     },
     {
@@ -1068,9 +1054,7 @@
       "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
      ],
      "pos": {
-      "zone": "L",
-      "face": 8,
-      "level": 2
+      "section": "L-4"
      }
     },
     {
@@ -1152,15 +1136,17 @@
       "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
      ],
      "pos": {
-      "zone": "L",
-      "face": 7,
-      "level": 2
+      "section": "L-4"
      }
     }
    ],
    "_igNote": "12/27 確認: instagram.com/dot.care_official/ は 200 で表示名「dot. care official」。公式サイト psmakuake.com は自動取得を弾く（Cloudflare）ため、サイトのリンクとは突き合わせていない（未確認）",
    "_productsNote": "12/27 第 10 段階: Pon さんの dot. 資料（T-1699 が整理した 01_商品データ.md）で 6 品にした。並びは資料どおり。ID は T-1701 の kb と同じ。資料どうしの食い違い（06_資料の食い違い一覧.md）は田中さんの判断待ちで、それまでは 01_商品データ.md の値を正とする",
-   "_photoNote": "12/27 第 11 段階: 6 品の写真を Pon さん共有の Drive「dot_AIシステム用_資料一式 / 09_商品の写真とロゴ」の _bg（背景あり）版に差し替えた。色の変化の見本 2 枚（colorChart）も同じフォルダから。ロゴ（logo_mark.png・logo_text.png）は T-1687/input/dot_photos/ にあり、今回は使っていない。cover（dot-cover）は前のまま。imgPos は商品ページの表紙で見せる位置（object-position）。縦長の写真を正方形の表紙に切ると、ラベルが題名の板に隠れるため、ラベルが帯と板のあいだに来るよう下へずらした"
+   "_photoNote": "12/27 第 11 段階: 6 品の写真を Pon さん共有の Drive「dot_AIシステム用_資料一式 / 09_商品の写真とロゴ」の _bg（背景あり）版に差し替えた。色の変化の見本 2 枚（colorChart）も同じフォルダから。ロゴ（logo_mark.png・logo_text.png）は T-1687/input/dot_photos/ にあり、今回は使っていない。cover（dot-cover）は前のまま。imgPos は商品ページの表紙で見せる位置（object-position）。縦長の写真を正方形の表紙に切ると、ラベルが題名の板に隠れるため、ラベルが帯と板のあいだに来るよう下へずらした",
+   "sections": [
+    "L-3",
+    "L-4"
+   ]
   },
   {
    "id": "kose",
@@ -1222,9 +1208,7 @@
      ],
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: Thai公式（Effective Type）と日本公式（毛穴ケアタイプ）を突き合わせ。「梅・7月摘みの米の葉」はタイ公式の Clarity Boost Complex 説明（Prunus mume fruit extract / Hydrolyzed rice leaf extract）による。",
      "pos": {
-      "zone": "A",
-      "face": null,
-      "level": null
+      "section": "A"
      }
     },
     {
@@ -1262,9 +1246,7 @@
      ],
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 日本では「ピュア コンク SS」表記。",
      "pos": {
-      "zone": "A",
-      "face": null,
-      "level": null
+      "section": "A"
      }
     },
     {
@@ -1302,14 +1284,15 @@
      ],
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: タイ公式の商品名は「Melanoshot White D Serum」。日本では後継の「メラノショット P」に切り替わっており、日本公式の受賞歴は P のものなので使っていない。タイ公式の「NO.1」表記も禁止語のため不採用。コウジ酸の由来（麹）は日本公式 P ページのコウジ酸説明から。",
      "pos": {
-      "zone": "A",
-      "face": null,
-      "level": null
+      "section": "A"
      }
     }
    ],
    "_note": "商品はタイの公式サイトの Best Sellers から（PDF）。会場に出す商品は未確認",
-   "_igNote": "12/27 確認: instagram.com/kosethailand.official/ は 200 で表示名「KOSÉ Thailand Official」。公式サイト www.kose-th.com の SNS リンクも @kosethailand.official。web は https://kose-th.com では開けない（名前が引けない／証明書が合わない）ため www 付きに直した"
+   "_igNote": "12/27 確認: instagram.com/kosethailand.official/ は 200 で表示名「KOSÉ Thailand Official」。公式サイト www.kose-th.com の SNS リンクも @kosethailand.official。web は https://kose-th.com では開けない（名前が引けない／証明書が合わない）ため www 付きに直した",
+   "sections": [
+    "A"
+   ]
   },
   {
    "id": "canmake",
@@ -1374,9 +1357,7 @@
      "_officialName": "グロウフルールチークス",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真は通常タイプ（別に「ブレンドタイプ」あり）。色数は時期で入れ替わるため書いていない",
      "pos": {
-      "zone": "B",
-      "face": null,
-      "level": null
+      "section": "B"
      }
     },
     {
@@ -1419,9 +1400,7 @@
      "_officialName": "プティパレットアイズ",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真は通常タイプと判断（別に「マットタイプ」あり）",
      "pos": {
-      "zone": "E",
-      "face": null,
-      "level": null
+      "section": "E"
      }
     },
     {
@@ -1464,14 +1443,16 @@
      "_officialName": "むちぷるティント",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真のチューブに「Muchi Puru Tint」の文字とギンガム柄があり、むちぷるティントと判断（別品の「～シアーバーム～」の可能性は低い）。プランパー効果・縦じわカバーは公式でも「メイクアップ効果による」と注記",
      "pos": {
-      "zone": "B",
-      "face": null,
-      "level": null
+      "section": "B"
      }
     }
    ],
    "_note": "写真は種類ごとの代表。会場に出す商品は未確認",
-   "_igNote": "12/27 確認: instagram.com/canmaketokyo/ は 200 で表示名「CANMAKE TOKYO｜キャンメイク」。公式サイト www.canmake.com の SNS リンクも @canmaketokyo。日本の本社のアカウントで、タイ向けは見ていない。web は https://canmake.com では開けない（名前が引けない／証明書が合わない）ため www 付きに直した"
+   "_igNote": "12/27 確認: instagram.com/canmaketokyo/ は 200 で表示名「CANMAKE TOKYO｜キャンメイク」。公式サイト www.canmake.com の SNS リンクも @canmaketokyo。日本の本社のアカウントで、タイ向けは見ていない。web は https://canmake.com では開けない（名前が引けない／証明書が合わない）ため www 付きに直した",
+   "sections": [
+    "B",
+    "E"
+   ]
   },
   {
    "id": "cezanne",
@@ -1534,9 +1515,7 @@
      "_officialName": "セラムクッションファンデーション",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認",
      "pos": {
-      "zone": "B",
-      "face": null,
-      "level": null
+      "section": "B"
      }
     },
     {
@@ -1578,9 +1557,7 @@
      "_officialName": "皮脂テカリ防止下地50",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 依頼文の SPF50+ は誤り。公式ページ・広告画像とも SPF50・PA++++（＋なし）。色はナチュラルベージュ1色",
      "pos": {
-      "zone": "E",
-      "face": null,
-      "level": null
+      "section": "E"
      }
     },
     {
@@ -1622,13 +1599,15 @@
      "_officialName": "影色リップメイカー",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認",
      "pos": {
-      "zone": "B",
-      "face": null,
-      "level": null
+      "section": "B"
      }
     }
    ],
-   "_igNote": "12/27 確認: instagram.com/cezannecosmetics/ は 200 で表示名「セザンヌ化粧品 公式」。公式サイト cezanne.co.jp の SNS リンクも @cezannecosmetics"
+   "_igNote": "12/27 確認: instagram.com/cezannecosmetics/ は 200 で表示名「セザンヌ化粧品 公式」。公式サイト cezanne.co.jp の SNS リンクも @cezannecosmetics",
+   "sections": [
+    "B",
+    "E"
+   ]
   },
   {
    "id": "dup",
@@ -1692,9 +1671,7 @@
      "_officialName": "ディーアップ パーフェクトエクステンション マスカラ",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式マスカラページで「繊細ロング」として載る定番品を採用。同シリーズに「for カール」版もあり、写真のワンドがどちらかは未確認。",
      "pos": {
-      "zone": "B",
-      "face": null,
-      "level": null
+      "section": "B"
      }
     },
     {
@@ -1736,9 +1713,7 @@
      "_officialName": "ディーアップ シルキーリキッドアイライナーWP",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 筆・ポリマー・速乾の記述はアイライナーページ冒頭の「ディーアップアイライナー」共通の特徴欄（その下にシルキーWPの色が並ぶ）から取った。",
      "pos": {
-      "zone": "E",
-      "face": null,
-      "level": null
+      "section": "E"
      }
     },
     {
@@ -1781,13 +1756,15 @@
      "_officialName": "ディーアップ ワンダーアイリッドテープ エクストラ",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ワンダーアイリッドテープは4種（エクストラ/マイルド/ポイント/片面）。写真の両面テープ＋スティックから代表品エクストラと判断、種類は写真では断定できず。",
      "pos": {
-      "zone": "B",
-      "face": null,
-      "level": null
+      "section": "B"
      }
     }
    ],
-   "_igNote": "12/27 確認: instagram.com/dupbeauty/ は 200 で表示名「D-UP｜ディーアップ 公式」。公式サイト d-up.co.jp の SNS リンクも @dupbeauty。同じサイトにアイメイク用の @dupeyebeauty もある"
+   "_igNote": "12/27 確認: instagram.com/dupbeauty/ は 200 で表示名「D-UP｜ディーアップ 公式」。公式サイト d-up.co.jp の SNS リンクも @dupbeauty。同じサイトにアイメイク用の @dupeyebeauty もある",
+   "sections": [
+    "B",
+    "E"
+   ]
   },
   {
    "id": "kinujo",
@@ -1851,9 +1828,7 @@
      "_officialName": "KINUJO Straight Iron（絹女～KINUJO～ ストレートアイロン LM-225）",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式FAQでは「国内専用」（AC100V）。海外で使う場合は KINUJO W -world wide model- が別にある。。KINUJO 公式 FAQ ではこのストレートアイロンは日本国内専用（AC100V）。タイ（220V）では海外対応の W モデルが要る（未確認・リーダー確認事項）",
      "pos": {
-      "zone": "D",
-      "face": null,
-      "level": null
+      "section": "D"
      }
     },
     {
@@ -1895,9 +1870,7 @@
      "_officialName": "KINUJO Hair Dryer（KH301/302）",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真のモカ／クリーム2色が KH301/302 のどちらに当たるかは公式ページで確認できず。公式FAQでは「国内専用」（AC100V）。。KINUJO 公式 FAQ ではドライヤーは日本国内専用（AC100V）。タイでの展示・販売可否は未確認（リーダー確認事項）",
      "pos": {
-      "zone": "F",
-      "face": null,
-      "level": null
+      "section": "F"
      }
     },
     {
@@ -1939,13 +1912,15 @@
      "_officialName": "KINUJO Curl Iron（KC26N / KC32N / KC38N）",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式は海外対応だが「すべての国・地域で使えるわけではない」と注記あり。",
      "pos": {
-      "zone": "D",
-      "face": null,
-      "level": null
+      "section": "D"
      }
     }
    ],
-   "_igNote": "12/27 確認: instagram.com/kinujo.jp/ は 200 で表示名「KINUJO(キヌージョ)【公式】」。公式サイト kinujo.jp の SNS リンクも @kinujo.jp"
+   "_igNote": "12/27 確認: instagram.com/kinujo.jp/ は 200 で表示名「KINUJO(キヌージョ)【公式】」。公式サイト kinujo.jp の SNS リンクも @kinujo.jp",
+   "sections": [
+    "D",
+    "F"
+   ]
   },
   {
    "id": "roland",
@@ -2013,9 +1988,7 @@
      "_officialName": "AIRY & EASY グロッシーヘアジェル N／グロッシーヘアワックス N／グロッシーヘアミルクジェリー N（各100g）",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: AIRY & EASY はヘアスタイリング剤のブランド（ハンドクリームではない）。写真の3本はラベルから GEL／WAX／MILK と判断し、公式ショップの N 版3品に当てた。旧版（N なし）の可能性は残る。展示品は未確定。",
      "pos": {
-      "zone": "G",
-      "face": 1,
-      "level": 2
+      "section": "G-2"
      }
     },
     {
@@ -2059,9 +2032,7 @@
      "_officialName": "B:ample（Bアンプル）5種の原液MIX クリア（黄）／エンリッチ（紫）各10mL",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ブランド公式ページ（/products/bample/）にはこの2品が載っておらず、公式オンラインショップの商品ページで特定。黄＝クリア、紫＝エンリッチはパッケージ画像で確認。",
      "pos": {
-      "zone": "G",
-      "face": 2,
-      "level": 2
+      "section": "G-2"
      }
     },
     {
@@ -2105,14 +2076,16 @@
      "_officialName": "美容原液 超潤化粧水CH 185ml（濃 コラーゲン ヒアルロン酸）",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真のボトルは公式ショップの「美容原液 超潤化粧水CH」と同じパッケージ。「5種のヒアルロン酸」「7つの無添加」はボトル表記（公式商品画像）による。公式画像にある「美容成分97%」は意味が曖昧なので使っていない。美容原液ラインの展示品は未確定。",
      "pos": {
-      "zone": "G",
-      "face": 3,
-      "level": 2
+      "section": "G-3"
      }
     }
    ],
    "_note": "3 つはブランド名（12/16 資料の例）。対象の商品は先方と相談中。各ブランドのカテゴリーは写真からの推測で未確認",
-   "_igNote": "12/27 確認: instagram.com/cosmetexroland/ は 200 で表示名「コスメテックスローランド 公式」。公式サイト www.c-roland.co.jp の SNS リンクも @cosmetexroland。web は https://c-roland.co.jp では開けない（名前が引けない／証明書が合わない）ため www 付きに直した"
+   "_igNote": "12/27 確認: instagram.com/cosmetexroland/ は 200 で表示名「コスメテックスローランド 公式」。公式サイト www.c-roland.co.jp の SNS リンクも @cosmetexroland。web は https://c-roland.co.jp では開けない（名前が引けない／証明書が合わない）ため www 付きに直した",
+   "sections": [
+    "G-2",
+    "G-3"
+   ]
   },
   {
    "id": "historic",
@@ -2176,9 +2149,7 @@
      "_officialName": "Miss eye d'or 1秒まつエク™（ノリ不要の部分用つけまつげ）",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 「1秒まつエク」は Miss eye d'or の部分用つけまつげ（ノリ不要）。HISTORIC の一覧では「1second eyelashes」。",
      "pos": {
-      "zone": "J",
-      "face": 1,
-      "level": 2
+      "section": "J"
      }
     },
     {
@@ -2221,9 +2192,7 @@
      "_officialName": "oui nails ピールオフマニキュア",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式の2026年8月の告知では全87色。持続は公式表記「~7日」（爪により個人差）。",
      "pos": {
-      "zone": "J",
-      "face": 1,
-      "level": 3
+      "section": "J"
      }
     },
     {
@@ -2266,13 +2235,14 @@
      "_officialName": "oui nails（HISTORIC のネイルブランド）",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ouinails.jp はサロン向け（ジェル・マシン・ブラシ）。一般向けはピールオフ。写真の手元がどちらの製品かは不明。",
      "pos": {
-      "zone": "J",
-      "face": 1,
-      "level": 4
+      "section": "J"
      }
     }
    ],
-   "_igNote": "12/27 確認: instagram.com/historic_official/ は 200 で表示名「総合美容企業『ヒストリック株式会社』」。公式サイト historic.jp の SNS リンクも @historic_official"
+   "_igNote": "12/27 確認: instagram.com/historic_official/ は 200 で表示名「総合美容企業『ヒストリック株式会社』」。公式サイト historic.jp の SNS リンクも @historic_official",
+   "sections": [
+    "J"
+   ]
   },
   {
    "id": "kamipita",
@@ -2330,9 +2300,7 @@
      "_officialName": "KAMIPITA ベロア カチューシャ（公式サイトに商品ページ無し）",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ベロア素材の商品ページが公式サイトに無い。ブランド共通の記載と写真から書いた。Instagram は未確認。カチューシャに跡がつきにくい構造が使われているかは公式で確認できない。",
      "pos": {
-      "zone": "K",
-      "face": 1,
-      "level": 2
+      "section": "K-3"
      }
     },
     {
@@ -2376,9 +2344,7 @@
      "_officialName": "KAMIPITA ベロア クロス X（クロスタイプ）",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ベロア素材の商品ページが公式サイトに無い。ブランド共通の記載と写真から書いた。Instagram は未確認。サイズ・ベルクロ・外し方はリボン系商品説明の共通仕様（クロスタイプ7.5×3cm）から。",
      "pos": {
-      "zone": "K",
-      "face": 2,
-      "level": 2
+      "section": "K-3"
      }
     },
     {
@@ -2422,13 +2388,14 @@
      "_officialName": "KAMIPITA ベロア ミドルリボン",
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ベロア素材の商品ページが公式サイトに無い。ブランド共通の記載と写真から書いた。Instagram は未確認。「ミドル」のサイズは公式に記載なし。",
      "pos": {
-      "zone": "K",
-      "face": 3,
-      "level": 2
+      "section": "K-3"
      }
     }
    ],
-   "_igNote": "12/27 確認: instagram.com/kamipitajapan/ は 200 で表示名「Kamipita japan co.,ltd」。公式サイト kamipita.com の SNS リンクも @kamipitajapan"
+   "_igNote": "12/27 確認: instagram.com/kamipitajapan/ は 200 で表示名「Kamipita japan co.,ltd」。公式サイト kamipita.com の SNS リンクも @kamipitajapan",
+   "sections": [
+    "K-3"
+   ]
   },
   {
    "id": "poho",
@@ -2490,9 +2457,7 @@
      ],
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 商品詳細ページ（/products/poho-uvcut-body-face）は 429 で読めず、トップの商品一覧・コンセプト文・代表挨拶ページから作った。質感（白浮きなし等）はクチコミのみの記載なので使っていない。Instagram は取得できず。",
      "pos": {
-      "zone": "K",
-      "face": 4,
-      "level": 2
+      "section": "K-4"
      }
     },
     {
@@ -2530,9 +2495,7 @@
      ],
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式の商品名表記は SPF50+ / PA++++（依頼文の「SPF50」ではなく 50+）。商品詳細ページは 429 で読めず。無色・無香はクチコミの記載のみなので使っていない。",
      "pos": {
-      "zone": "K",
-      "face": 8,
-      "level": 2
+      "section": "K-4"
      }
     },
     {
@@ -2573,13 +2536,14 @@
      ],
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: セット名は公式で「【セット割】顔・からだ用＆唇用 UVケアセット」。価格は通常5,280円→セット4,752円（税込、2026-12-28 時点の公式トップ表示）。ギフト包装は有料（ボックスと袋 ¥800、FAQ）。商品詳細ページは 429 で読めず。",
      "pos": {
-      "zone": "K",
-      "face": 7,
-      "level": 2
+      "section": "K-4"
      }
     }
    ],
-   "_igNote": "12/27 確認: instagram.com/poho_plus/ は 200 で表示名「（株）Pure et Pro」。公式サイト pureetpro.com の SNS リンクも @poho_plus"
+   "_igNote": "12/27 確認: instagram.com/poho_plus/ は 200 で表示名「（株）Pure et Pro」。公式サイト pureetpro.com の SNS リンクも @poho_plus",
+   "sections": [
+    "K-4"
+   ]
   },
   {
    "id": "hono",
@@ -2641,13 +2605,14 @@
      ],
      "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 特許取得国は公式LP本文で「日本・中国・韓国・台湾・シンガポール」（トップページは2026年7月に欧州20か国も取得と記載）。Instagram @hono_wowo は読んでいない。",
      "pos": {
-      "zone": "L",
-      "face": 6,
-      "level": 2
+      "section": "L-2"
      }
     }
    ],
-   "_igNote": "12/27 確認: instagram.com/hono_wowo/ は 200 で表示名「HONO株式会社/ホノヲヲ」。公式サイト hono.co.jp の SNS リンクも @hono_wowo"
+   "_igNote": "12/27 確認: instagram.com/hono_wowo/ は 200 で表示名「HONO株式会社/ホノヲヲ」。公式サイト hono.co.jp の SNS リンクも @hono_wowo",
+   "sections": [
+    "L-2"
+   ]
   },
   {
    "id": "st",
@@ -2670,7 +2635,10 @@
    "soon": true,
    "products": [],
    "_note": "エステーのタイの会社と見ている（未確認）。公式サイト・Instagram・商品は未確認",
-   "_igNote": "12/27 確認: 公式サイト・Instagram・Facebook とも見つからない（未確認）。ig は入れず準備中のまま"
+   "_igNote": "12/27 確認: 公式サイト・Instagram・Facebook とも見つからない（未確認）。ig は入れず準備中のまま",
+   "sections": [
+    "L-6"
+   ]
   }
  ],
  "worries": [
