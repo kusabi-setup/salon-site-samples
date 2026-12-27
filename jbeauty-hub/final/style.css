@@ -36,7 +36,7 @@ body.noscroll{overflow:hidden}
 /* 背景（第 7 段階）: 要素は表紙と同じ大きさのまま、background-position を 72 秒で右へ 1080px・上へ 960px（タイル 2×1 枚分）動かして頭に戻す＝継ぎ目なしで一方向に流れる。約 20px/秒。
    巨大な要素＋transform をやめたのは WebKit で描かれない疑いがあるため。CSS が動かない端末では app.js の保険（requestAnimationFrame）が同じ速さで動かす。
    この背景だけは「動きを減らす」設定でも止めない（毎秒 20px の一方向のゆっくりした流れで、点滅・急な動きは無い） */
-:root{--jbh-css:"66"}
+:root{--jbh-css:"67"}
 .mz{position:absolute;inset:0;background-repeat:repeat;background-size:540px 960px;background-position:0 0;animation:mzflow 72s linear infinite}
 @keyframes mzflow{from{background-position:0 0}to{background-position:1080px -960px}}
 /* 歓迎の板は上の帯のすぐ下に上寄せ。収まらない端末では板の中だけ縦にスクロール（下に吹き出しの分を空ける） */
@@ -354,3 +354,19 @@ html:lang(zh) .lang button{font-family:Jost,"PingFang SC","Hiragino Sans GB","No
 /* 第 18 段階: 商品ページの見出し直下の「棚 L-3 で販売中 · 地図で見る」 */
 .ppos{display:flex;align-items:center;gap:10px;width:100%;min-width:0;border:1px solid rgba(244,241,236,.5);padding:12px 14px;margin:0 0 12px;font:400 15px/1.4 Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.04em}
 .ppos>svg{flex:none;width:18px;height:18px}.ppos>span{flex:1;min-width:0}.ppos em{font-style:normal;opacity:.7;font-size:13px}
+/* 第 19 段階: 位置のカードと、一つの面の正面図（黒地・クリーム・1px の罫・ローズ） */
+.spot2{margin:16px 0 4px;border:1px solid rgba(244,241,236,.35);padding:14px}
+.s2-p{display:flex;align-items:center;gap:12px;min-width:0}.s2-p img,.s2-p .noimg{flex:none;width:56px;height:56px;object-fit:cover}
+.s2-p span{min-width:0}.s2-p b{display:block;font-weight:400;font-size:16px;line-height:1.35}.s2-p small{display:block;font-size:12px;opacity:.65;margin-top:2px}
+.s2-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.s2-pills span{border:1px solid #b4606b;color:#f4f1ec;background:rgba(180,96,107,.18);padding:3px 10px;font-size:13px;letter-spacing:.04em}
+.s2-note{margin:10px 0 0;font-size:11px;opacity:.55}
+.fo{margin:14px 0 0}.spot2 .fo{margin-top:12px}
+.fo-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;letter-spacing:.06em;margin:0 0 6px}.fo-h em{font-style:normal;opacity:.55;font-size:11px}
+.fo-g{border:1px solid rgba(244,241,236,.55);border-bottom-width:3px}
+.fo-r{display:flex;align-items:stretch;min-height:52px;border-top:1px solid rgba(244,241,236,.28)}.fo-r:first-child{border-top:0}
+.fo-l{flex:none;width:48px;display:flex;align-items:center;justify-content:center;font-size:11px;opacity:.7;border-right:1px solid rgba(244,241,236,.28)}
+.fo-s{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:2px solid rgba(244,241,236,.4)}
+.fo-s a{display:block;width:38px;height:38px;flex:none;opacity:.8}.fo-s img,.fo-s .noimg{width:100%;height:100%;object-fit:cover;display:block}
+.fo-r.on{background:#b4606b}.fo-r.on .fo-l{opacity:1;color:#fff;font-weight:500;border-right-color:rgba(255,255,255,.5)}.fo-r.on .fo-s{border-bottom-color:rgba(255,255,255,.6)}
+.fo-s a.me{width:46px;height:46px;opacity:1;outline:2px solid #fff;outline-offset:-2px}
+.ppos b{font-weight:400}

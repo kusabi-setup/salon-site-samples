@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>J-BEAUTY HUB 背景の動きの診断</title>
 <!-- 本番と同じ style.css を読む。下の見本は表紙の背景（.mz）と同じクラス・同じアニメーション -->
-<link rel="stylesheet" href="style.css?v=66">
+<link rel="stylesheet" href="style.css?v=67">
 <style>
 body{overflow:auto;height:auto;padding:20px 16px 40px;font-size:15px}
 h1{font-size:20px;font-weight:500;margin:0 0 4px}
@@ -56,7 +56,10 @@ textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px sol
       add("相談の why（第 12 段階）", why[0], why[1] ? "ok" : "ng");
       add("商品の特徴（第 13 段階）", why[2], why[3] ? "ok" : "ng");
       add("配置図（第 17 段階）", why[4], why[5] ? "ok" : "ng");
-      add("正面図の名残（第 18 段階）", why[6], why[7] ? "ok" : "ng");
+      add("版 64 の図の名残（第 19 段階）", why[6], why[7] ? "ok" : "ng");
+      add("pos.level（第 19 段階）", why[8], why[9] ? "ok" : "ng");
+      add("categories と商品の cat（第 19 段階）", why[10], why[11] ? "ok" : "ng");
+      add("下のメニュー（第 19 段階）", why[12], why[13] ? "ok" : "ng");
       out.innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd class=\"" + r[2] + "\">" + String(r[1]).replace(/</g, "&lt;") + "</dd>"; }).join("");
       txt.value = rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
     };
@@ -80,16 +83,43 @@ textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px sol
       d.brands.forEach(function (b) { (b.products || []).forEach(function (p) { pn++; var f = p.features || {};
         if (L.every(function (l) { return Array.isArray(f[l]) && f[l].length >= 2 && f[l].length <= 4; })) pok++; else pbad.push(p.id); }); });
       return ["4 言語そろった台本 " + ok + " / " + n + " 本、欠けている ids " + miss.length + " 個" + (miss.length ? "（" + miss.slice(0, 5).join("、") + "）" : ""), miss.length === 0,
-        "features 2〜4 点の商品 " + pok + " / " + pn + (pbad.length ? "（足りない: " + pbad.slice(0, 6).join("、") + (pbad.length > 6 ? " ほか" : "") + "）" : ""), pbad.length === 0].concat(boothP(d)).concat(viewP());
-    }).catch(function () { return ["読めない", false, "読めない", false, "読めない", false, "読めない", false]; });
+        "features 2〜4 点の商品 " + pok + " / " + pn + (pbad.length ? "（足りない: " + pbad.slice(0, 6).join("、") + (pbad.length > 6 ? " ほか" : "") + "）" : ""), pbad.length === 0].concat(boothP(d)).concat(viewP()).concat(levelP(d)).concat(catP(d)).concat(menuP());
+    }).catch(function () { var a = []; for (var i = 0; i < 7; i++) a.push("読めない", false); return a; });
     /* 正面図の名残（第 18 段階）: app.js の画面の言葉（ui）に「正面」「上から」（4 言語の相当語）の表示文が無いか。数えるのは X の値だけ */
     var viewTxt = "";
+    /* 第 19 段階で一つの面の正面図は戻した。戻さないのは版 64 の「面 1〜8 を並べた図」と「棚を上から見た図」。その言葉（上から見た・面 N・face N）が ui に無いか */
     function viewP() {
-      var re = /正面|上から|from the front|from above|from top|ด้านหน้า|ด้านบน|จากบน|正面图|从上/;
+      var re = /上から見た|from above|top view|มองจากบน|俯视|面 ?\{f\}|Face \{f\}|"面"|"Face"/;
       var hits = (viewTxt.match(/"[^"\n]*"/g) || []).filter(function (q) { return re.test(q); });
-      return [viewTxt ? "正面／上からの表示文 " + hits.length + " 件" + (hits.length ? "（" + hits.slice(0, 3).join("、") + "）" : "") : "app.js を読めない", !!viewTxt && hits.length === 0];
+      return [viewTxt ? "上から見た図・面を並べた図の表示文 " + hits.length + " 件" + (hits.length ? "（" + hits.slice(0, 3).join("、") + "）" : "") : "app.js を読めない", !!viewTxt && hits.length === 0];
     }
-    /* 配置図（第 17 段階）: 全ブランドに sections があり、区画として正しい（G-3・J・A の形）か。全商品の pos.section がブランドの sections に含まれるか。段（level）が残っていないか */
+    /* 区画 A〜F 以外の全商品に pos.level（1〜その棚の段数）があるか。区画の商品には無いか */
+    function levelP(d) {
+      var zs = {}, n = 0, ok = 0, bad = [];
+      d.booth.zones.forEach(function (z) { zs[z.id] = z; });
+      d.brands.forEach(function (br) { (br.products || []).forEach(function (p) {
+        var z = zs[String(p.pos && p.pos.section).split("-")[0]]; if (!z) { bad.push(p.id); return; }
+        var lv = p.pos.level;
+        if (z.kind === "area") { if (lv != null) bad.push(p.id); return; }
+        n++; if (lv >= 1 && lv <= (z.levels || 0)) ok++; else bad.push(p.id); }); });
+      return ["棚の商品で level のあるもの " + ok + " / " + n + "（区画の商品は level なし）" + (bad.length ? "（おかしい: " + bad.join("、") + "）" : ""), n > 0 && ok === n && !bad.length];
+    }
+    /* categories が 7 つ（スキンケア／メイク／ヘアケア／ネイル／まつげ／美容家電／ヘア小物）で、全商品の cat がそのどれかか */
+    function catP(d) {
+      var ids = d.categories.map(function (c) { return c.id; }), want = ["skin", "makeup", "hair", "nail", "lash", "device", "acc"], n = 0, ok = 0, bad = [];
+      d.brands.forEach(function (br) { (br.products || []).forEach(function (p) { n++; if (ids.indexOf(p.cat) >= 0) ok++; else bad.push(p.id); }); });
+      var empty = ids.filter(function (id) { return !d.brands.some(function (br) { return (br.products || []).some(function (p) { return p.cat === id; }); }); });
+      var sameSet = want.join() === ids.join();
+      return ["分類 " + ids.length + " つ（" + d.categories.map(function (c) { return c.ja; }).join("／") + "）· cat が分類に入っている商品 " + ok + " / " + n + (empty.length ? " · 商品の無い分類: " + empty.join("、") : "") + (bad.length ? "（おかしい: " + bad.join("、") + "）" : ""), sameSet && ok === n && !empty.length];
+    }
+    /* 下のメニュー 4 つの表示名（4 言語）。地図／商品／ブランド／相談 の順で、「悩み」が無いか */
+    function menuP() {
+      var m = viewTxt.match(/homeTabs: \[[^\]]*\]/g) || [], ja = (m[0] || "").match(/"[^"]*"/g) || [];
+      var okJa = ja.join() === '"地図","商品","ブランド","相談"'.replace(/,/g, ",") || ja.map(function (q) { return q; }).join(",") === '"地図","商品","ブランド","相談"';
+      var noWorry = !m.some(function (q) { return /悩み|Concern|ปัญหา|烦恼/.test(q); });
+      return [m.length ? m.map(function (q) { return q.replace("homeTabs: ", ""); }).join(" / ") : "読めない", m.length === 4 && okJa && noWorry];
+    }
+    /* 配置図（第 17 段階）: 全ブランドに sections があり、区画として正しい（G-3・J・A の形）か。全商品の pos.section がブランドの sections に含まれるか。段（level）は第 19 段階で戻したので、下の「pos.level」の行で見る */
     function boothP(d) {
       var zs = {}, bad = [], nb = 0, okb = 0, np = 0, okp = 0, lv = 0;
       d.booth.zones.forEach(function (z) { zs[z.id] = z; });
@@ -97,7 +127,7 @@ textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px sol
       d.brands.forEach(function (br) { nb++; var ss = br.sections || [];
         if (ss.length && ss.every(valid)) okb++; else bad.push(br.id);
         (br.products || []).forEach(function (p) { np++; if (p.pos && p.pos.level != null) lv++; if (p.pos && ss.indexOf(p.pos.section) >= 0) okp++; else bad.push(p.id); }); });
-      return ["sections のあるブランド " + okb + " / " + nb + " · pos.section がブランドの区画に入っている商品 " + okp + " / " + np + " · 段の残り " + lv + (bad.length ? "（おかしい: " + bad.join("、") + "）" : ""), okb === nb && okp === np && lv === 0];
+      return ["sections のあるブランド " + okb + " / " + nb + " · pos.section がブランドの区画に入っている商品 " + okp + " / " + np + (bad.length ? "（おかしい: " + bad.join("、") + "）" : ""), okb === nb && okp === np];
     }
     Promise.all([swP, verP, whyP, new Promise(function (ok) { setTimeout(ok, 1000); })]).then(function (r) { done(r[0], r[1], r[2]); });
   }
