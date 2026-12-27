@@ -408,191 +408,412 @@
     {
      "id": "dot-ccs",
      "name": "Color Care Shampoo",
+     "kana": "カラーケアシャンプー",
      "img": "dot-ccs",
      "cat": "hair",
-     "price": null,
+     "price": 680,
+     "size": "380 ml",
      "short": {
-      "ja": "カラー後の髪を洗うシャンプー",
-      "en": "Shampoo for color-treated hair",
-      "th": "แชมพูสำหรับผมทำสี",
-      "zh": "染后头发用的洗发水"
+      "ja": "毎日のシャンプー。色は足しません",
+      "en": "An everyday shampoo. It adds no color",
+      "th": "แชมพูสำหรับใช้ทุกวัน ไม่เติมสีผม",
+      "zh": "日常使用的洗发水，不添加颜色"
      },
      "features": {
       "ja": [
-       "カラーをした髪のために作ったシャンプー",
-       "泡立ちがよく、毎日使える",
-       "dot. のシリーズで最初に使う 1 本"
+       "色は足さないので、どんな髪色にも毎日使えます",
+       "硬水の国でも、毎日洗うことを考えて作りました",
+       "香りは熟した洋梨から白いフリージア、やわらかなウッディへ"
       ],
       "en": [
-       "Made for hair that has been colored",
-       "Rich lather, gentle enough for every day",
-       "The first step in the dot. series"
+       "It adds no color, so any hair color can use it every day",
+       "Made with daily washing in hard-water countries in mind",
+       "Scent: ripe pear, then white freesia, then soft woods"
       ],
       "th": [
-       "ออกแบบมาเพื่อผมที่ทำสี",
-       "ฟองนุ่ม ใช้ได้ทุกวัน",
-       "ขั้นตอนแรกของซีรีส์ dot."
+       "ไม่เติมสี จึงใช้ได้ทุกวันกับผมทุกสี",
+       "ออกแบบโดยคำนึงถึงการสระทุกวันในประเทศที่น้ำกระด้าง",
+       "กลิ่นลูกแพร์สุก ตามด้วยดอกฟรีเซียขาว และไม้หอมนุ่ม ๆ"
       ],
       "zh": [
-       "专为染过的头发设计的洗发水",
-       "起泡好，每天都能用",
-       "dot. 系列中最先使用的一款"
+       "不添加颜色，任何发色都能每天使用",
+       "考虑到在硬水国家也要每天洗发而设计",
+       "香调：成熟洋梨 → 白色小苍兰 → 柔和木香"
       ]
      },
      "howto": {
-      "ja": "髪をぬらして手に適量をとり、泡立てて地肌から洗い、よくすすぎます。",
-      "en": "Wet your hair, lather a small amount, wash from the scalp, then rinse well.",
-      "th": "ทำผมให้เปียก ใช้แชมพูปริมาณพอเหมาะ ตีฟองแล้วสระจากหนังศีรษะ จากนั้นล้างออกให้สะอาด",
-      "zh": "打湿头发，取适量于手中，起泡后从头皮开始清洗，再充分冲净。"
+      "ja": "髪をよく濡らし、泡立てながら頭皮をやさしくマッサージして、洗い流します。量の目安は髪 10 g あたり 1 ml です。",
+      "en": "Wet your hair well, gently massage your scalp as you lather, then rinse. Use about 1 ml per 10 g of hair.",
+      "th": "ทำผมให้เปียกทั่ว ตีฟองพร้อมนวดหนังศีรษะเบา ๆ แล้วล้างออก ปริมาณประมาณ 1 ml ต่อผม 10 g",
+      "zh": "充分打湿头发，一边起泡一边轻轻按摩头皮，然后冲净。用量参考：每 10 g 头发约 1 ml。"
      },
      "forWho": {
       "ja": [
-       "サロンでカラーをしている人",
-       "色が抜けるのが気になる人"
+       "どんな髪色の人も（LV 1〜20）",
+       "カラーをしていない人・男性も"
       ],
       "en": [
-       "People who color their hair at a salon",
-       "People who worry about color fading"
+       "Any hair color (LV 1–20)",
+       "Also for uncolored hair and men"
       ],
       "th": [
-       "คนที่ทำสีผมที่ร้าน",
-       "คนที่กังวลว่าสีผมจะซีดเร็ว"
+       "ผมทุกสี (LV 1–20)",
+       "คนที่ไม่ได้ทำสีและผู้ชายก็ใช้ได้"
       ],
       "zh": [
-       "在沙龙染发的人",
-       "担心掉色的人"
+       "任何发色（LV 1–20）",
+       "没染发的人、男性也适用"
       ]
      },
-     "_note": "特長・使い方・合う人は仮の文。価格・容量は未確認",
      "tag": "ColorCareShampoo",
-     "_tagNote": "Instagram のタグ。英字名から空白を除いた。迷った候補: カラーケアシャンプー／dotカラーケアシャンプー（日本の投稿はカナが多いかもしれない）"
+     "_tagNote": "Instagram のタグ。英字名から空白を除いた。迷った候補: カラーケアシャンプー／dotカラーケアシャンプー（日本の投稿はカナが多いかもしれない）",
+     "_note": "出どころ: T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md（Pon さん提供の dot. 資料を整理したもの、12/27）。価格は小売 THB 税込、容量も同じ資料。ja は資料どおり（来場者向けに言い方を整えた）。en・th・zh は AI の訳で未確認。全成分・FDA 番号・バーコードは画面に出さない（T-1701 の kb にある）"
     },
     {
      "id": "dot-mas",
      "name": "Murasaki Ash Shampoo",
+     "kana": "アッシュシャンプー",
      "img": "dot-mas",
      "cat": "hair",
-     "price": null,
+     "price": 780,
+     "size": "280 ml",
      "short": {
-      "ja": "アッシュ系のカラー向けのシャンプー",
-      "en": "Shampoo for ash-toned color",
-      "th": "แชมพูสำหรับผมสีโทนแอช",
-      "zh": "适合灰调染发的洗发水"
+      "ja": "オレンジみ・赤みを目立たなくするカラーシャンプー",
+      "en": "A color shampoo that tones down orange and red",
+      "th": "แชมพูเติมสีที่ช่วยลดโทนส้มและแดง",
+      "zh": "让橙色、红色调不那么明显的护色洗发水"
      },
      "features": {
       "ja": [
-       "アッシュ系のカラーをした髪に",
-       "紫（ムラサキ）のシャンプー",
-       "Color Care Shampoo と使い分けられる"
+       "オレンジっぽく見える明るい髪に（色素は青 2 種と茶）",
+       "週 2〜3 回、2〜3 分おいて流します。ほかの日は Color Care",
+       "オレンジっぽくなってきたら、これで目立たなくします"
       ],
       "en": [
-       "For ash-toned hair color",
-       "A purple (murasaki) shampoo",
-       "Use in turn with Color Care Shampoo"
+       "For bright hair that looks orange (two blue pigments and one brown)",
+       "2–3 times a week, leave 2–3 minutes, then rinse. Use Color Care on other days",
+       "When hair starts to look orange, this tones it down"
       ],
       "th": [
-       "สำหรับผมทำสีโทนแอช",
-       "แชมพูสีม่วง (มุราซากิ)",
-       "ใช้สลับกับ Color Care Shampoo ได้"
+       "สำหรับผมสว่างที่ดูออกส้ม (เม็ดสีฟ้า 2 ชนิดและสีน้ำตาล)",
+       "สัปดาห์ละ 2–3 ครั้ง ทิ้งไว้ 2–3 นาทีแล้วล้างออก วันอื่นใช้ Color Care",
+       "เมื่อผมเริ่มดูออกส้ม ใช้ตัวนี้ช่วยให้ดูน้อยลง"
       ],
       "zh": [
-       "适合染成灰调的头发",
-       "紫色（Murasaki）洗发水",
-       "可与 Color Care Shampoo 交替使用"
+       "适合看起来偏橙的亮色头发（2 种蓝色色素加棕色）",
+       "每周 2–3 次，停留 2–3 分钟后冲净。其他日子用 Color Care",
+       "头发开始偏橙时，用它让橙色不那么明显"
       ]
      },
      "howto": {
-      "ja": "髪をぬらして泡立て、全体になじませてからすすぎます。",
-      "en": "Lather into wet hair, spread evenly, then rinse.",
-      "th": "ตีฟองบนผมที่เปียก ให้ทั่วทั้งศีรษะ แล้วล้างออก",
-      "zh": "打湿头发后起泡，抹匀全头，再冲净。"
+      "ja": "先に Color Care で 1 回洗い、水気を切ります。色が強いところから全体につけて 2〜3 分おき（長くても 5 分）、よく流します。そのあと Treatment を使います。",
+      "en": "First wash once with Color Care and squeeze out the water. Apply from the most colored areas to all over, leave 2–3 minutes (5 at most), and rinse well. Then use Treatment.",
+      "th": "สระด้วย Color Care ก่อน 1 ครั้ง แล้วบีบน้ำออก ชโลมจากส่วนที่สีเข้มที่สุดให้ทั่ว ทิ้งไว้ 2–3 นาที (ไม่เกิน 5 นาที) แล้วล้างออกให้สะอาด จากนั้นใช้ Treatment",
+      "zh": "先用 Color Care 洗一次，挤干水分。从颜色最明显的地方开始涂满全头，停留 2–3 分钟（最长 5 分钟），充分冲净。之后使用 Treatment。"
      },
      "forWho": {
       "ja": [
-       "アッシュやベージュ系のカラーの人",
-       "黄みが出るのが気になる人"
+       "オレンジっぽく見える明るい髪（LV 12〜16）"
       ],
       "en": [
-       "People with ash or beige hair color",
-       "People who don't want brassy tones"
+       "Bright hair that looks orange (LV 12–16)"
       ],
       "th": [
-       "คนที่ทำสีผมโทนแอชหรือเบจ",
-       "คนที่ไม่อยากให้ผมออกสีเหลือง"
+       "ผมสว่างที่ดูออกส้ม (LV 12–16)"
       ],
       "zh": [
-       "染灰调或米色调的人",
-       "担心发色泛黄的人"
+       "看起来偏橙的亮色头发（LV 12–16）"
       ]
      },
-     "_note": "仮の文。化粧品の言い回しは Pon さん側で確認",
+     "caution": {
+      "ja": "黄色く見える髪に使うと、緑っぽく、くすんで見えやすくなります。白髪の方にはおすすめしません。使うときは手袋をしてください（ラベルの指示）。",
+      "en": "On hair that looks yellow, it can look greenish and dull. Not recommended for gray hair. Wear gloves when using (as the label says).",
+      "th": "หากใช้กับผมที่ดูออกเหลือง ผมอาจดูอมเขียวและหม่น ไม่แนะนำสำหรับผมหงอก ควรสวมถุงมือขณะใช้ (ตามที่ระบุบนฉลาก)",
+      "zh": "用在看起来偏黄的头发上，容易显得发绿、暗沉。不推荐白发人士使用。使用时请戴手套（按标签说明）。"
+     },
      "tag": "MurasakiAshShampoo",
-     "_tagNote": "Instagram のタグ。英字名から空白を除いた。迷った候補: ムラサキアッシュシャンプー／紫シャンプー（一般名で他社が混ざる）"
+     "_tagNote": "Instagram のタグ。英字名から空白を除いた。迷った候補: ムラサキアッシュシャンプー／アッシュシャンプー（一般名で他社が混ざる）",
+     "_note": "出どころ: T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md（Pon さん提供の dot. 資料を整理したもの、12/27）。価格は小売 THB 税込、容量も同じ資料。ja は資料どおり（来場者向けに言い方を整えた）。en・th・zh は AI の訳で未確認。全成分・FDA 番号・バーコードは画面に出さない（T-1701 の kb にある）"
+    },
+    {
+     "id": "dot-mps",
+     "name": "Murasaki Purple Shampoo",
+     "kana": "パープルシャンプー",
+     "img": null,
+     "cat": "hair",
+     "price": 780,
+     "size": "280 ml",
+     "short": {
+      "ja": "黄ばみを目立たなくするカラーシャンプー",
+      "en": "A color shampoo that tones down yellowness",
+      "th": "แชมพูเติมสีที่ช่วยลดความเหลือง",
+      "zh": "让黄色调不那么明显的护色洗发水"
+     },
+     "features": {
+      "ja": [
+       "ブリーチして黄色く見える髪に（色素は紫と青）",
+       "週 2〜3 回、2〜3 分おいて流します。ほかの日は Color Care",
+       "ブリーチした髪は黄ばみやすいので、紫を週に 2〜3 回"
+      ],
+      "en": [
+       "For bleached hair that looks yellow (purple and blue pigments)",
+       "2–3 times a week, leave 2–3 minutes, then rinse. Use Color Care on other days",
+       "Bleached hair turns yellow easily, so use the purple 2–3 times a week"
+      ],
+      "th": [
+       "สำหรับผมฟอกที่ดูออกเหลือง (เม็ดสีม่วงและฟ้า)",
+       "สัปดาห์ละ 2–3 ครั้ง ทิ้งไว้ 2–3 นาทีแล้วล้างออก วันอื่นใช้ Color Care",
+       "ผมฟอกเหลืองง่าย จึงควรใช้สีม่วงสัปดาห์ละ 2–3 ครั้ง"
+      ],
+      "zh": [
+       "适合漂过后看起来偏黄的头发（紫色和蓝色色素）",
+       "每周 2–3 次，停留 2–3 分钟后冲净。其他日子用 Color Care",
+       "漂过的头发容易泛黄，所以每周用 2–3 次紫色款"
+      ]
+     },
+     "howto": {
+      "ja": "先に Color Care で 1 回洗い、水気を切ります。色が強いところから全体につけて 2〜3 分おき（長くても 5 分）、よく流します。そのあと Treatment を使います。",
+      "en": "First wash once with Color Care and squeeze out the water. Apply from the most colored areas to all over, leave 2–3 minutes (5 at most), and rinse well. Then use Treatment.",
+      "th": "สระด้วย Color Care ก่อน 1 ครั้ง แล้วบีบน้ำออก ชโลมจากส่วนที่สีเข้มที่สุดให้ทั่ว ทิ้งไว้ 2–3 นาที (ไม่เกิน 5 นาที) แล้วล้างออกให้สะอาด จากนั้นใช้ Treatment",
+      "zh": "先用 Color Care 洗一次，挤干水分。从颜色最明显的地方开始涂满全头，停留 2–3 分钟（最长 5 分钟），充分冲净。之后使用 Treatment。"
+     },
+     "forWho": {
+      "ja": [
+       "ブリーチして黄色く見える髪（LV 16〜20）"
+      ],
+      "en": [
+       "Bleached hair that looks yellow (LV 16–20)"
+      ],
+      "th": [
+       "ผมฟอกที่ดูออกเหลือง (LV 16–20)"
+      ],
+      "zh": [
+       "漂过后看起来偏黄的头发（LV 16–20）"
+      ]
+     },
+     "caution": {
+      "ja": "白髪の方にはおすすめしません（白髪ぼかしで白っぽくしている方には使えます）。使うときは手袋をしてください（ラベルの指示）。",
+      "en": "Not recommended for gray hair (fine for hair lightened to blend gray). Wear gloves when using (as the label says).",
+      "th": "ไม่แนะนำสำหรับผมหงอก (ใช้ได้กับผมที่ทำให้สว่างเพื่อกลบผมหงอก) ควรสวมถุงมือขณะใช้ (ตามที่ระบุบนฉลาก)",
+      "zh": "不推荐白发人士使用（为遮盖白发而把头发调成浅白色的人可以使用）。使用时请戴手套（按标签说明）。"
+     },
+     "tag": "MurasakiPurpleShampoo",
+     "_tagNote": "Instagram のタグ。英字名から空白を除いた。迷った候補: パープルシャンプー／ムラサキシャンプー（一般名で他社が混ざる）",
+     "_note": "出どころ: T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md（Pon さん提供の dot. 資料を整理したもの、12/27）。価格は小売 THB 税込、容量も同じ資料。ja は資料どおり（来場者向けに言い方を整えた）。en・th・zh は AI の訳で未確認。全成分・FDA 番号・バーコードは画面に出さない（T-1701 の kb にある）。写真は未入手（Drive の 09_商品の写真とロゴ にある。Pon さん経由で依頼）。今は写真なしの見た目で出す"
+    },
+    {
+     "id": "dot-trt",
+     "name": "Treatment",
+     "kana": "トリートメント",
+     "img": null,
+     "cat": "hair",
+     "price": 680,
+     "size": "280 ml",
+     "short": {
+      "ja": "毎日の手触り・まとまりを整えるトリートメント",
+      "en": "A daily treatment for softer, more manageable hair",
+      "th": "ทรีตเมนต์สำหรับทุกวัน ช่วยให้ผมนุ่มและจัดทรงง่าย",
+      "zh": "日常使用的护发素，让头发顺滑、好打理"
+     },
+     "features": {
+      "ja": [
+       "毎日の手触り・まとまりを整えます",
+       "毎日、シャンプーのあとに 3〜5 分おいて流します",
+       "カラーのあと乾燥が気になる人に。迷ったら最初の 1 本"
+      ],
+      "en": [
+       "Makes hair feel smoother and easier to manage every day",
+       "Every day after shampoo, leave 3–5 minutes, then rinse",
+       "For dryness after coloring. If unsure, start with this one"
+      ],
+      "th": [
+       "ช่วยให้ผมนุ่มและจัดทรงง่ายทุกวัน",
+       "ใช้ทุกวันหลังสระ ทิ้งไว้ 3–5 นาทีแล้วล้างออก",
+       "สำหรับผมแห้งหลังทำสี ถ้าไม่แน่ใจ เริ่มจากขวดนี้"
+      ],
+      "zh": [
+       "让每天的发丝触感更顺滑、更好打理",
+       "每天洗发后停留 3–5 分钟再冲净",
+       "染后觉得干燥的人适用。拿不定主意时先选这一瓶"
+      ]
+     },
+     "howto": {
+      "ja": "シャンプーのあと、中間から毛先に均一につけて 3〜5 分おき、洗い流します。",
+      "en": "After shampoo, apply evenly from mid-lengths to ends, leave 3–5 minutes, then rinse.",
+      "th": "หลังสระ ชโลมให้ทั่วตั้งแต่กลางผมถึงปลายผม ทิ้งไว้ 3–5 นาทีแล้วล้างออก",
+      "zh": "洗发后，从发中到发梢均匀涂抹，停留 3–5 分钟后冲净。"
+     },
+     "forWho": {
+      "ja": [
+       "カラーした人みんな",
+       "迷ったら最初の 1 本に"
+      ],
+      "en": [
+       "Anyone with colored hair",
+       "A first bottle if you're unsure"
+      ],
+      "th": [
+       "ทุกคนที่ทำสีผม",
+       "ขวดแรกถ้ายังไม่แน่ใจ"
+      ],
+      "zh": [
+       "所有染过发的人",
+       "拿不定主意时的第一瓶"
+      ]
+     },
+     "caution": {
+      "ja": "頭皮にはつけないでください。",
+      "en": "Do not apply to the scalp.",
+      "th": "ห้ามชโลมที่หนังศีรษะ",
+      "zh": "请不要涂在头皮上。"
+     },
+     "tag": "dotTreatment",
+     "_tagNote": "Instagram のタグ。Treatment は一般名なのでブランド名を前に付けた（記号 . は除く）。迷った候補: dotトリートメント／Treatment（他社ばかりになる）",
+     "_note": "出どころ: T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md（Pon さん提供の dot. 資料を整理したもの、12/27）。価格は小売 THB 税込、容量も同じ資料。ja は資料どおり（来場者向けに言い方を整えた）。en・th・zh は AI の訳で未確認。全成分・FDA 番号・バーコードは画面に出さない（T-1701 の kb にある）。写真は未入手（Drive の 09_商品の写真とロゴ にある。Pon さん経由で依頼）。今は写真なしの見た目で出す"
+    },
+    {
+     "id": "dot-msk",
+     "name": "Premium Hair Mask",
+     "kana": "ヘアマスク",
+     "img": null,
+     "cat": "hair",
+     "price": 1190,
+     "size": "200 g",
+     "short": {
+      "ja": "週 2〜3 回の集中ケアのヘアマスク",
+      "en": "An intensive hair mask for 2–3 times a week",
+      "th": "มาสก์ผมสำหรับบำรุงเข้มข้น สัปดาห์ละ 2–3 ครั้ง",
+      "zh": "每周 2–3 次的集中护理发膜"
+     },
+     "features": {
+      "ja": [
+       "集中ケア用。Treatment より成分の種類が多い（58 種。Treatment は 33 種）",
+       "週 2〜3 回、5〜10 分おいて流します（傷みが強い髪は毎日でも）",
+       "Treatment が毎日のスキンケアなら、これは週 2〜3 回のパック"
+      ],
+      "en": [
+       "For intensive care, with more kinds of ingredients than Treatment (58 vs 33)",
+       "2–3 times a week, leave 5–10 minutes, then rinse (daily is fine for very damaged hair)",
+       "If Treatment is your daily skincare, this is your 2–3-times-a-week face mask"
+      ],
+      "th": [
+       "สำหรับบำรุงเข้มข้น มีส่วนผสมหลากหลายกว่า Treatment (58 ชนิด / Treatment 33 ชนิด)",
+       "สัปดาห์ละ 2–3 ครั้ง ทิ้งไว้ 5–10 นาทีแล้วล้างออก (ผมเสียมากใช้ทุกวันได้)",
+       "ถ้า Treatment คือสกินแคร์ประจำวัน ตัวนี้คือมาสก์หน้าสัปดาห์ละ 2–3 ครั้ง"
+      ],
+      "zh": [
+       "集中护理用，成分种类比 Treatment 多（58 种，Treatment 为 33 种）",
+       "每周 2–3 次，停留 5–10 分钟后冲净（受损严重的头发可每天用）",
+       "如果 Treatment 是每天的护肤，这款就是每周 2–3 次的面膜"
+      ]
+     },
+     "howto": {
+      "ja": "濡れた髪の中間から毛先にたっぷりつけて 5〜10 分おき、よく流します。Treatment の代わりに使えます。重ねて使ってもかまいません。",
+      "en": "Apply generously to wet hair from mid-lengths to ends, leave 5–10 minutes, and rinse well. Use it instead of Treatment, or on top of it.",
+      "th": "ชโลมให้ทั่วผมเปียกตั้งแต่กลางผมถึงปลายผม ทิ้งไว้ 5–10 นาทีแล้วล้างออกให้สะอาด ใช้แทน Treatment หรือใช้ร่วมกันก็ได้",
+      "zh": "在湿发的发中到发梢充分涂抹，停留 5–10 分钟后充分冲净。可以代替 Treatment，也可以叠加使用。"
+     },
+     "forWho": {
+      "ja": [
+       "ブリーチした髪",
+       "とても乾燥する髪"
+      ],
+      "en": [
+       "Bleached hair",
+       "Very dry hair"
+      ],
+      "th": [
+       "ผมที่ผ่านการฟอก",
+       "ผมแห้งมาก"
+      ],
+      "zh": [
+       "漂过的头发",
+       "非常干燥的头发"
+      ]
+     },
+     "caution": {
+      "ja": "頭皮にはつけないでください。",
+      "en": "Do not apply to the scalp.",
+      "th": "ห้ามชโลมที่หนังศีรษะ",
+      "zh": "请不要涂在头皮上。"
+     },
+     "tag": "dotHairMask",
+     "_tagNote": "Instagram のタグ。Hair Mask は一般名なのでブランド名を前に付けた（Premium は省いた）。迷った候補: dotPremiumHairMask／dotヘアマスク",
+     "_note": "出どころ: T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md（Pon さん提供の dot. 資料を整理したもの、12/27）。価格は小売 THB 税込、容量も同じ資料。ja は資料どおり（来場者向けに言い方を整えた）。en・th・zh は AI の訳で未確認。全成分・FDA 番号・バーコードは画面に出さない（T-1701 の kb にある）。写真は未入手（Drive の 09_商品の写真とロゴ にある。Pon さん経由で依頼）。今は写真なしの見た目で出す"
     },
     {
      "id": "dot-oil",
      "name": "Hair Oil Serum",
+     "kana": "ヘアオイル",
      "img": "dot-oil",
      "cat": "hair",
-     "price": null,
+     "price": 1090,
+     "size": "100 ml",
      "short": {
-      "ja": "洗い流さないヘアオイル",
-      "en": "Leave-in hair oil",
-      "th": "แฮร์ออยล์แบบไม่ต้องล้างออก",
-      "zh": "免洗护发油"
+      "ja": "仕上げの香りとツヤ。洗い流さないヘアオイル",
+      "en": "A leave-in hair oil for a finishing scent and shine",
+      "th": "แฮร์ออยล์แบบไม่ต้องล้างออก เพิ่มกลิ่นหอมและความเงางาม",
+      "zh": "免洗护发油，最后一步增添香气与光泽"
      },
      "features": {
       "ja": [
-       "乾かす前にも、乾かしたあとにも使える",
-       "毛先のまとまりに",
-       "カラーした髪の手ざわりを整える"
+       "仕上げの香りとツヤに。洗い流しません",
+       "香りはオレンジ・ピーチからローズ、サンダルウッドへ",
+       "毛先が広がる人、重いオイルが苦手な人に"
       ],
       "en": [
-       "Use before or after drying",
-       "Helps tame the ends",
-       "Smooths the feel of colored hair"
+       "For a finishing scent and shine. No rinsing",
+       "Scent: orange and peach, then rose, then sandalwood",
+       "For frizzy ends, and for people who dislike heavy oils"
       ],
       "th": [
-       "ใช้ได้ทั้งก่อนและหลังเป่าผม",
-       "ช่วยให้ปลายผมเรียบ",
-       "ช่วยให้ผมทำสีสัมผัสนุ่มขึ้น"
+       "เพิ่มกลิ่นหอมและความเงางามในขั้นตอนสุดท้าย ไม่ต้องล้างออก",
+       "กลิ่นส้มและพีช ตามด้วยกุหลาบ และไม้จันทน์",
+       "สำหรับคนที่ปลายผมชี้ฟู และคนที่ไม่ชอบออยล์หนัก ๆ"
       ],
       "zh": [
-       "吹干前、吹干后都能用",
-       "让发梢更服帖",
-       "改善染后头发的触感"
+       "最后一步增添香气与光泽，无需冲洗",
+       "香调：橙子、桃子 → 玫瑰 → 檀香",
+       "适合发梢毛躁、不喜欢厚重油感的人"
       ]
      },
      "howto": {
-      "ja": "タオルで水気をとった髪の毛先を中心になじませます。",
-      "en": "After towel-drying, smooth through the ends.",
-      "th": "หลังเช็ดผมหมาด ๆ ชโลมที่ปลายผม",
-      "zh": "用毛巾吸干水分后，重点涂抹在发梢。"
+      "ja": "乾かす前に 1〜2 プッシュを手のひらに伸ばし、毛先からつけます。乾かしたあとにも少しつけます。短い髪・男性は 1 プッシュから。",
+      "en": "Before drying, spread 1–2 pumps on your palms and apply from the ends. Add a little after drying too. Short hair or men: start with 1 pump.",
+      "th": "ก่อนเป่าผม กด 1–2 ครั้งลงบนฝ่ามือ แล้วชโลมจากปลายผม หลังเป่าแห้งเติมอีกเล็กน้อย ผมสั้นหรือผู้ชายเริ่มจาก 1 ครั้ง",
+      "zh": "吹干前取 1–2 泵在手心抹开，从发梢开始涂。吹干后再少量补一点。短发或男性从 1 泵开始。"
      },
      "forWho": {
       "ja": [
-       "毛先のパサつきが気になる人",
-       "カラーした髪の手ざわりを整えたい人"
+       "毛先が広がる人",
+       "重いオイルが苦手な人"
       ],
       "en": [
-       "People with dry ends",
-       "People who want smoother colored hair"
+       "People with frizzy ends",
+       "People who dislike heavy oils"
       ],
       "th": [
-       "คนที่ปลายผมแห้ง",
-       "คนที่อยากให้ผมทำสีนุ่มขึ้น"
+       "คนที่ปลายผมชี้ฟู",
+       "คนที่ไม่ชอบออยล์หนัก ๆ"
       ],
       "zh": [
-       "在意发梢干枯的人",
-       "想改善染后头发触感的人"
+       "发梢毛躁的人",
+       "不喜欢厚重油感的人"
       ]
      },
-     "_note": "仮の文",
+     "caution": {
+      "ja": "頭皮にはつけないでください。多くても 3 プッシュまでにしてください。",
+      "en": "Do not apply to the scalp. Use 3 pumps at most.",
+      "th": "ห้ามชโลมที่หนังศีรษะ ใช้ไม่เกิน 3 ครั้ง",
+      "zh": "请不要涂在头皮上。最多用 3 泵。"
+     },
      "tag": "dotHairOilSerum",
-     "_tagNote": "Instagram のタグ。Hair Oil Serum は一般名なのでブランド名を前に付けた（記号 . は除く）。迷った候補: HairOilSerum（他社ばかりになる）／dotヘアオイル"
+     "_tagNote": "Instagram のタグ。Hair Oil Serum は一般名なのでブランド名を前に付けた（記号 . は除く）。迷った候補: HairOilSerum（他社ばかりになる）／dotヘアオイル",
+     "_note": "出どころ: T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md（Pon さん提供の dot. 資料を整理したもの、12/27）。価格は小売 THB 税込、容量も同じ資料。ja は資料どおり（来場者向けに言い方を整えた）。en・th・zh は AI の訳で未確認。全成分・FDA 番号・バーコードは画面に出さない（T-1701 の kb にある）"
     }
    ],
-   "_igNote": "12/27 確認: instagram.com/dot.care_official/ は 200 で表示名「dot. care official」。公式サイト psmakuake.com は自動取得を弾く（Cloudflare）ため、サイトのリンクとは突き合わせていない（未確認）"
+   "_igNote": "12/27 確認: instagram.com/dot.care_official/ は 200 で表示名「dot. care official」。公式サイト psmakuake.com は自動取得を弾く（Cloudflare）ため、サイトのリンクとは突き合わせていない（未確認）",
+   "_productsNote": "12/27 第 10 段階: Pon さんの dot. 資料（T-1699 が整理した 01_商品データ.md）で 6 品にした。並びは資料どおり。ID は T-1701 の kb と同じ。資料どうしの食い違い（06_資料の食い違い一覧.md）は田中さんの判断待ちで、それまでは 01_商品データ.md の値を正とする"
   },
   {
    "id": "kose",
@@ -1986,6 +2207,85 @@
    ],
    "dot": [
     {
+     "id": "d-yellow",
+     "q": {
+      "ja": "ブリーチした髪の黄ばみが気になる",
+      "en": "My bleached hair looks yellow",
+      "th": "ผมฟอกแล้วดูออกเหลือง",
+      "zh": "漂过的头发泛黄，很在意"
+     },
+     "text": {
+      "ja": "黄色く見える髪には、紫の Murasaki Purple Shampoo があります。週 2〜3 回、2〜3 分おいて流し、ほかの日は Color Care で洗います。",
+      "en": "For hair that looks yellow, there's the purple Murasaki Purple Shampoo. Use it 2–3 times a week, leave 2–3 minutes, and wash with Color Care on other days.",
+      "th": "ผมที่ดูออกเหลือง มี Murasaki Purple Shampoo สีม่วง  ใช้สัปดาห์ละ 2–3 ครั้ง ทิ้งไว้ 2–3 นาทีแล้วล้างออก  วันอื่นสระด้วย Color Care",
+      "zh": "看起来偏黄的头发，可以用紫色的 Murasaki Purple Shampoo。每周 2–3 次，停留 2–3 分钟后冲净，其他日子用 Color Care 洗。"
+     },
+     "ids": [
+      {
+       "id": "dot-mps",
+       "fit": 2
+      },
+      {
+       "id": "dot-ccs",
+       "fit": 1
+      },
+      {
+       "id": "dot-msk",
+       "fit": 1
+      }
+     ]
+    },
+    {
+     "id": "d-matomari",
+     "q": {
+      "ja": "カラーした髪がまとまらない",
+      "en": "My colored hair won't stay smooth",
+      "th": "ผมทำสีแล้วจัดทรงยาก",
+      "zh": "染后的头发不好打理"
+     },
+     "text": {
+      "ja": "毎日の手触りとまとまりには Treatment があります。シャンプーのあと、中間から毛先につけて 3〜5 分おき、洗い流します。",
+      "en": "For daily smoothness and manageability, there's Treatment. After shampoo, apply from mid-lengths to ends, leave 3–5 minutes, then rinse.",
+      "th": "สำหรับความนุ่มและจัดทรงง่ายทุกวัน มี Treatment  หลังสระชโลมตั้งแต่กลางผมถึงปลายผม ทิ้งไว้ 3–5 นาทีแล้วล้างออก",
+      "zh": "想让每天的发丝顺滑好打理，可以用 Treatment。洗发后从发中到发梢涂抹，停留 3–5 分钟后冲净。"
+     },
+     "ids": [
+      {
+       "id": "dot-trt",
+       "fit": 2
+      },
+      {
+       "id": "dot-oil",
+       "fit": 1
+      }
+     ]
+    },
+    {
+     "id": "d-mask",
+     "q": {
+      "ja": "ブリーチした髪を集中ケアしたい",
+      "en": "I want intensive care for bleached hair",
+      "th": "อยากบำรุงผมฟอกแบบเข้มข้น",
+      "zh": "想集中护理漂过的头发"
+     },
+     "text": {
+      "ja": "週 2〜3 回の集中ケアには Premium Hair Mask があります。Treatment の代わりに、中間から毛先にたっぷりつけて 5〜10 分おきます。",
+      "en": "For intensive care 2–3 times a week, there's Premium Hair Mask. Instead of Treatment, apply generously from mid-lengths to ends and leave 5–10 minutes.",
+      "th": "สำหรับบำรุงเข้มข้นสัปดาห์ละ 2–3 ครั้ง มี Premium Hair Mask  ใช้แทน Treatment ชโลมให้ทั่วตั้งแต่กลางผมถึงปลายผม ทิ้งไว้ 5–10 นาที",
+      "zh": "每周 2–3 次的集中护理，可以用 Premium Hair Mask。代替 Treatment，在发中到发梢充分涂抹，停留 5–10 分钟。"
+     },
+     "ids": [
+      {
+       "id": "dot-msk",
+       "fit": 2
+      },
+      {
+       "id": "dot-trt",
+       "fit": 1
+      }
+     ]
+    },
+    {
      "id": "d-fade",
      "q": {
       "ja": "カラーした髪の色が抜けやすい",
@@ -1994,10 +2294,10 @@
       "zh": "染后的发色容易掉"
      },
      "text": {
-      "ja": "dot. にはカラーした髪のためのシャンプーが 2 つあります。毛先にはヘアオイルも使えます。",
-      "en": "dot. has two shampoos made for colored hair. There's also a hair oil for the ends.",
-      "th": "dot. มีแชมพูสำหรับผมทำสี 2 แบบ  และมีแฮร์ออยล์สำหรับปลายผมด้วย",
-      "zh": "dot. 有 2 款专为染后头发设计的洗发水。发梢还可以用护发油。"
+      "ja": "毎日のシャンプーは Color Care Shampoo です。色は足さないので、どんな髪色にも使えます。仕上げには Treatment を使ってください。",
+      "en": "For everyday washing, use Color Care Shampoo. It adds no color, so it suits any hair color. Finish with Treatment.",
+      "th": "แชมพูประจำวันคือ Color Care Shampoo  ไม่เติมสีจึงใช้ได้กับผมทุกสี  จากนั้นใช้ Treatment ต่อ",
+      "zh": "日常洗发用 Color Care Shampoo。它不添加颜色，任何发色都适用。最后请用 Treatment。"
      },
      "ids": [
       {
@@ -2005,7 +2305,7 @@
        "fit": 2
       },
       {
-       "id": "dot-mas",
+       "id": "dot-trt",
        "fit": 2
       },
       {
@@ -2017,20 +2317,24 @@
     {
      "id": "d-ash",
      "q": {
-      "ja": "アッシュの色を長くもたせたい",
-      "en": "I want my ash color to last",
-      "th": "อยากให้สีโทนแอชอยู่ได้นาน",
-      "zh": "想让灰调发色保持更久"
+      "ja": "アッシュの色にしたい",
+      "en": "I want an ash tone",
+      "th": "อยากได้ผมโทนแอช",
+      "zh": "想要灰调发色"
      },
      "text": {
-      "ja": "アッシュ系のカラー向けの紫のシャンプーがあります。毎日のシャンプーと使い分けられます。",
-      "en": "There's a purple shampoo for ash-toned color. You can use it in turn with your everyday shampoo.",
-      "th": "มีแชมพูสีม่วงสำหรับผมสีโทนแอช  ใช้สลับกับแชมพูประจำวันได้",
-      "zh": "有适合灰调染发的紫色洗发水。可以和日常洗发水交替使用。"
+      "ja": "アッシュにしたいときは、先に今の髪の色を見ます。オレンジっぽい髪には Murasaki Ash Shampoo、黄色く見える髪には Murasaki Purple Shampoo が合います。",
+      "en": "If you want an ash tone, first check your current hair color. Murasaki Ash Shampoo suits hair that looks orange, and Murasaki Purple Shampoo suits hair that looks yellow.",
+      "th": "ถ้าอยากได้โทนแอช ให้ดูสีผมตอนนี้ก่อน  ผมที่ดูออกส้มเหมาะกับ Murasaki Ash Shampoo  ผมที่ดูออกเหลืองเหมาะกับ Murasaki Purple Shampoo",
+      "zh": "想要灰调时，先看现在的发色。偏橙的头发适合 Murasaki Ash Shampoo，偏黄的头发适合 Murasaki Purple Shampoo。"
      },
      "ids": [
       {
        "id": "dot-mas",
+       "fit": 2
+      },
+      {
+       "id": "dot-mps",
        "fit": 2
       },
       {
@@ -2048,10 +2352,10 @@
       "zh": "在意发梢干枯"
      },
      "text": {
-      "ja": "毛先には洗い流さないヘアオイルがあります。乾かす前にも、乾かしたあとにも使えます。",
-      "en": "For the ends, there's a leave-in hair oil. Use it before or after drying.",
-      "th": "สำหรับปลายผมมีแฮร์ออยล์แบบไม่ต้องล้างออก  ใช้ได้ทั้งก่อนและหลังเป่าผม",
-      "zh": "发梢可以用免洗护发油。吹干前、吹干后都能用。"
+      "ja": "毛先の広がりには、洗い流さない Hair Oil Serum があります。乾かす前に 1〜2 プッシュ、毛先からつけます。",
+      "en": "For frizzy ends, there's Hair Oil Serum, a leave-in oil. Before drying, apply 1–2 pumps starting from the ends.",
+      "th": "สำหรับปลายผมชี้ฟู มี Hair Oil Serum แบบไม่ต้องล้างออก  ก่อนเป่าผมใช้ 1–2 ครั้ง ชโลมจากปลายผม",
+      "zh": "发梢毛躁可以用免洗的 Hair Oil Serum。吹干前取 1–2 泵，从发梢开始涂。"
      },
      "ids": [
       {
@@ -2073,10 +2377,10 @@
       "zh": "护发油什么时候用？"
      },
      "text": {
-      "ja": "タオルで水気をとったあと、毛先を中心になじませます。乾かしたあとにも使えます。",
-      "en": "After towel-drying, work it mainly into the ends. You can also use it after drying.",
-      "th": "หลังเช็ดผมด้วยผ้าขนหนู ให้ลูบลงบริเวณปลายผมเป็นหลัก  ใช้หลังเป่าแห้งก็ได้",
-      "zh": "用毛巾吸干水分后，重点涂抹在发梢。吹干后也可以用。"
+      "ja": "乾かす前に 1〜2 プッシュを手のひらに伸ばし、毛先からつけます。乾かしたあとにも少しつけます。",
+      "en": "Before drying, spread 1–2 pumps on your palms and apply from the ends. Add a little after drying too.",
+      "th": "ก่อนเป่าผม กด 1–2 ครั้งลงบนฝ่ามือแล้วชโลมจากปลายผม  หลังเป่าแห้งเติมอีกเล็กน้อย",
+      "zh": "吹干前取 1–2 泵在手心抹开，从发梢开始涂。吹干后再少量补一点。"
      },
      "ids": [
       {
@@ -2507,6 +2811,7 @@
     }
    ]
   },
-  "_thNote": "タイ語の文の区切りは空白 2 つ（cleanText が文に分けるため）。画面では 1 つにして出す"
+  "_thNote": "タイ語の文の区切りは空白 2 つ（cleanText が文に分けるため）。画面では 1 つにして出す",
+  "_dotNote": "12/27 第 10 段階: dot. の台本を Pon さんの資料（01_商品データ.md・03_選び方と使い方.md）に合わせた。d-yellow・d-matomari・d-mask を足し、d-fade・d-ash・d-ends・d-how の文と候補を資料どおりに直した。en・th・zh は AI の訳で未確認。新しい 3 本を先頭にして、相談を開いたときの候補に出るようにした。d-ash の質問は「長くもたせたい」をやめて「アッシュの色にしたい」に"
  }
 }

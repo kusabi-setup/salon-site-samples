@@ -36,7 +36,7 @@ body.noscroll{overflow:hidden}
 /* 背景（第 7 段階）: 要素は表紙と同じ大きさのまま、background-position を 72 秒で右へ 1080px・上へ 960px（タイル 2×1 枚分）動かして頭に戻す＝継ぎ目なしで一方向に流れる。約 20px/秒。
    巨大な要素＋transform をやめたのは WebKit で描かれない疑いがあるため。CSS が動かない端末では app.js の保険（requestAnimationFrame）が同じ速さで動かす。
    この背景だけは「動きを減らす」設定でも止めない（毎秒 20px の一方向のゆっくりした流れで、点滅・急な動きは無い） */
-:root{--jbh-css:"56"}
+:root{--jbh-css:"57"}
 .mz{position:absolute;inset:0;background-repeat:repeat;background-size:540px 960px;background-position:0 0;animation:mzflow 72s linear infinite}
 @keyframes mzflow{from{background-position:0 0}to{background-position:1080px -960px}}
 /* 歓迎の板は上の帯のすぐ下に上寄せ。収まらない端末では板の中だけ縦にスクロール（下に吹き出しの分を空ける） */
@@ -308,3 +308,9 @@ html:lang(zh) .lang button{font-family:Jost,"PingFang SC","Hiragino Sans GB","No
 .igtop small em,.igtop small i{font-style:normal;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .igtop small em{flex:0 100 auto;min-width:7.5em}.igtop small i{flex:0 1 auto;min-width:4em}
 .igtop:active{opacity:.85}
+
+/* 第 10 段階: 写真なしの名前・日本語名・気をつけること */
+.noimg{gap:6px;align-content:center;text-align:center}.noimg .ni-n{display:block;font-size:13px;line-height:1.4;color:#bbb;padding:0 14px;max-width:100%;overflow-wrap:anywhere}
+.phero>.noimg .ni-n{display:none}.phero>.noimg{align-content:start;padding-top:72px}.phero>.noimg>svg{width:40px;height:40px;opacity:.6}
+.pkana{margin:4px 0 0;font-size:13px;opacity:.8}
+.pcau .howto{border-left:2px solid #f4f1ec;padding-left:12px}
