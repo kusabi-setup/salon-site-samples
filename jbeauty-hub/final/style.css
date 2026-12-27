@@ -36,7 +36,7 @@ body.noscroll{overflow:hidden}
 /* 背景（第 7 段階）: 要素は表紙と同じ大きさのまま、background-position を 72 秒で右へ 1080px・上へ 960px（タイル 2×1 枚分）動かして頭に戻す＝継ぎ目なしで一方向に流れる。約 20px/秒。
    巨大な要素＋transform をやめたのは WebKit で描かれない疑いがあるため。CSS が動かない端末では app.js の保険（requestAnimationFrame）が同じ速さで動かす。
    この背景だけは「動きを減らす」設定でも止めない（毎秒 20px の一方向のゆっくりした流れで、点滅・急な動きは無い） */
-:root{--jbh-css:"55"}
+:root{--jbh-css:"56"}
 .mz{position:absolute;inset:0;background-repeat:repeat;background-size:540px 960px;background-position:0 0;animation:mzflow 72s linear infinite}
 @keyframes mzflow{from{background-position:0 0}to{background-position:1080px -960px}}
 /* 歓迎の板は上の帯のすぐ下に上寄せ。収まらない端末では板の中だけ縦にスクロール（下に吹き出しの分を空ける） */
@@ -297,3 +297,14 @@ body.gb .toast{bottom:calc(var(--tabh) + var(--sab) + 16px)}
 /* 中国語（簡体字）: 日本語のフォントより先に中国語のフォントを当てる（T-1698）。英字は Jost のまま */
 html:lang(zh) body,html:lang(zh) body *:not(svg):not(use){font-family:Jost,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Noto Sans JP",sans-serif!important}
 html:lang(zh) .lang button{font-family:Jost,"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif!important}
+
+/* 第 9 段階: 商品ページ冒頭の Instagram ボタン（塗り・幅いっぱい・副題は 1 行で省略） */
+.igtop{display:flex;align-items:center;gap:12px;width:100%;min-width:0;background:#f4f1ec;color:#111;padding:14px 16px;margin:0 0 18px;text-decoration:none}
+.igtop>svg{flex:none;width:22px;height:22px}
+.igtop>span{flex:1;min-width:0}
+.igtop b{display:block;font-size:16px;font-weight:600;line-height:1.35;word-break:auto-phrase;text-wrap:balance}
+/* 副題は 1 行。説明文を先に縮め（省略記号）、#タグはなるべく残す */
+.igtop small{display:flex;gap:6px;font-size:12px;line-height:1.5;margin-top:2px;opacity:.75;white-space:nowrap;min-width:0}
+.igtop small em,.igtop small i{font-style:normal;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.igtop small em{flex:0 100 auto;min-width:7.5em}.igtop small i{flex:0 1 auto;min-width:4em}
+.igtop:active{opacity:.85}
