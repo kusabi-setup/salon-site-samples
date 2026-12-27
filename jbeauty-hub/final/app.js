@@ -6,6 +6,9 @@
    相談: askAI（台本。本物の Claude に替えるときはこの関数だけ）→ cleanText と rankIds（決まり 1〜5）→ 画面 */
 (function () {
   "use strict";
+  /* 第 21 段階: 配色の見比べ用。?pal=1〜5 で CSS 変数を切り替える（指定なしは版 69 の配色のまま） */
+  var PAL = ((location.search.match(/[?&]pal=([1-5])\b/) || [])[1]) || "";
+  if (PAL) document.documentElement.setAttribute("data-pal", PAL);
   var app = document.getElementById("app"), topEl = document.getElementById("top"), ov = document.getElementById("ov");
   var D, brandBy = {}, productBy = {}, catBy = {}, tableOrder = {};
   /* 言語の一覧。繁体字を足すときは LANGS・LABEL・HTML_LANG・PREFIX に zht を足す（判断 H 待ち。T-1698） */
@@ -580,7 +583,10 @@
   function posRow(p, b) {
     var sec = posSec(p); if (!sec) return "";
     var lv = posLv(p), shortT = x("soldAt").replace("{z}", secsLabel([sec])), longT = lv ? x("soldAtL").replace("{z}", secsLabel([sec])).replace("{l}", lv) : shortT;
-    return '<a class="ppos" href="' + posHref(p) + '" data-act="buybooth" data-pos="top" data-brand="' + b.id + '" data-short="' + esc(shortT) + '">' + ic("map") + "<span><b>" + esc(longT) + "</b><em> · " + esc(x("onMap")) + "</em></span>" + ic("arrow") + "</a>";
+    /* 第 21 段階: 棚「L-3」と段「上から 2 段目」を札（.tg）で包む。文字は同じ。札の見た目は配色案（?pal）でだけ付く */
+    var tagged = esc(longT).replace(esc(sec), '<span class="tg">' + esc(sec) + "</span>");
+    if (lv) { var lvT = esc(x("lvRow").replace("{l}", lv)), at = tagged.toLowerCase().indexOf(lvT.toLowerCase()); if (at >= 0) tagged = tagged.slice(0, at) + '<span class="tg">' + tagged.slice(at, at + lvT.length) + "</span>" + tagged.slice(at + lvT.length); }
+    return '<a class="ppos" href="' + posHref(p) + '" data-act="buybooth" data-pos="top" data-brand="' + b.id + '" data-short="' + esc(shortT) + '">' + ic("map") + "<span><b>" + tagged + "</b><em> · " + esc(x("onMap")) + "</em></span>" + ic("arrow") + "</a>";
   }
   function igTop(p, b) {
     if (!p.tag) return "";
@@ -769,7 +775,7 @@
       var b = brandBy[r.id]; if (b && !keep) count("brandview:" + r.id);
       if (tab && BRAND_SECS.indexOf(tab) < 0) tab = null;
       html = viewBrand(r.id);
-    } else if (r.name === "product") { html = viewProduct(r.id); if (!keep) count("productview:" + r.id); }
+    } else if (r.name === "product") { html = viewProduct(r.id); navOn = "items"; if (!keep) count("productview:" + r.id); }
     else if (r.name === "cat" || r.name === "worry") { html = r.name === "cat" && r.id ? viewCat(r.id) : viewCats(); navOn = "items"; }
     else if (r.name === "map") { html = viewMap(r.q); navOn = "map"; }
     else if (r.name === "join") { html = viewJoin(r.id, r.sub); }
@@ -890,7 +896,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (ov.innerHTML) closeOverlay(); else if (tab) setTab(null); } });
   window.addEventListener("hashchange", function () { render(false); });
 
-  fetch("../_shared/jbh-data.json?v=69").then(function (r) { return r.json(); }).then(function (data) {
+  fetch("../_shared/jbh-data.json?v=70").then(function (r) { return r.json(); }).then(function (data) {
     D = data;
     var n = 0;
     D.brands.forEach(function (b) { brandBy[b.id] = b; b.products.forEach(function (p) { p.brand = b.id; productBy[p.id] = p; tableOrder[p.id] = n++; }); });
@@ -901,7 +907,7 @@
       history.replaceState(null, "", location.pathname + "#/brand/" + qs.get("brand"));
     }
     /* 確かめ用（画面からは使わない） */
-    window.JBH = { ver: "69", posText: posText, posHref: posHref, askAI: askAI, askScript: askScript, lastAsk: function () { return lastAsk; }, rankIds: rankIds, cleanText: cleanText, data: D };
+    window.JBH = { ver: "70", pal: PAL, posText: posText, posHref: posHref, askAI: askAI, askScript: askScript, lastAsk: function () { return lastAsk; }, rankIds: rankIds, cleanText: cleanText, data: D };
     render(false);
   }).catch(function () { app.innerHTML = '<p class="pg">データを読み込めませんでした（http で開いてください）。</p>'; });
 })();

@@ -38,7 +38,7 @@ body.noscroll{overflow:hidden}
 /* 背景（第 7 段階）: 要素は表紙と同じ大きさのまま、background-position を 72 秒で右へ 1080px・上へ 960px（タイル 2×1 枚分）動かして頭に戻す＝継ぎ目なしで一方向に流れる。約 20px/秒。
    巨大な要素＋transform をやめたのは WebKit で描かれない疑いがあるため。CSS が動かない端末では app.js の保険（requestAnimationFrame）が同じ速さで動かす。
    この背景だけは「動きを減らす」設定でも止めない（毎秒 20px の一方向のゆっくりした流れで、点滅・急な動きは無い） */
-:root{--jbh-css:"69"}
+:root{--jbh-css:"70"}
 .mz{position:absolute;inset:0;background-repeat:repeat;background-size:540px 960px;background-position:0 0;animation:mzflow 72s linear infinite}
 @keyframes mzflow{from{background-position:0 0}to{background-position:1080px -960px}}
 /* 歓迎の板は上の帯のすぐ下に上寄せ。収まらない端末では板の中だけ縦にスクロール（下に吹き出しの分を空ける） */
@@ -337,20 +337,20 @@ html:lang(zh) .lang button{font-family:Jost,"PingFang SC","Hiragino Sans GB","No
 .m-tb,.m-ch{fill:none;stroke:rgba(43,36,32,0.44);stroke-width:1}
 .m-ar{fill:none;stroke:rgba(43,36,32,0.48);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
 .m-t{font-size:2.3px;font-weight:300;letter-spacing:.55px;opacity:.6}.m-t.s{font-size:1.9px}.m-t.e{text-anchor:end;opacity:.75}
-.m-l{font-size:6.4px;font-weight:300;letter-spacing:.3px}.m-l.sm{font-size:4.6px;opacity:.85}.m-l.on{fill:#a44f5b;opacity:1}
+.m-l{font-size:6.4px;font-weight:300;letter-spacing:.3px}.m-l.sm{font-size:4.6px;opacity:.85}.m-l.on{fill:var(--rose-d);opacity:1}
 .m-b{font-size:2.2px;font-weight:300;letter-spacing:.3px;opacity:.7}
 .m-n{font-size:4.9px;font-weight:400;letter-spacing:-.08px}
 .m-z,.m-c{cursor:pointer;outline:none}
 .m-s{stroke:rgba(43,36,32,0.304);stroke-width:1;transition:fill .2s}
 .vac .m-s{fill:rgba(43,36,32,0.03)}.vac .m-n{opacity:.45}.vac .m-l{opacity:.5}
 .br .m-s{fill:rgba(43,36,32,0.16)}
-.on .m-s{fill:#a44f5b;stroke:#a44f5b}.on .m-n,.on .m-l,.on .m-b{fill:#fff;opacity:1}
-.m-z.wall.br .m-s{fill:rgba(43,36,32,0.34)}.m-z.wall .m-l{fill:var(--ink)}.m-z.wall.on .m-l{fill:#a44f5b}
+.on .m-s{fill:var(--rose-d);stroke:var(--rose-d)}.on .m-n,.on .m-l,.on .m-b{fill:#fff;opacity:1}
+.m-z.wall.br .m-s{fill:rgba(43,36,32,0.34)}.m-z.wall .m-l{fill:var(--ink)}.m-z.wall.on .m-l{fill:var(--rose-d)}
 .m-z:hover .m-s,.m-c:hover .m-s,.m-z:focus-visible .m-s,.m-c:focus-visible .m-s{fill:rgba(43,36,32,0.28)}
-.m-z.on:hover .m-s,.m-c.on:hover .m-s{fill:#c27079}
+.m-z.on:hover .m-s,.m-c.on:hover .m-s{fill:var(--rose)}
 .m-leg{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 6px 2px;font:300 11px/1.4 Jost,"Noto Sans JP","Noto Sans Thai",sans-serif;letter-spacing:.06em;opacity:.8}
 .m-leg span{display:inline-flex;align-items:center;gap:6px}.m-leg i{display:inline-block;width:9px;height:9px;flex:none;border:1px solid rgba(43,36,32,0.304)}
-.m-leg .lg-on{background:#a44f5b;border-color:#a44f5b}.m-leg .lg-br{background:rgba(43,36,32,0.16)}.m-leg .lg-tb{border-radius:50%;border-color:rgba(43,36,32,0.44)}
+.m-leg .lg-on{background:var(--rose-d);border-color:var(--rose-d)}.m-leg .lg-br{background:rgba(43,36,32,0.16)}.m-leg .lg-tb{border-radius:50%;border-color:rgba(43,36,32,0.44)}
 @media (min-width:700px){.pg.pg-map{max-width:900px}}
 .pc-card small,.pgrid small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 第 18 段階: 商品ページの見出し直下の「棚 L-3 で販売中 · 地図で見る」 */
@@ -360,7 +360,7 @@ html:lang(zh) .lang button{font-family:Jost,"PingFang SC","Hiragino Sans GB","No
 .spot2{margin:16px 0 4px;border:1px solid rgba(43,36,32,0.28);padding:14px}
 .s2-p{display:flex;align-items:center;gap:12px;min-width:0}.s2-p img,.s2-p .noimg{flex:none;width:56px;height:56px;object-fit:cover}
 .s2-p span{min-width:0}.s2-p b{display:block;font-weight:400;font-size:16px;line-height:1.35}.s2-p small{display:block;font-size:12px;opacity:.82;margin-top:2px}
-.s2-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.s2-pills span{border:1px solid #b4606b;color:var(--ink);background:rgba(180,96,107,.18);padding:3px 10px;font-size:13px;letter-spacing:.04em}
+.s2-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.s2-pills span{border:1px solid var(--rose);color:var(--ink);background:rgba(180,96,107,.18);padding:3px 10px;font-size:13px;letter-spacing:.04em}
 .s2-note{margin:10px 0 0;font-size:11px;opacity:.78}
 .fo{margin:14px 0 0}.spot2 .fo{margin-top:12px}
 .fo-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;letter-spacing:.06em;margin:0 0 6px}.fo-h em{font-style:normal;opacity:.78;font-size:11px}
@@ -369,7 +369,7 @@ html:lang(zh) .lang button{font-family:Jost,"PingFang SC","Hiragino Sans GB","No
 .fo-l{flex:none;width:48px;display:flex;align-items:center;justify-content:center;font-size:11px;opacity:.85;border-right:1px solid rgba(43,36,32,0.224)}
 .fo-s{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:2px solid rgba(43,36,32,0.32)}
 .fo-s a{display:block;width:38px;height:38px;flex:none;opacity:.8}.fo-s img,.fo-s .noimg{width:100%;height:100%;object-fit:cover;display:block}
-.fo-r.on{background:#a44f5b}.fo-r.on .fo-l{opacity:1;color:#fff;font-weight:500;border-right-color:rgba(255,255,255,.5)}.fo-r.on .fo-s{border-bottom-color:rgba(255,255,255,.6)}
+.fo-r.on{background:var(--rose-d)}.fo-r.on .fo-l{opacity:1;color:#fff;font-weight:500;border-right-color:rgba(255,255,255,.5)}.fo-r.on .fo-s{border-bottom-color:rgba(255,255,255,.6)}
 .fo-s a.me{width:46px;height:46px;opacity:1;outline:2px solid #fff;outline-offset:-2px}
 .ppos b{font-weight:400}
 /* 第 20 段階: 地図（SVG）と正面図はベージュの配色に（地 #fffdf9・区画 #efe7dc・罫 #cfc3b5・見ている区画はローズ・文字は焦げ茶） */
@@ -387,7 +387,7 @@ html:lang(zh) .lang button{font-family:Jost,"PingFang SC","Hiragino Sans GB","No
 .ppos{background:var(--card);border-color:var(--line)}.ppos em{opacity:1;color:var(--sub)}
 /* 第 20 段階: 写真の上は暖色の暗い敷き（#2b2420 の 55%）＋白文字。上の帯は写真の上では白（差の合成）、帯が地色になったら焦げ茶 */
 .cover,.phero,.bhero,.plate{color:#fff}
-.plate{background:rgba(43,36,32,.55)}
+.plate{background:var(--plate,rgba(43,36,32,.55))}
 .top{color:#fff}.top.solid{color:var(--ink)}
 /* 第 20 段階: LINE の 1 問目「今ご興味のあるもの」（複数選択。選ぶとローズ）と、報告の「興味のある分野」 */
 .ln-chip.on{background:var(--rose-d);border-color:var(--rose-d);color:#fff}
@@ -401,3 +401,33 @@ html:lang(zh) .lang button{font-family:Jost,"PingFang SC","Hiragino Sans GB","No
 /* 版 69: 名前が長くなったので、狭い画面ではロゴの字間と言語の間隔を詰めて 1 行に収める（言語切替は折らない） */
 .lang{flex:none;white-space:nowrap}.logo{min-width:0;overflow:hidden;text-overflow:clip}
 @media (max-width:359px){.top,.top.solid{padding-left:14px;padding-right:14px}.logo{letter-spacing:.06em;font-size:14px}.lang{gap:9px}}
+
+/* ===== 第 21 段階: 配色 5 案（?pal=1〜5）。指定なしは上の版 69 の配色のまま =====
+   変えるのは色と線の扱いだけ（配置・文言・機能は同じ）。強調色を使うのは 棚の札 2 つ・正面図の段・地図への行・下のナビの選択中 だけ。
+   共通の直し: 箱の罫を細く淡く（帯・カードは塗りの差で分ける）、地の黄みを抜く */
+html[data-pal] .ppos{border-color:var(--line);border-left:2px solid var(--rose)}
+html[data-pal] .ppos>svg:first-child{color:var(--rose-d)}
+html[data-pal] .ppos .tg{display:inline-block;color:var(--rose-d);border:1px solid var(--rose);padding:0 6px;margin:0 1px;line-height:1.5;font-weight:500}
+html[data-pal] .igtop,html[data-pal] .psample,html[data-pal] .pline{border-color:var(--line)}
+html[data-pal] .gbar a.on{color:var(--ink);border-bottom-color:var(--rose)}
+html[data-pal] .sh-tabs button.on{border-bottom-color:var(--rose)}
+/* 案 1 生成り × 墨 × 鈍い金: 静かな高級感。罫は髪の毛ほどに、カードは塗らない */
+html[data-pal="1"]{--bg:#faf7f2;--card:#fffdfa;--soft:#f1ece4;--line:#e9e3da;--line2:#d6ccbe;--ink:#1f1b18;--sub:#665d55;--rose:#9a7b4f;--rose-d:#7a5f3a;--rose-t:rgba(154,123,79,.12);--plate:rgba(31,27,24,.55)}
+html[data-pal="1"] .igtop,html[data-pal="1"] .ppos{background:transparent}
+html[data-pal="1"] .lbl{letter-spacing:.32em}
+/* 案 2 白 × 薄灰 × ローズゴールド: 百貨店の化粧品カウンター。罫を消し、薄灰の面で区切る */
+html[data-pal="2"]{--bg:#ffffff;--card:#f7f5f3;--soft:#efebe7;--line:#ece7e2;--line2:#d8d0c9;--ink:#222222;--sub:#666160;--rose:#b7836f;--rose-d:#8c5a47;--rose-t:rgba(183,131,111,.12);--plate:rgba(34,34,34,.5)}
+html[data-pal="2"] .igtop,html[data-pal="2"] .ppos,html[data-pal="2"] .psample,html[data-pal="2"] .pline{background:var(--card);border-color:transparent}
+html[data-pal="2"] .ppos{border-left-color:var(--rose)}
+/* 案 3 桜 × 深緑: 日本らしさを色で。淡い桜の地に、深緑を細く効かせる */
+html[data-pal="3"]{--bg:#fbf3f1;--card:#fffafa;--soft:#f4e7e3;--line:#eedfda;--line2:#dcc6c0;--ink:#2a2220;--sub:#6b5d59;--rose:#2f5d4a;--rose-d:#2f5d4a;--rose-t:rgba(47,93,74,.1);--plate:rgba(42,34,32,.52)}
+/* 案 4 砂 × 藍: 落ち着き・信頼。グレージュの地に白いカード、藍は線と札だけ */
+html[data-pal="4"]{--bg:#f3efe9;--card:#fbf9f6;--soft:#e9e3da;--line:#e2dbd1;--line2:#c9bfb2;--ink:#26231f;--sub:#635d55;--rose:#1f3a5f;--rose-d:#1f3a5f;--rose-t:rgba(31,58,95,.1);--plate:rgba(24,30,40,.55)}
+html[data-pal="4"] .igtop,html[data-pal="4"] .ppos,html[data-pal="4"] .psample,html[data-pal="4"] .pline{background:var(--card);border-color:transparent}
+html[data-pal="4"] .ppos{border-left-color:var(--rose)}
+/* 案 5 白 × 黒 × 朱の一点: 和のミニマル。罫は黒の細線、朱は地図への行（棚の札）と正面図の段だけ。ナビの選択中は黒 */
+html[data-pal="5"]{--bg:#ffffff;--card:#ffffff;--soft:#f3f3f3;--line:#e4e4e4;--line2:#bdbdbd;--ink:#111111;--sub:#5c5c5c;--rose:#c0392b;--rose-d:#b03226;--rose-t:rgba(192,57,43,.08);--plate:rgba(17,17,17,.55)}
+html[data-pal="5"] .igtop,html[data-pal="5"] .psample,html[data-pal="5"] .pline{border-color:#111}
+html[data-pal="5"] .gbar a.on,html[data-pal="5"] .sh-tabs button.on{border-bottom-color:#111}
+html[data-pal="5"] .top.solid,html[data-pal="5"] .gbar{background:rgba(255,255,255,.95)}
+html[data-pal] .top.solid,html[data-pal] .gbar,html[data-pal] .sheet{background:color-mix(in srgb,var(--bg) 94%,transparent)}
