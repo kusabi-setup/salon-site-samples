@@ -421,24 +421,28 @@
      },
      "features": {
       "ja": [
-       "色は足さないので、どんな髪色にも毎日使えます",
-       "硬水の国でも、毎日洗うことを考えて作りました",
-       "香りは熟した洋梨から白いフリージア、やわらかなウッディへ"
+       "色は足さないから、どんな髪色でも毎日使える土台のシャンプー",
+       "硬水の国でも毎日洗えるよう考えた、やさしい洗い心地",
+       "香りは熟した洋梨から白いフリージア、やわらかなウッディへ",
+       "日本のサロン発。日本の美容師が開発し、タイで製造"
       ],
       "en": [
-       "It adds no color, so any hair color can use it every day",
-       "Made with daily washing in hard-water countries in mind",
-       "Scent: ripe pear, then white freesia, then soft woods"
+       "Adds no color, so it's an everyday base shampoo for any hair color",
+       "A gentle wash designed for daily use even in hard-water countries",
+       "Scent: ripe pear, then white freesia, then soft woods",
+       "Born in a Japanese salon, developed by Japanese stylists, made in Thailand"
       ],
       "th": [
-       "ไม่เติมสี จึงใช้ได้ทุกวันกับผมทุกสี",
-       "ออกแบบโดยคำนึงถึงการสระทุกวันในประเทศที่น้ำกระด้าง",
-       "กลิ่นลูกแพร์สุก ตามด้วยดอกฟรีเซียขาว และไม้หอมนุ่ม ๆ"
+       "ไม่เติมสี จึงเป็นแชมพูพื้นฐานที่ใช้ได้ทุกวันกับผมทุกสี",
+       "สระได้อย่างอ่อนโยน ออกแบบให้ใช้ทุกวันแม้ในประเทศที่น้ำกระด้าง",
+       "กลิ่นลูกแพร์สุก ตามด้วยดอกฟรีเซียขาว และไม้หอมนุ่ม ๆ",
+       "จากซาลอนญี่ปุ่น พัฒนาโดยช่างทำผมญี่ปุ่น ผลิตในไทย"
       ],
       "zh": [
-       "不添加颜色，任何发色都能每天使用",
-       "考虑到在硬水国家也要每天洗发而设计",
-       "香调：成熟洋梨 → 白色小苍兰 → 柔和木香"
+       "不添加颜色，是任何发色都能每天用的基础洗发水",
+       "考虑到硬水国家也能每天洗，洗感温和",
+       "香调：成熟洋梨 → 白色小苍兰 → 柔和木香",
+       "源自日本沙龙，由日本美发师开发，在泰国生产"
       ]
      },
      "howto": {
@@ -468,7 +472,12 @@
      "tag": "ColorCareShampoo",
      "_tagNote": "Instagram のタグ。英字名から空白を除いた。迷った候補: カラーケアシャンプー／dotカラーケアシャンプー（日本の投稿はカナが多いかもしれない）",
      "_note": "出どころ: T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md（Pon さん提供の dot. 資料を整理したもの、12/27）。価格は小売 THB 税込、容量も同じ資料。ja は資料どおり（来場者向けに言い方を整えた）。en・th・zh は AI の訳で未確認。全成分・FDA 番号・バーコードは画面に出さない（T-1701 の kb にある）。写真は Pon さん共有の Drive「09_商品の写真とロゴ」（12/27）の背景あり版を webp にしたもの",
-     "imgPos": "50% 76%"
+     "imgPos": "50% 76%",
+     "_src": [
+      "T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md",
+      "T-1699 input/drive/01_AIに読ませる文章/03_選び方と使い方.md",
+      "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
+     ]
     },
     {
      "id": "dot-mas",
@@ -486,24 +495,24 @@
      },
      "features": {
       "ja": [
-       "オレンジっぽく見える明るい髪に（色素は青 2 種と茶）",
-       "週 2〜3 回、2〜3 分おいて流します。ほかの日は Color Care",
-       "オレンジっぽくなってきたら、これで目立たなくします"
+       "青 2 種と茶の色素で、オレンジみ・赤みを目立たなくする",
+       "オレンジの反対色の青で打ち消す、色のしくみを使った一本",
+       "2〜3 分おいて流すだけ。週 2〜3 回、ほかの日は Color Care"
       ],
       "en": [
-       "For bright hair that looks orange (two blue pigments and one brown)",
-       "2–3 times a week, leave 2–3 minutes, then rinse. Use Color Care on other days",
-       "When hair starts to look orange, this tones it down"
+       "Two blue pigments and one brown tone down orange and red",
+       "Uses color theory: blue, the opposite of orange, cancels it out",
+       "Just leave 2–3 minutes and rinse; 2–3 times a week, Color Care on other days"
       ],
       "th": [
-       "สำหรับผมสว่างที่ดูออกส้ม (เม็ดสีฟ้า 2 ชนิดและสีน้ำตาล)",
-       "สัปดาห์ละ 2–3 ครั้ง ทิ้งไว้ 2–3 นาทีแล้วล้างออก วันอื่นใช้ Color Care",
-       "เมื่อผมเริ่มดูออกส้ม ใช้ตัวนี้ช่วยให้ดูน้อยลง"
+       "เม็ดสีฟ้า 2 ชนิดและสีน้ำตาล ช่วยลดโทนส้มและแดง",
+       "ใช้หลักสีตรงข้าม สีฟ้าช่วยหักล้างโทนส้ม",
+       "ทิ้งไว้ 2–3 นาทีแล้วล้างออก สัปดาห์ละ 2–3 ครั้ง วันอื่นใช้ Color Care"
       ],
       "zh": [
-       "适合看起来偏橙的亮色头发（2 种蓝色色素加棕色）",
-       "每周 2–3 次，停留 2–3 分钟后冲净。其他日子用 Color Care",
-       "头发开始偏橙时，用它让橙色不那么明显"
+       "2 种蓝色色素加棕色，让橙色、红色调不那么明显",
+       "利用互补色原理：用橙色的对比色蓝色来中和",
+       "只需停留 2–3 分钟再冲净；每周 2–3 次，其他日子用 Color Care"
       ]
      },
      "howto": {
@@ -536,7 +545,12 @@
      "_tagNote": "Instagram のタグ。英字名から空白を除いた。迷った候補: ムラサキアッシュシャンプー／アッシュシャンプー（一般名で他社が混ざる）",
      "_note": "出どころ: T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md（Pon さん提供の dot. 資料を整理したもの、12/27）。価格は小売 THB 税込、容量も同じ資料。ja は資料どおり（来場者向けに言い方を整えた）。en・th・zh は AI の訳で未確認。全成分・FDA 番号・バーコードは画面に出さない（T-1701 の kb にある）。写真は Pon さん共有の Drive「09_商品の写真とロゴ」（12/27）の背景あり版を webp にしたもの",
      "colorChart": "dot-cc-ash",
-     "imgPos": "50% 70%"
+     "imgPos": "50% 70%",
+     "_src": [
+      "T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md",
+      "T-1699 input/drive/01_AIに読ませる文章/03_選び方と使い方.md",
+      "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
+     ]
     },
     {
      "id": "dot-mps",
@@ -554,24 +568,24 @@
      },
      "features": {
       "ja": [
-       "ブリーチして黄色く見える髪に（色素は紫と青）",
-       "週 2〜3 回、2〜3 分おいて流します。ほかの日は Color Care",
-       "ブリーチした髪は黄ばみやすいので、紫を週に 2〜3 回"
+       "紫と青の色素で、ブリーチ後の黄ばみを目立たなくする",
+       "黄色の反対色の紫で打ち消す、色のしくみを使った一本",
+       "2〜3 分おいて流すだけ。週 2〜3 回、ほかの日は Color Care"
       ],
       "en": [
-       "For bleached hair that looks yellow (purple and blue pigments)",
-       "2–3 times a week, leave 2–3 minutes, then rinse. Use Color Care on other days",
-       "Bleached hair turns yellow easily, so use the purple 2–3 times a week"
+       "Purple and blue pigments tone down yellow after bleaching",
+       "Uses color theory: purple, the opposite of yellow, cancels it out",
+       "Just leave 2–3 minutes and rinse; 2–3 times a week, Color Care on other days"
       ],
       "th": [
-       "สำหรับผมฟอกที่ดูออกเหลือง (เม็ดสีม่วงและฟ้า)",
-       "สัปดาห์ละ 2–3 ครั้ง ทิ้งไว้ 2–3 นาทีแล้วล้างออก วันอื่นใช้ Color Care",
-       "ผมฟอกเหลืองง่าย จึงควรใช้สีม่วงสัปดาห์ละ 2–3 ครั้ง"
+       "เม็ดสีม่วงและฟ้า ช่วยลดความเหลืองหลังฟอกผม",
+       "ใช้หลักสีตรงข้าม สีม่วงช่วยหักล้างโทนเหลือง",
+       "ทิ้งไว้ 2–3 นาทีแล้วล้างออก สัปดาห์ละ 2–3 ครั้ง วันอื่นใช้ Color Care"
       ],
       "zh": [
-       "适合漂过后看起来偏黄的头发（紫色和蓝色色素）",
-       "每周 2–3 次，停留 2–3 分钟后冲净。其他日子用 Color Care",
-       "漂过的头发容易泛黄，所以每周用 2–3 次紫色款"
+       "紫色和蓝色色素，让漂后的黄色调不那么明显",
+       "利用互补色原理：用黄色的对比色紫色来中和",
+       "只需停留 2–3 分钟再冲净；每周 2–3 次，其他日子用 Color Care"
       ]
      },
      "howto": {
@@ -604,7 +618,12 @@
      "_tagNote": "Instagram のタグ。英字名から空白を除いた。迷った候補: パープルシャンプー／ムラサキシャンプー（一般名で他社が混ざる）",
      "_note": "出どころ: T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md（Pon さん提供の dot. 資料を整理したもの、12/27）。価格は小売 THB 税込、容量も同じ資料。ja は資料どおり（来場者向けに言い方を整えた）。en・th・zh は AI の訳で未確認。全成分・FDA 番号・バーコードは画面に出さない（T-1701 の kb にある）。写真は Pon さん共有の Drive「09_商品の写真とロゴ」（12/27）の背景あり版を webp にしたもの",
      "colorChart": "dot-cc-purple",
-     "imgPos": "50% 74%"
+     "imgPos": "50% 74%",
+     "_src": [
+      "T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md",
+      "T-1699 input/drive/01_AIに読ませる文章/03_選び方と使い方.md",
+      "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
+     ]
     },
     {
      "id": "dot-trt",
@@ -622,24 +641,28 @@
      },
      "features": {
       "ja": [
-       "毎日の手触り・まとまりを整えます",
-       "毎日、シャンプーのあとに 3〜5 分おいて流します",
-       "カラーのあと乾燥が気になる人に。迷ったら最初の 1 本"
+       "33 種の成分を配合した、毎日使える洗い流すトリートメント",
+       "カラー後の乾燥が気になる髪の、手触りとまとまりを整える",
+       "香りは熟した洋梨から白いフリージア、やわらかなウッディへ",
+       "迷ったら最初の 1 本。シャンプーのあと 3〜5 分おくだけ"
       ],
       "en": [
-       "Makes hair feel smoother and easier to manage every day",
-       "Every day after shampoo, leave 3–5 minutes, then rinse",
-       "For dryness after coloring. If unsure, start with this one"
+       "A rinse-off treatment with 33 kinds of ingredients, for every day",
+       "Smooths and tames hair that feels dry after coloring",
+       "Scent: ripe pear, then white freesia, then soft woods",
+       "If unsure, start here: just 3–5 minutes after shampoo"
       ],
       "th": [
-       "ช่วยให้ผมนุ่มและจัดทรงง่ายทุกวัน",
-       "ใช้ทุกวันหลังสระ ทิ้งไว้ 3–5 นาทีแล้วล้างออก",
-       "สำหรับผมแห้งหลังทำสี ถ้าไม่แน่ใจ เริ่มจากขวดนี้"
+       "ทรีตเมนต์แบบล้างออกที่มีส่วนผสม 33 ชนิด ใช้ได้ทุกวัน",
+       "ช่วยให้ผมที่แห้งหลังทำสีนุ่มและจัดทรงง่าย",
+       "กลิ่นลูกแพร์สุก ตามด้วยดอกฟรีเซียขาว และไม้หอมนุ่ม ๆ",
+       "ถ้าไม่แน่ใจ เริ่มจากขวดนี้ แค่ทิ้งไว้ 3–5 นาทีหลังสระ"
       ],
       "zh": [
-       "让每天的发丝触感更顺滑、更好打理",
-       "每天洗发后停留 3–5 分钟再冲净",
-       "染后觉得干燥的人适用。拿不定主意时先选这一瓶"
+       "含 33 种成分、每天都能用的冲洗型护发素",
+       "让染后干燥的头发顺滑、好打理",
+       "香调：成熟洋梨 → 白色小苍兰 → 柔和木香",
+       "拿不定主意就先选它：洗发后停留 3–5 分钟即可"
       ]
      },
      "howto": {
@@ -675,7 +698,12 @@
      "tag": "dotTreatment",
      "_tagNote": "Instagram のタグ。Treatment は一般名なのでブランド名を前に付けた（記号 . は除く）。迷った候補: dotトリートメント／Treatment（他社ばかりになる）",
      "_note": "出どころ: T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md（Pon さん提供の dot. 資料を整理したもの、12/27）。価格は小売 THB 税込、容量も同じ資料。ja は資料どおり（来場者向けに言い方を整えた）。en・th・zh は AI の訳で未確認。全成分・FDA 番号・バーコードは画面に出さない（T-1701 の kb にある）。写真は Pon さん共有の Drive「09_商品の写真とロゴ」（12/27）の背景あり版を webp にしたもの",
-     "imgPos": "50% 68%"
+     "imgPos": "50% 68%",
+     "_src": [
+      "T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md",
+      "T-1699 input/drive/01_AIに読ませる文章/03_選び方と使い方.md",
+      "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
+     ]
     },
     {
      "id": "dot-msk",
@@ -693,24 +721,24 @@
      },
      "features": {
       "ja": [
-       "集中ケア用。Treatment より成分の種類が多い（58 種。Treatment は 33 種）",
-       "週 2〜3 回、5〜10 分おいて流します（傷みが強い髪は毎日でも）",
-       "Treatment が毎日のスキンケアなら、これは週 2〜3 回のパック"
+       "Treatment（33 種）より多い 58 種の成分を配合した集中ケア",
+       "五つ星ホテルのロビーのような、上質な香り",
+       "週 2〜3 回、5〜10 分おくだけのパック感覚のヘアマスク"
       ],
       "en": [
-       "For intensive care, with more kinds of ingredients than Treatment (58 vs 33)",
-       "2–3 times a week, leave 5–10 minutes, then rinse (daily is fine for very damaged hair)",
-       "If Treatment is your daily skincare, this is your 2–3-times-a-week face mask"
+       "Intensive care with 58 kinds of ingredients, more than Treatment's 33",
+       "A refined scent, like the lobby of a five-star hotel",
+       "A hair mask like a face pack: 5–10 minutes, 2–3 times a week"
       ],
       "th": [
-       "สำหรับบำรุงเข้มข้น มีส่วนผสมหลากหลายกว่า Treatment (58 ชนิด / Treatment 33 ชนิด)",
-       "สัปดาห์ละ 2–3 ครั้ง ทิ้งไว้ 5–10 นาทีแล้วล้างออก (ผมเสียมากใช้ทุกวันได้)",
-       "ถ้า Treatment คือสกินแคร์ประจำวัน ตัวนี้คือมาสก์หน้าสัปดาห์ละ 2–3 ครั้ง"
+       "บำรุงเข้มข้นด้วยส่วนผสม 58 ชนิด มากกว่า Treatment ที่มี 33 ชนิด",
+       "กลิ่นหอมหรูหรา เหมือนล็อบบี้โรงแรมห้าดาว",
+       "มาสก์ผมเหมือนมาสก์หน้า ทิ้งไว้ 5–10 นาที สัปดาห์ละ 2–3 ครั้ง"
       ],
       "zh": [
-       "集中护理用，成分种类比 Treatment 多（58 种，Treatment 为 33 种）",
-       "每周 2–3 次，停留 5–10 分钟后冲净（受损严重的头发可每天用）",
-       "如果 Treatment 是每天的护肤，这款就是每周 2–3 次的面膜"
+       "含 58 种成分的集中护理，比 Treatment 的 33 种更多",
+       "高雅的香气，宛如五星级酒店的大堂",
+       "像敷面膜一样的发膜：每周 2–3 次，停留 5–10 分钟"
       ]
      },
      "howto": {
@@ -746,7 +774,12 @@
      "tag": "dotHairMask",
      "_tagNote": "Instagram のタグ。Hair Mask は一般名なのでブランド名を前に付けた（Premium は省いた）。迷った候補: dotPremiumHairMask／dotヘアマスク",
      "_note": "出どころ: T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md（Pon さん提供の dot. 資料を整理したもの、12/27）。価格は小売 THB 税込、容量も同じ資料。ja は資料どおり（来場者向けに言い方を整えた）。en・th・zh は AI の訳で未確認。全成分・FDA 番号・バーコードは画面に出さない（T-1701 の kb にある）。写真は Pon さん共有の Drive「09_商品の写真とロゴ」（12/27）の背景あり版を webp にしたもの",
-     "imgPos": "50% 66%"
+     "imgPos": "50% 66%",
+     "_src": [
+      "T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md",
+      "T-1699 input/drive/01_AIに読ませる文章/03_選び方と使い方.md",
+      "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
+     ]
     },
     {
      "id": "dot-oil",
@@ -764,24 +797,28 @@
      },
      "features": {
       "ja": [
-       "仕上げの香りとツヤに。洗い流しません",
+       "3 種のオイルをブレンドした、洗い流さない仕上げのオイル",
        "香りはオレンジ・ピーチからローズ、サンダルウッドへ",
-       "毛先が広がる人、重いオイルが苦手な人に"
+       "すれ違ったあとも香る、最後にまとう香水のような一本",
+       "重いオイルが苦手な人や、毛先が広がる人に"
       ],
       "en": [
-       "For a finishing scent and shine. No rinsing",
+       "A leave-in finishing oil blended from three oils",
        "Scent: orange and peach, then rose, then sandalwood",
-       "For frizzy ends, and for people who dislike heavy oils"
+       "Like a perfume you put on last; the scent lingers after you pass by",
+       "For people who dislike heavy oils or have frizzy ends"
       ],
       "th": [
-       "เพิ่มกลิ่นหอมและความเงางามในขั้นตอนสุดท้าย ไม่ต้องล้างออก",
+       "ออยล์แบบไม่ต้องล้างออก ผสมจากน้ำมัน 3 ชนิด",
        "กลิ่นส้มและพีช ตามด้วยกุหลาบ และไม้จันทน์",
-       "สำหรับคนที่ปลายผมชี้ฟู และคนที่ไม่ชอบออยล์หนัก ๆ"
+       "เหมือนน้ำหอมที่ใส่เป็นขั้นตอนสุดท้าย หอมแม้เดินผ่านไปแล้ว",
+       "สำหรับคนที่ไม่ชอบออยล์หนัก ๆ หรือปลายผมชี้ฟู"
       ],
       "zh": [
-       "最后一步增添香气与光泽，无需冲洗",
+       "由 3 种油调和的免洗护发油",
        "香调：橙子、桃子 → 玫瑰 → 檀香",
-       "适合发梢毛躁、不喜欢厚重油感的人"
+       "像最后喷上的香水，擦肩而过后仍留余香",
+       "适合不喜欢厚重油感或发梢毛躁的人"
       ]
      },
      "howto": {
@@ -816,7 +853,12 @@
      },
      "tag": "dotHairOilSerum",
      "_tagNote": "Instagram のタグ。Hair Oil Serum は一般名なのでブランド名を前に付けた（記号 . は除く）。迷った候補: HairOilSerum（他社ばかりになる）／dotヘアオイル",
-     "_note": "出どころ: T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md（Pon さん提供の dot. 資料を整理したもの、12/27）。価格は小売 THB 税込、容量も同じ資料。ja は資料どおり（来場者向けに言い方を整えた）。en・th・zh は AI の訳で未確認。全成分・FDA 番号・バーコードは画面に出さない（T-1701 の kb にある）。写真は Pon さん共有の Drive「09_商品の写真とロゴ」（12/27）の背景あり版を webp にしたもの"
+     "_note": "出どころ: T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md（Pon さん提供の dot. 資料を整理したもの、12/27）。価格は小売 THB 税込、容量も同じ資料。ja は資料どおり（来場者向けに言い方を整えた）。en・th・zh は AI の訳で未確認。全成分・FDA 番号・バーコードは画面に出さない（T-1701 の kb にある）。写真は Pon さん共有の Drive「09_商品の写真とロゴ」（12/27）の背景あり版を webp にしたもの",
+     "_src": [
+      "T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md",
+      "T-1699 input/drive/01_AIに読ませる文章/03_選び方と使い方.md",
+      "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
+     ]
     }
    ],
    "_igNote": "12/27 確認: instagram.com/dot.care_official/ は 200 で表示名「dot. care official」。公式サイト psmakuake.com は自動取得を弾く（Cloudflare）ため、サイトのリンクとは突き合わせていない（未確認）",
@@ -850,7 +892,38 @@
      "img": "kose-p1",
      "cat": "skin",
      "tag": "雪肌精クリアウェルネスナチュラルドリップ",
-     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: 雪肌精（ブランド全体の投稿になる）"
+     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: 雪肌精（ブランド全体の投稿になる）",
+     "features": {
+      "ja": [
+       "雪肌精独自の成分「ITOWA」配合、日本の大自然から生まれた化粧水",
+       "梅と7月に摘んだ米の葉のエキスで、透明感を後押しする処方",
+       "濃密なのにベタつかず、すっと肌になじむ毛穴ケアタイプ",
+       "アルコール控えめ・パラベンフリー・無着色のやさしい処方"
+      ],
+      "en": [
+       "A lotion with SEKKISEI's own ingredient \"ITOWA\", born from Japan's nature",
+       "Plum and July-harvested rice-leaf extracts support a clearer-looking complexion",
+       "Rich yet never sticky — a pore-care type that sinks smoothly into skin",
+       "Gentle formula: reduced alcohol, paraben-free and colorant-free"
+      ],
+      "th": [
+       "โลชั่นที่มี ITOWA ส่วนผสมเฉพาะของ SEKKISEI จากธรรมชาติของญี่ปุ่น",
+       "สารสกัดลูกพลัมและใบข้าวที่เก็บเกี่ยวในเดือนกรกฎาคม ช่วยให้ผิวแลดูกระจ่างใส",
+       "เนื้อเข้มข้นแต่ไม่เหนียวเหนอะหนะ ซึมซาบง่าย สูตรดูแลรูขุมขน",
+       "สูตรอ่อนโยน ลดแอลกอฮอล์ ปราศจากพาราเบน และไม่ใส่สี"
+      ],
+      "zh": [
+       "含雪肌精独有成分「ITOWA」，源自日本大自然的化妆水",
+       "梅子与七月采摘的稻叶提取物，帮助肌肤呈现通透感",
+       "质地浓润却不黏腻，轻松融入肌肤的毛孔护理型",
+       "温和配方：减少酒精、不含对羟基苯甲酸酯、无色素"
+      ]
+     },
+     "_src": [
+      "https://www.kose-th.com/product/clear-wellness-natural-drip",
+      "https://sekkisei.jp/site/clearwellness/c/c3020/"
+     ],
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: Thai公式（Effective Type）と日本公式（毛穴ケアタイプ）を突き合わせ。「梅・7月摘みの米の葉」はタイ公式の Clarity Boost Complex 説明（Prunus mume fruit extract / Hydrolyzed rice leaf extract）による。"
     },
     {
      "id": "kose-2",
@@ -858,7 +931,34 @@
      "img": "kose-p2",
      "cat": "skin",
      "tag": "雪肌精クリアウェルネスピュアコンク",
-     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: 雪肌精"
+     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: 雪肌精",
+     "features": {
+      "ja": [
+       "雪肌精クリアウェルネスの敏感・低刺激タイプの透明な化粧水",
+       "アルコール・パラベン・鉱物油フリー、無香料・無着色の処方",
+       "ダーマトロジカルテスト済み、たっぷりのうるおいで肌を整える"
+      ],
+      "en": [
+       "A clear lotion from SEKKISEI Clear Wellness' sensitive, low-irritation line",
+       "Free of alcohol, parabens and mineral oil; fragrance-free and colorant-free",
+       "Dermatologically tested, it fills skin with moisture and keeps it balanced"
+      ],
+      "th": [
+       "โลชั่นเนื้อใสจาก SEKKISEI Clear Wellness สูตรสำหรับผิวบอบบางแพ้ง่าย",
+       "ปราศจากแอลกอฮอล์ พาราเบน มิเนอรัลออยล์ น้ำหอม และไม่ใส่สี",
+       "ผ่านการทดสอบทางผิวหนัง เติมความชุ่มชื้นเต็มเปี่ยม ปรับผิวให้สมดุล"
+      ],
+      "zh": [
+       "雪肌精 Clear Wellness 敏感·低刺激型的透明化妆水",
+       "不含酒精、对羟基苯甲酸酯、矿物油，无香料、无色素",
+       "已通过皮肤学测试，带来充足水润，调理肌肤平衡"
+      ]
+     },
+     "_src": [
+      "https://www.kose-th.com/product/clear-wellness-pure-conc",
+      "https://sekkisei.jp/site/clearwellness/c/c3020/"
+     ],
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 日本では「ピュア コンク SS」表記。"
     },
     {
      "id": "kose-3",
@@ -866,7 +966,34 @@
      "img": "kose-p3",
      "cat": "skin",
      "tag": "ONEBYKOSÉメラノショットW",
-     "_tagNote": "Instagram のタグ。商品名から空白を除いた（É はそのまま）。迷った候補: メラノショットW（短く、実際の投稿はこちらが多いかもしれない）／ONEBYKOSEメラノショットW（É を E にした形）"
+     "_tagNote": "Instagram のタグ。商品名から空白を除いた（É はそのまま）。迷った候補: メラノショットW（短く、実際の投稿はこちらが多いかもしれない）／ONEBYKOSEメラノショットW（É を E にした形）",
+     "features": {
+      "ja": [
+       "美白有効成分コウジ酸配合。メラニンの生成を抑え、シミ・そばかすを防ぐ",
+       "コウジ酸は、醤油や日本酒づくりの麹から見つかった日本生まれの成分",
+       "日差しで乾いた肌の角層にも、すっとなじむ独自のベース処方"
+      ],
+      "en": [
+       "Kojic acid helps suppress melanin and prevent dark spots",
+       "Kojic acid was found in koji, used for soy sauce and sake",
+       "Its own base formula blends easily into the outer skin layer, even on sun-dried skin"
+      ],
+      "th": [
+       "มี Kojic Acid ช่วยยับยั้งการสร้างเมลานิน เพื่อป้องกันการเกิดจุดด่างดำและกระ",
+       "Kojic Acid เป็นส่วนผสมที่ค้นพบจากโคจิ ซึ่งใช้ทำซอสโชยุและสาเกของญี่ปุ่น",
+       "เบสสูตรเฉพาะ ซึมซาบสู่ผิวชั้นนอกได้ดี แม้ผิวที่แห้งจากแสงแดด"
+      ],
+      "zh": [
+       "含美白有效成分曲酸，抑制黑色素生成，预防色斑与雀斑",
+       "曲酸是从酿造酱油、日本酒所用的酒曲中发现的日本成分",
+       "独特基底配方，即使是被阳光晒干的肌肤，也能顺畅渗透至角质层"
+      ]
+     },
+     "_src": [
+      "https://www.kose-th.com/product/melanoshot-white-d-serum",
+      "https://maison.kose.co.jp/site/p/onebykose-melanoshot_p.aspx"
+     ],
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: タイ公式の商品名は「Melanoshot White D Serum」。日本では後継の「メラノショット P」に切り替わっており、日本公式の受賞歴は P のものなので使っていない。タイ公式の「NO.1」表記も禁止語のため不採用。コウジ酸の由来（麹）は日本公式 P ページのコウジ酸説明から。"
     }
    ],
    "_note": "商品はタイの公式サイトの Best Sellers から（PDF）。会場に出す商品は未確認",
@@ -901,7 +1028,39 @@
      "img": "canmake",
      "cat": "makeup",
      "tag": "キャンメイクチーク",
-     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた。迷った候補: キャンメイク（ブランド全体）"
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた。迷った候補: キャンメイク（ブランド全体）",
+     "features": {
+      "ja": [
+       "花びら模様のパウダーをブラシでくるくる混ぜて使うチーク",
+       "仕上げに頬の高い位置へグロウパウダーでツヤをのせられる",
+       "毛量たっぷりのふわふわブラシが付いてくる",
+       "紫外線吸収剤・香料・アルコールフリーの処方"
+      ],
+      "en": [
+       "A blush you swirl with the brush to blend its flower-petal powders",
+       "Finish by adding the glow powder to the high points of your cheeks",
+       "Comes with a plush, generously filled fluffy brush",
+       "Formulated free of UV absorbers, fragrance and alcohol"
+      ],
+      "th": [
+       "บลัชออนลายกลีบดอกไม้ ใช้แปรงวนผสมสีเข้าด้วยกัน",
+       "ปิดท้ายด้วยโกลว์พาวเดอร์บนโหนกแก้มเพื่อเพิ่มความโกลว์",
+       "มาพร้อมแปรงขนนุ่มฟูแน่นในตลับ",
+       "สูตรปราศจากสารดูดซับรังสี UV น้ำหอม และแอลกอฮอล์"
+      ],
+      "zh": [
+       "花瓣纹理腮红，用刷子打圈混合后上脸",
+       "最后在颧骨高处叠加光泽粉，打造水润光泽",
+       "附赠毛量丰盈的蓬松腮红刷",
+       "不含紫外线吸收剂、香料和酒精的配方"
+      ]
+     },
+     "_src": [
+      "https://www.canmake.com/item/detail/glow-fleur-cheeks/",
+      "https://www.canmake.com/item/category/cat02/"
+     ],
+     "_officialName": "グロウフルールチークス",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真は通常タイプ（別に「ブレンドタイプ」あり）。色数は時期で入れ替わるため書いていない"
     },
     {
      "id": "canmake-2",
@@ -909,7 +1068,39 @@
      "img": "canmake-p2",
      "cat": "makeup",
      "tag": "キャンメイクアイメイク",
-     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた。迷った候補: キャンメイクアイシャドウ（商品の種類が未確定）"
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた。迷った候補: キャンメイクアイシャドウ（商品の種類が未確定）",
+     "features": {
+      "ja": [
+       "持ち歩けるサイズに捨て色なしの8色を詰めたパレット",
+       "マット・パール・ラメを自由に組み合わせて目元を作れる",
+       "ガラスパール配合色が透明感のある輝きを演出",
+       "モチモチ感触のダブルエンドチップ付きでお直しも手軽"
+      ],
+      "en": [
+       "A pocket-size palette packed with 8 shades, every one usable",
+       "Mix matte, pearl and glitter shades freely to create your own look",
+       "Glass-pearl shades add a clear, luminous sparkle",
+       "Includes a soft, double-ended tip for easy touch-ups when out"
+      ],
+      "th": [
+       "พาเลตต์ขนาดพกพา บรรจุ 8 เฉดที่ใช้ได้ครบทุกสี",
+       "ผสมเนื้อแมตต์ ชิมเมอร์ และกลิตเตอร์ได้ตามใจชอบ",
+       "เฉดที่ผสมกลาสเพิร์ลให้ประกายใสวิ้งค์",
+       "มีพัฟหัวคู่เนื้อนุ่มเด้ง เติมเมคอัพระหว่างวันได้ง่าย"
+      ],
+      "zh": [
+       "便携尺寸却装有8色、每色都实用的眼影盘",
+       "哑光、珠光、亮片自由搭配，玩出自己的眼妆",
+       "含玻璃珠光的颜色带来通透闪耀感",
+       "附软弹双头眼影棒，外出补妆很方便"
+      ]
+     },
+     "_src": [
+      "https://www.canmake.com/item/detail/petit-palette-eyes/",
+      "https://www.canmake.com/item/category/cat03/"
+     ],
+     "_officialName": "プティパレットアイズ",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真は通常タイプと判断（別に「マットタイプ」あり）"
     },
     {
      "id": "canmake-3",
@@ -917,7 +1108,39 @@
      "img": "canmake-p3",
      "cat": "makeup",
      "tag": "キャンメイクリップ",
-     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた"
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた",
+     "features": {
+      "ja": [
+       "ティント処方で発色が長持ちするスティックリップ",
+       "縦じわをカバーしてむっちりぷるぷる唇に（メイクアップ効果）",
+       "ワセリンやハチミツなど6種の美容保湿成分を配合",
+       "斜めカットの細身スリーブで塗りやすく、無香料"
+      ],
+      "en": [
+       "A stick lip with a tint formula for long-lasting color",
+       "Visually covers fine lip lines for a plump, bouncy-looking pout (makeup effect)",
+       "Contains 6 moisturizing ingredients, including petrolatum and honey",
+       "Slim, slant-cut stick for easy application; fragrance-free"
+      ],
+      "th": [
+       "ลิปสติกสูตรทินต์ สีติดทนยาวนาน",
+       "ช่วยพรางริ้วรอยบนริมฝีปาก ให้ดูอวบอิ่มเด้ง (ผลจากเมคอัพ)",
+       "ผสมส่วนผสมให้ความชุ่มชื้น 6 ชนิด เช่น วาสลีนและน้ำผึ้ง",
+       "แท่งเรียวตัดเฉียงทาง่าย และไม่มีน้ำหอม"
+      ],
+      "zh": [
+       "染唇配方，显色持久的唇膏笔",
+       "修饰唇纹，打造嘟嘟水润唇（彩妆效果）",
+       "含凡士林、蜂蜜等6种美容保湿成分",
+       "斜切细管设计易于涂抹，无香料"
+      ]
+     },
+     "_src": [
+      "https://www.canmake.com/item/detail/muchi-puru-tint/",
+      "https://www.canmake.com/item/category/cat04_02/"
+     ],
+     "_officialName": "むちぷるティント",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真のチューブに「Muchi Puru Tint」の文字とギンガム柄があり、むちぷるティントと判断（別品の「～シアーバーム～」の可能性は低い）。プランパー効果・縦じわカバーは公式でも「メイクアップ効果による」と注記"
     }
    ],
    "_note": "写真は種類ごとの代表。会場に出す商品は未確認",
@@ -951,7 +1174,38 @@
      "img": "cezanne",
      "cat": "makeup",
      "tag": "セラムクッションファンデーション",
-     "_tagNote": "Instagram のタグ。商品名どおり。迷った候補: セザンヌセラムクッションファンデーション（他社の同名品と混ざる場合）"
+     "_tagNote": "Instagram のタグ。商品名どおり。迷った候補: セザンヌセラムクッションファンデーション（他社の同名品と混ざる場合）",
+     "features": {
+      "ja": [
+       "SPF50+・PA++++のツヤ肌仕上げクッションファンデ",
+       "セラミドNPなど11種の美容保湿成分を閉じ込めた処方",
+       "皮脂崩れを防ぎ、つけたての仕上がりが続く",
+       "重ねても厚塗りになりにくい、ぴたっと薄膜カバー"
+      ],
+      "en": [
+       "A dewy-finish cushion foundation with SPF50+ PA++++",
+       "Infused with 11 moisturizing ingredients, including ceramide NP",
+       "Helps prevent sebum-related wear so the fresh look lasts",
+       "Thin, close-fitting coverage that layers without looking heavy"
+      ],
+      "th": [
+       "คุชชั่นฟินิชโกลว์ SPF50+ PA++++",
+       "ผสานส่วนผสมให้ความชุ่มชื้น 11 ชนิด เช่น เซราไมด์ NP",
+       "ช่วยป้องกันเมคอัพเยิ้มจากความมัน ผิวดูสวยเหมือนเพิ่งแต่ง",
+       "เนื้อบางแนบผิว ลงซ้ำได้โดยไม่ดูหนา"
+      ],
+      "zh": [
+       "SPF50+・PA++++的光泽肌气垫粉底",
+       "蕴含神经酰胺NP等11种美容保湿成分",
+       "防止皮脂脱妆，持续刚上妆般的妆效",
+       "服帖薄透，叠涂也不易厚重"
+      ]
+     },
+     "_src": [
+      "https://www.cezanne.co.jp/lineup/4939553530725/"
+     ],
+     "_officialName": "セラムクッションファンデーション",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認"
     },
     {
      "id": "cezanne-2",
@@ -959,7 +1213,38 @@
      "img": "cezanne-p2",
      "cat": "makeup",
      "tag": "皮脂テカリ防止下地50",
-     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: 皮脂テカリ防止下地（数字無し）"
+     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: 皮脂テカリ防止下地（数字無し）",
+     "features": {
+      "ja": [
+       "SPF50・PA++++・UV耐水性★★の多機能UV下地",
+       "皮脂をキャッチしてテカリやべたつきを抑える",
+       "光反射パウダー配合で気になる毛穴をソフトにぼかす",
+       "紫外線吸収剤不使用のノンケミカル処方で日中用乳液にも"
+      ],
+      "en": [
+       "A multi-functional UV primer: SPF50, PA++++, water resistance ★★",
+       "Captures sebum to keep shine and stickiness in check",
+       "Light-reflecting powder softly blurs the look of pores",
+       "Non-chemical (no UV absorbers); also works as a daytime lotion"
+      ],
+      "th": [
+       "ไพรเมอร์กันแดดอเนกประสงค์ SPF50 PA++++ กันน้ำ ★★",
+       "ดักจับความมัน ช่วยลดความเงาและความเหนียวเหนอะหนะ",
+       "ผสมพาวเดอร์สะท้อนแสง ช่วยพรางรูขุมขนให้ดูเนียน",
+       "สูตรไม่มีสารดูดซับรังสี UV ใช้แทนโลชั่นกลางวันได้"
+      ],
+      "zh": [
+       "SPF50・PA++++・UV耐水性★★的多功能防晒妆前乳",
+       "吸附皮脂，抑制油光与黏腻感",
+       "含光反射粉末，柔焦修饰毛孔",
+       "不含紫外线吸收剂的物理防晒配方，也可当日间乳液"
+      ]
+     },
+     "_src": [
+      "https://www.cezanne.co.jp/lineup/4939553530602/"
+     ],
+     "_officialName": "皮脂テカリ防止下地50",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 依頼文の SPF50+ は誤り。公式ページ・広告画像とも SPF50・PA++++（＋なし）。色はナチュラルベージュ1色"
     },
     {
      "id": "cezanne-3",
@@ -967,7 +1252,38 @@
      "img": "cezanne-p3",
      "cat": "makeup",
      "tag": "影色リップメイカー",
-     "_tagNote": "Instagram のタグ。商品名どおり"
+     "_tagNote": "Instagram のタグ。商品名どおり",
+     "features": {
+      "ja": [
+       "唇のライン補正やオーバーリップ、シェーディングに使える",
+       "影色を落とし込んだベージュ・ピンク・コーラルの3色",
+       "口角のキワも描きやすい、繰り戻し可能な3mm細芯",
+       "水・汗・皮脂に強く、にじみにくいマルチプルーフ"
+      ],
+      "en": [
+       "Use it to define lip lines, overline, or add shading to lips",
+       "3 shades with a hint of shadow: beige, pink and coral",
+       "A retractable 3mm slim lead that reaches the corners of the lips",
+       "Multi-proof against water, sweat and sebum, with less smudging"
+      ],
+      "th": [
+       "ใช้เกลี่ยขอบปาก วาดโอเวอร์ลิป หรือเฉดดิ้งริมฝีปากได้",
+       "3 เฉดผสมโทนเงา: เบจ ชมพู และคอรัล",
+       "ไส้เรียว 3 มม. หมุนกลับได้ วาดมุมปากได้ง่าย",
+       "ทนน้ำ เหงื่อ และความมัน ไม่ค่อยเลอะ"
+      ],
+      "zh": [
+       "可修饰唇线、画出丰唇效果或为唇部打阴影",
+       "融入阴影色调的米色、粉色、珊瑚色共3色",
+       "可回旋的3mm细芯，唇峰和嘴角也好描画",
+       "抗水、抗汗、抗皮脂，不易晕染"
+      ]
+     },
+     "_src": [
+      "https://www.cezanne.co.jp/lineup/4939553043423/"
+     ],
+     "_officialName": "影色リップメイカー",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認"
     }
    ],
    "_igNote": "12/27 確認: instagram.com/cezannecosmetics/ は 200 で表示名「セザンヌ化粧品 公式」。公式サイト cezanne.co.jp の SNS リンクも @cezannecosmetics"
@@ -1001,7 +1317,38 @@
      "img": "dup-p1",
      "cat": "makeup",
      "tag": "ディーアップマスカラ",
-     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた"
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた",
+     "features": {
+      "ja": [
+       "極細ファイバーが絡み、塗るほどまつげがぐんぐん長く伸びる",
+       "ウォータープルーフなのに、お湯で簡単にオフできる",
+       "先が細い小型ブラシで、目のキワや下まつげも塗りやすい",
+       "VOCEや美的など、日本の美容誌のベストコスメに多数選出"
+      ],
+      "en": [
+       "Ultra-fine fibers cling to lashes, adding length with every coat",
+       "Waterproof, yet it comes off easily with warm water",
+       "A slim, compact brush reaches the lash line and lower lashes",
+       "Picked in many Japanese beauty magazine awards, incl. VOCE and Biteki"
+      ],
+      "th": [
+       "ไฟเบอร์เส้นเล็กพิเศษเกาะขนตา ยิ่งปัดยิ่งยาวขึ้น",
+       "กันน้ำ แต่ล้างออกง่ายด้วยน้ำอุ่น",
+       "แปรงหัวเล็กเรียว ปัดโคนขนตาและขนตาล่างได้ง่าย",
+       "ได้รับเลือกในรางวัลเบสต์คอสเมของนิตยสารความงามญี่ปุ่นหลายเล่ม เช่น VOCE และ Biteki"
+      ],
+      "zh": [
+       "极细纤维紧密附着睫毛，越刷越显长",
+       "防水型，却能用温水轻松卸除",
+       "细尖小巧刷头，睫毛根部和下睫毛都好刷",
+       "多次入选VOCE、美的等日本美妆杂志年度好物"
+      ]
+     },
+     "_src": [
+      "https://d-up.co.jp/mascara/"
+     ],
+     "_officialName": "ディーアップ パーフェクトエクステンション マスカラ",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式マスカラページで「繊細ロング」として載る定番品を採用。同シリーズに「for カール」版もあり、写真のワンドがどちらかは未確認。"
     },
     {
      "id": "dup-2",
@@ -1009,7 +1356,38 @@
      "img": "dup-p2",
      "cat": "makeup",
      "tag": "ディーアップアイライナー",
-     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた"
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた",
+     "features": {
+      "ja": [
+       "しなやかでコシのある筆で、太いラインも細いラインも思い通り",
+       "特殊ポリマーが密着し、水・涙・皮脂に強くにじみにくい",
+       "速乾タイプなので、まばたきしてもまぶたにつきにくい",
+       "漆黒ブラックや茶系に加え、ピンクショコラなどカラーも選べる"
+      ],
+      "en": [
+       "A soft yet firm brush tip draws thick or thin lines just as you like",
+       "A special polymer grips the skin, resisting water, tears and oil",
+       "Quick-drying, so it won't transfer to the eyelid when you blink",
+       "Choose from deep black and browns to shades like Pink Chocolat"
+      ],
+      "th": [
+       "หัวพู่กันนุ่มแต่มีความยืดหยุ่น วาดเส้นหนาหรือบางได้ตามต้องการ",
+       "โพลิเมอร์พิเศษยึดเกาะผิว ทนน้ำ น้ำตา และความมัน ไม่เลอะง่าย",
+       "แห้งเร็ว กะพริบตาแล้วไม่เลอะติดเปลือกตา",
+       "มีทั้งสีดำเข้ม โทนน้ำตาล และสีแฟชั่นอย่าง Pink Chocolat"
+      ],
+      "zh": [
+       "笔头柔韧有弹性，粗线细线都能随心描画",
+       "特殊聚合物紧密贴合，耐水、耐泪、耐油不易晕染",
+       "速干型，眨眼也不易沾到眼皮",
+       "除漆黑和棕色系外，还有粉巧克力等彩色可选"
+      ]
+     },
+     "_src": [
+      "https://d-up.co.jp/eyeliner/"
+     ],
+     "_officialName": "ディーアップ シルキーリキッドアイライナーWP",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 筆・ポリマー・速乾の記述はアイライナーページ冒頭の「ディーアップアイライナー」共通の特徴欄（その下にシルキーWPの色が並ぶ）から取った。"
     },
     {
      "id": "dup-3",
@@ -1017,7 +1395,39 @@
      "img": "dup-p3",
      "cat": "lashnail",
      "tag": "ディーアップアイテープ",
-     "_tagNote": "Instagram のタグ。「二重コスメ（アイテープ）」は一般名なのでブランドの読み＋アイテープにした。迷った候補: 二重コスメアイテープ（規則どおりに記号を除いた形）／ディーアップ二重コスメ"
+     "_tagNote": "Instagram のタグ。「二重コスメ（アイテープ）」は一般名なのでブランドの読み＋アイテープにした。迷った候補: 二重コスメアイテープ（規則どおりに記号を除いた形）／ディーアップ二重コスメ",
+     "features": {
+      "ja": [
+       "極薄の両面テープを二重の溝の奥で留める「埋没式固定」",
+       "V字スティックで押し込み、まぶたをかぶせて固定する",
+       "汗・水に強い超強力粘着で、1日中ふたえをキープ",
+       "1箱120枚入り。やわらかい使い心地の「マイルド」もある"
+      ],
+      "en": [
+       "An ultra-thin double-sided tape sets deep inside the eyelid crease",
+       "Press it in with the V-shaped stick, then let the lid fold over it",
+       "Strong adhesive resists sweat and water to hold the fold all day",
+       "120 strips per box; a gentler \"Mild\" version is also available"
+      ],
+      "th": [
+       "เทปสองหน้าบางพิเศษ ยึดลึกในร่องตาสองชั้น",
+       "กดด้วยแท่ง V แล้วปล่อยเปลือกตาให้ปิดทับเพื่อยึด",
+       "กาวแรงพิเศษ ทนเหงื่อและน้ำ ช่วยคงตาสองชั้นได้ทั้งวัน",
+       "1 กล่องมี 120 ชิ้น และมีรุ่น Mild ที่ให้สัมผัสนุ่มกว่า"
+      ],
+      "zh": [
+       "极薄双面胶贴在双眼皮褶痕深处固定",
+       "用V字棒按压，再让眼皮盖住即可固定",
+       "超强黏力耐汗耐水，双眼皮全天维持",
+       "每盒120片，另有触感更柔和的\"Mild\"款"
+      ]
+     },
+     "_src": [
+      "https://d-up.co.jp/double_eyelid/",
+      "https://d-up.co.jp/wonder_eyelid/"
+     ],
+     "_officialName": "ディーアップ ワンダーアイリッドテープ エクストラ",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ワンダーアイリッドテープは4種（エクストラ/マイルド/ポイント/片面）。写真の両面テープ＋スティックから代表品エクストラと判断、種類は写真では断定できず。"
     }
    ],
    "_igNote": "12/27 確認: instagram.com/dupbeauty/ は 200 で表示名「D-UP｜ディーアップ 公式」。公式サイト d-up.co.jp の SNS リンクも @dupbeauty。同じサイトにアイメイク用の @dupeyebeauty もある"
@@ -1050,7 +1460,39 @@
      "img": "kinujo",
      "cat": "device",
      "tag": "KINUJOストレートアイロン",
-     "_tagNote": "Instagram のタグ。一般名なのでブランド名を前に付けた（指示書の例）。迷った候補: 絹女ストレートアイロン"
+     "_tagNote": "Instagram のタグ。一般名なのでブランド名を前に付けた（指示書の例）。迷った候補: 絹女ストレートアイロン",
+     "features": {
+      "ja": [
+       "独自素材「シルクプレート®」が髪表面の摩擦ダメージを抑えます",
+       "200℃でも水蒸気爆発が起こらず、髪の水分を守るプレートです",
+       "約20秒で180℃に到達し、忙しい朝のスタイリングも素早く",
+       "130〜220℃を10℃刻み・10段階で髪の状態に合わせて選べます"
+      ],
+      "en": [
+       "KINUJO's own Silk Plate® material reduces friction damage on the hair surface",
+       "The plates prevent steam bursts even at 200°C, helping hair keep its moisture",
+       "Reaches 180°C in about 20 seconds, so busy-morning styling goes quickly",
+       "Choose from 10 settings, 130–220°C in 10°C steps, to suit your hair"
+      ],
+      "th": [
+       "วัสดุเฉพาะ Silk Plate® ช่วยลดการเสียดสีที่ทำร้ายผิวเส้นผม",
+       "แม้ที่ 200°C ก็ไม่เกิดไอน้ำระเบิด ช่วยคงความชุ่มชื้นของเส้นผม",
+       "ร้อนถึง 180°C ในราว 20 วินาที จัดทรงได้รวดเร็วในเช้าที่เร่งรีบ",
+       "ปรับได้ 10 ระดับ 130–220°C ครั้งละ 10°C ให้เหมาะกับสภาพผม"
+      ],
+      "zh": [
+       "独家材质「丝绸夹板®」可减少发丝表面的摩擦损伤",
+       "即使在200℃也不会产生水蒸气爆裂，帮助锁住头发水分",
+       "约20秒升温至180℃，忙碌的早晨也能快速造型",
+       "130～220℃每10℃一档共10档，可按发质选择温度"
+      ]
+     },
+     "_src": [
+      "https://kinujo.jp/pages/products_kinujo",
+      "https://kinujo.jp/"
+     ],
+     "_officialName": "KINUJO Straight Iron（絹女～KINUJO～ ストレートアイロン LM-225）",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式FAQでは「国内専用」（AC100V）。海外で使う場合は KINUJO W -world wide model- が別にある。。KINUJO 公式 FAQ ではこのストレートアイロンは日本国内専用（AC100V）。タイ（220V）では海外対応の W モデルが要る（未確認・リーダー確認事項）"
     },
     {
      "id": "kinujo-2",
@@ -1058,7 +1500,38 @@
      "img": "kinujo-p2",
      "cat": "device",
      "tag": "KINUJOヘアドライヤー",
-     "_tagNote": "Instagram のタグ。一般名なのでブランド名を前に付けた。迷った候補: KINUJOドライヤー"
+     "_tagNote": "Instagram のタグ。一般名なのでブランド名を前に付けた。迷った候補: KINUJOドライヤー",
+     "features": {
+      "ja": [
+       "大風量と「超遠赤外線」の力で、うるツヤ速乾を叶えるドライヤー",
+       "本体約348gの軽量設計で、折りたたんでコンパクトにしまえます",
+       "GLOSS・SCULP・SWINGの3モードで、ツヤ出しや熱対策ができます",
+       "低温でも素早く乾くので、カラーした髪色のキープにも向いています"
+      ],
+      "en": [
+       "Strong airflow plus \"super far-infrared\" for quick, glossy drying",
+       "Light at about 348 g (body only) and folds down for compact storage",
+       "Three modes, GLOSS, SCULP and SWING, for shine and protection from heat",
+       "Dries quickly even on low heat, which helps colored hair keep its shade"
+      ],
+      "th": [
+       "ลมแรงผสานพลัง \"อินฟราเรดไกลพิเศษ\" ช่วยให้ผมแห้งไวและเงางาม",
+       "ตัวเครื่องเบาเพียงราว 348 กรัม พับเก็บได้กะทัดรัด",
+       "มี 3 โหมด GLOSS, SCULP และ SWING เพื่อความเงาและลดความร้อนสะสม",
+       "ลมอุ่นต่ำก็แห้งเร็ว จึงเหมาะกับการคงสีผมที่ทำสีไว้"
+      ],
+      "zh": [
+       "大风量结合「超远红外线」，实现水润光泽的速干效果",
+       "机身仅约348克，轻巧且可折叠收纳",
+       "GLOSS、SCULP、SWING三种模式，兼顾光泽与防热",
+       "低温也能快速吹干，适合想保持染发颜色的人"
+      ]
+     },
+     "_src": [
+      "https://kinujo.jp/pages/products_dryer"
+     ],
+     "_officialName": "KINUJO Hair Dryer（KH301/302）",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真のモカ／クリーム2色が KH301/302 のどちらに当たるかは公式ページで確認できず。公式FAQでは「国内専用」（AC100V）。。KINUJO 公式 FAQ ではドライヤーは日本国内専用（AC100V）。タイでの展示・販売可否は未確認（リーダー確認事項）"
     },
     {
      "id": "kinujo-3",
@@ -1066,7 +1539,38 @@
      "img": "kinujo-p3",
      "cat": "device",
      "tag": "KINUJOカールアイロン",
-     "_tagNote": "Instagram のタグ。一般名なのでブランド名を前に付けた"
+     "_tagNote": "Instagram のタグ。一般名なのでブランド名を前に付けた",
+     "features": {
+      "ja": [
+       "シルクプレート®が水蒸気爆発を抑え、うるおいを守りながら巻けます",
+       "バレル径は26・32・38mmの3サイズで、なりたいカールに合わせて",
+       "100〜200℃を10℃刻み・11段階で細かく温度を調整できます",
+       "AC100-240V対応の海外対応モデルで、旅行先にも持ち出せます"
+      ],
+      "en": [
+       "Silk Plate® limits steam bursts, so you can curl while keeping hair moisturized",
+       "Three barrel sizes, 26, 32 and 38 mm, to match the curl you want",
+       "Fine-tune the heat across 11 settings, 100–200°C in 10°C steps",
+       "Supports AC100–240V, so it can travel with you abroad"
+      ],
+      "th": [
+       "Silk Plate® ช่วยลดไอน้ำระเบิด ม้วนผมได้โดยคงความชุ่มชื้น",
+       "แกนม้วน 3 ขนาด 26, 32 และ 38 มม. เลือกตามลอนที่ต้องการ",
+       "ปรับอุณหภูมิละเอียด 11 ระดับ 100–200°C ครั้งละ 10°C",
+       "รองรับไฟ AC100–240V พกไปใช้ต่างประเทศได้"
+      ],
+      "zh": [
+       "丝绸夹板®抑制水蒸气爆裂，卷发同时守护头发水分",
+       "卷棒直径有26、32、38毫米三种，可按想要的卷度选择",
+       "100～200℃每10℃一档共11档，可细致调节温度",
+       "支持AC100-240V电压，出国旅行也能携带使用"
+      ]
+     },
+     "_src": [
+      "https://kinujo.jp/pages/products_curl"
+     ],
+     "_officialName": "KINUJO Curl Iron（KC26N / KC32N / KC38N）",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式は海外対応だが「すべての国・地域で使えるわけではない」と注記あり。"
     }
    ],
    "_igNote": "12/27 確認: instagram.com/kinujo.jp/ は 200 で表示名「KINUJO(キヌージョ)【公式】」。公式サイト kinujo.jp の SNS リンクも @kinujo.jp"
@@ -1100,7 +1604,42 @@
      "img": "roland-p1",
      "cat": "hair",
      "tag": "AIRYEASY",
-     "_tagNote": "Instagram のタグ。英字名から空白と & を除いた。迷った候補: AIRYandEASY"
+     "_tagNote": "Instagram のタグ。英字名から空白と & を除いた。迷った候補: AIRYandEASY",
+     "features": {
+      "ja": [
+       "トレンドの濡れ感とエアリー感で「ふわ濡れ髪」をセルフでつくれます",
+       "新たに「フェザーケラチン」（加水分解ケラチン）を配合",
+       "ジェルは毛束感、ワックスは毛先の動き、ミルクジェリーはウェーブに",
+       "香りはシトラス・ピンクフルーティ・ホワイトフローラルの3種です"
+      ],
+      "en": [
+       "Create trendy, airy \"soft wet-look\" hair yourself with salon-quality styling",
+       "Now with \"feather keratin\" (hydrolyzed keratin)",
+       "Gel for defined strands, wax for movement at the ends, milk jelly for waves",
+       "Three scents: natural citrus, pink fruity and white floral"
+      ],
+      "th": [
+       "สร้างลุค \"ผมฟูดูเปียก\" ตามเทรนด์ได้ด้วยตัวเอง คุณภาพระดับซาลอน",
+       "เพิ่มส่วนผสม \"เฟเธอร์เคราติน\" (ไฮโดรไลซ์เคราติน)",
+       "เจลให้ผมเป็นช่อ แว็กซ์ให้ปลายผมมีมิติ มิลค์เจลลี่สำหรับผมลอน",
+       "มี 3 กลิ่น ซิตรัส พิงก์ฟรุตตี้ และไวท์ฟลอรัล"
+      ],
+      "zh": [
+       "自己就能打造潮流的湿感加蓬松感「蓬松湿发」造型",
+       "新添加“羽毛角蛋白”（水解角蛋白）",
+       "啫喱塑造发束感，发蜡带出发梢动感，奶冻适合波浪卷",
+       "香味有柑橘、粉色果香、白色花香三种"
+      ]
+     },
+     "_src": [
+      "https://www.c-roland.co.jp/products/",
+      "https://www.c-roland.co.jp/airy-and-easy/",
+      "https://shop-cosmetexroland.com/?pid=176915573",
+      "https://shop-cosmetexroland.com/?pid=176915484",
+      "https://shop-cosmetexroland.com/?pid=176915621"
+     ],
+     "_officialName": "AIRY & EASY グロッシーヘアジェル N／グロッシーヘアワックス N／グロッシーヘアミルクジェリー N（各100g）",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: AIRY & EASY はヘアスタイリング剤のブランド（ハンドクリームではない）。写真の3本はラベルから GEL／WAX／MILK と判断し、公式ショップの N 版3品に当てた。旧版（N なし）の可能性は残る。展示品は未確定。"
     },
     {
      "id": "roland-2",
@@ -1108,7 +1647,40 @@
      "img": "roland-p2",
      "cat": "skin",
      "tag": "Bample",
-     "_tagNote": "Instagram のタグ。英字名から : を除いた。迷った候補: Bエンプル（読みは未確認）"
+     "_tagNote": "Instagram のタグ。英字名から : を除いた。迷った候補: Bエンプル（読みは未確認）",
+     "features": {
+      "ja": [
+       "5種の化粧品原料だけをそのまま詰め込んだ美容原液",
+       "黄色のクリアはビタミンC誘導体やナイアシンアミドで毛穴ケアに",
+       "紫のエンリッチはレチノール配合で、ハリと弾力を与えるエイジングケア",
+       "化粧水の後に、目元や口元など気になる部分へなじませて使います"
+      ],
+      "en": [
+       "A beauty serum made only of 5 cosmetic raw ingredients, as is",
+       "Yellow CLEAR uses a vitamin C derivative and niacinamide for pore care and clarity",
+       "Purple ENRICH has retinol for firmness and bounce",
+       "Apply after toner to areas you care about, such as around the eyes and mouth"
+      ],
+      "th": [
+       "เซรั่มที่บรรจุเฉพาะวัตถุดิบเครื่องสำอาง 5 ชนิดแบบเข้มข้น",
+       "สีเหลือง CLEAR มีอนุพันธ์วิตามินซีและไนอะซินาไมด์ ดูแลรูขุมขน",
+       "สีม่วง ENRICH มีเรตินอล ช่วยให้ผิวดูกระชับและยืดหยุ่นตามวัย",
+       "ใช้หลังโทนเนอร์ ทาบริเวณที่ต้องการ เช่น รอบดวงตาและรอบปาก"
+      ],
+      "zh": [
+       "只装入 5 种化妆品原料原液的美容精华",
+       "黄色「清透型」含维生素C衍生物与烟酰胺，护理毛孔",
+       "紫色「滋润型」含视黄醇，为肌肤带来紧致与弹力",
+       "化妆水后使用，涂抹于眼周、嘴角等在意部位"
+      ]
+     },
+     "_src": [
+      "https://www.c-roland.co.jp/products/bample/",
+      "https://shop-cosmetexroland.com/?pid=180307635",
+      "https://shop-cosmetexroland.com/?pid=180308031"
+     ],
+     "_officialName": "B:ample（Bアンプル）5種の原液MIX クリア（黄）／エンリッチ（紫）各10mL",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ブランド公式ページ（/products/bample/）にはこの2品が載っておらず、公式オンラインショップの商品ページで特定。黄＝クリア、紫＝エンリッチはパッケージ画像で確認。"
     },
     {
      "id": "roland-3",
@@ -1116,7 +1688,40 @@
      "img": "roland-p3",
      "cat": "skin",
      "tag": "コスメテックスローランド美容原液",
-     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた。迷った候補: ローランド美容原液（短い形）"
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた。迷った候補: ローランド美容原液（短い形）",
+     "features": {
+      "ja": [
+       "高保湿・高保水のヒアルロン酸とコラーゲンをたっぷり配合した化粧水",
+       "5種のヒアルロン酸を配合した「超潤しっとり」タイプです",
+       "7つの無添加フリー設計で、肌の乾燥が特に気になる方向けです",
+       "185ml入りで、手のひらやコットンでやさしくパッティングして使います"
+      ],
+      "en": [
+       "A toner rich in highly moisturizing, water-holding hyaluronic acid and collagen",
+       "An \"ultra-moist\" type formulated with five kinds of hyaluronic acid",
+       "Free of 7 additives, made for people especially concerned about dry skin",
+       "185 ml bottle; pat gently into skin with your palms or a cotton pad"
+      ],
+      "th": [
+       "โทนเนอร์ที่อัดแน่นด้วยไฮยาลูรอนิกและคอลลาเจน ให้ความชุ่มชื้นสูง",
+       "สูตร \"ชุ่มชื้นพิเศษ\" ผสมไฮยาลูรอนิก 5 ชนิด",
+       "ปราศจากสารเติมแต่ง 7 ชนิด เหมาะกับผู้ที่กังวลเรื่องผิวแห้ง",
+       "ขนาด 185 มล. ใช้ฝ่ามือหรือสำลีตบเบาๆ ให้ซึมสู่ผิว"
+      ],
+      "zh": [
+       "富含高保湿、高锁水的玻尿酸与胶原蛋白的化妆水",
+       "添加5种玻尿酸的「超润滋润」型",
+       "7种无添加设计，适合特别在意肌肤干燥的人",
+       "185毫升装，用手心或化妆棉轻拍使用"
+      ]
+     },
+     "_src": [
+      "https://www.c-roland.co.jp/products/",
+      "https://shop-cosmetexroland.com/?mode=grp&gid=1343802",
+      "https://shop-cosmetexroland.com/?pid=98692148"
+     ],
+     "_officialName": "美容原液 超潤化粧水CH 185ml（濃 コラーゲン ヒアルロン酸）",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真のボトルは公式ショップの「美容原液 超潤化粧水CH」と同じパッケージ。「5種のヒアルロン酸」「7つの無添加」はボトル表記（公式商品画像）による。公式画像にある「美容成分97%」は意味が曖昧なので使っていない。美容原液ラインの展示品は未確定。"
     }
    ],
    "_note": "3 つはブランド名（12/16 資料の例）。対象の商品は先方と相談中。各ブランドのカテゴリーは写真からの推測で未確認",
@@ -1149,7 +1754,40 @@
      "img": "historic-p1",
      "cat": "lashnail",
      "tag": "1秒まつエク",
-     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: Misseyedor（ブランド名。' は除く）"
+     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: Misseyedor（ブランド名。' は除く）",
+     "features": {
+      "ja": [
+       "ノリ不要の自己粘着タイプで、地まつ毛に触れるだけで密着",
+       "まつ毛の下から当てる付け方で、目を閉じても根元が目立ちにくい",
+       "特許取得の新構造で毛の太さを約50%カットし、軽い付け心地",
+       "リッチ、ドーリーなど10タイプから好みの目元を選べる"
+      ],
+      "en": [
+       "No glue needed: the self-adhesive lashes stick once they touch yours",
+       "Applied from below the lashes, so the base stays discreet even with eyes closed",
+       "A patented structure cuts hair thickness by about 50% for a light feel",
+       "Pick your look from 10 styles, from Rich to Dolly"
+      ],
+      "th": [
+       "ไม่ต้องใช้กาว เป็นแบบติดในตัว แตะขนตาจริงก็ติดแน่น",
+       "ติดจากใต้ขนตา แม้หลับตาโคนก็ไม่เด่นชัด",
+       "โครงสร้างใหม่ที่จดสิทธิบัตร ลดความหนาเส้นขนลงราว 50% ใส่สบายเบา",
+       "เลือกลุคได้จาก 10 แบบ เช่น Rich และ Dolly"
+      ],
+      "zh": [
+       "免胶自粘型，碰到自身睫毛即可贴合",
+       "从睫毛下方贴上，闭眼时根部也不明显",
+       "获专利新结构，毛径减少约50%，佩戴轻盈",
+       "Rich、Dolly等10种款式，可选喜欢的眼妆"
+      ]
+     },
+     "_src": [
+      "https://historic.jp/",
+      "https://misseyedor.jp/1s-matsueku/",
+      "https://historic.jp/news/info/article_544/"
+     ],
+     "_officialName": "Miss eye d'or 1秒まつエク™（ノリ不要の部分用つけまつげ）",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 「1秒まつエク」は Miss eye d'or の部分用つけまつげ（ノリ不要）。HISTORIC の一覧では「1second eyelashes」。"
     },
     {
      "id": "historic-2",
@@ -1157,7 +1795,39 @@
      "img": "historic-p3",
      "cat": "lashnail",
      "tag": "HISTORICピールオフマニキュア",
-     "_tagNote": "Instagram のタグ。一般名なのでブランド名を前に付けた。迷った候補: ouinailsピールオフ（oui nails の商品かは未確認）"
+     "_tagNote": "Instagram のタグ。一般名なのでブランド名を前に付けた。迷った候補: ouinailsピールオフ（oui nails の商品かは未確認）",
+     "features": {
+      "ja": [
+       "約1分で乾き、除光液を使わずシールのようにはがせる",
+       "水性塗料なのに強い皮膜をつくり、7日ほどまで持つ",
+       "セルフレベリングでハケ跡が残りにくく、ツヤと発色が均一",
+       "仏マダム・フィガロの美容賞でメイク部門5製品に選出"
+      ],
+      "en": [
+       "Dries in about a minute and peels off like a sticker, no remover needed",
+       "Water-based yet forms a tough film that lasts up to about 7 days",
+       "Self-leveling formula hides brush marks for even color and shine",
+       "One of 5 makeup picks in Madame Figaro's Prix Feel Good 2026"
+      ],
+      "th": [
+       "แห้งในราว 1 นาที ลอกออกได้เหมือนสติกเกอร์ ไม่ต้องใช้น้ำยาล้างเล็บ",
+       "เป็นสูตรน้ำ แต่สร้างฟิล์มเหนียว อยู่ได้นานราว 7 วัน",
+       "ปรับระดับผิวเองได้ ไม่เห็นรอยแปรง สีและความเงาสม่ำเสมอ",
+       "ได้รับเลือกในหมวดเมคอัพของรางวัล Prix Feel Good 2026 โดย Madame Figaro ฝรั่งเศส"
+      ],
+      "zh": [
+       "约1分钟即干，无需洗甲水，像贴纸一样撕下",
+       "水性配方却能形成坚韧膜层，可维持约7天",
+       "自流平配方不留刷痕，光泽与显色均匀",
+       "入选法国Madame Figaro\"Prix Feel Good 2026\"彩妆类别"
+      ]
+     },
+     "_src": [
+      "https://peeloff-manicure.ouinails.jp/",
+      "https://historic.jp/"
+     ],
+     "_officialName": "oui nails ピールオフマニキュア",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式の2026年8月の告知では全87色。持続は公式表記「~7日」（爪により個人差）。"
     },
     {
      "id": "historic-3",
@@ -1165,7 +1835,39 @@
      "img": "historic-p2",
      "cat": "lashnail",
      "tag": "ouinails",
-     "_tagNote": "Instagram のタグ。英字名から空白を除いた"
+     "_tagNote": "Instagram のタグ。英字名から空白を除いた",
+     "features": {
+      "ja": [
+       "ネイリストとお客様、両方の美しさを支える日本のネイルブランド",
+       "ジェルの1st collectionは、手元がきれいに見える35色",
+       "コンセプトは「Minimal Design × Function」",
+       "パリの老舗百貨店ル・ボン・マルシェでもピールオフを展開"
+      ],
+      "en": [
+       "A Japanese nail brand made for nail artists and their clients alike",
+       "Its first gel collection offers 35 shades chosen to flatter the hands",
+       "Built on the concept \"Minimal Design × Function\"",
+       "Its peel-off polish has also been sold at Le Bon Marché in Paris"
+      ],
+      "th": [
+       "แบรนด์เล็บญี่ปุ่นที่ใส่ใจทั้งช่างทำเล็บและลูกค้า",
+       "เจลคอลเลกชันแรกมี 35 สี คัดมาให้มือดูสวย",
+       "แนวคิดของแบรนด์คือ Minimal Design × Function",
+       "สีทาเล็บแบบลอกออกได้เคยวางขายที่ห้าง Le Bon Marché ในปารีส"
+      ],
+      "zh": [
+       "兼顾美甲师与顾客之美的日本美甲品牌",
+       "首个凝胶系列共35色，让双手更显漂亮",
+       "品牌理念为\"Minimal Design × Function\"",
+       "可撕式指甲油也曾在巴黎老牌百货乐蓬马歇销售"
+      ]
+     },
+     "_src": [
+      "https://ouinails.jp/",
+      "https://peeloff-manicure.ouinails.jp/"
+     ],
+     "_officialName": "oui nails（HISTORIC のネイルブランド）",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ouinails.jp はサロン向け（ジェル・マシン・ブラシ）。一般向けはピールオフ。写真の手元がどちらの製品かは不明。"
     }
    ],
    "_igNote": "12/27 確認: instagram.com/historic_official/ は 200 で表示名「総合美容企業『ヒストリック株式会社』」。公式サイト historic.jp の SNS リンクも @historic_official"
@@ -1197,7 +1899,34 @@
      "img": "kamipita",
      "cat": "acc",
      "tag": "カミピタベロアカチューシャ",
-     "_tagNote": "Instagram のタグ。「ベロア カチューシャ」は一般名なのでブランドの読みを前に付けた。迷った候補: ベロアカチューシャ（他社ばかりになる）"
+     "_tagNote": "Instagram のタグ。「ベロア カチューシャ」は一般名なのでブランドの読みを前に付けた。迷った候補: ベロアカチューシャ（他社ばかりになる）",
+     "features": {
+      "ja": [
+       "上品な起毛感のあるベロア素材の、ネイビーのカチューシャ",
+       "KAMIPITAは2008年誕生の「跡がつきにくい」髪留めブランド",
+       "国内生産と素材にこだわり、シリーズ累計500万個以上を販売"
+      ],
+      "en": [
+       "A navy headband in soft, plush velour",
+       "A Japanese brand since 2008, known for leaving fewer marks",
+       "Made in Japan; over 5 million pieces sold in total"
+      ],
+      "th": [
+       "คาดผมสีกรมท่า ผ้ากำมะหยี่สัมผัสนุ่ม",
+       "KAMIPITA เป็นแบรนด์เครื่องประดับผมจากญี่ปุ่น เริ่มในปี 2008 เน้นทิ้งรอยบนผมน้อย",
+       "ผลิตในญี่ปุ่นด้วยวัสดุคัดสรร ขายรวมแล้วกว่า 5 ล้านชิ้น"
+      ],
+      "zh": [
+       "柔软丝绒材质的藏青色发箍",
+       "KAMIPITA是2008年诞生的日本发饰品牌，主打不易留下压痕",
+       "坚持日本国内生产与选材，系列累计售出500万个以上"
+      ]
+     },
+     "_src": [
+      "https://kamipita.com/"
+     ],
+     "_officialName": "KAMIPITA ベロア カチューシャ（公式サイトに商品ページ無し）",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ベロア素材の商品ページが公式サイトに無い。ブランド共通の記載と写真から書いた。Instagram は未確認。カチューシャに跡がつきにくい構造が使われているかは公式で確認できない。"
     },
     {
      "id": "kamipita-2",
@@ -1205,7 +1934,40 @@
      "img": "kamipita-p2",
      "cat": "acc",
      "tag": "カミピタベロアクロスX",
-     "_tagNote": "Instagram のタグ。一般名に近いのでブランドの読みを前に付けた。迷った候補: ベロアクロスX"
+     "_tagNote": "Instagram のタグ。一般名に近いのでブランドの読みを前に付けた。迷った候補: ベロアクロスX",
+     "features": {
+      "ja": [
+       "ブラウンのベロア素材を使った、X字形のKAMIPITA",
+       "クロスタイプは7.5×3cm。前髪留めやお団子のおくれ毛に",
+       "髪にやさしい特殊ベルクロで、貼るだけでしっかり留まる",
+       "外すときはブラッシングのように滑らせるだけで簡単"
+      ],
+      "en": [
+       "An X-shaped KAMIPITA in brown velour",
+       "The cross type measures 7.5 x 3 cm, great for bangs or loose strands",
+       "A hair-friendly special hook-and-loop backing holds with just a press",
+       "To remove, simply slide it out like brushing your hair"
+      ],
+      "th": [
+       "KAMIPITA ทรงตัว X ผ้ากำมะหยี่สีน้ำตาล",
+       "แบบไขว้ขนาด 7.5×3 ซม. ใช้ติดหน้าม้าหรือผมที่หลุดจากมวยผม",
+       "ด้านหลังเป็นเวลโครพิเศษที่อ่อนโยนต่อเส้นผม แค่แปะก็ติดแน่น",
+       "ถอดออกง่าย แค่เลื่อนออกเหมือนหวีผม"
+      ],
+      "zh": [
+       "棕色丝绒材质的X字形KAMIPITA",
+       "交叉款尺寸7.5×3厘米，适合固定刘海或丸子头碎发",
+       "背面采用对头发温和的特殊魔术贴，一贴就能固定",
+       "取下时像梳头一样滑出即可，十分方便"
+      ]
+     },
+     "_src": [
+      "https://kamipita.com/",
+      "https://www.kamipita.com/portfolio/project-name-two",
+      "https://www.kamipita.com/portfolio-1/standard-ribbon"
+     ],
+     "_officialName": "KAMIPITA ベロア クロス X（クロスタイプ）",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ベロア素材の商品ページが公式サイトに無い。ブランド共通の記載と写真から書いた。Instagram は未確認。サイズ・ベルクロ・外し方はリボン系商品説明の共通仕様（クロスタイプ7.5×3cm）から。"
     },
     {
      "id": "kamipita-3",
@@ -1213,7 +1975,40 @@
      "img": "kamipita-p3",
      "cat": "acc",
      "tag": "カミピタベロアミドルリボン",
-     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた。迷った候補: ベロアミドルリボン"
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた。迷った候補: ベロアミドルリボン",
+     "features": {
+      "ja": [
+       "ベージュのベロア素材を使った、リボン形のKAMIPITA",
+       "裏面の特殊ベルクロで、髪にピタッと貼るだけで留まる",
+       "お団子ヘアも留められる強度で、家事やスポーツ中にも",
+       "長時間使っても、髪に跡がつきにくい設計"
+      ],
+      "en": [
+       "A ribbon-shaped KAMIPITA in beige velour",
+       "A special hook-and-loop backing lets it stick to hair with a press",
+       "Strong enough to hold a bun, handy for chores or sports",
+       "Designed to leave fewer marks on hair, even after long wear"
+      ],
+      "th": [
+       "KAMIPITA ทรงโบว์ ผ้ากำมะหยี่สีเบจ",
+       "ด้านหลังเป็นเวลโครพิเศษ แค่แปะลงบนผมก็ติด",
+       "แข็งแรงพอจะติดผมมวยได้ ใช้ตอนทำงานบ้านหรือเล่นกีฬาก็สะดวก",
+       "ออกแบบให้ทิ้งรอยบนผมน้อย แม้ใช้เป็นเวลานาน"
+      ],
+      "zh": [
+       "米色丝绒材质的蝴蝶结形KAMIPITA",
+       "背面特殊魔术贴，往头发上一贴即可固定",
+       "强度足以固定丸子头，做家务、运动时也方便",
+       "设计上长时间使用也不易在头发留下压痕"
+      ]
+     },
+     "_src": [
+      "https://kamipita.com/",
+      "https://www.kamipita.com/portfolio/project-name-two",
+      "https://www.kamipita.com/portfolio-1/standard-ribbon"
+     ],
+     "_officialName": "KAMIPITA ベロア ミドルリボン",
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ベロア素材の商品ページが公式サイトに無い。ブランド共通の記載と写真から書いた。Instagram は未確認。「ミドル」のサイズは公式に記載なし。"
     }
    ],
    "_igNote": "12/27 確認: instagram.com/kamipitajapan/ は 200 で表示名「Kamipita japan co.,ltd」。公式サイト kamipita.com の SNS リンクも @kamipitajapan"
@@ -1245,7 +2040,38 @@
      "img": "poho-p1",
      "cat": "skin",
      "tag": "POHOUVCUTスティック",
-     "_tagNote": "Instagram のタグ。商品名から空白と + を除いた。迷った候補: POHOUVカットスティック"
+     "_tagNote": "Instagram のタグ。商品名から空白と + を除いた。迷った候補: POHOUVカットスティック",
+     "features": {
+      "ja": [
+       "紫外線吸収剤を使わないノンケミカル処方で、SPF50+・PA++++",
+       "サンゴなど海の生き物への影響を考え、1年かけて開発された日焼け止め",
+       "顔にもからだにも使えるスティック型、アルコールフリーのUVケア",
+       "「紫外線を気にせずゴルフを楽しみたい」という想いから生まれたブランド"
+      ],
+      "en": [
+       "A non-chemical formula with no UV absorbers, rated SPF50+ / PA++++",
+       "Developed over a year with coral and other sea life in mind",
+       "An alcohol-free UV stick for both face and body",
+       "The brand began with a wish to \"enjoy golf without worrying about UV\""
+      ],
+      "th": [
+       "สูตรนอนเคมิคอล ไม่ใช้สารดูดซับรังสี UV พร้อม SPF50+ / PA++++",
+       "ใช้เวลาพัฒนา 1 ปี โดยคำนึงถึงปะการังและสิ่งมีชีวิตในทะเล",
+       "กันแดดแบบแท่ง ใช้ได้ทั้งหน้าและผิวกาย สูตรปราศจากแอลกอฮอล์",
+       "แบรนด์ที่เกิดจากความตั้งใจ \"อยากสนุกกับกอล์ฟโดยไม่ต้องกังวลเรื่อง UV\""
+      ],
+      "zh": [
+       "不使用紫外线吸收剂的物理防晒配方，SPF50+ / PA++++",
+       "顾及珊瑚等海洋生物，耗时一年研发的防晒产品",
+       "脸部与身体都能用的棒状防晒，不含酒精",
+       "品牌源于「想尽情打高尔夫，不必担心紫外线」的心愿"
+      ]
+     },
+     "_src": [
+      "https://pureetpro.com/",
+      "https://pureetpro.com/pages/product"
+     ],
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 商品詳細ページ（/products/poho-uvcut-body-face）は 429 で読めず、トップの商品一覧・コンセプト文・代表挨拶ページから作った。質感（白浮きなし等）はクチコミのみの記載なので使っていない。Instagram は取得できず。"
     },
     {
      "id": "poho-2",
@@ -1253,7 +2079,34 @@
      "img": "poho-p2",
      "cat": "skin",
      "tag": "POHOUVリップヴァーム",
-     "_tagNote": "Instagram のタグ。商品名から空白と + を除いた"
+     "_tagNote": "Instagram のタグ。商品名から空白と + を除いた",
+     "features": {
+      "ja": [
+       "塗り忘れがちな唇のための専用日焼け止め。SPF50+・PA++++",
+       "紫外線吸収剤を使わない、ノンケミカル・アルコールフリーの処方",
+       "海のサンゴへの影響を考えて作られた、環境にもやさしいUVケア"
+      ],
+      "en": [
+       "A sunscreen made just for often-forgotten lips, SPF50+ / PA++++",
+       "Non-chemical and alcohol-free, with no UV absorbers",
+       "UV care designed with ocean coral in mind"
+      ],
+      "th": [
+       "กันแดดสำหรับริมฝีปากที่มักถูกลืม SPF50+ / PA++++",
+       "สูตรนอนเคมิคอล ปราศจากแอลกอฮอล์ ไม่ใช้สารดูดซับรังสี UV",
+       "การดูแลผิวจาก UV ที่คำนึงถึงปะการังในทะเล"
+      ],
+      "zh": [
+       "专为常被忽略的双唇打造的防晒，SPF50+ / PA++++",
+       "不使用紫外线吸收剂，物理防晒且不含酒精",
+       "顾及海洋珊瑚而研发的防晒护理"
+      ]
+     },
+     "_src": [
+      "https://pureetpro.com/",
+      "https://pureetpro.com/pages/product"
+     ],
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式の商品名表記は SPF50+ / PA++++（依頼文の「SPF50」ではなく 50+）。商品詳細ページは 429 で読めず。無色・無香はクチコミの記載のみなので使っていない。"
     },
     {
      "id": "poho-3",
@@ -1261,7 +2114,37 @@
      "img": "poho",
      "cat": "skin",
      "tag": "POHOUVケアセット",
-     "_tagNote": "Instagram のタグ。「UV ケアセット」は一般名なのでブランド（POHO+）を前に付けた。迷った候補: UVケアセット（他社ばかりになる）"
+     "_tagNote": "Instagram のタグ。「UV ケアセット」は一般名なのでブランド（POHO+）を前に付けた。迷った候補: UVケアセット（他社ばかりになる）",
+     "features": {
+      "ja": [
+       "顔・からだ用UV CUTスティックと唇用UVリップヴァームの2点セット",
+       "2品とも紫外線吸収剤フリー・アルコールフリーのやさしい処方",
+       "公式通販では単品で買うより1割お得なセット割価格",
+       "男女問わず使え、公式通販ではギフト包装にも対応している"
+      ],
+      "en": [
+       "A duo: the UV CUT Stick for face and body plus the UV Lip Balm",
+       "Both are free of UV absorbers and alcohol",
+       "On the official online store, the set costs 10% less than buying both separately",
+       "Suits anyone, and the official store offers gift wrapping"
+      ],
+      "th": [
+       "เซ็ต 2 ชิ้น: UV CUT Stick สำหรับหน้าและผิวกาย และ UV Lip Balm",
+       "ทั้ง 2 ชิ้นไม่ใช้สารดูดซับรังสี UV และปราศจากแอลกอฮอล์",
+       "ในร้านออนไลน์ทางการ ราคาเซ็ตถูกกว่าซื้อแยก 10%",
+       "ใช้ได้ทั้งผู้หญิงและผู้ชาย ร้านทางการมีบริการห่อของขวัญ"
+      ],
+      "zh": [
+       "两件套：脸部·身体用 UV CUT 防晒棒＋唇部用 UV 润唇膏",
+       "两款都不含紫外线吸收剂与酒精",
+       "官方网店购买套装，比分开买便宜一成",
+       "男女皆宜，官方网店还提供礼品包装"
+      ]
+     },
+     "_src": [
+      "https://pureetpro.com/"
+     ],
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: セット名は公式で「【セット割】顔・からだ用＆唇用 UVケアセット」。価格は通常5,280円→セット4,752円（税込、2026-12-28 時点の公式トップ表示）。ギフト包装は有料（ボックスと袋 ¥800、FAQ）。商品詳細ページは 429 で読めず。"
     }
    ],
    "_igNote": "12/27 確認: instagram.com/poho_plus/ は 200 で表示名「（株）Pure et Pro」。公式サイト pureetpro.com の SNS リンクも @poho_plus"
@@ -1293,7 +2176,38 @@
      "img": "hono",
      "cat": "skin",
      "tag": "MCクレンジングマッサージジェル",
-     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: ホノヲヲMCクレンジングマッサージジェル"
+     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: ホノヲヲMCクレンジングマッサージジェル",
+     "features": {
+      "ja": [
+       "新潟・玉川酒造の雪蔵で寝かせた米発酵成分「雪蔵濃縮アミノ酸」配合",
+       "アミノ酸濃度は通常の約5倍。日本・中国・韓国などで特許を取った製法",
+       "クレンジングと洗顔がこれ1本。W洗顔いらずで顔マッサージもできる",
+       "まつげエクステOK、ウォータープルーフメイクにも対応するジェル"
+      ],
+      "en": [
+       "\"Yukigura amino acids\" from rice aged in a Niigata snow storehouse",
+       "About 5x the usual amino acids; patented in Japan, China, Korea and more",
+       "Cleanser and face wash in one; you can massage with it too",
+       "Safe with eyelash extensions and works on waterproof makeup"
+      ],
+      "th": [
+       "มี \"Yukigura Amino Acid\" สารหมักจากข้าวที่บ่มในโรงเก็บหิมะของโรงสาเกทามากาวะ จังหวัดนีงาตะ",
+       "กรดอะมิโนเข้มข้นราว 5 เท่าจากปกติ ด้วยกรรมวิธีที่จดสิทธิบัตรในญี่ปุ่น จีน เกาหลี และอื่นๆ",
+       "คลีนซิ่งและล้างหน้าจบในขวดเดียว ไม่ต้องล้างหน้าซ้ำ ใช้นวดหน้าได้ด้วย",
+       "ใช้ได้กับขนตาต่อ และล้างเมคอัพกันน้ำได้"
+      ],
+      "zh": [
+       "含「雪藏浓缩氨基酸」，在新潟玉川酒造天然雪藏中熟成的大米发酵成分",
+       "氨基酸浓度约为普通的5倍，制法已在日本、中国、韩国等地取得专利",
+       "卸妆与洗脸一瓶完成，无需二次清洁，还能用来按摩面部",
+       "嫁接睫毛也可使用，防水彩妆同样能卸除"
+      ]
+     },
+     "_src": [
+      "https://hono.co.jp/",
+      "https://hono.co.jp/lp/index.html"
+     ],
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 特許取得国は公式LP本文で「日本・中国・韓国・台湾・シンガポール」（トップページは2026年7月に欧州20か国も取得と記載）。Instagram @hono_wowo は読んでいない。"
     }
    ],
    "_igNote": "12/27 確認: instagram.com/hono_wowo/ は 200 で表示名「HONO株式会社/ホノヲヲ」。公式サイト hono.co.jp の SNS リンクも @hono_wowo"
@@ -3764,5 +4678,6 @@
   "_thNote": "タイ語の文の区切りは空白 2 つ（cleanText が文に分けるため）。画面では 1 つにして出す",
   "_dotNote": "12/27 第 10 段階: dot. の台本を Pon さんの資料（01_商品データ.md・03_選び方と使い方.md）に合わせた。d-yellow・d-matomari・d-mask を足し、d-fade・d-ash・d-ends・d-how の文と候補を資料どおりに直した。en・th・zh は AI の訳で未確認。新しい 3 本を先頭にして、相談を開いたときの候補に出るようにした。d-ash の質問は「長くもたせたい」をやめて「アッシュの色にしたい」に",
   "_whyNote": "12/27 第 12 段階: ids[].why = 相談のカードに添える「なぜこの商品か」の箇条書き（1〜3 点、見出しなし）。dot. は 01_商品データ.md・03_選び方と使い方.md から、ほかのブランドは商品名と台本の文から作った（効き目は書き足していない）。ja は作った文、en・th・zh は AI の訳で未確認。本物の Claude（/api/ask）も同じ形（ids[].why はその時の言語の配列）で返す（T-1701）"
- }
+ },
+ "_featuresNote": "12/28 第 13 段階: 全 34 品の features を本物にした。dot. は Pon さんの資料、ほかの 11 社は各社の公式サイト（商品ごとの _src）。相談のカードの箇条書きは features の先頭 4 点を出す（why はデータに残すが表示しない）"
 }

@@ -266,14 +266,15 @@
     var w = scope ? zoneText(brandBy[scope].zones) : au("whereHub");
     return (lang === "ja" || lang === "zh") && /[A-Za-z0-9]$/.test(w) ? w + " " : w;
   }
-  /* カードの「なぜこの商品か」: 見出しなし・最大 3 点・禁止語を含む点は外す */
+  /* 相談のカードの箇条書き（第 13 段階）: その商品の特徴（products[].features）を見出しなし・最大 4 点。禁止語を含む点は外す。
+     why（台本・AI の理由）はデータに残すが表示しない */
   function whyHtml(list) {
-    var pts = (Array.isArray(list) ? list : []).map(function (w) { return String(w || "").trim(); }).filter(function (w) { return w && !hasBanned(w); }).slice(0, 3);
+    var pts = (Array.isArray(list) ? list : []).map(function (w) { return String(w || "").trim(); }).filter(function (w) { return w && !hasBanned(w); }).slice(0, 4);
     return pts.length ? '<ul class="pc-why">' + pts.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" : "";
   }
   function cardHtml(id, why) {
     var p = productBy[id], b = brandBy[p.brand];
-    return '<a class="pc-card" href="#/product/' + p.id + '" data-c2p="' + p.id + '">' + photo(p.img, "") + "<span><small>" + esc(b.name) + " · " + esc(zoneText(b.zones)) + "</small><b>" + esc(p.name) + "</b><em>" + esc(desc(p)) + "</em>" + whyHtml(why) + "</span>" + ic("arrow") + "</a>";
+    return '<a class="pc-card" href="#/product/' + p.id + '" data-c2p="' + p.id + '">' + photo(p.img, "") + "<span><small>" + esc(b.name) + " · " + esc(zoneText(b.zones)) + "</small><b>" + esc(p.name) + "</b><em>" + esc(desc(p)) + "</em>" + whyHtml(L(p.features)) + "</span>" + ic("arrow") + "</a>";
   }
   function msgHtml(m) {
     if (m.me != null) return '<div class="pc-m me">' + esc(m.me) + "</div>";
@@ -721,7 +722,7 @@
       history.replaceState(null, "", location.pathname + "#/brand/" + qs.get("brand"));
     }
     /* 確かめ用（画面からは使わない） */
-    window.JBH = { ver: "59", askAI: askAI, rankIds: rankIds, cleanText: cleanText, data: D };
+    window.JBH = { ver: "60", askAI: askAI, rankIds: rankIds, cleanText: cleanText, data: D };
     render(false);
   }).catch(function () { app.innerHTML = '<p class="pg">データを読み込めませんでした（http で開いてください）。</p>'; });
 })();

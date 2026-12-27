@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>J-BEAUTY HUB 背景の動きの診断</title>
 <!-- 本番と同じ style.css を読む。下の見本は表紙の背景（.mz）と同じクラス・同じアニメーション -->
-<link rel="stylesheet" href="style.css?v=59">
+<link rel="stylesheet" href="style.css?v=60">
 <style>
 body{overflow:auto;height:auto;padding:20px 16px 40px;font-size:15px}
 h1{font-size:20px;font-weight:500;margin:0 0 4px}
@@ -54,6 +54,7 @@ textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px sol
       add("Service Worker", sw);
       add("index.html の版", ver);
       add("相談の why（第 12 段階）", why[0], why[1] ? "ok" : "ng");
+      add("商品の特徴（第 13 段階）", why[2], why[3] ? "ok" : "ng");
       out.innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd class=\"" + r[2] + "\">" + String(r[1]).replace(/</g, "&lt;") + "</dd>"; }).join("");
       txt.value = rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
     };
@@ -70,8 +71,13 @@ textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px sol
         s.ids.forEach(function (c) { var w = c.why || {}; if (!L.every(function (l) { return Array.isArray(w[l]) && w[l].length >= 1 && w[l].length <= 3; })) { good = false; miss.push(k + "/" + s.id + "/" + c.id); } });
         if (good) ok++;
       }); });
-      return ["4 言語そろった台本 " + ok + " / " + n + " 本、欠けている ids " + miss.length + " 個" + (miss.length ? "（" + miss.slice(0, 5).join("、") + "）" : ""), miss.length === 0];
-    }).catch(function () { return ["読めない", false]; });
+      /* 商品の特徴: features が 4 言語とも 2〜4 点の商品の数 */
+      var pn = 0, pok = 0, pbad = [];
+      d.brands.forEach(function (b) { (b.products || []).forEach(function (p) { pn++; var f = p.features || {};
+        if (L.every(function (l) { return Array.isArray(f[l]) && f[l].length >= 2 && f[l].length <= 4; })) pok++; else pbad.push(p.id); }); });
+      return ["4 言語そろった台本 " + ok + " / " + n + " 本、欠けている ids " + miss.length + " 個" + (miss.length ? "（" + miss.slice(0, 5).join("、") + "）" : ""), miss.length === 0,
+        "features 2〜4 点の商品 " + pok + " / " + pn + (pbad.length ? "（足りない: " + pbad.slice(0, 6).join("、") + (pbad.length > 6 ? " ほか" : "") + "）" : ""), pbad.length === 0];
+    }).catch(function () { return ["読めない", false, "読めない", false]; });
     Promise.all([swP, verP, whyP, new Promise(function (ok) { setTimeout(ok, 1000); })]).then(function (r) { done(r[0], r[1], r[2]); });
   }
   document.getElementById("copy").addEventListener("click", function () {
