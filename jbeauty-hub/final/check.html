@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>J-BEAUTY HUB 背景の動きの診断</title>
 <!-- 本番と同じ style.css を読む。下の見本は表紙の背景（.mz）と同じクラス・同じアニメーション -->
-<link rel="stylesheet" href="style.css?v=65">
+<link rel="stylesheet" href="style.css?v=66">
 <style>
 body{overflow:auto;height:auto;padding:20px 16px 40px;font-size:15px}
 h1{font-size:20px;font-weight:500;margin:0 0 4px}
@@ -56,6 +56,7 @@ textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px sol
       add("相談の why（第 12 段階）", why[0], why[1] ? "ok" : "ng");
       add("商品の特徴（第 13 段階）", why[2], why[3] ? "ok" : "ng");
       add("配置図（第 17 段階）", why[4], why[5] ? "ok" : "ng");
+      add("正面図の名残（第 18 段階）", why[6], why[7] ? "ok" : "ng");
       out.innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd class=\"" + r[2] + "\">" + String(r[1]).replace(/</g, "&lt;") + "</dd>"; }).join("");
       txt.value = rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
     };
@@ -65,7 +66,9 @@ textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px sol
       return "style.css?v=" + (a ? a[1] : "?") + " / app.js?v=" + (b ? b[1] : "?");
     }).catch(function () { return "読めない"; });
     /* 相談の台本: ids[].why が 4 言語（1〜3 点ずつ）で入っている台本の数と、欠けている ids */
-    var whyP = fetch("../_shared/jbh-data.json?check=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    var whyP = fetch("app.js?check=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (js) {
+      var m = js.match(/var X = \{[\s\S]*?\n  \};/); viewTxt = m ? m[0] : "";
+    }).catch(function () {}).then(function () { return fetch("../_shared/jbh-data.json?check=" + Date.now(), { cache: "no-store" }); }).then(function (r) { return r.json(); }).then(function (d) {
       var L = ["ja", "en", "th", "zh"], n = 0, ok = 0, miss = [];
       Object.keys(d.ask.scripts).forEach(function (k) { d.ask.scripts[k].forEach(function (s) {
         n++; var good = true;
@@ -77,8 +80,15 @@ textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px sol
       d.brands.forEach(function (b) { (b.products || []).forEach(function (p) { pn++; var f = p.features || {};
         if (L.every(function (l) { return Array.isArray(f[l]) && f[l].length >= 2 && f[l].length <= 4; })) pok++; else pbad.push(p.id); }); });
       return ["4 言語そろった台本 " + ok + " / " + n + " 本、欠けている ids " + miss.length + " 個" + (miss.length ? "（" + miss.slice(0, 5).join("、") + "）" : ""), miss.length === 0,
-        "features 2〜4 点の商品 " + pok + " / " + pn + (pbad.length ? "（足りない: " + pbad.slice(0, 6).join("、") + (pbad.length > 6 ? " ほか" : "") + "）" : ""), pbad.length === 0].concat(boothP(d));
-    }).catch(function () { return ["読めない", false, "読めない", false, "読めない", false]; });
+        "features 2〜4 点の商品 " + pok + " / " + pn + (pbad.length ? "（足りない: " + pbad.slice(0, 6).join("、") + (pbad.length > 6 ? " ほか" : "") + "）" : ""), pbad.length === 0].concat(boothP(d)).concat(viewP());
+    }).catch(function () { return ["読めない", false, "読めない", false, "読めない", false, "読めない", false]; });
+    /* 正面図の名残（第 18 段階）: app.js の画面の言葉（ui）に「正面」「上から」（4 言語の相当語）の表示文が無いか。数えるのは X の値だけ */
+    var viewTxt = "";
+    function viewP() {
+      var re = /正面|上から|from the front|from above|from top|ด้านหน้า|ด้านบน|จากบน|正面图|从上/;
+      var hits = (viewTxt.match(/"[^"\n]*"/g) || []).filter(function (q) { return re.test(q); });
+      return [viewTxt ? "正面／上からの表示文 " + hits.length + " 件" + (hits.length ? "（" + hits.slice(0, 3).join("、") + "）" : "") : "app.js を読めない", !!viewTxt && hits.length === 0];
+    }
     /* 配置図（第 17 段階）: 全ブランドに sections があり、区画として正しい（G-3・J・A の形）か。全商品の pos.section がブランドの sections に含まれるか。段（level）が残っていないか */
     function boothP(d) {
       var zs = {}, bad = [], nb = 0, okb = 0, np = 0, okp = 0, lv = 0;
