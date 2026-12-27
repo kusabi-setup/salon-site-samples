@@ -22,10 +22,10 @@
     return "en";
   })();
   var X = {
-    ja: { sampleAns: "いまは見本の答えです", ccT: "色の変化の見本", cautionT: "気をつけること", igTopT: "Instagram でこの商品の投稿を見る", igTopS: "インフルエンサーや使った人の投稿・話題", igTagT: "Instagram で投稿を見る", igBrandT: "ブランドの Instagram", lineMock: "LINE の画面のイメージ（モック）", qNone: "特になし", featTbd: "特徴は準備中", aboutT: "このブランドについて", aboutTbd: "紹介文は準備中です。", toc: "このページの中", buyT: "買う・フォロー・LINE", buyBoothT: "ブースで買う", buyBoothS: "{z} で販売中（会期中）", webT: "公式サイト", webS: "{d}（会期後はタイで買える店に差し替え）", igT: "Instagram", lineT: "LINE で聞く", lineS: "J-BEAUTY HUB の LINE に移動（仮の画面）", tbd: "準備中", seeBrand: "メーカーのページを見る", howtoS: "使い方", nItems: "{n} 点", welcome: "ようこそ", welcomeS: "出展ブランドの商品の説明と、棚の場所が見られます", cta: "まずは会場の配置図を見る", areaH: "区画 A〜F", shelfH: "棚 G〜L", aisle: "通路", entry: "入口（位置は仮）", quick: "すぐ使う", mapT: "会場の地図", mapS: "棚・区画を押すと、そこにあるブランドが出ます", worryT: "悩みから探す", brandsT: "ブランド", catT: "カテゴリー", onMap: "地図で見る", here: "ここにあるブランド", none: "まだ割り当てがありません", sampleT: "サンプルを 1 つ差し上げます", sampleS: "LINE で 3 つの質問に答えると、受付で引き換えられます", homeTabs: ["地図", "悩み", "相談", "ブランド"], brandTabs: ["商品", "相談", "サンプル", "お店"], storeT: "買える場所とフォロー", web: "公式サイト", noOwn: "{brand} の商品には合うものがありませんでした。ほかのブランドから 1 点出します。", j1steps: ["LINE で J-BEAUTY HUB を友だちに追加", "3 つの質問に答える（30 秒）", "受付で番号を見せて受け取る"], j1btn: "はじめる", photos: "写真", allBrands: "すべてのブランド", openShelf: "棚の場所", reportT: "メーカーへの報告" },
-    en: { sampleAns: "This is a sample answer for now", ccT: "Color change example", cautionT: "Please note", igTopT: "See this product on Instagram", igTopS: "Posts by influencers and users", igTagT: "See posts on Instagram", igBrandT: "Brand on Instagram", lineMock: "Image of the LINE screen (mock)", qNone: "None", featTbd: "Features coming soon", aboutT: "About the brand", aboutTbd: "Full introduction coming soon.", toc: "On this page", buyT: "Buy · Follow · LINE", buyBoothT: "Buy at the booth", buyBoothS: "On sale at {z} (during the fair)", webT: "Official site", webS: "{d} (after the fair: shops in Thailand)", igT: "Instagram", lineT: "Ask on LINE", lineS: "Opens the J-BEAUTY HUB LINE (mock screen)", tbd: "Coming soon", seeBrand: "See the brand page", howtoS: "How to use", nItems: "{n} items", welcome: "Welcome", welcomeS: "See product details and shelf locations for every brand here", cta: "See the booth map first", areaH: "Areas A–F", shelfH: "Shelves G–L", aisle: "Aisle", entry: "Entrance (position tentative)", quick: "Quick", mapT: "Booth map", mapS: "Tap a shelf or area to see its brands", worryT: "Find by concern", brandsT: "Brands", catT: "Categories", onMap: "Show on map", here: "Brands here", none: "Nothing assigned yet", sampleT: "Get one free sample", sampleS: "Answer 3 questions on LINE and pick it up at the desk", homeTabs: ["Map", "Concern", "Ask", "Brands"], brandTabs: ["Items", "Ask", "Sample", "Store"], storeT: "Where to buy & follow", web: "Official site", noOwn: "No {brand} product fits this. Here is one item from another brand.", j1steps: ["Add J-BEAUTY HUB as a friend on LINE", "Answer 3 questions (30 sec)", "Show your number at the desk"], j1btn: "Start", photos: "Photos", allBrands: "All brands", openShelf: "Shelf location", reportT: "Report for brands" },
-    th: { sampleAns: "ตอนนี้เป็นคำตอบตัวอย่าง", ccT: "ตัวอย่างการเปลี่ยนสี", cautionT: "ข้อควรระวัง", igTopT: "ดูโพสต์สินค้านี้บน Instagram", igTopS: "โพสต์จากอินฟลูเอนเซอร์และผู้ใช้จริง", igTagT: "ดูโพสต์บน Instagram", igBrandT: "Instagram ของแบรนด์", lineMock: "ภาพจำลองหน้าจอ LINE (ม็อก)", qNone: "ไม่มี", featTbd: "รายละเอียดจุดเด่นกำลังจัดเตรียม", aboutT: "เกี่ยวกับแบรนด์", aboutTbd: "คำแนะนำแบรนด์กำลังจัดเตรียม", toc: "ในหน้านี้", buyT: "ซื้อ · ติดตาม · LINE", buyBoothT: "ซื้อที่บูธ", buyBoothS: "วางขายที่ {z} (ช่วงงาน)", webT: "เว็บไซต์ทางการ", webS: "{d} (หลังงาน: ร้านในไทย)", igT: "Instagram", lineT: "ถามทาง LINE", lineS: "ไปที่ LINE ของ J-BEAUTY HUB (หน้าจอจำลอง)", tbd: "กำลังเตรียม", seeBrand: "ดูหน้าแบรนด์", howtoS: "วิธีใช้", nItems: "{n} ชิ้น", welcome: "ยินดีต้อนรับ", welcomeS: "ดูรายละเอียดสินค้าและตำแหน่งชั้นวางของทุกแบรนด์ได้ที่นี่", cta: "ดูแผนผังบูธก่อน", areaH: "โซน A–F", shelfH: "ชั้นวาง G–L", aisle: "ทางเดิน", entry: "ทางเข้า (ตำแหน่งชั่วคราว)", quick: "ใช้งานด่วน", mapT: "แผนผังบูธ", mapS: "แตะชั้นวางหรือโซนเพื่อดูแบรนด์", worryT: "ค้นหาตามปัญหา", brandsT: "แบรนด์", catT: "หมวดหมู่", onMap: "ดูบนแผนผัง", here: "แบรนด์ที่นี่", none: "ยังไม่มีแบรนด์", sampleT: "รับตัวอย่างฟรี 1 ชิ้น", sampleS: "ตอบ 3 คำถามใน LINE แล้วรับที่เคาน์เตอร์", homeTabs: ["แผนผัง", "ปัญหา", "ถาม", "แบรนด์"], brandTabs: ["สินค้า", "ถาม", "ตัวอย่าง", "ร้าน"], storeT: "ซื้อได้ที่ไหนและติดตาม", web: "เว็บไซต์ทางการ", noOwn: "ไม่มีสินค้าของ {brand} ที่เหมาะกับคำถามนี้ ขอแนะนำ 1 ชิ้นจากแบรนด์อื่น", j1steps: ["เพิ่ม J-BEAUTY HUB เป็นเพื่อนใน LINE", "ตอบ 3 คำถาม (30 วินาที)", "แสดงหมายเลขที่เคาน์เตอร์เพื่อรับ"], j1btn: "เริ่ม", photos: "รูปภาพ", allBrands: "แบรนด์ทั้งหมด", openShelf: "ตำแหน่งชั้นวาง", reportT: "รายงานสำหรับแบรนด์" },
-    zh: { sampleAns: "目前是示例回答", ccT: "颜色变化示例", cautionT: "注意事项", igTopT: "在 Instagram 上看这款商品的帖子", igTopS: "网红和用户的帖子・话题", igTagT: "在 Instagram 上看帖子", igBrandT: "品牌的 Instagram", lineMock: "LINE 画面示意（样例）", qNone: "没有", featTbd: "特点准备中", aboutT: "关于这个品牌", aboutTbd: "品牌介绍准备中。", toc: "本页内容", buyT: "购买 · 关注 · LINE", buyBoothT: "在展位购买", buyBoothS: "在 {z} 销售（展会期间）", webT: "官方网站", webS: "{d}（展会结束后改为泰国可购买的店铺）", igT: "Instagram", lineT: "在 LINE 上咨询", lineS: "前往 J-BEAUTY HUB 的 LINE（示意画面）", tbd: "准备中", seeBrand: "查看品牌页面", howtoS: "使用方法", nItems: "{n} 件", welcome: "欢迎光临", welcomeS: "在这里可以查看各参展品牌的商品介绍和货架位置", cta: "先看展位平面图", areaH: "区域 A–F", shelfH: "货架 G–L", aisle: "通道", entry: "入口（位置暂定）", quick: "常用", mapT: "展位平面图", mapS: "点击货架或区域，查看那里的品牌", worryT: "按烦恼查找", brandsT: "品牌", catT: "类别", onMap: "在平面图上查看", here: "这里的品牌", none: "尚未分配品牌", sampleT: "送您一份小样", sampleS: "在 LINE 上回答 3 个问题，即可在前台领取", homeTabs: ["平面图", "烦恼", "咨询", "品牌"], brandTabs: ["商品", "咨询", "小样", "店铺"], storeT: "购买地点与关注", web: "官方网站", noOwn: "{brand} 没有适合这个问题的商品。为您推荐 1 件其他品牌的商品。", j1steps: ["在 LINE 上把 J-BEAUTY HUB 加为好友", "回答 3 个问题（30 秒）", "在前台出示号码领取"], j1btn: "开始", photos: "照片", allBrands: "全部品牌", openShelf: "货架位置", reportT: "给品牌的报告" }
+    ja: { vacant: "空き", posFull: "棚 {z}・{f} 面・{l} 段目", posWall: "棚 {z}・{l} 段目", posS: "{z}-{f} · {l}段", posWallS: "{z} · {l}段", fvT: "棚 {z} の正面図", fvNote: "面 1〜8 を開いて横に並べた図です（1・5 は端の棚）。段の数は仮（ゴンドラ 4 段・壁棚 5 段）、商品の位置も仮で、棚割りが届いたら差し替えます", fvWallNote: "壁棚を正面から見た図です。段の数（5 段）と商品の位置は仮で、棚割りが届いたら差し替えます", lvl: "段", face: "面", here2: "この段にあります", sampleAns: "いまは見本の答えです", ccT: "色の変化の見本", cautionT: "気をつけること", igTopT: "Instagram でこの商品の投稿を見る", igTopS: "インフルエンサーや使った人の投稿・話題", igTagT: "Instagram で投稿を見る", igBrandT: "ブランドの Instagram", lineMock: "LINE の画面のイメージ（モック）", qNone: "特になし", featTbd: "特徴は準備中", aboutT: "このブランドについて", aboutTbd: "紹介文は準備中です。", toc: "このページの中", buyT: "買う・フォロー・LINE", buyBoothT: "ブースで買う", buyBoothS: "{z} で販売中（会期中）", webT: "公式サイト", webS: "{d}（会期後はタイで買える店に差し替え）", igT: "Instagram", lineT: "LINE で聞く", lineS: "J-BEAUTY HUB の LINE に移動（仮の画面）", tbd: "準備中", seeBrand: "メーカーのページを見る", howtoS: "使い方", nItems: "{n} 点", welcome: "ようこそ", welcomeS: "出展ブランドの商品の説明と、棚の場所が見られます", cta: "まずは会場の配置図を見る", areaH: "区画 A〜F", shelfH: "棚 G〜L", aisle: "通路", entry: "入口（通路側・仮）", quick: "すぐ使う", mapT: "会場の地図", mapS: "棚・区画を押すと、そこにあるブランドが出ます", worryT: "悩みから探す", brandsT: "ブランド", catT: "カテゴリー", onMap: "地図で見る", here: "ここにあるブランド", none: "まだ割り当てがありません", sampleT: "サンプルを 1 つ差し上げます", sampleS: "LINE で 3 つの質問に答えると、受付で引き換えられます", homeTabs: ["地図", "悩み", "相談", "ブランド"], brandTabs: ["商品", "相談", "サンプル", "お店"], storeT: "買える場所とフォロー", web: "公式サイト", noOwn: "{brand} の商品には合うものがありませんでした。ほかのブランドから 1 点出します。", j1steps: ["LINE で J-BEAUTY HUB を友だちに追加", "3 つの質問に答える（30 秒）", "受付で番号を見せて受け取る"], j1btn: "はじめる", photos: "写真", allBrands: "すべてのブランド", openShelf: "棚の場所", reportT: "メーカーへの報告" },
+    en: { vacant: "Vacant", posFull: "Shelf {z} · side {f} · level {l}", posWall: "Shelf {z} · level {l}", posS: "{z}-{f} · L{l}", posWallS: "{z} · L{l}", fvT: "Shelf {z}, front view", fvNote: "Sides 1–8 unfolded side by side (1 and 5 are the end caps). The number of levels (4 on gondolas, 5 on wall shelves) and product positions are tentative until the planogram arrives", fvWallNote: "Wall shelf seen from the front. The 5 levels and product positions are tentative until the planogram arrives", lvl: "Lv", face: "Side", here2: "On this level", sampleAns: "This is a sample answer for now", ccT: "Color change example", cautionT: "Please note", igTopT: "See this product on Instagram", igTopS: "Posts by influencers and users", igTagT: "See posts on Instagram", igBrandT: "Brand on Instagram", lineMock: "Image of the LINE screen (mock)", qNone: "None", featTbd: "Features coming soon", aboutT: "About the brand", aboutTbd: "Full introduction coming soon.", toc: "On this page", buyT: "Buy · Follow · LINE", buyBoothT: "Buy at the booth", buyBoothS: "On sale at {z} (during the fair)", webT: "Official site", webS: "{d} (after the fair: shops in Thailand)", igT: "Instagram", lineT: "Ask on LINE", lineS: "Opens the J-BEAUTY HUB LINE (mock screen)", tbd: "Coming soon", seeBrand: "See the brand page", howtoS: "How to use", nItems: "{n} items", welcome: "Welcome", welcomeS: "See product details and shelf locations for every brand here", cta: "See the booth map first", areaH: "Areas A–F", shelfH: "Shelves G–L", aisle: "Aisle", entry: "Entrance (aisle side, tentative)", quick: "Quick", mapT: "Booth map", mapS: "Tap a shelf or area to see its brands", worryT: "Find by concern", brandsT: "Brands", catT: "Categories", onMap: "Show on map", here: "Brands here", none: "Nothing assigned yet", sampleT: "Get one free sample", sampleS: "Answer 3 questions on LINE and pick it up at the desk", homeTabs: ["Map", "Concern", "Ask", "Brands"], brandTabs: ["Items", "Ask", "Sample", "Store"], storeT: "Where to buy & follow", web: "Official site", noOwn: "No {brand} product fits this. Here is one item from another brand.", j1steps: ["Add J-BEAUTY HUB as a friend on LINE", "Answer 3 questions (30 sec)", "Show your number at the desk"], j1btn: "Start", photos: "Photos", allBrands: "All brands", openShelf: "Shelf location", reportT: "Report for brands" },
+    th: { vacant: "ว่าง", posFull: "ชั้นวาง {z} · ด้าน {f} · ชั้นที่ {l}", posWall: "ชั้นวาง {z} · ชั้นที่ {l}", posS: "{z}-{f} · ชั้น {l}", posWallS: "{z} · ชั้น {l}", fvT: "ด้านหน้าชั้นวาง {z}", fvNote: "ภาพกางด้าน 1–8 เรียงกัน (1 และ 5 คือหัวชั้น) จำนวนชั้น (กอนโดลา 4 ชั้น ชั้นติดผนัง 5 ชั้น) และตำแหน่งสินค้าเป็นค่าชั่วคราว จะเปลี่ยนเมื่อได้ผังชั้นวางจริง", fvWallNote: "ชั้นติดผนังมองจากด้านหน้า จำนวนชั้น (5) และตำแหน่งสินค้าเป็นค่าชั่วคราว", lvl: "ชั้น", face: "ด้าน", here2: "อยู่ชั้นนี้", sampleAns: "ตอนนี้เป็นคำตอบตัวอย่าง", ccT: "ตัวอย่างการเปลี่ยนสี", cautionT: "ข้อควรระวัง", igTopT: "ดูโพสต์สินค้านี้บน Instagram", igTopS: "โพสต์จากอินฟลูเอนเซอร์และผู้ใช้จริง", igTagT: "ดูโพสต์บน Instagram", igBrandT: "Instagram ของแบรนด์", lineMock: "ภาพจำลองหน้าจอ LINE (ม็อก)", qNone: "ไม่มี", featTbd: "รายละเอียดจุดเด่นกำลังจัดเตรียม", aboutT: "เกี่ยวกับแบรนด์", aboutTbd: "คำแนะนำแบรนด์กำลังจัดเตรียม", toc: "ในหน้านี้", buyT: "ซื้อ · ติดตาม · LINE", buyBoothT: "ซื้อที่บูธ", buyBoothS: "วางขายที่ {z} (ช่วงงาน)", webT: "เว็บไซต์ทางการ", webS: "{d} (หลังงาน: ร้านในไทย)", igT: "Instagram", lineT: "ถามทาง LINE", lineS: "ไปที่ LINE ของ J-BEAUTY HUB (หน้าจอจำลอง)", tbd: "กำลังเตรียม", seeBrand: "ดูหน้าแบรนด์", howtoS: "วิธีใช้", nItems: "{n} ชิ้น", welcome: "ยินดีต้อนรับ", welcomeS: "ดูรายละเอียดสินค้าและตำแหน่งชั้นวางของทุกแบรนด์ได้ที่นี่", cta: "ดูแผนผังบูธก่อน", areaH: "โซน A–F", shelfH: "ชั้นวาง G–L", aisle: "ทางเดิน", entry: "ทางเข้า (ฝั่งทางเดิน ชั่วคราว)", quick: "ใช้งานด่วน", mapT: "แผนผังบูธ", mapS: "แตะชั้นวางหรือโซนเพื่อดูแบรนด์", worryT: "ค้นหาตามปัญหา", brandsT: "แบรนด์", catT: "หมวดหมู่", onMap: "ดูบนแผนผัง", here: "แบรนด์ที่นี่", none: "ยังไม่มีแบรนด์", sampleT: "รับตัวอย่างฟรี 1 ชิ้น", sampleS: "ตอบ 3 คำถามใน LINE แล้วรับที่เคาน์เตอร์", homeTabs: ["แผนผัง", "ปัญหา", "ถาม", "แบรนด์"], brandTabs: ["สินค้า", "ถาม", "ตัวอย่าง", "ร้าน"], storeT: "ซื้อได้ที่ไหนและติดตาม", web: "เว็บไซต์ทางการ", noOwn: "ไม่มีสินค้าของ {brand} ที่เหมาะกับคำถามนี้ ขอแนะนำ 1 ชิ้นจากแบรนด์อื่น", j1steps: ["เพิ่ม J-BEAUTY HUB เป็นเพื่อนใน LINE", "ตอบ 3 คำถาม (30 วินาที)", "แสดงหมายเลขที่เคาน์เตอร์เพื่อรับ"], j1btn: "เริ่ม", photos: "รูปภาพ", allBrands: "แบรนด์ทั้งหมด", openShelf: "ตำแหน่งชั้นวาง", reportT: "รายงานสำหรับแบรนด์" },
+    zh: { vacant: "空位", posFull: "货架 {z}・{f} 面・第 {l} 层", posWall: "货架 {z}・第 {l} 层", posS: "{z}-{f} · {l}层", posWallS: "{z} · {l}层", fvT: "货架 {z} 的正面图", fvNote: "把第 1〜8 面展开横排的图（1・5 为端架）。层数（中岛货架 4 层、靠墙货架 5 层）和商品位置都是暂定，收到货架陈列图后替换", fvWallNote: "从正面看靠墙货架的图。层数（5 层）和商品位置为暂定", lvl: "层", face: "面", here2: "在这一层", sampleAns: "目前是示例回答", ccT: "颜色变化示例", cautionT: "注意事项", igTopT: "在 Instagram 上看这款商品的帖子", igTopS: "网红和用户的帖子・话题", igTagT: "在 Instagram 上看帖子", igBrandT: "品牌的 Instagram", lineMock: "LINE 画面示意（样例）", qNone: "没有", featTbd: "特点准备中", aboutT: "关于这个品牌", aboutTbd: "品牌介绍准备中。", toc: "本页内容", buyT: "购买 · 关注 · LINE", buyBoothT: "在展位购买", buyBoothS: "在 {z} 销售（展会期间）", webT: "官方网站", webS: "{d}（展会结束后改为泰国可购买的店铺）", igT: "Instagram", lineT: "在 LINE 上咨询", lineS: "前往 J-BEAUTY HUB 的 LINE（示意画面）", tbd: "准备中", seeBrand: "查看品牌页面", howtoS: "使用方法", nItems: "{n} 件", welcome: "欢迎光临", welcomeS: "在这里可以查看各参展品牌的商品介绍和货架位置", cta: "先看展位平面图", areaH: "区域 A–F", shelfH: "货架 G–L", aisle: "通道", entry: "入口（通道一侧・暂定）", quick: "常用", mapT: "展位平面图", mapS: "点击货架或区域，查看那里的品牌", worryT: "按烦恼查找", brandsT: "品牌", catT: "类别", onMap: "在平面图上查看", here: "这里的品牌", none: "尚未分配品牌", sampleT: "送您一份小样", sampleS: "在 LINE 上回答 3 个问题，即可在前台领取", homeTabs: ["平面图", "烦恼", "咨询", "品牌"], brandTabs: ["商品", "咨询", "小样", "店铺"], storeT: "购买地点与关注", web: "官方网站", noOwn: "{brand} 没有适合这个问题的商品。为您推荐 1 件其他品牌的商品。", j1steps: ["在 LINE 上把 J-BEAUTY HUB 加为好友", "回答 3 个问题（30 秒）", "在前台出示号码领取"], j1btn: "开始", photos: "照片", allBrands: "全部品牌", openShelf: "货架位置", reportT: "给品牌的报告" }
   };
   /* ホームの表紙はハブ専用の絵。仮の絵（出展ブランドの写真 6 枚を暗く敷き詰めたモザイク: KOSÉ・CANMAKE・CEZANNE・Roland・HISTORIC・HONO）。ブースの写真が撮れたら差し替え */
   var HUB_COVER = "hub-mosaic";
@@ -52,8 +52,30 @@
   /* 写真が無いとき（第 10 段階の dot. 新 3 品など）: ピクト＋名前（alt があれば）を出す */
   function photo(key, alt, pos) { return key ? '<img src="' + img(key) + '" alt="' + esc(alt || "") + '"' + (pos ? ' style="object-position:' + esc(pos) + '"' : "") + ' loading="lazy">' : '<span class="noimg">' + ic("store") + (alt ? '<small class="ni-n">' + esc(alt) + "</small>" : "") + "</span>"; }
   function catName(id) { var c = catBy[id]; return c ? (c[lang] || c.ja) : ""; }
-  function zoneKind(z) { var k = D.booth.zones.filter(function (q) { return q.id === z; })[0]; return k ? k.kind : "area"; }
-  function zoneText(zs) { return zs.map(function (z) { return (zoneKind(z) === "shelf" ? t("shelf") : t("area")) + " " + z; }).join("・"); }
+  function zoneBy(z) { return D.booth.zones.filter(function (q) { return q.id === z; })[0]; }
+  function zoneKind(z) { var k = zoneBy(z); return k ? k.kind : "area"; }
+  function zoneText(zs) { return zs.map(function (z) { return (zoneKind(z) === "area" ? t("area") : t("shelf")) + " " + z; }).join("・"); }
+  /* 第 16 段階: 商品の位置 pos {zone, face, level}（仮。booth._posNote）。棚なら「棚 L・3 面・2 段目」、壁棚は面を省く、区画は「区画 B」 */
+  function posText(p, short) {
+    var q = p.pos;
+    if (!q || !q.zone) return zoneText(brandBy[p.brand].zones);
+    if (zoneKind(q.zone) === "area" || !q.level) return zoneText([q.zone]);
+    var w = zoneKind(q.zone) === "wall";
+    return x(short ? (w ? "posWallS" : "posS") : (w ? "posWall" : "posFull")).replace("{z}", q.zone).replace("{f}", q.face).replace("{l}", q.level);
+  }
+  function posHref(p) {
+    var q = p.pos;
+    if (!q || !q.zone) return "#/map?z=" + brandBy[p.brand].zones.join(",");
+    return "#/map?zone=" + q.zone + (q.level ? "&face=" + q.face + "&level=" + q.level : "");
+  }
+  /* 1 行に収まらないときは短い表記（L-3 · 2段）に替える。描画のあとに fitPos() */
+  function posSpan(p) { return '<span class="posx" data-short="' + esc(posText(p, true)) + '">' + esc(posText(p)) + "</span>"; }
+  function fitPos() {
+    [].forEach.call(document.querySelectorAll(".posx:not(.s)"), function (el) {
+      var c = el.parentNode; if (!c || !c.clientWidth) return;
+      if (c.scrollWidth > c.clientWidth + 1) { el.textContent = el.getAttribute("data-short"); el.classList.add("s"); }
+    });
+  }
   function brandsAt(z) { return D.brands.filter(function (b) { return b.zones.indexOf(z) >= 0; }); }
   function brandsIn(cat) { return D.brands.filter(function (b) { return b.cats.indexOf(cat) >= 0; }); }
   function allProducts() { return Object.keys(productBy).map(function (k) { return productBy[k]; }); }
@@ -146,17 +168,87 @@
     var bs = brandsAt(z.id), on = sel.indexOf(z.id) >= 0;
     return '<button type="button" class="pz ' + z.kind + (bs.length ? "" : " empty") + (on ? " on" : "") + '" ' + attr + '="' + z.id + '" aria-pressed="' + on + '"><b>' + z.id + "</b><span>" + esc(bs.length ? bs.map(function (b) { return b.name; }).join(" · ") : "—") + "</span></button>";
   }
-  /* 地図の塗り分け: 選択中＝明るい塗り（.on）、ブランドあり＝薄い塗り＋白線、空き＝点線（.empty）。列の名前は booth データに無いので「棚 G〜L」「区画 A〜F」（zones の kind から）。入口の位置は未確認のため仮 */
+  /* 第 16 段階: 配置図は Pon さんの図面どおりの SVG（booth.zones の座標・booth.fixtures）。白い地図に細いグレーの線。
+     区画 A〜F は薄いクリーム、ゴンドラ G・H・K・L は白い箱に面番号（上段は上端 1、下段は上端 5）、壁棚 J・M は濃い帯、柱・丸テーブル＋椅子 4・TOWER STOCK・Sponsor。
+     押すと data-pz（その場で選ぶ）か data-pzgo（地図のページへ）。選択中は朱色。ブランドの無い棚は「空き」 */
   function mapGrid(sel, attr) {
-    var zs = D.booth.zones;
-    return '<div class="pmap" id="pmapw"><div class="pm-h">' + esc(x("shelfH")) + '</div><div class="pm-sh">' + zs.filter(function (z) { return z.kind === "shelf"; }).map(function (z) { return zbtn(z, sel, attr); }).join("") + "</div>" +
-      '<div class="pm-walk"><span>' + esc(x("aisle")) + '</span></div><div class="pm-h">' + esc(x("areaH")) + '</div><div class="pm-ar">' +
-      zs.filter(function (z) { return z.kind === "area"; }).map(function (z) { return zbtn(z, sel, attr); }).join("") + "</div>" +
-      '<div class="pm-in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15V3M3 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' + esc(x("entry")) + "</div></div>";
+    var B = D.booth, V = B.view, F = B.fixtures, o = [];
+    function R(r, c) { return '<rect class="' + c + '" x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '"/>'; }
+    function T(tx, ty, s2, c, ex) { return '<text class="' + c + '" x="' + tx + '" y="' + ty + '"' + (ex || "") + ">" + esc(s2) + "</text>"; }
+    function mid(r) { return [+(r.x + r.w / 2).toFixed(2), +(r.y + r.h / 2).toFixed(2)]; }
+    o.push('<rect class="fm-floor" x="0.2" y="0.2" width="' + (V.w - 0.4) + '" height="' + (V.h - 0.4) + '"/>');
+    F.sponsor.forEach(function (r) { var m = mid(r); o.push(R(r, "fm-sp " + r.color) + T(m[0], m[1], r.label, "fm-t c", r.vertical ? ' transform="rotate(90 ' + m[0] + " " + m[1] + ')"' : "")); });
+    var ts = F.tower_stock, m = mid(ts);
+    o.push(R(ts, "fm-room") + R(ts.storage, "fm-store") + R(ts.cashier, "fm-cash") + T(m[0], m[1] - 2, ts.label, "fm-t c b") + T(m[0], m[1] + 3, ts.size, "fm-t c"));
+    m = mid(ts.cashier); o.push(T(m[0], m[1], ts.cashier.label, "fm-t c w", ' transform="rotate(90 ' + m[0] + " " + m[1] + ')"'));
+    m = mid(ts.storage); o.push(T(m[0], m[1], ts.storage.label, "fm-t c s", ' transform="rotate(90 ' + m[0] + " " + m[1] + ')"'));
+    var sr = F.small_room; m = mid(sr);
+    o.push(sr.parts.map(function (r) { return R(r, "fm-room"); }).join("") + R(sr, "fm-room") + T(m[0], m[1], sr.label, "fm-t c", ' transform="rotate(90 ' + m[0] + " " + m[1] + ')"'));
+    F.pillars.forEach(function (r) { o.push(R(r, "fm-pil")); });
+    F.tables.forEach(function (tb) {
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].slice(0, tb.chairs).forEach(function (d) { o.push('<circle class="fm-ch" cx="' + (tb.cx + d[0] * 3.4) + '" cy="' + (tb.cy + d[1] * 3.4) + '" r="1.7"/>'); });
+      o.push('<circle class="fm-tb" cx="' + tb.cx + '" cy="' + tb.cy + '" r="' + tb.r + '"/>');
+    });
+    B.zones.forEach(function (z) {
+      var on = sel.indexOf(z.id) >= 0, bs = brandsAt(z.id), g = [];
+      var lab = zoneText([z.id]) + " · " + (bs.length ? bs.map(function (b) { return b.name; }).join(", ") : x("vacant"));
+      if (z.kind === "area") {
+        var x2 = z.x + z.w, y2 = z.y + z.h;
+        var d = z.shape === "arcTop" ? "M" + z.x + " " + z.y + "H" + (z.x + 12.2) + "A15.5 31.4 0 0 1 " + x2 + " " + y2 + "H" + z.x + "Z"
+          : z.shape === "arcBottom" ? "M" + z.x + " " + z.y + "H" + x2 + "A15.5 31.4 0 0 1 " + (z.x + 12.2) + " " + y2 + "H" + z.x + "Z"
+          : "M" + z.x + " " + z.y + "H" + x2 + "V" + y2 + "H" + z.x + "Z";
+        var cx = z.x + (z.shape ? 11 : z.w / 2), cy = z.y + z.h / 2 - (bs.length ? bs.length * 1.6 : 0);
+        g.push('<path class="bx" d="' + d + '"/>' + T(cx, cy, z.id, "lt"));
+        (bs.length ? bs : [null]).forEach(function (b, i) { g.push(T(cx, cy + 6.5 + i * 3.4, b ? b.name : x("vacant"), "bn")); });
+      } else if (z.kind === "gondola") {
+        var f = z.faces, ec = 4.1, rh = (z.h - 2 * ec) / 3, hw = z.w / 2;
+        g.push('<rect class="hit" x="' + (z.x - 8) + '" y="' + z.y + '" width="' + (z.w + 9) + '" height="' + z.h + '"/>');
+        g.push(R({ x: z.x, y: z.y, w: z.w, h: ec }, "bx ec") + T(z.x + hw, z.y + ec / 2, f.top, "nb"));
+        for (var k = 0; k < 3; k++) {
+          var yy = z.y + ec + k * rh;
+          g.push(R({ x: z.x, y: +yy.toFixed(2), w: hw, h: +rh.toFixed(2) }, "bx") + T(+(z.x + hw / 2).toFixed(2), +(yy + rh / 2).toFixed(2), f.left[k], "nb"));
+          g.push(R({ x: z.x + hw, y: +yy.toFixed(2), w: hw, h: +rh.toFixed(2) }, "bx") + T(+(z.x + hw * 1.5).toFixed(2), +(yy + rh / 2).toFixed(2), f.right[k], "nb"));
+        }
+        g.push(R({ x: z.x, y: +(z.y + z.h - ec).toFixed(2), w: z.w, h: ec }, "bx ec") + T(z.x + hw, +(z.y + z.h - ec / 2).toFixed(2), f.bottom, "nb"));
+        g.push(T(z.x - 4.5, z.y + z.h / 2 - (bs.length ? 0 : 1.5), z.id, "lt"));
+        if (!bs.length) g.push(T(z.x - 4.5, z.y + z.h / 2 + 4.5, x("vacant"), "bn"));
+      } else {
+        var top = z.y < V.h / 2, ly = top ? z.y + z.h + 4.5 : z.y - 3.5;
+        g.push('<rect class="hit" x="' + (z.x - 3) + '" y="' + (top ? z.y : z.y - 7) + '" width="' + (z.w + 3) + '" height="' + (z.h + 7) + '"/>');
+        g.push(R(z, "bx") + '<line class="sep" x1="' + z.x + '" x2="' + (z.x + z.w) + '" y1="' + (z.y + z.h / 2) + '" y2="' + (z.y + z.h / 2) + '"/>');
+        g.push(T(z.x + z.w / 2 - 1.5, ly, z.id, "lt sm"));
+        if (!bs.length) g.push(T(z.x - 5, ly, x("vacant"), "bn"));
+      }
+      o.push('<g class="fm-z ' + z.kind + (on ? " on" : "") + (bs.length ? "" : " empty") + '" ' + attr + '="' + z.id + '" role="button" tabindex="0" aria-pressed="' + on + '" aria-label="' + esc(lab) + '">' + g.join("") + "</g>");
+    });
+    var ey = F.entry.y;
+    o.push('<path class="fm-in" d="M256.5 ' + ey + "H243M247 " + (ey - 3.5) + "L243 " + ey + "L247 " + (ey + 3.5) + '"/>' + T(240.5, ey, x("entry"), "fm-t e"));
+    return '<div class="pmap fm" id="pmapw"><svg class="fmap" viewBox="0 0 ' + V.w + " " + V.h + '" role="group" aria-label="' + esc(t("boothMap")) + '">' + o.join("") + "</svg></div>";
   }
-  function mapPane(sel) {
+  /* 棚の正面図: ゴンドラは面 1〜8 を開いて横に並べ、段は下から 1〜4（壁棚は 1 面・5 段）。商品は pos の位置にサムネイル。hi {face, level} の段が光る */
+  function frontView(zid, hi) {
+    var z = zoneBy(zid); if (!z || z.kind === "area") return "";
+    var faces = z.kind === "wall" ? [1] : [1, 2, 3, 4, 5, 6, 7, 8], lv = z.levels, ps = allProducts().filter(function (p) { return p.pos && p.pos.zone === zid; });
+    var ec = z.endcaps || [], hf = hi && hi.face, hl = hi && hi.level, h = [], hits = [];
+    h.push('<div class="fv-hd"></div>' + faces.map(function (f) { return '<div class="fv-hd' + (ec.indexOf(f) >= 0 ? " ec" : "") + (f === hf ? " hi" : "") + '">' + (z.kind === "wall" ? esc(zoneText([zid])) : esc(x("face")) + " " + f) + "</div>"; }).join(""));
+    for (var l = lv; l >= 1; l--) {
+      h.push('<div class="fv-lv' + (l === hl ? " hi" : "") + '">' + l + "<small>" + esc(x("lvl")) + "</small></div>");
+      faces.forEach(function (f) {
+        var here = ps.filter(function (p) { return p.pos.face === f && p.pos.level === l; }), on = f === hf && l === hl;
+        if (on) hits = here;
+        h.push('<div class="fv-c' + (on ? " hi" : "") + (ec.indexOf(f) >= 0 ? " ec" : "") + '">' + here.map(function (p) {
+          return '<a href="#/product/' + p.id + '" title="' + esc(p.name) + '">' + photo(p.img, "", p.imgPos) + (z.kind === "wall" ? "<span>" + esc(p.name) + "</span>" : "") + "</a>"; }).join("") + "</div>");
+      });
+    }
+    return '<div class="fv"><h3>' + esc(x("fvT").replace("{z}", zid)) + "</h3>" +
+      (hl ? '<p class="fv-hit">' + esc(x("here2")) + (hits.length ? " · " + hits.map(function (p) { return p.name; }).join(" · ") : "") + "</p>" : "") +
+      '<div class="fv-g ' + z.kind + '" style="grid-template-columns:30px repeat(' + faces.length + ',minmax(0,1fr))">' + h.join("") + "</div>" +
+      '<p class="fv-n">' + esc(x(z.kind === "wall" ? "fvWallNote" : "fvNote")) + "</p></div>";
+  }
+  function mapPane(sel, hi) {
     var bs = D.brands.filter(function (b) { return b.zones.some(function (z) { return sel.indexOf(z) >= 0; }); });
-    return '<div class="pp-h"><span>' + esc(sel.length ? zoneText(sel) : t("tapZone")) + "</span><em>" + esc(sel.length ? x("here") : "") + "</em></div>" +
+    return '<div class="pp-h"><span>' + esc(sel.length ? zoneText(sel) : t("tapZone")) + "</span><em>" + esc(sel.length ? (bs.length ? x("here") : x("vacant")) : "") + "</em></div>" +
+      (sel.length === 1 ? frontView(sel[0], hi) : "") +
       (!sel.length ? "" : bs.length ? bs.map(mapBrand).join("") : '<div class="pp-none">' + esc(x("none")) + "</div>");
   }
   /* 地図の下のブランド行: 押すとその下に商品の一覧が開く（遷移しない・同時に 1 社） */
@@ -169,14 +261,17 @@
         '<a class="pline mb-go" href="#/brand/' + b.id + '">' + ic("store") + "<span>" + esc(x("seeBrand")) + "</span>" + ic("arrow") + "</a></div>" : "") + "</div>";
   }
   function priceText(p) { return p.price ? "฿" + Number(p.price).toLocaleString("en-US") + (p.size ? " · " + p.size : "") : t("priceTbd"); }
-  function paintPane() { var p = document.getElementById("ppane"); if (p) p.innerHTML = mapPane(cur.name === "map" ? (route().q.get("z") || "").split(",").filter(Boolean) : [zone]); }
-  function mapBox(sel) { return mapGrid(sel, "data-pz") + '<div class="ppane" id="ppane" aria-live="polite">' + mapPane(sel) + "</div>"; }
-  function setZone(z) {
-    if (cur.name === "map") { history.replaceState(null, "", location.pathname + location.search + "#/map?z=" + z); }
-    zone = z;
+  function mapSel(q) { return (q.get("zone") || q.get("z") || "").split(",").filter(function (z) { return !!zoneBy(z); }); }
+  function mapHi(q) { var f = parseInt(q.get("face"), 10), l = parseInt(q.get("level"), 10); return l ? { face: f || 1, level: l } : null; }
+  function paintPane() { var p = document.getElementById("ppane"); if (p) p.innerHTML = cur.name === "map" ? mapPane(mapSel(route().q), mapHi(route().q)) : mapPane([zone], zoneHi); }
+  function mapBox(sel) { return mapGrid(sel, "data-pz") + '<div class="ppane" id="ppane" aria-live="polite">' + mapPane(sel, sel.length === 1 && sel[0] === zone ? zoneHi : null) + "</div>"; }
+  var zoneHi = null;
+  function setZone(z, hi) {
+    if (cur.name === "map") { history.replaceState(null, "", location.pathname + location.search + "#/map?zone=" + z + (hi ? "&face=" + hi.face + "&level=" + hi.level : "")); }
+    zone = z; zoneHi = hi || null;
     var w = document.getElementById("pmapw"); if (w) w.outerHTML = mapGrid([z], "data-pz");
     mapOpen = null;
-    var p = document.getElementById("ppane"); if (p) p.innerHTML = mapPane([z]);
+    var p = document.getElementById("ppane"); if (p) p.innerHTML = mapPane([z], zoneHi);
   }
 
   /* 悩み（AI を使わずに探す、にも使う） */
@@ -185,9 +280,9 @@
     return '<div id="pworry"><div class="pw-tabs" role="group">' + W.map(function (q) { return '<button type="button" data-pw="' + q.id + '"' + (q.id === w.id ? ' class="on"' : "") + ">" + ic(q.ic) + esc(t(q.id)) + "</button>"; }).join("") + "</div>" +
       '<div class="pw-items">' + w.items.map(function (q, i) { return '<button type="button" data-pi="' + i + '"' + (q === it ? ' class="on"' : "") + ">" + esc(L(q.label)) + "</button>"; }).join("") + "</div>" +
       '<div class="pw-res">' + it.products.map(function (id) {
-        var p = productBy[id]; if (!p) return ""; var b = brandBy[p.brand], z = b.zones[0];
+        var p = productBy[id]; if (!p) return ""; var b = brandBy[p.brand], z = (p.pos && p.pos.zone) || b.zones[0];
         return '<div class="pw-p"><a href="#/product/' + p.id + '">' + photo(p.img, "") + "</a><span><small>" + esc(b.name) + '</small><a href="#/product/' + p.id + '"><b>' + esc(p.name) + "</b></a>" +
-          '<button type="button" class="pw-go" data-goz="' + z + '">' + ic("map") + esc(zoneText([z])) + " · " + esc(x("onMap")) + "</button></span></div>";
+          '<button type="button" class="pw-go" data-goz="' + z + '" data-gof="' + ((p.pos && p.pos.face) || "") + '" data-gol="' + ((p.pos && p.pos.level) || "") + '">' + ic("map") + posSpan(p) + " · " + esc(x("onMap")) + "</button></span></div>";
       }).join("") + "</div></div>";
   }
   function paintWorry() { var e = document.getElementById("pworry"); if (e) e.outerHTML = worryBox(); }
@@ -300,7 +395,7 @@
   }
   function cardHtml(id, why) {
     var p = productBy[id], b = brandBy[p.brand];
-    return '<a class="pc-card" href="#/product/' + p.id + '" data-c2p="' + p.id + '">' + photo(p.img, "") + "<span><small>" + esc(b.name) + " · " + esc(zoneText(b.zones)) + "</small><b>" + esc(p.name) + "</b><em>" + esc(desc(p)) + "</em>" + whyHtml(L(p.features)) + "</span>" + ic("arrow") + "</a>";
+    return '<a class="pc-card" href="#/product/' + p.id + '" data-c2p="' + p.id + '">' + photo(p.img, "") + "<span><small>" + esc(b.name) + " · " + posSpan(p) + "</small><b>" + esc(p.name) + "</b><em>" + esc(desc(p)) + "</em>" + whyHtml(L(p.features)) + "</span>" + ic("arrow") + "</a>";
   }
   function msgHtml(m) {
     if (m.me != null) return '<div class="pc-m me">' + esc(m.me) + "</div>";
@@ -329,7 +424,7 @@
     }
     return '<div class="cb" id="chat" data-scope="' + (scope || "") + '"><p class="psub">' + esc(b ? au("leadBrand").replace("{brand}", b.name) : au("lead")) + "</p>" + inner + "</div>";
   }
-  function paintChat() { var el = document.getElementById("chat"); if (el) el.outerHTML = chatBox(el.getAttribute("data-scope") || null); }
+  function paintChat() { var el = document.getElementById("chat"); if (el) el.outerHTML = chatBox(el.getAttribute("data-scope") || null); fitPos(); }
   function finishTyping() { if (typing) { clearInterval(typing.tm); typing.m.text = typing.m.full; typing.m.done = true; typing.s.busy = false; typing = null; } }
   var lastAsk = { source: "", reason: "" };
   function send(scope, q) {
@@ -486,9 +581,9 @@
   function viewProduct(id) {
     var p = productBy[id]; if (!p) return viewHome();
     var b = brandBy[p.brand], feats = L(p.features), who = L(p.forWho), same = allProducts().filter(function (q) { return q.cat === p.cat && q.id !== p.id; }).slice(0, 6);
-    var boothHref = "#/map?z=" + b.zones.join(",");
+    var boothHref = posHref(p);
     return '<section class="phero">' + photo(p.img, p.name, p.imgPos) + '<div class="plate ph-in"><a class="cv-back" href="#/brand/' + b.id + '">' + ic("back") + esc(b.name) + "</a>" +
-      '<div class="ev">' + esc(catName(p.cat)) + " · " + esc(zoneText(b.zones)) + '</div><h1 class="h1 pn">' + esc(p.name) + "</h1>" + (lang === "ja" && p.kana ? '<p class="pkana">' + esc(p.kana) + "</p>" : "") + "</div></section>" +
+      '<div class="ev">' + esc(catName(p.cat)) + " · " + esc(posText(p)) + '</div><h1 class="h1 pn">' + esc(p.name) + "</h1>" + (lang === "ja" && p.kana ? '<p class="pkana">' + esc(p.kana) + "</p>" : "") + "</div></section>" +
       '<section class="pg ppage">' + igTop(p, b) + (L(p.short) ? '<p class="lead">' + esc(L(p.short)) + "</p>" : "") +
       '<div class="pp-sec">' + lbl("Highlights", t("features")) + (feats && feats.length ? '<ol class="feats">' + feats.map(function (f, i) { return "<li><b>" + pad2(i + 1) + "</b><span>" + esc(f) + "</span></li>"; }).join("") + "</ol>" : '<p class="psub">' + esc(x("featTbd")) + "</p>") + "</div>" +
       (L(p.howto) ? '<div class="gap">' + lbl("How to use", t("howto")) + '<p class="howto">' + esc(L(p.howto)) + "</p></div>" : "") +
@@ -496,7 +591,7 @@
       (L(p.caution) ? '<div class="gap pcau">' + lbl("Please note", x("cautionT")) + '<p class="howto">' + esc(L(p.caution)) + "</p></div>" : "") +
       (who && who.length ? '<div class="gap">' + lbl("Good for", t("forWho")) + '<div class="tags">' + who.map(function (w) { return "<span>" + ic("check") + esc(w) + "</span>"; }).join("") + "</div></div>" : "") +
       '<div class="gap"><p class="price"><span>' + esc(t("price")) + "</span><b>" + esc(priceText(p)) + "</b></p>" +
-      '<div class="brows">' + buyRow(boothHref, "buybooth", b, "shelf", t("buyBooth"), x("buyBoothS").replace("{z}", zoneText(b.zones))) + buyRow(b.web, "buy", b, "bag", t("buyLater"), x("webS").replace("{d}", (b.web || "").replace(/^https?:\/\//, "").replace(/\/$/, ""))) +
+      '<div class="brows">' + buyRow(boothHref, "buybooth", b, "shelf", t("buyBooth"), x("buyBoothS").replace("{z}", posText(p))) + buyRow(b.web, "buy", b, "bag", t("buyLater"), x("webS").replace("{d}", (b.web || "").replace(/^https?:\/\//, "").replace(/\/$/, ""))) +
         buyRow(p.tag ? "https://www.instagram.com/explore/tags/" + encodeURIComponent(p.tag) : null, "tag", b, "ig", x("igTagT"), "#" + (p.tag || "")) +
         buyRow(b.ig ? "https://www.instagram.com/" + b.ig + "/" : null, "follow", b, "ig", x("igBrandT"), "@" + (b.ig || "")) + "</div></div>" +
       '<div class="gap"><button type="button" class="pline" data-ovchat="' + b.id + '">' + ic("chat") + "<span>" + esc(t("askThis")) + "</span>" + ic("arrow") + "</button></div>" +
@@ -518,12 +613,12 @@
       lbl("Category", x("catT")) + '<h1 class="h1 sm">' + esc(c[lang] || c.ja) + "</h1>" +
       '<div class="gap">' + lbl("Brands", x("brandsT") + " · " + brandsIn(id).length) + '<div class="rows">' + brandsIn(id).map(brandRow).join("") + "</div></div>" +
       '<div class="gap">' + lbl("Items", t("products") + " · " + ps.length) + '<div class="pgrid">' + ps.map(function (q) {
-        return '<a href="#/product/' + q.id + '">' + photo(q.img, "") + "<small>" + esc(brandBy[q.brand].name + " · " + zoneText(brandBy[q.brand].zones)) + "</small><b>" + esc(q.name) + "</b></a>"; }).join("") + "</div></div></section>" + foot();
+        return '<a href="#/product/' + q.id + '">' + photo(q.img, "") + "<small>" + esc(brandBy[q.brand].name) + " · " + posSpan(q) + "</small><b>" + esc(q.name) + "</b></a>"; }).join("") + "</div></div></section>" + foot();
   }
   function viewMap(q) {
-    var sel = (q.get("z") || "").split(",").filter(function (z) { return D.booth.zones.some(function (k) { return k.id === z; }); });
+    var sel = mapSel(q), hi = mapHi(q);
     return '<section class="pg pg-top">' + lbl("Map", x("mapT")) + '<h1 class="h1 sm">' + esc(t("boothMap")) + '</h1><p class="psub">' + esc(L(D.event.booth)) + " · " + esc(L(D.event.venue)) + "</p>" +
-      '<p class="psub">' + esc(x("mapS")) + "</p>" + mapGrid(sel, "data-pz") + '<div class="ppane" id="ppane" aria-live="polite">' + mapPane(sel) + "</div></section>" + foot();
+      '<p class="psub">' + esc(x("mapS")) + "</p>" + mapGrid(sel, "data-pz") + '<div class="ppane" id="ppane" aria-live="polite">' + mapPane(sel, hi) + "</div></section>" + foot();
   }
   function viewWorry(id, q) {
     var w = D.worries.filter(function (k) { return k.id === id; })[0] || D.worries[0];
@@ -655,6 +750,7 @@
     app.innerHTML = html + (mode === "cov" ? "" : gbar(navOn));
     document.documentElement.lang = HTML_LANG[lang] || lang;
     if (!keep) window.scrollTo(0, 0);
+    fitPos();
     if (cur.name === "brand" && tab && !keep) { var tk = tab; setTimeout(function () { goSec(tk, false); }, 60); }
     if (cur.name === "home") { clearInterval(slideT); watchBg(); }
     else if (cur.name === "brand" && brandBy[cur.id] && !brandBy[cur.id].soon) startSlides(brandPics(brandBy[cur.id]).length);
@@ -691,8 +787,8 @@
     if ((el = e.target.closest("[data-pw]"))) { warea = el.getAttribute("data-pw"); witem = 0; paintWorry(); return; }
     if ((el = e.target.closest("[data-pi]"))) { witem = +el.getAttribute("data-pi"); paintWorry(); return; }
     if ((el = e.target.closest("[data-goz]"))) {
-      var z = el.getAttribute("data-goz");
-      if (cur.name === "home" && !ov.innerHTML) { zone = z; setTab("map"); setZone(z); } else location.hash = "#/map?z=" + z;
+      var z = el.getAttribute("data-goz"), gf = el.getAttribute("data-gof"), gl = el.getAttribute("data-gol"), hi = gl ? { face: +gf, level: +gl } : null;
+      if (cur.name === "home" && !ov.innerHTML) { zone = z; setTab("map"); setZone(z, hi); } else location.hash = "#/map?zone=" + z + (hi ? "&face=" + gf + "&level=" + gl : "");
       return;
     }
     if ((el = e.target.closest("[data-jq]"))) {
@@ -754,7 +850,7 @@
       history.replaceState(null, "", location.pathname + "#/brand/" + qs.get("brand"));
     }
     /* 確かめ用（画面からは使わない） */
-    window.JBH = { ver: "61", askAI: askAI, askScript: askScript, lastAsk: function () { return lastAsk; }, rankIds: rankIds, cleanText: cleanText, data: D };
+    window.JBH = { ver: "63", posText: posText, posHref: posHref, askAI: askAI, askScript: askScript, lastAsk: function () { return lastAsk; }, rankIds: rankIds, cleanText: cleanText, data: D };
     render(false);
   }).catch(function () { app.innerHTML = '<p class="pg">データを読み込めませんでした（http で開いてください）。</p>'; });
 })();

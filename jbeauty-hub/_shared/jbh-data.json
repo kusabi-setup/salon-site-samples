@@ -296,57 +296,324 @@
  ],
  "_categoriesNote": "カテゴリー案は構想 PDF のもの（Pon さん側で置いた案）",
  "booth": {
-  "_note": "区画 A〜F・棚 G〜L は 12/14 の割り当て表（構想 PDF）。H・I は割り当てなし。並び・大きさ・入口は未確認のため模式図",
+  "_note": "12/28 第 16 段階: Pon さんの図面（12/27 Gmail「JAPAN EXPO 2027 J-BEAUTY HUB レイアウトイメージ」、T-1697/ref/2_図面_上から.png）どおり。座標は図面を横 258 × 縦 91 に縮めた値（左上が原点）。段数は図面に無いため仮（ゴンドラ・エンドキャップ 4 段、壁棚 5 段。立体図の見た目から）。入口は図面の右端（弧の側）を通路側とみた仮",
   "zones": [
    {
     "id": "A",
-    "kind": "area"
+    "kind": "area",
+    "x": 146.6,
+    "y": 0.2,
+    "w": 31.4,
+    "h": 31.4
    },
    {
     "id": "B",
-    "kind": "area"
+    "kind": "area",
+    "x": 198.4,
+    "y": 0.2,
+    "w": 31.4,
+    "h": 31.4
    },
    {
     "id": "C",
-    "kind": "area"
+    "kind": "area",
+    "x": 146.6,
+    "y": 59.2,
+    "w": 31.4,
+    "h": 31.4
    },
    {
     "id": "D",
-    "kind": "area"
+    "kind": "area",
+    "x": 198.4,
+    "y": 59.2,
+    "w": 31.4,
+    "h": 31.4
    },
    {
     "id": "E",
-    "kind": "area"
+    "kind": "area",
+    "x": 229.8,
+    "y": 0.2,
+    "w": 27.7,
+    "h": 31.4,
+    "shape": "arcTop"
    },
    {
     "id": "F",
-    "kind": "area"
+    "kind": "area",
+    "x": 229.8,
+    "y": 59.2,
+    "w": 27.7,
+    "h": 31.4,
+    "shape": "arcBottom"
    },
    {
     "id": "G",
-    "kind": "shelf"
+    "kind": "gondola",
+    "x": 77,
+    "y": 0.2,
+    "w": 9,
+    "h": 31.8,
+    "faces": {
+     "top": 1,
+     "left": [
+      8,
+      7,
+      6
+     ],
+     "right": [
+      2,
+      3,
+      4
+     ],
+     "bottom": 5
+    },
+    "levels": 4,
+    "endcaps": [
+     1,
+     5
+    ]
    },
    {
     "id": "H",
-    "kind": "shelf"
-   },
-   {
-    "id": "I",
-    "kind": "shelf"
-   },
-   {
-    "id": "J",
-    "kind": "shelf"
+    "kind": "gondola",
+    "x": 104.5,
+    "y": 0.2,
+    "w": 9,
+    "h": 31.8,
+    "faces": {
+     "top": 1,
+     "left": [
+      8,
+      7,
+      6
+     ],
+     "right": [
+      2,
+      3,
+      4
+     ],
+     "bottom": 5
+    },
+    "levels": 4,
+    "endcaps": [
+     1,
+     5
+    ]
    },
    {
     "id": "K",
-    "kind": "shelf"
+    "kind": "gondola",
+    "x": 77,
+    "y": 58.9,
+    "w": 9,
+    "h": 31.8,
+    "faces": {
+     "top": 5,
+     "left": [
+      4,
+      3,
+      2
+     ],
+     "right": [
+      6,
+      7,
+      8
+     ],
+     "bottom": 1
+    },
+    "levels": 4,
+    "endcaps": [
+     1,
+     5
+    ]
    },
    {
     "id": "L",
-    "kind": "shelf"
+    "kind": "gondola",
+    "x": 104.5,
+    "y": 58.9,
+    "w": 9,
+    "h": 31.8,
+    "faces": {
+     "top": 5,
+     "left": [
+      4,
+      3,
+      2
+     ],
+     "right": [
+      6,
+      7,
+      8
+     ],
+     "bottom": 1
+    },
+    "levels": 4,
+    "endcaps": [
+     1,
+     5
+    ]
+   },
+   {
+    "id": "J",
+    "kind": "wall",
+    "x": 140,
+    "y": 7.3,
+    "w": 6,
+    "h": 21,
+    "levels": 5
+   },
+   {
+    "id": "M",
+    "kind": "wall",
+    "x": 140,
+    "y": 62.6,
+    "w": 6,
+    "h": 21,
+    "levels": 5
    }
-  ]
+  ],
+  "view": {
+   "w": 258,
+   "h": 91
+  },
+  "dims": {
+   "wallShelf": "W900×D400×H1870",
+   "endcap": "W900×D400×H1420",
+   "gondola": "W900×D800×H1420",
+   "table": "600φ×H700"
+  },
+  "fixtures": {
+   "tower_stock": {
+    "x": 5.9,
+    "y": 12,
+    "w": 29.8,
+    "h": 68,
+    "label": "TOWER STOCK",
+    "size": "2.9×6.6m",
+    "cashier": {
+     "x": 29.7,
+     "y": 13,
+     "w": 5.8,
+     "h": 16.3,
+     "label": "Cashier"
+    },
+    "storage": {
+     "x": 22.2,
+     "y": 13,
+     "w": 7.4,
+     "h": 16.3,
+     "label": "1.3×1.6×H2m"
+    }
+   },
+   "small_room": {
+    "x": 35.8,
+    "y": 33.2,
+    "w": 15.3,
+    "h": 25.6,
+    "label": "2.5×1.5m",
+    "parts": [
+     {
+      "x": 51.1,
+      "y": 43,
+      "w": 5,
+      "h": 7.8
+     },
+     {
+      "x": 35.8,
+      "y": 58.8,
+      "w": 7.8,
+      "h": 5
+     }
+    ]
+   },
+   "pillars": [
+    {
+     "id": "左上",
+     "x": 41,
+     "y": 0.2,
+     "w": 12.5,
+     "h": 6.6
+    },
+    {
+     "id": "左下",
+     "x": 41,
+     "y": 84.2,
+     "w": 12.5,
+     "h": 6.6
+    },
+    {
+     "id": "J 外",
+     "x": 134.2,
+     "y": 0.2,
+     "w": 12.4,
+     "h": 6.6
+    },
+    {
+     "id": "M 外",
+     "x": 134.2,
+     "y": 84.2,
+     "w": 12.4,
+     "h": 6.6
+    },
+    {
+     "id": "E 外",
+     "x": 229.6,
+     "y": 0.2,
+     "w": 12.4,
+     "h": 6.6
+    },
+    {
+     "id": "F 外",
+     "x": 229.6,
+     "y": 84.2,
+     "w": 12.4,
+     "h": 6.6
+    }
+   ],
+   "tables": [
+    {
+     "by": "J",
+     "cx": 129.4,
+     "cy": 17.6,
+     "r": 4.2,
+     "chairs": 4
+    },
+    {
+     "by": "M",
+     "cx": 129.7,
+     "cy": 72.6,
+     "r": 4.2,
+     "chairs": 4
+    }
+   ],
+   "sponsor": [
+    {
+     "x": 0.4,
+     "y": 11.8,
+     "w": 5.4,
+     "h": 68.3,
+     "label": "Sponsor Space",
+     "color": "green",
+     "vertical": true
+    },
+    {
+     "x": 5.8,
+     "y": 80.2,
+     "w": 30,
+     "h": 10.6,
+     "label": "Sponsor Space",
+     "color": "blue"
+    }
+   ],
+   "entry": {
+    "side": "right",
+    "y": 45.5
+   }
+  },
+  "_posNote": "位置は仮。Pon さんの棚割りが来たら差し替え。ゴンドラはブランドの棚の中で面 1→2→3→4→8→7→6→5 の順・3 段目から、壁棚は 4 段目から下へ順に割り振った。区画（A〜F）の商品は面・段なし（ブランドの区画が 2 つのときは交互）"
  },
  "brands": [
   {
@@ -477,7 +744,12 @@
       "T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md",
       "T-1699 input/drive/01_AIに読ませる文章/03_選び方と使い方.md",
       "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
-     ]
+     ],
+     "pos": {
+      "zone": "L",
+      "face": 1,
+      "level": 3
+     }
     },
     {
      "id": "dot-mas",
@@ -550,7 +822,12 @@
       "T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md",
       "T-1699 input/drive/01_AIに読ませる文章/03_選び方と使い方.md",
       "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
-     ]
+     ],
+     "pos": {
+      "zone": "L",
+      "face": 2,
+      "level": 3
+     }
     },
     {
      "id": "dot-mps",
@@ -623,7 +900,12 @@
       "T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md",
       "T-1699 input/drive/01_AIに読ませる文章/03_選び方と使い方.md",
       "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
-     ]
+     ],
+     "pos": {
+      "zone": "L",
+      "face": 3,
+      "level": 3
+     }
     },
     {
      "id": "dot-trt",
@@ -703,7 +985,12 @@
       "T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md",
       "T-1699 input/drive/01_AIに読ませる文章/03_選び方と使い方.md",
       "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
-     ]
+     ],
+     "pos": {
+      "zone": "L",
+      "face": 4,
+      "level": 3
+     }
     },
     {
      "id": "dot-msk",
@@ -779,7 +1066,12 @@
       "T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md",
       "T-1699 input/drive/01_AIに読ませる文章/03_選び方と使い方.md",
       "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
-     ]
+     ],
+     "pos": {
+      "zone": "L",
+      "face": 8,
+      "level": 3
+     }
     },
     {
      "id": "dot-oil",
@@ -858,7 +1150,12 @@
       "T-1699 input/drive/01_AIに読ませる文章/01_商品データ.md",
       "T-1699 input/drive/01_AIに読ませる文章/03_選び方と使い方.md",
       "T-1699 input/drive/01_AIに読ませる文章/05_言っていいこと・だめなこと.md"
-     ]
+     ],
+     "pos": {
+      "zone": "L",
+      "face": 7,
+      "level": 3
+     }
     }
    ],
    "_igNote": "12/27 確認: instagram.com/dot.care_official/ は 200 で表示名「dot. care official」。公式サイト psmakuake.com は自動取得を弾く（Cloudflare）ため、サイトのリンクとは突き合わせていない（未確認）",
@@ -923,7 +1220,12 @@
       "https://www.kose-th.com/product/clear-wellness-natural-drip",
       "https://sekkisei.jp/site/clearwellness/c/c3020/"
      ],
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: Thai公式（Effective Type）と日本公式（毛穴ケアタイプ）を突き合わせ。「梅・7月摘みの米の葉」はタイ公式の Clarity Boost Complex 説明（Prunus mume fruit extract / Hydrolyzed rice leaf extract）による。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: Thai公式（Effective Type）と日本公式（毛穴ケアタイプ）を突き合わせ。「梅・7月摘みの米の葉」はタイ公式の Clarity Boost Complex 説明（Prunus mume fruit extract / Hydrolyzed rice leaf extract）による。",
+     "pos": {
+      "zone": "A",
+      "face": null,
+      "level": null
+     }
     },
     {
      "id": "kose-2",
@@ -958,7 +1260,12 @@
       "https://www.kose-th.com/product/clear-wellness-pure-conc",
       "https://sekkisei.jp/site/clearwellness/c/c3020/"
      ],
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 日本では「ピュア コンク SS」表記。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 日本では「ピュア コンク SS」表記。",
+     "pos": {
+      "zone": "A",
+      "face": null,
+      "level": null
+     }
     },
     {
      "id": "kose-3",
@@ -993,7 +1300,12 @@
       "https://www.kose-th.com/product/melanoshot-white-d-serum",
       "https://maison.kose.co.jp/site/p/onebykose-melanoshot_p.aspx"
      ],
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: タイ公式の商品名は「Melanoshot White D Serum」。日本では後継の「メラノショット P」に切り替わっており、日本公式の受賞歴は P のものなので使っていない。タイ公式の「NO.1」表記も禁止語のため不採用。コウジ酸の由来（麹）は日本公式 P ページのコウジ酸説明から。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: タイ公式の商品名は「Melanoshot White D Serum」。日本では後継の「メラノショット P」に切り替わっており、日本公式の受賞歴は P のものなので使っていない。タイ公式の「NO.1」表記も禁止語のため不採用。コウジ酸の由来（麹）は日本公式 P ページのコウジ酸説明から。",
+     "pos": {
+      "zone": "A",
+      "face": null,
+      "level": null
+     }
     }
    ],
    "_note": "商品はタイの公式サイトの Best Sellers から（PDF）。会場に出す商品は未確認",
@@ -1060,7 +1372,12 @@
       "https://www.canmake.com/item/category/cat02/"
      ],
      "_officialName": "グロウフルールチークス",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真は通常タイプ（別に「ブレンドタイプ」あり）。色数は時期で入れ替わるため書いていない"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真は通常タイプ（別に「ブレンドタイプ」あり）。色数は時期で入れ替わるため書いていない",
+     "pos": {
+      "zone": "B",
+      "face": null,
+      "level": null
+     }
     },
     {
      "id": "canmake-2",
@@ -1100,7 +1417,12 @@
       "https://www.canmake.com/item/category/cat03/"
      ],
      "_officialName": "プティパレットアイズ",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真は通常タイプと判断（別に「マットタイプ」あり）"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真は通常タイプと判断（別に「マットタイプ」あり）",
+     "pos": {
+      "zone": "E",
+      "face": null,
+      "level": null
+     }
     },
     {
      "id": "canmake-3",
@@ -1140,7 +1462,12 @@
       "https://www.canmake.com/item/category/cat04_02/"
      ],
      "_officialName": "むちぷるティント",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真のチューブに「Muchi Puru Tint」の文字とギンガム柄があり、むちぷるティントと判断（別品の「～シアーバーム～」の可能性は低い）。プランパー効果・縦じわカバーは公式でも「メイクアップ効果による」と注記"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真のチューブに「Muchi Puru Tint」の文字とギンガム柄があり、むちぷるティントと判断（別品の「～シアーバーム～」の可能性は低い）。プランパー効果・縦じわカバーは公式でも「メイクアップ効果による」と注記",
+     "pos": {
+      "zone": "B",
+      "face": null,
+      "level": null
+     }
     }
    ],
    "_note": "写真は種類ごとの代表。会場に出す商品は未確認",
@@ -1205,7 +1532,12 @@
       "https://www.cezanne.co.jp/lineup/4939553530725/"
      ],
      "_officialName": "セラムクッションファンデーション",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認",
+     "pos": {
+      "zone": "B",
+      "face": null,
+      "level": null
+     }
     },
     {
      "id": "cezanne-2",
@@ -1244,7 +1576,12 @@
       "https://www.cezanne.co.jp/lineup/4939553530602/"
      ],
      "_officialName": "皮脂テカリ防止下地50",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 依頼文の SPF50+ は誤り。公式ページ・広告画像とも SPF50・PA++++（＋なし）。色はナチュラルベージュ1色"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 依頼文の SPF50+ は誤り。公式ページ・広告画像とも SPF50・PA++++（＋なし）。色はナチュラルベージュ1色",
+     "pos": {
+      "zone": "E",
+      "face": null,
+      "level": null
+     }
     },
     {
      "id": "cezanne-3",
@@ -1283,7 +1620,12 @@
       "https://www.cezanne.co.jp/lineup/4939553043423/"
      ],
      "_officialName": "影色リップメイカー",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認",
+     "pos": {
+      "zone": "B",
+      "face": null,
+      "level": null
+     }
     }
    ],
    "_igNote": "12/27 確認: instagram.com/cezannecosmetics/ は 200 で表示名「セザンヌ化粧品 公式」。公式サイト cezanne.co.jp の SNS リンクも @cezannecosmetics"
@@ -1348,7 +1690,12 @@
       "https://d-up.co.jp/mascara/"
      ],
      "_officialName": "ディーアップ パーフェクトエクステンション マスカラ",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式マスカラページで「繊細ロング」として載る定番品を採用。同シリーズに「for カール」版もあり、写真のワンドがどちらかは未確認。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式マスカラページで「繊細ロング」として載る定番品を採用。同シリーズに「for カール」版もあり、写真のワンドがどちらかは未確認。",
+     "pos": {
+      "zone": "B",
+      "face": null,
+      "level": null
+     }
     },
     {
      "id": "dup-2",
@@ -1387,7 +1734,12 @@
       "https://d-up.co.jp/eyeliner/"
      ],
      "_officialName": "ディーアップ シルキーリキッドアイライナーWP",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 筆・ポリマー・速乾の記述はアイライナーページ冒頭の「ディーアップアイライナー」共通の特徴欄（その下にシルキーWPの色が並ぶ）から取った。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 筆・ポリマー・速乾の記述はアイライナーページ冒頭の「ディーアップアイライナー」共通の特徴欄（その下にシルキーWPの色が並ぶ）から取った。",
+     "pos": {
+      "zone": "E",
+      "face": null,
+      "level": null
+     }
     },
     {
      "id": "dup-3",
@@ -1427,7 +1779,12 @@
       "https://d-up.co.jp/wonder_eyelid/"
      ],
      "_officialName": "ディーアップ ワンダーアイリッドテープ エクストラ",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ワンダーアイリッドテープは4種（エクストラ/マイルド/ポイント/片面）。写真の両面テープ＋スティックから代表品エクストラと判断、種類は写真では断定できず。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ワンダーアイリッドテープは4種（エクストラ/マイルド/ポイント/片面）。写真の両面テープ＋スティックから代表品エクストラと判断、種類は写真では断定できず。",
+     "pos": {
+      "zone": "B",
+      "face": null,
+      "level": null
+     }
     }
    ],
    "_igNote": "12/27 確認: instagram.com/dupbeauty/ は 200 で表示名「D-UP｜ディーアップ 公式」。公式サイト d-up.co.jp の SNS リンクも @dupbeauty。同じサイトにアイメイク用の @dupeyebeauty もある"
@@ -1492,7 +1849,12 @@
       "https://kinujo.jp/"
      ],
      "_officialName": "KINUJO Straight Iron（絹女～KINUJO～ ストレートアイロン LM-225）",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式FAQでは「国内専用」（AC100V）。海外で使う場合は KINUJO W -world wide model- が別にある。。KINUJO 公式 FAQ ではこのストレートアイロンは日本国内専用（AC100V）。タイ（220V）では海外対応の W モデルが要る（未確認・リーダー確認事項）"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式FAQでは「国内専用」（AC100V）。海外で使う場合は KINUJO W -world wide model- が別にある。。KINUJO 公式 FAQ ではこのストレートアイロンは日本国内専用（AC100V）。タイ（220V）では海外対応の W モデルが要る（未確認・リーダー確認事項）",
+     "pos": {
+      "zone": "D",
+      "face": null,
+      "level": null
+     }
     },
     {
      "id": "kinujo-2",
@@ -1531,7 +1893,12 @@
       "https://kinujo.jp/pages/products_dryer"
      ],
      "_officialName": "KINUJO Hair Dryer（KH301/302）",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真のモカ／クリーム2色が KH301/302 のどちらに当たるかは公式ページで確認できず。公式FAQでは「国内専用」（AC100V）。。KINUJO 公式 FAQ ではドライヤーは日本国内専用（AC100V）。タイでの展示・販売可否は未確認（リーダー確認事項）"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真のモカ／クリーム2色が KH301/302 のどちらに当たるかは公式ページで確認できず。公式FAQでは「国内専用」（AC100V）。。KINUJO 公式 FAQ ではドライヤーは日本国内専用（AC100V）。タイでの展示・販売可否は未確認（リーダー確認事項）",
+     "pos": {
+      "zone": "F",
+      "face": null,
+      "level": null
+     }
     },
     {
      "id": "kinujo-3",
@@ -1570,7 +1937,12 @@
       "https://kinujo.jp/pages/products_curl"
      ],
      "_officialName": "KINUJO Curl Iron（KC26N / KC32N / KC38N）",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式は海外対応だが「すべての国・地域で使えるわけではない」と注記あり。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式は海外対応だが「すべての国・地域で使えるわけではない」と注記あり。",
+     "pos": {
+      "zone": "D",
+      "face": null,
+      "level": null
+     }
     }
    ],
    "_igNote": "12/27 確認: instagram.com/kinujo.jp/ は 200 で表示名「KINUJO(キヌージョ)【公式】」。公式サイト kinujo.jp の SNS リンクも @kinujo.jp"
@@ -1639,7 +2011,12 @@
       "https://shop-cosmetexroland.com/?pid=176915621"
      ],
      "_officialName": "AIRY & EASY グロッシーヘアジェル N／グロッシーヘアワックス N／グロッシーヘアミルクジェリー N（各100g）",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: AIRY & EASY はヘアスタイリング剤のブランド（ハンドクリームではない）。写真の3本はラベルから GEL／WAX／MILK と判断し、公式ショップの N 版3品に当てた。旧版（N なし）の可能性は残る。展示品は未確定。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: AIRY & EASY はヘアスタイリング剤のブランド（ハンドクリームではない）。写真の3本はラベルから GEL／WAX／MILK と判断し、公式ショップの N 版3品に当てた。旧版（N なし）の可能性は残る。展示品は未確定。",
+     "pos": {
+      "zone": "G",
+      "face": 1,
+      "level": 3
+     }
     },
     {
      "id": "roland-2",
@@ -1680,7 +2057,12 @@
       "https://shop-cosmetexroland.com/?pid=180308031"
      ],
      "_officialName": "B:ample（Bアンプル）5種の原液MIX クリア（黄）／エンリッチ（紫）各10mL",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ブランド公式ページ（/products/bample/）にはこの2品が載っておらず、公式オンラインショップの商品ページで特定。黄＝クリア、紫＝エンリッチはパッケージ画像で確認。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ブランド公式ページ（/products/bample/）にはこの2品が載っておらず、公式オンラインショップの商品ページで特定。黄＝クリア、紫＝エンリッチはパッケージ画像で確認。",
+     "pos": {
+      "zone": "G",
+      "face": 2,
+      "level": 3
+     }
     },
     {
      "id": "roland-3",
@@ -1721,7 +2103,12 @@
       "https://shop-cosmetexroland.com/?pid=98692148"
      ],
      "_officialName": "美容原液 超潤化粧水CH 185ml（濃 コラーゲン ヒアルロン酸）",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真のボトルは公式ショップの「美容原液 超潤化粧水CH」と同じパッケージ。「5種のヒアルロン酸」「7つの無添加」はボトル表記（公式商品画像）による。公式画像にある「美容成分97%」は意味が曖昧なので使っていない。美容原液ラインの展示品は未確定。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 写真のボトルは公式ショップの「美容原液 超潤化粧水CH」と同じパッケージ。「5種のヒアルロン酸」「7つの無添加」はボトル表記（公式商品画像）による。公式画像にある「美容成分97%」は意味が曖昧なので使っていない。美容原液ラインの展示品は未確定。",
+     "pos": {
+      "zone": "G",
+      "face": 3,
+      "level": 3
+     }
     }
    ],
    "_note": "3 つはブランド名（12/16 資料の例）。対象の商品は先方と相談中。各ブランドのカテゴリーは写真からの推測で未確認",
@@ -1787,7 +2174,12 @@
       "https://historic.jp/news/info/article_544/"
      ],
      "_officialName": "Miss eye d'or 1秒まつエク™（ノリ不要の部分用つけまつげ）",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 「1秒まつエク」は Miss eye d'or の部分用つけまつげ（ノリ不要）。HISTORIC の一覧では「1second eyelashes」。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 「1秒まつエク」は Miss eye d'or の部分用つけまつげ（ノリ不要）。HISTORIC の一覧では「1second eyelashes」。",
+     "pos": {
+      "zone": "J",
+      "face": 1,
+      "level": 4
+     }
     },
     {
      "id": "historic-2",
@@ -1827,7 +2219,12 @@
       "https://historic.jp/"
      ],
      "_officialName": "oui nails ピールオフマニキュア",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式の2026年8月の告知では全87色。持続は公式表記「~7日」（爪により個人差）。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式の2026年8月の告知では全87色。持続は公式表記「~7日」（爪により個人差）。",
+     "pos": {
+      "zone": "J",
+      "face": 1,
+      "level": 3
+     }
     },
     {
      "id": "historic-3",
@@ -1867,7 +2264,12 @@
       "https://peeloff-manicure.ouinails.jp/"
      ],
      "_officialName": "oui nails（HISTORIC のネイルブランド）",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ouinails.jp はサロン向け（ジェル・マシン・ブラシ）。一般向けはピールオフ。写真の手元がどちらの製品かは不明。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ouinails.jp はサロン向け（ジェル・マシン・ブラシ）。一般向けはピールオフ。写真の手元がどちらの製品かは不明。",
+     "pos": {
+      "zone": "J",
+      "face": 1,
+      "level": 2
+     }
     }
    ],
    "_igNote": "12/27 確認: instagram.com/historic_official/ は 200 で表示名「総合美容企業『ヒストリック株式会社』」。公式サイト historic.jp の SNS リンクも @historic_official"
@@ -1926,7 +2328,12 @@
       "https://kamipita.com/"
      ],
      "_officialName": "KAMIPITA ベロア カチューシャ（公式サイトに商品ページ無し）",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ベロア素材の商品ページが公式サイトに無い。ブランド共通の記載と写真から書いた。Instagram は未確認。カチューシャに跡がつきにくい構造が使われているかは公式で確認できない。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ベロア素材の商品ページが公式サイトに無い。ブランド共通の記載と写真から書いた。Instagram は未確認。カチューシャに跡がつきにくい構造が使われているかは公式で確認できない。",
+     "pos": {
+      "zone": "K",
+      "face": 1,
+      "level": 3
+     }
     },
     {
      "id": "kamipita-2",
@@ -1967,7 +2374,12 @@
       "https://www.kamipita.com/portfolio-1/standard-ribbon"
      ],
      "_officialName": "KAMIPITA ベロア クロス X（クロスタイプ）",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ベロア素材の商品ページが公式サイトに無い。ブランド共通の記載と写真から書いた。Instagram は未確認。サイズ・ベルクロ・外し方はリボン系商品説明の共通仕様（クロスタイプ7.5×3cm）から。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ベロア素材の商品ページが公式サイトに無い。ブランド共通の記載と写真から書いた。Instagram は未確認。サイズ・ベルクロ・外し方はリボン系商品説明の共通仕様（クロスタイプ7.5×3cm）から。",
+     "pos": {
+      "zone": "K",
+      "face": 2,
+      "level": 3
+     }
     },
     {
      "id": "kamipita-3",
@@ -2008,7 +2420,12 @@
       "https://www.kamipita.com/portfolio-1/standard-ribbon"
      ],
      "_officialName": "KAMIPITA ベロア ミドルリボン",
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ベロア素材の商品ページが公式サイトに無い。ブランド共通の記載と写真から書いた。Instagram は未確認。「ミドル」のサイズは公式に記載なし。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: ベロア素材の商品ページが公式サイトに無い。ブランド共通の記載と写真から書いた。Instagram は未確認。「ミドル」のサイズは公式に記載なし。",
+     "pos": {
+      "zone": "K",
+      "face": 3,
+      "level": 3
+     }
     }
    ],
    "_igNote": "12/27 確認: instagram.com/kamipitajapan/ は 200 で表示名「Kamipita japan co.,ltd」。公式サイト kamipita.com の SNS リンクも @kamipitajapan"
@@ -2071,7 +2488,12 @@
       "https://pureetpro.com/",
       "https://pureetpro.com/pages/product"
      ],
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 商品詳細ページ（/products/poho-uvcut-body-face）は 429 で読めず、トップの商品一覧・コンセプト文・代表挨拶ページから作った。質感（白浮きなし等）はクチコミのみの記載なので使っていない。Instagram は取得できず。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 商品詳細ページ（/products/poho-uvcut-body-face）は 429 で読めず、トップの商品一覧・コンセプト文・代表挨拶ページから作った。質感（白浮きなし等）はクチコミのみの記載なので使っていない。Instagram は取得できず。",
+     "pos": {
+      "zone": "K",
+      "face": 4,
+      "level": 3
+     }
     },
     {
      "id": "poho-2",
@@ -2106,7 +2528,12 @@
       "https://pureetpro.com/",
       "https://pureetpro.com/pages/product"
      ],
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式の商品名表記は SPF50+ / PA++++（依頼文の「SPF50」ではなく 50+）。商品詳細ページは 429 で読めず。無色・無香はクチコミの記載のみなので使っていない。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 公式の商品名表記は SPF50+ / PA++++（依頼文の「SPF50」ではなく 50+）。商品詳細ページは 429 で読めず。無色・無香はクチコミの記載のみなので使っていない。",
+     "pos": {
+      "zone": "K",
+      "face": 8,
+      "level": 3
+     }
     },
     {
      "id": "poho-3",
@@ -2144,7 +2571,12 @@
      "_src": [
       "https://pureetpro.com/"
      ],
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: セット名は公式で「【セット割】顔・からだ用＆唇用 UVケアセット」。価格は通常5,280円→セット4,752円（税込、2026-12-28 時点の公式トップ表示）。ギフト包装は有料（ボックスと袋 ¥800、FAQ）。商品詳細ページは 429 で読めず。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: セット名は公式で「【セット割】顔・からだ用＆唇用 UVケアセット」。価格は通常5,280円→セット4,752円（税込、2026-12-28 時点の公式トップ表示）。ギフト包装は有料（ボックスと袋 ¥800、FAQ）。商品詳細ページは 429 で読めず。",
+     "pos": {
+      "zone": "K",
+      "face": 7,
+      "level": 3
+     }
     }
    ],
    "_igNote": "12/27 確認: instagram.com/poho_plus/ は 200 で表示名「（株）Pure et Pro」。公式サイト pureetpro.com の SNS リンクも @poho_plus"
@@ -2207,7 +2639,12 @@
       "https://hono.co.jp/",
       "https://hono.co.jp/lp/index.html"
      ],
-     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 特許取得国は公式LP本文で「日本・中国・韓国・台湾・シンガポール」（トップページは2026年7月に欧州20か国も取得と記載）。Instagram @hono_wowo は読んでいない。"
+     "_note": "12/28 第 13 段階: features は公式サイトから（_src）。ja は公式の記載を短くまとめた文、en・th・zh は AI の訳で未確認。調べたときのメモ: 特許取得国は公式LP本文で「日本・中国・韓国・台湾・シンガポール」（トップページは2026年7月に欧州20か国も取得と記載）。Instagram @hono_wowo は読んでいない。",
+     "pos": {
+      "zone": "L",
+      "face": 6,
+      "level": 3
+     }
     }
    ],
    "_igNote": "12/27 確認: instagram.com/hono_wowo/ は 200 で表示名「HONO株式会社/ホノヲヲ」。公式サイト hono.co.jp の SNS リンクも @hono_wowo"
