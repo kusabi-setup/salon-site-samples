@@ -1,5 +1,5 @@
 {
- "_about": "J-Beauty Hub（仮）完成版モックのデータ。画面はすべてこの 1 ファイルから描く（元ポータルの bp-data.json 方式）。出どころは Pon さんの構想 PDF（2026-12-25）。写真は PDF から抽出した各社公式サイトの写真（見本用に借りたもの、本番で差し替え）。タイ語は AI の訳で、訳は未確認。_note で始まる項目は画面に出さないメモ。 中国語（簡体字、キー zh）も AI の訳で、未確認（T-1698）。繁体字は判断 H 待ち。",
+ "_about": "JBeauty Connect（仮）完成版モックのデータ。画面はすべてこの 1 ファイルから描く（元ポータルの bp-data.json 方式）。出どころは Pon さんの構想 PDF（2026-12-25）。写真は PDF から抽出した各社公式サイトの写真（見本用に借りたもの、本番で差し替え）。タイ語は AI の訳で、訳は未確認。_note で始まる項目は画面に出さないメモ。 中国語（簡体字、キー zh）も AI の訳で、未確認（T-1698）。繁体字は判断 H 待ち。",
  "event": {
   "name": {
    "ja": "JAPAN EXPO THAILAND 2027",
@@ -19,7 +19,7 @@
    "th": "เซ็นทรัลเวิลด์ กรุงเทพฯ",
    "zh": "尚泰世界购物中心（曼谷）"
   },
-  "booth": "J-BEAUTY HUB",
+  "booth": "JBeauty Connect（仮）",
   "_note": "展示会の名前・会期・会場を入れ替えれば 6 月のコスモプロフにも使える"
  },
  "ui": {
@@ -41,7 +41,7 @@
    "buyAt": "買える場所",
    "follow": "フォロー",
    "askLine": "LINE で聞く",
-   "backHub": "J-BEAUTY のメインのページへ",
+   "backHub": "JBeauty Connect（仮） のメインのページへ",
    "features": "特長",
    "howto": "使い方",
    "forWho": "こんな人に合う",
@@ -96,7 +96,7 @@
    "buyAt": "Where to buy",
    "follow": "Follow",
    "askLine": "Ask on LINE",
-   "backHub": "Back to J-BEAUTY main page",
+   "backHub": "Back to JBeauty Connect（仮） main page",
    "features": "Highlights",
    "howto": "How to use",
    "forWho": "Good for",
@@ -151,7 +151,7 @@
    "buyAt": "ซื้อได้ที่ไหน",
    "follow": "ติดตาม",
    "askLine": "สอบถามทาง LINE",
-   "backHub": "กลับไปหน้าหลัก J-BEAUTY",
+   "backHub": "กลับไปหน้าหลัก JBeauty Connect（仮）",
    "features": "จุดเด่น",
    "howto": "วิธีใช้",
    "forWho": "เหมาะกับใคร",
@@ -206,7 +206,7 @@
    "buyAt": "购买地点",
    "follow": "关注",
    "askLine": "在 LINE 上咨询",
-   "backHub": "返回 J-BEAUTY 主页",
+   "backHub": "返回 JBeauty Connect（仮） 主页",
    "features": "特点",
    "howto": "使用方法",
    "forWho": "适合这样的人",
@@ -2817,115 +2817,117 @@
   "text": {
    "ja": {
     "step": "ステップ",
-    "addTitle": "J-BEAUTY HUB",
+    "addTitle": "JBeauty Connect（仮）",
     "addSub": "日本の美容ブランド 12 社の公式窓口",
     "addBtn": "友だちに追加",
     "lineNote": "本番では LINE アプリが開きます",
     "thanks": "追加ありがとうございます。3 つだけ教えてください（30 秒）",
-    "q1": "今日は何のために？",
+    "q1": "今ご興味のあるものはどれですか？（いくつでも）",
     "q2": "気になるもの",
     "q3": "髪・肌の悩み（任意）",
     "c1": "20 歳以上です",
     "c2": "サンプルの引換に使うことに同意します",
-    "c3": "J-BEAUTY からのお知らせを受け取る（任意）",
+    "c3": "JBeauty Connect（仮） からのお知らせを受け取る（任意）",
     "send": "送る",
     "need": "20 歳以上と、サンプル引換への同意にチェックしてください",
     "codeLead": "ありがとうございます。ブースの受付でこの番号を見せてください",
     "rec": "おすすめのサンプル",
     "howtoLink": "使い方はこちら",
     "next": "帰ったあとに届くものを見る",
-    "back": "ブランドのページへ戻る"
+    "back": "ブランドのページへ戻る",
+    "intNote": "選んだ分野の新着やお知らせを LINE でお送りします（いつでも解除できます）",
+    "intNext": "決定",
+    "intNone": "特になし",
+    "intDone": "{cats}の情報をお送りします",
+    "intDoneNone": "興味のある分野は、あとからトークで変えられます",
+    "intSep": "・",
+    "intDoneOff": "{cats}の情報は、お知らせの受け取りをオンにするとお送りします"
    },
    "en": {
     "step": "Step",
-    "addTitle": "J-BEAUTY HUB",
+    "addTitle": "JBeauty Connect（仮）",
     "addSub": "Official contact for 12 Japanese beauty brands",
     "addBtn": "Add friend",
     "lineNote": "In the real version, the LINE app opens",
     "thanks": "Thanks for adding us. Just 3 quick questions (30 sec)",
-    "q1": "What brings you here today?",
+    "q1": "What are you interested in right now? (choose any)",
     "q2": "What are you interested in?",
     "q3": "Hair or skin concerns (optional)",
     "c1": "I am 20 or older",
     "c2": "I agree to use this for the sample exchange",
-    "c3": "Send me news from J-BEAUTY (optional)",
+    "c3": "Send me news from JBeauty Connect（仮） (optional)",
     "send": "Send",
     "need": "Please check the age and sample consent boxes",
     "codeLead": "Thank you. Show this number at the booth reception",
     "rec": "Recommended sample",
     "howtoLink": "How to use",
     "next": "See what you'll receive later",
-    "back": "Back to the brand page"
+    "back": "Back to the brand page",
+    "intNote": "We'll send news on the topics you pick via LINE (you can stop anytime)",
+    "intNext": "Done",
+    "intNone": "Nothing in particular",
+    "intDone": "We'll send you news on {cats}",
+    "intDoneNone": "You can change your topics later in the chat",
+    "intSep": ", ",
+    "intDoneOff": "Turn on news to receive updates on {cats}"
    },
    "th": {
     "step": "ขั้นตอน",
-    "addTitle": "J-BEAUTY HUB",
+    "addTitle": "JBeauty Connect（仮）",
     "addSub": "ช่องทางติดต่อทางการของ 12 แบรนด์ความงามญี่ปุ่น",
     "addBtn": "เพิ่มเพื่อน",
     "lineNote": "ในเวอร์ชันจริง แอป LINE จะเปิดขึ้น",
     "thanks": "ขอบคุณที่เพิ่มเพื่อน ขอถามแค่ 3 ข้อ (30 วินาที)",
-    "q1": "วันนี้มาเพื่ออะไร?",
+    "q1": "ตอนนี้คุณสนใจอะไรบ้าง? (เลือกได้หลายข้อ)",
     "q2": "สนใจอะไร",
     "q3": "ปัญหาผมหรือผิว (ไม่บังคับ)",
     "c1": "อายุ 20 ปีขึ้นไป",
     "c2": "ยินยอมให้ใช้ข้อมูลเพื่อแลกรับตัวอย่างสินค้า",
-    "c3": "รับข่าวสารจาก J-BEAUTY (ไม่บังคับ)",
+    "c3": "รับข่าวสารจาก JBeauty Connect（仮） (ไม่บังคับ)",
     "send": "ส่ง",
     "need": "กรุณาติ๊กช่องอายุและความยินยอมรับตัวอย่าง",
     "codeLead": "ขอบคุณค่ะ กรุณาแสดงหมายเลขนี้ที่จุดต้อนรับของบูธ",
     "rec": "ตัวอย่างที่แนะนำ",
     "howtoLink": "วิธีใช้",
     "next": "ดูสิ่งที่จะได้รับภายหลัง",
-    "back": "กลับไปหน้าแบรนด์"
+    "back": "กลับไปหน้าแบรนด์",
+    "intNote": "เราจะส่งข่าวใหม่ในหมวดที่คุณเลือกทาง LINE (ยกเลิกได้ทุกเมื่อ)",
+    "intNext": "ตกลง",
+    "intNone": "ไม่มีเป็นพิเศษ",
+    "intDone": "เราจะส่งข่าวเกี่ยวกับ{cats}ให้คุณ",
+    "intDoneNone": "เปลี่ยนหมวดที่สนใจได้ภายหลังในแชท",
+    "intSep": " · ",
+    "intDoneOff": "เปิดรับข่าวสารเพื่อรับข้อมูลเกี่ยวกับ{cats}"
    },
    "zh": {
     "step": "步骤",
-    "addTitle": "J-BEAUTY HUB",
+    "addTitle": "JBeauty Connect（仮）",
     "addSub": "12 家日本美妆品牌的官方窗口",
     "addBtn": "加为好友",
     "lineNote": "正式版会打开 LINE 应用",
     "thanks": "感谢添加。只需回答 3 个问题（30 秒）",
-    "q1": "今天来是为了？",
+    "q1": "您现在对哪些感兴趣？（可多选）",
     "q2": "感兴趣的东西",
     "q3": "头发、皮肤的烦恼（选填）",
     "c1": "我已满 20 岁",
     "c2": "同意用于兑换小样",
-    "c3": "接收 J-BEAUTY 的通知（选填）",
+    "c3": "接收 JBeauty Connect（仮） 的通知（选填）",
     "send": "发送",
     "need": "请勾选“已满 20 岁”和“同意用于兑换小样”",
     "codeLead": "谢谢。请在展位前台出示这个号码",
     "rec": "推荐的小样",
     "howtoLink": "查看使用方法",
     "next": "看看回去后会收到什么",
-    "back": "返回品牌页面"
+    "back": "返回品牌页面",
+    "intNote": "我们会通过 LINE 发送您所选类别的新品和通知（可随时取消）",
+    "intNext": "确定",
+    "intNone": "没有特别的",
+    "intDone": "我们会向您发送{cats}的资讯",
+    "intDoneNone": "感兴趣的类别之后可以在聊天中更改",
+    "intSep": "、",
+    "intDoneOff": "开启接收通知后，我们会发送{cats}的资讯"
    }
   },
-  "q1": [
-   {
-    "ja": "自分用に買う",
-    "en": "Buying for myself",
-    "th": "ซื้อใช้เอง",
-    "zh": "给自己买"
-   },
-   {
-    "ja": "試してみたい",
-    "en": "Want to try",
-    "th": "อยากลองใช้",
-    "zh": "想试试看"
-   },
-   {
-    "ja": "お仕事で",
-    "en": "For work",
-    "th": "เพื่องาน",
-    "zh": "工作需要"
-   },
-   {
-    "ja": "付き添い",
-    "en": "Accompanying someone",
-    "th": "มาเป็นเพื่อน",
-    "zh": "陪同前来"
-   }
-  ],
   "q3": [
    {
     "id": "color",
@@ -3022,7 +3024,34 @@
     }
    }
   ],
-  "_afterNote": "文面は T-1689 §5 の見本。店名・時間帯は未確認（月 2 回まで、来たメーカーと答えで中身を変える想定）。when・text は {ja, zh}（T-1698。en・th は今までどおり ja を出す）"
+  "_afterNote": "文面は T-1689 §5 の見本。店名・時間帯は未確認（月 2 回まで、来たメーカーと答えで中身を変える想定）。when・text は {ja, zh}（T-1698。en・th は今までどおり ja を出す）",
+  "_interestsNote": "12/28 第 20 段階: 田中さんのコメントで ③ の 1 問目「今日は何のために」を「今ご興味のあるものはどれですか？（いくつでも）」に替えた。選択肢は商品の分類 7 つ（categories）＋特になし、複数選択。選んだ分野は interests（分類の id の配列）として記録し、その分野の新着を送る対象にする。送るのはお知らせ（c3）に同意した人だけ。旧 q1 の選択肢は q1_old に残す",
+  "q1_old": [
+   {
+    "ja": "自分用に買う",
+    "en": "Buying for myself",
+    "th": "ซื้อใช้เอง",
+    "zh": "给自己买"
+   },
+   {
+    "ja": "試してみたい",
+    "en": "Want to try",
+    "th": "อยากลองใช้",
+    "zh": "想试试看"
+   },
+   {
+    "ja": "お仕事で",
+    "en": "For work",
+    "th": "เพื่องาน",
+    "zh": "工作需要"
+   },
+   {
+    "ja": "付き添い",
+    "en": "Accompanying someone",
+    "th": "มาเป็นเพื่อน",
+    "zh": "陪同前来"
+   }
+  ]
  },
  "chat": {
   "_note": "T-1690 案 A を方式 (a) 台本の疑似応答で。返事はデータにある商品だけ、効く・治ると言わない。タイ語・英語は AI の訳で未確認。特長は Pon さんの表が届いたら書き直す",

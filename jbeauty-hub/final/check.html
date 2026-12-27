@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>J-BEAUTY HUB 背景の動きの診断</title>
+<title>JBeauty Connect（仮） 背景の動きの診断</title>
 <!-- 本番と同じ style.css を読む。下の見本は表紙の背景（.mz）と同じクラス・同じアニメーション -->
-<link rel="stylesheet" href="style.css?v=67">
+<link rel="stylesheet" href="style.css?v=69">
 <style>
 body{overflow:auto;height:auto;padding:20px 16px 40px;font-size:15px}
 h1{font-size:20px;font-weight:500;margin:0 0 4px}
@@ -60,6 +60,8 @@ textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px sol
       add("pos.level（第 19 段階）", why[8], why[9] ? "ok" : "ng");
       add("categories と商品の cat（第 19 段階）", why[10], why[11] ? "ok" : "ng");
       add("下のメニュー（第 19 段階）", why[12], why[13] ? "ok" : "ng");
+      add("配色（第 20 段階）", why[14], why[15] ? "ok" : "ng");
+      add("join の interests（第 20 段階）", why[16], why[17] ? "ok" : "ng");
       out.innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd class=\"" + r[2] + "\">" + String(r[1]).replace(/</g, "&lt;") + "</dd>"; }).join("");
       txt.value = rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
     };
@@ -83,8 +85,8 @@ textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px sol
       d.brands.forEach(function (b) { (b.products || []).forEach(function (p) { pn++; var f = p.features || {};
         if (L.every(function (l) { return Array.isArray(f[l]) && f[l].length >= 2 && f[l].length <= 4; })) pok++; else pbad.push(p.id); }); });
       return ["4 言語そろった台本 " + ok + " / " + n + " 本、欠けている ids " + miss.length + " 個" + (miss.length ? "（" + miss.slice(0, 5).join("、") + "）" : ""), miss.length === 0,
-        "features 2〜4 点の商品 " + pok + " / " + pn + (pbad.length ? "（足りない: " + pbad.slice(0, 6).join("、") + (pbad.length > 6 ? " ほか" : "") + "）" : ""), pbad.length === 0].concat(boothP(d)).concat(viewP()).concat(levelP(d)).concat(catP(d)).concat(menuP());
-    }).catch(function () { var a = []; for (var i = 0; i < 7; i++) a.push("読めない", false); return a; });
+        "features 2〜4 点の商品 " + pok + " / " + pn + (pbad.length ? "（足りない: " + pbad.slice(0, 6).join("、") + (pbad.length > 6 ? " ほか" : "") + "）" : ""), pbad.length === 0].concat(boothP(d)).concat(viewP()).concat(levelP(d)).concat(catP(d)).concat(menuP()).concat(paletteP()).concat(intP(d));
+    }).catch(function () { var a = []; for (var i = 0; i < 9; i++) a.push("読めない", false); return a; });
     /* 正面図の名残（第 18 段階）: app.js の画面の言葉（ui）に「正面」「上から」（4 言語の相当語）の表示文が無いか。数えるのは X の値だけ */
     var viewTxt = "";
     /* 第 19 段階で一つの面の正面図は戻した。戻さないのは版 64 の「面 1〜8 を並べた図」と「棚を上から見た図」。その言葉（上から見た・面 N・face N）が ui に無いか */
@@ -113,6 +115,20 @@ textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px sol
       return ["分類 " + ids.length + " つ（" + d.categories.map(function (c) { return c.ja; }).join("／") + "）· cat が分類に入っている商品 " + ok + " / " + n + (empty.length ? " · 商品の無い分類: " + empty.join("、") : "") + (bad.length ? "（おかしい: " + bad.join("、") + "）" : ""), sameSet && ok === n && !empty.length];
     }
     /* 下のメニュー 4 つの表示名（4 言語）。地図／商品／ブランド／相談 の順で、「悩み」が無いか */
+    /* 配色: style.css の CSS 変数の値（地・面・文字・強調）と、本文と補助文字のコントラスト（WCAG AA: 本文 4.5、補助 3） */
+    function paletteP() {
+      var cs = getComputedStyle(document.documentElement), v = function (k) { return cs.getPropertyValue(k).trim().toLowerCase(); };
+      var want = { "--bg": "#f6f1ea", "--card": "#fffdf9", "--ink": "#2b2420", "--rose": "#b4606b" }, bad = Object.keys(want).filter(function (k) { return v(k) !== want[k]; });
+      var lum = function (hx) { var n = parseInt(hx.slice(1), 16), f = function (c) { c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }; return .2126 * f(n >> 16 & 255) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); };
+      var cr = function (a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+      var c1 = cr(v("--ink") || "#000000", v("--bg") || "#ffffff"), c2 = cr(v("--sub") || "#000000", v("--bg") || "#ffffff"), c3 = cr("#ffffff", v("--rose-d") || "#000000");
+      return ["地 " + v("--bg") + " · 面 " + v("--card") + " · 文字 " + v("--ink") + " · 強調 " + v("--rose") + " · 本文 " + c1.toFixed(1) + ":1 · 補助 " + c2.toFixed(1) + ":1 · 白文字の乗るローズ " + v("--rose-d") + " の上の白 " + c3.toFixed(1) + ":1" + (bad.length ? "（違う: " + bad.join("、") + "）" : ""), !bad.length && c1 >= 4.5 && c2 >= 3 && c3 >= 4.5];
+    }
+    /* join の 1 問目が「今ご興味のあるもの」（4 言語）で、選択肢が分類 7 つ＋特になし。旧 q1（今日は何のために）が画面の言葉に残っていないか */
+    function intP(d) {
+      var T = d.join.text, ls = ["ja", "en", "th", "zh"], miss = ls.filter(function (l) { return !T[l] || !T[l].q1 || !T[l].intNone || !T[l].intNote || !T[l].intDone || /何のために|brings you|มาเพื่ออะไร|是为了/.test(T[l].q1); });
+      return ["1 問目: " + T.ja.q1 + " · 選択肢 " + d.categories.length + " 分類＋" + T.ja.intNone + (miss.length ? "（足りない言語: " + miss.join("、") + "）" : " · 4 言語あり"), !miss.length && d.categories.length === 7 && !d.join.q1];
+    }
     function menuP() {
       var m = viewTxt.match(/homeTabs: \[[^\]]*\]/g) || [], ja = (m[0] || "").match(/"[^"]*"/g) || [];
       var okJa = ja.join() === '"地図","商品","ブランド","相談"'.replace(/,/g, ",") || ja.map(function (q) { return q; }).join(",") === '"地図","商品","ブランド","相談"';

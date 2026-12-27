@@ -1,4 +1,4 @@
-/* J-BEAUTY HUB 完成版モック（第 3 段階: ホーム P4「写真の上のパネル」、H1 の雰囲気）
+/* JBeauty Connect（仮） 完成版モック（第 3 段階: ホーム P4「写真の上のパネル」、H1 の雰囲気）
    データは ../_shared/jbh-data.json の 1 か所だけ。画面はここで描く。
    経路: #/ メイン（?tab=map|worry|ask|brands）・#/brand/<id>（?tab=items|ask|sample|store）・#/product/<id>
          #/cat ・#/cat/<id> ・#/map?z=<棚> ・#/worry/<id>?i=<n> ・#/join/<brand>/<1〜5> ・#/report
@@ -22,10 +22,10 @@
     return "en";
   })();
   var X = {
-    ja: { itemsT: "商品から探す", itemsS: "部位と効果で分けています。分類を選ぶと、ブースにある商品が出ます", soldAtL: "{z} · 上から {l} 段目で販売中", fvT: "{z} の正面図", fvTop: "段は上から", lvShort: "{l} 段", lvRow: "上から {l} 段目", posNoteS: "位置は仮です。棚割りが決まったら差し替えます", soldAt: "{z} で販売中", legBrand: "ブランドの区画", hereS: "{s} にあるブランド", legTable: "テーブル", legHere: "いま見ている商品", vacant: "空き", sampleAns: "いまは見本の答えです", ccT: "色の変化の見本", cautionT: "気をつけること", igTopT: "Instagram でこの商品の投稿を見る", igTopS: "インフルエンサーや使った人の投稿・話題", igTagT: "Instagram で投稿を見る", igBrandT: "ブランドの Instagram", lineMock: "LINE の画面のイメージ（モック）", qNone: "特になし", featTbd: "特徴は準備中", aboutT: "このブランドについて", aboutTbd: "紹介文は準備中です。", toc: "このページの中", buyT: "買う・フォロー・LINE", buyBoothT: "ブースで買う", buyBoothS: "{z} で販売中（会期中）", webT: "公式サイト", webS: "{d}（会期後はタイで買える店に差し替え）", igT: "Instagram", lineT: "LINE で聞く", lineS: "J-BEAUTY HUB の LINE に移動（仮の画面）", tbd: "準備中", seeBrand: "メーカーのページを見る", howtoS: "使い方", nItems: "{n} 点", welcome: "ようこそ", welcomeS: "出展ブランドの商品の説明と、棚の場所が見られます", cta: "まずは会場の配置図を見る", areaH: "区画 A〜F", shelfH: "棚 G〜L", aisle: "通路", entry: "入口（通路側・仮）", quick: "すぐ使う", mapT: "会場の地図", mapS: "棚・区画を押すと、そこにあるブランドが出ます", worryT: "悩みから探す", brandsT: "ブランド", catT: "カテゴリー", onMap: "地図で見る", here: "ここにあるブランド", none: "まだ割り当てがありません", sampleT: "サンプルを 1 つ差し上げます", sampleS: "LINE で 3 つの質問に答えると、受付で引き換えられます", homeTabs: ["地図", "商品", "ブランド", "相談"], brandTabs: ["商品", "相談", "サンプル", "お店"], storeT: "買える場所とフォロー", web: "公式サイト", noOwn: "{brand} の商品には合うものがありませんでした。ほかのブランドから 1 点出します。", j1steps: ["LINE で J-BEAUTY HUB を友だちに追加", "3 つの質問に答える（30 秒）", "受付で番号を見せて受け取る"], j1btn: "はじめる", photos: "写真", allBrands: "すべてのブランド", openShelf: "棚の場所", reportT: "メーカーへの報告" },
-    en: { itemsT: "Find by product", itemsS: "Grouped by area and purpose. Pick one to see what is at the booth", soldAtL: "On sale at {z}, level {l} from top", fvT: "{z} from the front", fvTop: "Levels from the top", lvShort: "L{l}", lvRow: "Level {l} from top", posNoteS: "Positions are provisional and will be updated", soldAt: "On sale at {z}", legBrand: "Brand sections", hereS: "Brands at {s}", legTable: "Tables", legHere: "This product", vacant: "Vacant", sampleAns: "This is a sample answer for now", ccT: "Color change example", cautionT: "Please note", igTopT: "See this product on Instagram", igTopS: "Posts by influencers and users", igTagT: "See posts on Instagram", igBrandT: "Brand on Instagram", lineMock: "Image of the LINE screen (mock)", qNone: "None", featTbd: "Features coming soon", aboutT: "About the brand", aboutTbd: "Full introduction coming soon.", toc: "On this page", buyT: "Buy · Follow · LINE", buyBoothT: "Buy at the booth", buyBoothS: "On sale at {z} (during the fair)", webT: "Official site", webS: "{d} (after the fair: shops in Thailand)", igT: "Instagram", lineT: "Ask on LINE", lineS: "Opens the J-BEAUTY HUB LINE (mock screen)", tbd: "Coming soon", seeBrand: "See the brand page", howtoS: "How to use", nItems: "{n} items", welcome: "Welcome", welcomeS: "See product details and shelf locations for every brand here", cta: "See the booth map first", areaH: "Areas A–F", shelfH: "Shelves G–L", aisle: "Aisle", entry: "Entrance (aisle side, tentative)", quick: "Quick", mapT: "Booth map", mapS: "Tap a shelf or area to see its brands", worryT: "Find by concern", brandsT: "Brands", catT: "Categories", onMap: "Show on map", here: "Brands here", none: "Nothing assigned yet", sampleT: "Get one free sample", sampleS: "Answer 3 questions on LINE and pick it up at the desk", homeTabs: ["Map", "Products", "Brands", "Ask"], brandTabs: ["Items", "Ask", "Sample", "Store"], storeT: "Where to buy & follow", web: "Official site", noOwn: "No {brand} product fits this. Here is one item from another brand.", j1steps: ["Add J-BEAUTY HUB as a friend on LINE", "Answer 3 questions (30 sec)", "Show your number at the desk"], j1btn: "Start", photos: "Photos", allBrands: "All brands", openShelf: "Shelf location", reportT: "Report for brands" },
-    th: { itemsT: "ค้นหาตามสินค้า", itemsS: "แบ่งตามส่วนและประโยชน์ เลือกหมวดเพื่อดูสินค้าในบูธ", soldAtL: "วางขายที่ {z} ชั้นที่ {l} จากบน", fvT: "ด้านหน้าของ {z}", fvTop: "นับชั้นจากบน", lvShort: "ชั้น {l}", lvRow: "ชั้นที่ {l} จากบน", posNoteS: "ตำแหน่งเป็นแบบชั่วคราว จะอัปเดตภายหลัง", soldAt: "วางขายที่ {z}", legBrand: "โซนของแบรนด์", hereS: "แบรนด์ที่ {s}", legTable: "โต๊ะ", legHere: "สินค้าที่กำลังดู", vacant: "ว่าง", sampleAns: "ตอนนี้เป็นคำตอบตัวอย่าง", ccT: "ตัวอย่างการเปลี่ยนสี", cautionT: "ข้อควรระวัง", igTopT: "ดูโพสต์สินค้านี้บน Instagram", igTopS: "โพสต์จากอินฟลูเอนเซอร์และผู้ใช้จริง", igTagT: "ดูโพสต์บน Instagram", igBrandT: "Instagram ของแบรนด์", lineMock: "ภาพจำลองหน้าจอ LINE (ม็อก)", qNone: "ไม่มี", featTbd: "รายละเอียดจุดเด่นกำลังจัดเตรียม", aboutT: "เกี่ยวกับแบรนด์", aboutTbd: "คำแนะนำแบรนด์กำลังจัดเตรียม", toc: "ในหน้านี้", buyT: "ซื้อ · ติดตาม · LINE", buyBoothT: "ซื้อที่บูธ", buyBoothS: "วางขายที่ {z} (ช่วงงาน)", webT: "เว็บไซต์ทางการ", webS: "{d} (หลังงาน: ร้านในไทย)", igT: "Instagram", lineT: "ถามทาง LINE", lineS: "ไปที่ LINE ของ J-BEAUTY HUB (หน้าจอจำลอง)", tbd: "กำลังเตรียม", seeBrand: "ดูหน้าแบรนด์", howtoS: "วิธีใช้", nItems: "{n} ชิ้น", welcome: "ยินดีต้อนรับ", welcomeS: "ดูรายละเอียดสินค้าและตำแหน่งชั้นวางของทุกแบรนด์ได้ที่นี่", cta: "ดูแผนผังบูธก่อน", areaH: "โซน A–F", shelfH: "ชั้นวาง G–L", aisle: "ทางเดิน", entry: "ทางเข้า (ฝั่งทางเดิน ชั่วคราว)", quick: "ใช้งานด่วน", mapT: "แผนผังบูธ", mapS: "แตะชั้นวางหรือโซนเพื่อดูแบรนด์", worryT: "ค้นหาตามปัญหา", brandsT: "แบรนด์", catT: "หมวดหมู่", onMap: "ดูบนแผนผัง", here: "แบรนด์ที่นี่", none: "ยังไม่มีแบรนด์", sampleT: "รับตัวอย่างฟรี 1 ชิ้น", sampleS: "ตอบ 3 คำถามใน LINE แล้วรับที่เคาน์เตอร์", homeTabs: ["แผนผัง", "สินค้า", "แบรนด์", "ถาม"], brandTabs: ["สินค้า", "ถาม", "ตัวอย่าง", "ร้าน"], storeT: "ซื้อได้ที่ไหนและติดตาม", web: "เว็บไซต์ทางการ", noOwn: "ไม่มีสินค้าของ {brand} ที่เหมาะกับคำถามนี้ ขอแนะนำ 1 ชิ้นจากแบรนด์อื่น", j1steps: ["เพิ่ม J-BEAUTY HUB เป็นเพื่อนใน LINE", "ตอบ 3 คำถาม (30 วินาที)", "แสดงหมายเลขที่เคาน์เตอร์เพื่อรับ"], j1btn: "เริ่ม", photos: "รูปภาพ", allBrands: "แบรนด์ทั้งหมด", openShelf: "ตำแหน่งชั้นวาง", reportT: "รายงานสำหรับแบรนด์" },
-    zh: { itemsT: "按商品查找", itemsS: "按部位和功效分类。选择类别即可看到展位上的商品", soldAtL: "在 {z} 从上数第 {l} 层销售", fvT: "{z} 正面图", fvTop: "层数从上数", lvShort: "{l} 层", lvRow: "从上数第 {l} 层", posNoteS: "位置为暂定，确定货架后会更新", soldAt: "在 {z} 销售", legBrand: "品牌所在区", hereS: "{s} 的品牌", legTable: "桌子", legHere: "正在看的商品", vacant: "空位", sampleAns: "目前是示例回答", ccT: "颜色变化示例", cautionT: "注意事项", igTopT: "在 Instagram 上看这款商品的帖子", igTopS: "网红和用户的帖子・话题", igTagT: "在 Instagram 上看帖子", igBrandT: "品牌的 Instagram", lineMock: "LINE 画面示意（样例）", qNone: "没有", featTbd: "特点准备中", aboutT: "关于这个品牌", aboutTbd: "品牌介绍准备中。", toc: "本页内容", buyT: "购买 · 关注 · LINE", buyBoothT: "在展位购买", buyBoothS: "在 {z} 销售（展会期间）", webT: "官方网站", webS: "{d}（展会结束后改为泰国可购买的店铺）", igT: "Instagram", lineT: "在 LINE 上咨询", lineS: "前往 J-BEAUTY HUB 的 LINE（示意画面）", tbd: "准备中", seeBrand: "查看品牌页面", howtoS: "使用方法", nItems: "{n} 件", welcome: "欢迎光临", welcomeS: "在这里可以查看各参展品牌的商品介绍和货架位置", cta: "先看展位平面图", areaH: "区域 A–F", shelfH: "货架 G–L", aisle: "通道", entry: "入口（通道一侧・暂定）", quick: "常用", mapT: "展位平面图", mapS: "点击货架或区域，查看那里的品牌", worryT: "按烦恼查找", brandsT: "品牌", catT: "类别", onMap: "在平面图上查看", here: "这里的品牌", none: "尚未分配品牌", sampleT: "送您一份小样", sampleS: "在 LINE 上回答 3 个问题，即可在前台领取", homeTabs: ["平面图", "商品", "品牌", "咨询"], brandTabs: ["商品", "咨询", "小样", "店铺"], storeT: "购买地点与关注", web: "官方网站", noOwn: "{brand} 没有适合这个问题的商品。为您推荐 1 件其他品牌的商品。", j1steps: ["在 LINE 上把 J-BEAUTY HUB 加为好友", "回答 3 个问题（30 秒）", "在前台出示号码领取"], j1btn: "开始", photos: "照片", allBrands: "全部品牌", openShelf: "货架位置", reportT: "给品牌的报告" }
+    ja: { itemsT: "商品から探す", itemsS: "部位と効果で分けています。分類を選ぶと、ブースにある商品が出ます", soldAtL: "{z} · 上から {l} 段目で販売中", fvT: "{z} の正面図", fvTop: "段は上から", lvShort: "{l} 段", lvRow: "上から {l} 段目", posNoteS: "位置は仮です。棚割りが決まったら差し替えます", soldAt: "{z} で販売中", legBrand: "ブランドの区画", hereS: "{s} にあるブランド", legTable: "テーブル", legHere: "いま見ている商品", vacant: "空き", sampleAns: "いまは見本の答えです", ccT: "色の変化の見本", cautionT: "気をつけること", igTopT: "Instagram でこの商品の投稿を見る", igTopS: "インフルエンサーや使った人の投稿・話題", igTagT: "Instagram で投稿を見る", igBrandT: "ブランドの Instagram", lineMock: "LINE の画面のイメージ（モック）", qNone: "特になし", featTbd: "特徴は準備中", aboutT: "このブランドについて", aboutTbd: "紹介文は準備中です。", toc: "このページの中", buyT: "買う・フォロー・LINE", buyBoothT: "ブースで買う", buyBoothS: "{z} で販売中（会期中）", webT: "公式サイト", webS: "{d}（会期後はタイで買える店に差し替え）", igT: "Instagram", lineT: "LINE で聞く", lineS: "JBeauty Connect（仮） の LINE に移動（仮の画面）", tbd: "準備中", seeBrand: "メーカーのページを見る", howtoS: "使い方", nItems: "{n} 点", welcome: "ようこそ", welcomeS: "出展ブランドの商品の説明と、棚の場所が見られます", cta: "まずは会場の配置図を見る", areaH: "区画 A〜F", shelfH: "棚 G〜L", aisle: "通路", entry: "入口（通路側・仮）", quick: "すぐ使う", mapT: "会場の地図", mapS: "棚・区画を押すと、そこにあるブランドが出ます", worryT: "悩みから探す", brandsT: "ブランド", catT: "カテゴリー", onMap: "地図で見る", here: "ここにあるブランド", none: "まだ割り当てがありません", sampleT: "サンプルを 1 つ差し上げます", sampleS: "LINE で 3 つの質問に答えると、受付で引き換えられます", homeTabs: ["地図", "商品", "ブランド", "相談"], brandTabs: ["商品", "相談", "サンプル", "お店"], storeT: "買える場所とフォロー", web: "公式サイト", noOwn: "{brand} の商品には合うものがありませんでした。ほかのブランドから 1 点出します。", j1steps: ["LINE で JBeauty Connect（仮） を友だちに追加", "3 つの質問に答える（30 秒）", "受付で番号を見せて受け取る"], j1btn: "はじめる", photos: "写真", allBrands: "すべてのブランド", openShelf: "棚の場所", reportT: "メーカーへの報告" },
+    en: { itemsT: "Find by product", itemsS: "Grouped by area and purpose. Pick one to see what is at the booth", soldAtL: "On sale at {z}, level {l} from top", fvT: "{z} from the front", fvTop: "Levels from the top", lvShort: "L{l}", lvRow: "Level {l} from top", posNoteS: "Positions are provisional and will be updated", soldAt: "On sale at {z}", legBrand: "Brand sections", hereS: "Brands at {s}", legTable: "Tables", legHere: "This product", vacant: "Vacant", sampleAns: "This is a sample answer for now", ccT: "Color change example", cautionT: "Please note", igTopT: "See this product on Instagram", igTopS: "Posts by influencers and users", igTagT: "See posts on Instagram", igBrandT: "Brand on Instagram", lineMock: "Image of the LINE screen (mock)", qNone: "None", featTbd: "Features coming soon", aboutT: "About the brand", aboutTbd: "Full introduction coming soon.", toc: "On this page", buyT: "Buy · Follow · LINE", buyBoothT: "Buy at the booth", buyBoothS: "On sale at {z} (during the fair)", webT: "Official site", webS: "{d} (after the fair: shops in Thailand)", igT: "Instagram", lineT: "Ask on LINE", lineS: "Opens the JBeauty Connect（仮） LINE (mock screen)", tbd: "Coming soon", seeBrand: "See the brand page", howtoS: "How to use", nItems: "{n} items", welcome: "Welcome", welcomeS: "See product details and shelf locations for every brand here", cta: "See the booth map first", areaH: "Areas A–F", shelfH: "Shelves G–L", aisle: "Aisle", entry: "Entrance (aisle side, tentative)", quick: "Quick", mapT: "Booth map", mapS: "Tap a shelf or area to see its brands", worryT: "Find by concern", brandsT: "Brands", catT: "Categories", onMap: "Show on map", here: "Brands here", none: "Nothing assigned yet", sampleT: "Get one free sample", sampleS: "Answer 3 questions on LINE and pick it up at the desk", homeTabs: ["Map", "Products", "Brands", "Ask"], brandTabs: ["Items", "Ask", "Sample", "Store"], storeT: "Where to buy & follow", web: "Official site", noOwn: "No {brand} product fits this. Here is one item from another brand.", j1steps: ["Add JBeauty Connect（仮） as a friend on LINE", "Answer 3 questions (30 sec)", "Show your number at the desk"], j1btn: "Start", photos: "Photos", allBrands: "All brands", openShelf: "Shelf location", reportT: "Report for brands" },
+    th: { itemsT: "ค้นหาตามสินค้า", itemsS: "แบ่งตามส่วนและประโยชน์ เลือกหมวดเพื่อดูสินค้าในบูธ", soldAtL: "วางขายที่ {z} ชั้นที่ {l} จากบน", fvT: "ด้านหน้าของ {z}", fvTop: "นับชั้นจากบน", lvShort: "ชั้น {l}", lvRow: "ชั้นที่ {l} จากบน", posNoteS: "ตำแหน่งเป็นแบบชั่วคราว จะอัปเดตภายหลัง", soldAt: "วางขายที่ {z}", legBrand: "โซนของแบรนด์", hereS: "แบรนด์ที่ {s}", legTable: "โต๊ะ", legHere: "สินค้าที่กำลังดู", vacant: "ว่าง", sampleAns: "ตอนนี้เป็นคำตอบตัวอย่าง", ccT: "ตัวอย่างการเปลี่ยนสี", cautionT: "ข้อควรระวัง", igTopT: "ดูโพสต์สินค้านี้บน Instagram", igTopS: "โพสต์จากอินฟลูเอนเซอร์และผู้ใช้จริง", igTagT: "ดูโพสต์บน Instagram", igBrandT: "Instagram ของแบรนด์", lineMock: "ภาพจำลองหน้าจอ LINE (ม็อก)", qNone: "ไม่มี", featTbd: "รายละเอียดจุดเด่นกำลังจัดเตรียม", aboutT: "เกี่ยวกับแบรนด์", aboutTbd: "คำแนะนำแบรนด์กำลังจัดเตรียม", toc: "ในหน้านี้", buyT: "ซื้อ · ติดตาม · LINE", buyBoothT: "ซื้อที่บูธ", buyBoothS: "วางขายที่ {z} (ช่วงงาน)", webT: "เว็บไซต์ทางการ", webS: "{d} (หลังงาน: ร้านในไทย)", igT: "Instagram", lineT: "ถามทาง LINE", lineS: "ไปที่ LINE ของ JBeauty Connect（仮） (หน้าจอจำลอง)", tbd: "กำลังเตรียม", seeBrand: "ดูหน้าแบรนด์", howtoS: "วิธีใช้", nItems: "{n} ชิ้น", welcome: "ยินดีต้อนรับ", welcomeS: "ดูรายละเอียดสินค้าและตำแหน่งชั้นวางของทุกแบรนด์ได้ที่นี่", cta: "ดูแผนผังบูธก่อน", areaH: "โซน A–F", shelfH: "ชั้นวาง G–L", aisle: "ทางเดิน", entry: "ทางเข้า (ฝั่งทางเดิน ชั่วคราว)", quick: "ใช้งานด่วน", mapT: "แผนผังบูธ", mapS: "แตะชั้นวางหรือโซนเพื่อดูแบรนด์", worryT: "ค้นหาตามปัญหา", brandsT: "แบรนด์", catT: "หมวดหมู่", onMap: "ดูบนแผนผัง", here: "แบรนด์ที่นี่", none: "ยังไม่มีแบรนด์", sampleT: "รับตัวอย่างฟรี 1 ชิ้น", sampleS: "ตอบ 3 คำถามใน LINE แล้วรับที่เคาน์เตอร์", homeTabs: ["แผนผัง", "สินค้า", "แบรนด์", "ถาม"], brandTabs: ["สินค้า", "ถาม", "ตัวอย่าง", "ร้าน"], storeT: "ซื้อได้ที่ไหนและติดตาม", web: "เว็บไซต์ทางการ", noOwn: "ไม่มีสินค้าของ {brand} ที่เหมาะกับคำถามนี้ ขอแนะนำ 1 ชิ้นจากแบรนด์อื่น", j1steps: ["เพิ่ม JBeauty Connect（仮） เป็นเพื่อนใน LINE", "ตอบ 3 คำถาม (30 วินาที)", "แสดงหมายเลขที่เคาน์เตอร์เพื่อรับ"], j1btn: "เริ่ม", photos: "รูปภาพ", allBrands: "แบรนด์ทั้งหมด", openShelf: "ตำแหน่งชั้นวาง", reportT: "รายงานสำหรับแบรนด์" },
+    zh: { itemsT: "按商品查找", itemsS: "按部位和功效分类。选择类别即可看到展位上的商品", soldAtL: "在 {z} 从上数第 {l} 层销售", fvT: "{z} 正面图", fvTop: "层数从上数", lvShort: "{l} 层", lvRow: "从上数第 {l} 层", posNoteS: "位置为暂定，确定货架后会更新", soldAt: "在 {z} 销售", legBrand: "品牌所在区", hereS: "{s} 的品牌", legTable: "桌子", legHere: "正在看的商品", vacant: "空位", sampleAns: "目前是示例回答", ccT: "颜色变化示例", cautionT: "注意事项", igTopT: "在 Instagram 上看这款商品的帖子", igTopS: "网红和用户的帖子・话题", igTagT: "在 Instagram 上看帖子", igBrandT: "品牌的 Instagram", lineMock: "LINE 画面示意（样例）", qNone: "没有", featTbd: "特点准备中", aboutT: "关于这个品牌", aboutTbd: "品牌介绍准备中。", toc: "本页内容", buyT: "购买 · 关注 · LINE", buyBoothT: "在展位购买", buyBoothS: "在 {z} 销售（展会期间）", webT: "官方网站", webS: "{d}（展会结束后改为泰国可购买的店铺）", igT: "Instagram", lineT: "在 LINE 上咨询", lineS: "前往 JBeauty Connect（仮） 的 LINE（示意画面）", tbd: "准备中", seeBrand: "查看品牌页面", howtoS: "使用方法", nItems: "{n} 件", welcome: "欢迎光临", welcomeS: "在这里可以查看各参展品牌的商品介绍和货架位置", cta: "先看展位平面图", areaH: "区域 A–F", shelfH: "货架 G–L", aisle: "通道", entry: "入口（通道一侧・暂定）", quick: "常用", mapT: "展位平面图", mapS: "点击货架或区域，查看那里的品牌", worryT: "按烦恼查找", brandsT: "品牌", catT: "类别", onMap: "在平面图上查看", here: "这里的品牌", none: "尚未分配品牌", sampleT: "送您一份小样", sampleS: "在 LINE 上回答 3 个问题，即可在前台领取", homeTabs: ["平面图", "商品", "品牌", "咨询"], brandTabs: ["商品", "咨询", "小样", "店铺"], storeT: "购买地点与关注", web: "官方网站", noOwn: "{brand} 没有适合这个问题的商品。为您推荐 1 件其他品牌的商品。", j1steps: ["在 LINE 上把 JBeauty Connect（仮） 加为好友", "回答 3 个问题（30 秒）", "在前台出示号码领取"], j1btn: "开始", photos: "照片", allBrands: "全部品牌", openShelf: "货架位置", reportT: "给品牌的报告" }
   };
   /* ホームの表紙はハブ専用の絵。仮の絵（出展ブランドの写真 6 枚を暗く敷き詰めたモザイク: KOSÉ・CANMAKE・CEZANNE・Roland・HISTORIC・HONO）。ブースの写真が撮れたら差し替え */
   var HUB_COVER = "hub-mosaic";
@@ -101,7 +101,7 @@
       return '<button type="button" data-lang="' + l + '" aria-pressed="' + (l === lang) + '"' + (l === lang ? ' class="on"' : "") + ">" + LABEL[l] + "</button>";
     }).join("") + "</div>";
   }
-  function header(solid) { return '<header class="top' + (solid ? " solid" : "") + '"><a class="logo" href="#/">J-BEAUTY HUB</a>' + langBtns() + "</header>"; }
+  function header(solid) { return '<header class="top' + (solid ? " solid" : "") + '"><a class="logo" href="#/" aria-label="JBeauty Connect（仮）">JBeauty Connect<small>（仮）</small></a>' + langBtns() + "</header>"; }
   function lbl(en, ja) { return '<div class="lbl">' + esc(en) + (ja && lang !== "en" ? " — " + esc(ja) : "") + "</div>"; }
   function back(href, label) { return '<a class="back" href="' + href + '">' + ic("back") + esc(label) + "</a>"; }
   function evLine() { return '<div class="ev">' + esc(L(D.event.name)) + "<br>" + esc(L(D.event.dates)) + " / " + esc(L(D.event.venue)) + "</div>"; }
@@ -110,7 +110,7 @@
     return '<nav class="gbar sh-tabs" style="--n:4" aria-label="menu">' + HOME_TABS.map(function (q, i) {
       return '<a href="#/?tab=' + q[0] + '"' + (on === q[0] ? ' class="on" aria-current="page"' : "") + ">" + ic(q[1]) + "<span>" + esc(x("homeTabs")[i]) + "</span></a>"; }).join("") + "</nav>";
   }
-  function foot() { return '<footer class="foot">J-BEAUTY HUB<br>' + esc(L(D.event.name)) + " / " + esc(L(D.event.dates)) + " / " + esc(L(D.event.venue)) + '<br><a href="#/report">' + esc(x("reportT")) + "</a></footer>"; }
+  function foot() { return '<footer class="foot">JBeauty Connect（仮）<br>' + esc(L(D.event.name)) + " / " + esc(L(D.event.dates)) + " / " + esc(L(D.event.venue)) + '<br><a href="#/report">' + esc(x("reportT")) + "</a></footer>"; }
   /* 「サンプルを差し上げます」の部品はこれ 1 つ（表紙・相談タブ・商品・サンプルタブ・登録 ①）。v: "sm" は表紙用の小さい形、"static" は登録 ① 用（リンクなし） */
   function sampleBand(bid, v) {
     var inner = '<span class="ps-ic">' + ic("bag") + "</span><span><b>" + esc(x("sampleT")) + "</b><small>" + esc(x("sampleS")) + "</small></span>";
@@ -471,7 +471,7 @@
     return lbl("Brands", x("brandsT")) + '<nav class="blist">' + D.brands.map(brandRow).join("") + "</nav>";
   }
   function guided() { try { return sessionStorage.getItem("jbh-guided") === "1"; } catch (q) { return false; } }
-  /* 表紙の目の順: ① 上の帯（ロゴ・言語）→ ② ようこそ＋1 文 → ③ 主ボタン（塗りはこれだけ）→ ④ サンプルの案内（線だけの小さい形）→ ⑤ 下のタブ行。J-BEAUTY の文字は帯のロゴだけ */
+  /* 表紙の目の順: ① 上の帯（ロゴ・言語）→ ② ようこそ＋1 文 → ③ 主ボタン（塗りはこれだけ）→ ④ サンプルの案内（線だけの小さい形）→ ⑤ 下のタブ行。JBeauty Connect（仮） の文字は帯のロゴだけ */
   function viewHome() {
     return '<section class="cover hub" id="cover"><div class="mz" style="background-image:url(' + img(HUB_COVER) + ')"></div>' +
       '<div class="cv-foot plate"><h1 class="wel">' + esc(x("welcome")) + '</h1><p class="wel-s">' + esc(x("welcomeS")) + "</p>" +
@@ -548,13 +548,13 @@
     var b = brandBy[id]; if (!b) return viewHome();
     var backRow = '<div class="gap"><a class="pline" href="#/">' + ic("home") + "<span>" + esc(t("backHub")) + "</span>" + ic("arrow") + "</a></div>";
     if (b.soon) {
-      return '<section class="pg pg-top">' + back("#/", "J-BEAUTY HUB") + lbl("Brand", t("soon")) + '<h1 class="h1 sm">' + esc(b.name) + '</h1><p class="psub">' + esc(t("soon")) + "</p>" +
+      return '<section class="pg pg-top">' + back("#/", "JBeauty Connect（仮）") + lbl("Brand", t("soon")) + '<h1 class="h1 sm">' + esc(b.name) + '</h1><p class="psub">' + esc(t("soon")) + "</p>" +
         '<div class="gap">' + lbl("Booth", t("where") + " · " + brandSecs(b).join(" · ")) + mapGrid(brandSecs(b), "data-pzgo") + "</div>" +
         '<div class="gap" id="sec-store">' + lbl("Links", x("buyT")) + buyRows(b) + "</div>" + backRow + "</section>" + foot();
     }
     var pics = brandPics(b), about = L(b.about);
     return '<section class="bhero" id="cover">' + slidesHtml(pics) + '<div class="plate bh-pl">' +
-      '<a class="cv-back" href="#/">' + ic("back") + "J-BEAUTY HUB</a>" +
+      '<a class="cv-back" href="#/">' + ic("back") + "JBeauty Connect（仮）</a>" +
       '<div class="ev">' + b.cats.map(catName).map(esc).join(" · ") + "</div>" +
       '<h1 class="h1 bn">' + esc(b.name) + "</h1>" + '<p class="cv-s">' + esc(L(b.one)) + "</p>" +
       '<a class="bh-z" href="#/map?s=' + brandSecs(b).join(",") + '">' + ic("shelf") + "<span>" + esc(brandSecs(b).join(" · ")) + "</span><small>" + esc(x("onMap")) + "</small>" + ic("arrow") + "</a>" +
@@ -637,6 +637,7 @@
   }
 
   /* ---------- 登録の流れ ①〜⑤ ---------- */
+  function intText(ints, chip) { return ints && ints.length ? ints.map(catName).join(jt("intSep")) : (chip ? jt("intNone") : ""); }
   function joinState() { try { return JSON.parse(sessionStorage.getItem("jbh-join") || "{}"); } catch (e) { return {}; } }
   function saveJoin(s) { try { sessionStorage.setItem("jbh-join", JSON.stringify(s)); } catch (e) {} }
   function steps(n) { return '<ol class="steps" aria-label="' + esc(jt("step")) + '">' + [1, 2, 3, 4, 5].map(function (i) { return '<li class="' + (i < n ? "done" : i === n ? "on" : "") + '">' + i + "</li>"; }).join("") + "</ol>"; }
@@ -654,12 +655,12 @@
     }
     /* ② 以降は LINE の画面を模したモック（第 7 段階）。LINE 緑は使うがロゴ・アイコンは使わない（文字の「LINE」だけ） */
     var mock = '<p class="ln-mock">' + esc(x("lineMock")) + "</p>";
-    var av = '<span class="ln-av">J-B</span>';
+    var av = '<span class="ln-av">JC</span>';
     var left = function (html) { return '<div class="ln-row l">' + av + '<div class="ln-bub">' + html + "</div></div>"; };
     var right = function (txt) { return '<div class="ln-row r"><div class="ln-bub me">' + esc(txt) + "</div></div>"; };
     var talkHd = '<div class="ln-hd">' + ic("back") + "<b>" + esc(jt("addTitle")) + "</b><span></span></div>";
     if (step === 2) {
-      return out + mock + '<div class="ln-add"><span class="ln-av big">J-B</span><b class="ln-name">' + esc(jt("addTitle")) + "</b><p>" + esc(jt("addSub")) + "</p>" +
+      return out + mock + '<div class="ln-add"><span class="ln-av big">JC</span><b class="ln-name">' + esc(jt("addTitle")) + "</b><p>" + esc(jt("addSub")) + "</p>" +
         '<a class="ln-btn" href="#/join/' + b.id + '/3" data-act="friend" data-brand="' + b.id + '">' + esc(jt("addBtn")) + '</a><p class="ln-note">' + esc(jt("lineNote")) + "</p></div></section>";
     }
     var talk = "", chips = "";
@@ -667,9 +668,13 @@
       var q2c = (s.q2 || [])[0], q3c = s.q3done ? ((s.q3 || [])[0] || "none") : null;
       var chip = function (k, v, label) { return '<button type="button" class="ln-chip" data-jq="' + k + '" data-jv="' + esc(v) + '">' + esc(label) + "</button>"; };
       talk += left(esc(jt("thanks"))) + left(esc("1. " + jt("q1")));
-      if (s.q1 == null) chips = D.join.q1.map(function (o, i) { return chip("q1", i, L(o)); }).join("");
-      else {
-        talk += right(L(D.join.q1[+s.q1])) + left(esc("2. " + jt("q2")));
+      /* 第 20 段階: 1 問目は「今ご興味のあるものはどれですか？（いくつでも）」。分類 7 つ＋特になし、複数選択（選ぶとローズ）。選んだ分野は interests */
+      if (!s.intDone) {
+        var ints = s.interests || [], ichip = function (v, label) { var on = v === "none" ? s.intNone : ints.indexOf(v) >= 0; return '<button type="button" class="ln-chip' + (on ? " on" : "") + '" data-ji="' + esc(v) + '" aria-pressed="' + on + '">' + esc(label) + "</button>"; };
+        chips = D.categories.map(function (c) { return ichip(c.id, c[lang] || c.ja); }).join("") + ichip("none", jt("intNone")) +
+          '<p class="ln-inote">' + esc(jt("intNote")) + '</p><button type="button" class="ln-btn ln-ok" data-jidone' + (ints.length || s.intNone ? "" : " disabled") + ">" + esc(jt("intNext")) + "</button>";
+      } else {
+        talk += right(intText(s.interests, true)) + left(esc("2. " + jt("q2")));
         if (!q2c) chips = D.categories.map(function (c) { return chip("q2", c.id, c[lang] || c.ja); }).join("");
         else {
           talk += right(catName(q2c)) + left(esc("3. " + jt("q3")));
@@ -685,6 +690,7 @@
     } else if (step === 4) {
       var rec = pickSample(b, s);
       talk += left(esc(jt("codeLead")) + '<span class="ln-code">' + esc(s.code || "L-0427") + "</span>") +
+        left(esc(s.interests && s.interests.length ? jt(s.c3 ? "intDone" : "intDoneOff").replace("{cats}", intText(s.interests)) : jt("intDoneNone"))) +
         '<div class="ln-row l">' + av + '<div class="ln-card"><small class="ln-cap">' + esc(jt("rec")) + "</small>" + prodRow(rec, true) +
         '<a class="ln-act" href="#/product/' + rec.id + '">' + esc(jt("howtoLink")) + '</a><a class="ln-act" href="#/join/' + b.id + '/5">' + esc(jt("next")) + "</a></div></div>";
     } else {
@@ -698,6 +704,25 @@
   }
 
   /* ---------- メーカーへの報告 ---------- */
+  /* 第 20 段階: 興味のある分野（LINE 登録者）。分野ごとの人数と、送る対象（お知らせに同意した人）。「この分野に送る」は見本（送らない） */
+  function intReport(c) {
+    var n = function (k) { return c[k] || 0; };
+    return '<div class="gap">' + lbl("Interests", "興味のある分野（LINE 登録者）") +
+      '<p class="psub">LINE 登録の 1 問目「今ご興味のあるものはどれですか？」の答えです（いくつでも選べるので、合計は登録者数より多くなります）。送れるのは、お知らせの受け取りに同意した人だけです。</p>' +
+      '<div class="tw"><table class="rtable itable"><thead><tr><th>分野</th><th>選んだ人</th><th>送れる人</th><th></th></tr></thead><tbody>' +
+      D.categories.map(function (q) { var ok = n("intok:" + q.id);
+        return '<tr><th>' + esc(q.ja) + '</th><td class="' + (n("int:" + q.id) ? "hit" : "") + '">' + n("int:" + q.id) + '</td><td class="' + (ok ? "hit" : "") + '">' + ok + '</td><td><button type="button" class="isend" data-isend="' + q.id + '"' + (ok ? "" : " disabled") + ">この分野に送る</button></td></tr>"; }).join("") +
+      '<tr class="hubrow"><th>特になし</th><td>' + n("int:none") + "</td><td>-</td><td></td></tr></tbody></table></div>" +
+      '<div id="isendbox" aria-live="polite"></div></div>';
+  }
+  function intSendBox(id) {
+    var c = counts(), q = catBy[id], ok = c["intok:" + id] || 0, ps = allProducts().filter(function (p) { return p.cat === id; }), p = ps[0];
+    var d = new Date(Date.now() + 3 * 86400000); d.setHours(19, 0, 0, 0);
+    var when = (d.getMonth() + 1) + "/" + d.getDate() + " 19:00";
+    return '<div class="hrep isbox"><p class="mihon">見本（モックなので送られません）</p><h3>「' + esc(q.ja) + "」を選んだ " + ok + " 人に送る文面</h3>" +
+      '<div class="is-msg"><b>JBeauty Connect（仮）</b><p>' + esc(q.ja) + " の新着です。" + (p ? esc(brandBy[p.brand].name) + "「" + esc(p.name) + "」ほか、" : "") + "ブースで試せた " + ps.length + " 品のその後のご案内をお届けします。</p></div>" +
+      '<p class="psub">文面は登録時の言語（タイ語・英語・中国語・日本語）で送ります。送る日時（見本）: ' + esc(when) + '</p><div class="rbtns"><button type="button" class="btn sub sm" data-isend-x>閉じる</button></div></div>';
+  }
   function viewReport() {
     var c = counts(), U = unans();
     function n(k) { return c[k] || 0; }
@@ -717,6 +742,7 @@
       "</tbody></table></div>" +
       '<p class="psub rsrc">相談の答えの出どころ: 本物の AI（claude）' + srcC + ' 件 · 見本の台本（script）' + srcS + ' 件</p>' +
       '<div class="rbtns"><button type="button" class="btn sub sm" data-rep="fill">デモ用に数を入れる</button><button type="button" class="btn sub sm" data-rep="reset">数を 0 に戻す</button></div>' +
+      intReport(c) +
       '<div class="gap">' + lbl("Unanswered", "答えられなかった質問 · " + U.length + " 件") +
       (U.length ? '<ul class="unans">' + U.slice().reverse().map(function (u) { return "<li><span>" + esc(u.q) + "</span><small>" + esc(scopeName(u.s)) + " · " + esc((u.at || "").slice(5, 16).replace("T", " ")) + "</small></li>"; }).join("") + "</ul>"
         : '<p class="psub">まだありません。相談で台本に無い質問を入れると、ここに残ります。</p>') + "</div>" +
@@ -799,6 +825,17 @@
       if (cur.name === "home" && !ov.innerHTML) { zone = z; setTab("map"); setZone(z); } else location.hash = "#/map?s=" + z;
       return;
     }
+    if ((el = e.target.closest("[data-ji]"))) {
+      var si = joinState(), iv = el.getAttribute("data-ji"), ia = si.interests || [];
+      if (iv === "none") { si.intNone = !si.intNone; if (si.intNone) ia = []; }
+      else { si.intNone = false; ia = ia.indexOf(iv) >= 0 ? ia.filter(function (q) { return q !== iv; }) : ia.concat([iv]); }
+      si.interests = D.categories.map(function (c) { return c.id; }).filter(function (id) { return ia.indexOf(id) >= 0; });
+      saveJoin(si); render(true); return;
+    }
+    if ((el = e.target.closest("[data-jidone]"))) {
+      var sd = joinState(); if (!(sd.interests || []).length && !sd.intNone) return;
+      sd.intDone = true; saveJoin(sd); render(true); return;
+    }
     if ((el = e.target.closest("[data-jq]"))) {
       var s = joinState(), k = el.getAttribute("data-jq"), v = el.getAttribute("data-jv");
       if (k === "q1") s.q1 = v;
@@ -811,10 +848,15 @@
       if (!js.c1 || !js.c2) { document.getElementById("jerr").textContent = jt("need"); return; }
       var bb = brandBy[bid], cc = counts(), seq = 427 + (cc["joined:" + bid] || 0);
       js.code = (bb.zones[0] || "J") + "-" + ("000" + seq).slice(-4); saveJoin(js); count("joined:" + bid);
+      /* 第 20 段階: 登録の記録（このスマホの localStorage「jbh-joins」）に interests を入れ、分野ごとの人数を数える。送る対象はお知らせ（c3）に同意した人 */
+      try { var jr = JSON.parse(localStorage.getItem("jbh-joins") || "[]"); jr.push({ brand: bid, code: js.code, interests: js.interests || [], news: !!js.c3, lang: lang, at: new Date().toISOString() }); localStorage.setItem("jbh-joins", JSON.stringify(jr.slice(-500))); } catch (q) {}
+      (js.interests || []).forEach(function (id) { count("int:" + id); if (js.c3) count("intok:" + id); }); if (!(js.interests || []).length) count("int:none");
       location.hash = "#/join/" + bid + "/4"; return;
     }
+    if ((el = e.target.closest("[data-isend]"))) { var ib = document.getElementById("isendbox"); if (ib) { ib.innerHTML = intSendBox(el.getAttribute("data-isend")); ib.scrollIntoView({ block: "nearest" }); } return; }
+    if (e.target.closest("[data-isend-x]")) { var ib2 = document.getElementById("isendbox"); if (ib2) ib2.innerHTML = ""; return; }
     if ((el = e.target.closest("[data-rep]"))) {
-      if (el.getAttribute("data-rep") === "reset") { try { localStorage.removeItem("jbh-count"); localStorage.removeItem("jbh-unans"); } catch (q) {} }
+      if (el.getAttribute("data-rep") === "reset") { try { localStorage.removeItem("jbh-count"); localStorage.removeItem("jbh-unans"); localStorage.removeItem("jbh-joins"); } catch (q) {} }
       else {
         var c2 = counts(), seed = 7;
         var rnd = function (m) { seed = (seed * 9301 + 49297) % 233280; return Math.floor(seed / 233280 * m); };
@@ -826,6 +868,7 @@
           b.products.forEach(function (p) { add("productview:" + p.id, rnd(40)); });
         });
         add("ask:hub", 40 + rnd(40)); add("unans:hub", 3 + rnd(5));
+        D.categories.forEach(function (c) { var v = 3 + rnd(30); add("int:" + c.id, v); add("intok:" + c.id, Math.round(v * (0.5 + rnd(40) / 100))); }); add("int:none", rnd(8));
         try { localStorage.setItem("jbh-count", JSON.stringify(c2)); } catch (q) {}
       }
       render(true); return;
@@ -847,7 +890,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (ov.innerHTML) closeOverlay(); else if (tab) setTab(null); } });
   window.addEventListener("hashchange", function () { render(false); });
 
-  fetch("../_shared/jbh-data.json").then(function (r) { return r.json(); }).then(function (data) {
+  fetch("../_shared/jbh-data.json?v=69").then(function (r) { return r.json(); }).then(function (data) {
     D = data;
     var n = 0;
     D.brands.forEach(function (b) { brandBy[b.id] = b; b.products.forEach(function (p) { p.brand = b.id; productBy[p.id] = p; tableOrder[p.id] = n++; }); });
@@ -858,7 +901,7 @@
       history.replaceState(null, "", location.pathname + "#/brand/" + qs.get("brand"));
     }
     /* 確かめ用（画面からは使わない） */
-    window.JBH = { ver: "67", posText: posText, posHref: posHref, askAI: askAI, askScript: askScript, lastAsk: function () { return lastAsk; }, rankIds: rankIds, cleanText: cleanText, data: D };
+    window.JBH = { ver: "69", posText: posText, posHref: posHref, askAI: askAI, askScript: askScript, lastAsk: function () { return lastAsk; }, rankIds: rankIds, cleanText: cleanText, data: D };
     render(false);
   }).catch(function () { app.innerHTML = '<p class="pg">データを読み込めませんでした（http で開いてください）。</p>'; });
 })();
