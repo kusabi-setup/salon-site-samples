@@ -463,7 +463,9 @@
        "担心掉色的人"
       ]
      },
-     "_note": "特長・使い方・合う人は仮の文。価格・容量は未確認"
+     "_note": "特長・使い方・合う人は仮の文。価格・容量は未確認",
+     "tag": "ColorCareShampoo",
+     "_tagNote": "Instagram のタグ。英字名から空白を除いた。迷った候補: カラーケアシャンプー／dotカラーケアシャンプー（日本の投稿はカナが多いかもしれない）"
     },
     {
      "id": "dot-mas",
@@ -523,7 +525,9 @@
        "担心发色泛黄的人"
       ]
      },
-     "_note": "仮の文。化粧品の言い回しは Pon さん側で確認"
+     "_note": "仮の文。化粧品の言い回しは Pon さん側で確認",
+     "tag": "MurasakiAshShampoo",
+     "_tagNote": "Instagram のタグ。英字名から空白を除いた。迷った候補: ムラサキアッシュシャンプー／紫シャンプー（一般名で他社が混ざる）"
     },
     {
      "id": "dot-oil",
@@ -583,9 +587,12 @@
        "想改善染后头发触感的人"
       ]
      },
-     "_note": "仮の文"
+     "_note": "仮の文",
+     "tag": "dotHairOilSerum",
+     "_tagNote": "Instagram のタグ。Hair Oil Serum は一般名なのでブランド名を前に付けた（記号 . は除く）。迷った候補: HairOilSerum（他社ばかりになる）／dotヘアオイル"
     }
-   ]
+   ],
+   "_igNote": "12/27 確認: instagram.com/dot.care_official/ は 200 で表示名「dot. care official」。公式サイト psmakuake.com は自動取得を弾く（Cloudflare）ため、サイトのリンクとは突き合わせていない（未確認）"
   },
   {
    "id": "kose",
@@ -605,29 +612,36 @@
     "zh": "护肤与彩妆。在泰国有官方网站"
    },
    "cover": "kose",
-   "web": "https://kose-th.com",
+   "web": "https://www.kose-th.com",
    "ig": "kosethailand.official",
    "products": [
     {
      "id": "kose-1",
      "name": "雪肌精 クリアウェルネス ナチュラル ドリップ",
      "img": "kose-p1",
-     "cat": "skin"
+     "cat": "skin",
+     "tag": "雪肌精クリアウェルネスナチュラルドリップ",
+     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: 雪肌精（ブランド全体の投稿になる）"
     },
     {
      "id": "kose-2",
      "name": "雪肌精 クリアウェルネス ピュア コンク",
      "img": "kose-p2",
-     "cat": "skin"
+     "cat": "skin",
+     "tag": "雪肌精クリアウェルネスピュアコンク",
+     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: 雪肌精"
     },
     {
      "id": "kose-3",
      "name": "ONE BY KOSÉ メラノショット W",
      "img": "kose-p3",
-     "cat": "skin"
+     "cat": "skin",
+     "tag": "ONEBYKOSÉメラノショットW",
+     "_tagNote": "Instagram のタグ。商品名から空白を除いた（É はそのまま）。迷った候補: メラノショットW（短く、実際の投稿はこちらが多いかもしれない）／ONEBYKOSEメラノショットW（É を E にした形）"
     }
    ],
-   "_note": "商品はタイの公式サイトの Best Sellers から（PDF）。会場に出す商品は未確認"
+   "_note": "商品はタイの公式サイトの Best Sellers から（PDF）。会場に出す商品は未確認",
+   "_igNote": "12/27 確認: instagram.com/kosethailand.official/ は 200 で表示名「KOSÉ Thailand Official」。公式サイト www.kose-th.com の SNS リンクも @kosethailand.official。web は https://kose-th.com では開けない（名前が引けない／証明書が合わない）ため www 付きに直した"
   },
   {
    "id": "canmake",
@@ -648,7 +662,7 @@
     "zh": "平价彩妆。腮红、眼影、唇妆"
    },
    "cover": "canmake",
-   "web": "https://canmake.com",
+   "web": "https://www.canmake.com",
    "ig": "canmaketokyo",
    "tiktok": "canmaketokyo_official",
    "products": [
@@ -656,22 +670,29 @@
      "id": "canmake-1",
      "name": "チーク",
      "img": "canmake",
-     "cat": "makeup"
+     "cat": "makeup",
+     "tag": "キャンメイクチーク",
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた。迷った候補: キャンメイク（ブランド全体）"
     },
     {
      "id": "canmake-2",
      "name": "アイメイク",
      "img": "canmake-p2",
-     "cat": "makeup"
+     "cat": "makeup",
+     "tag": "キャンメイクアイメイク",
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた。迷った候補: キャンメイクアイシャドウ（商品の種類が未確定）"
     },
     {
      "id": "canmake-3",
      "name": "リップ",
      "img": "canmake-p3",
-     "cat": "makeup"
+     "cat": "makeup",
+     "tag": "キャンメイクリップ",
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた"
     }
    ],
-   "_note": "写真は種類ごとの代表。会場に出す商品は未確認"
+   "_note": "写真は種類ごとの代表。会場に出す商品は未確認",
+   "_igNote": "12/27 確認: instagram.com/canmaketokyo/ は 200 で表示名「CANMAKE TOKYO｜キャンメイク」。公式サイト www.canmake.com の SNS リンクも @canmaketokyo。日本の本社のアカウントで、タイ向けは見ていない。web は https://canmake.com では開けない（名前が引けない／証明書が合わない）ため www 付きに直した"
   },
   {
    "id": "cezanne",
@@ -699,21 +720,28 @@
      "id": "cezanne-1",
      "name": "セラムクッションファンデーション",
      "img": "cezanne",
-     "cat": "makeup"
+     "cat": "makeup",
+     "tag": "セラムクッションファンデーション",
+     "_tagNote": "Instagram のタグ。商品名どおり。迷った候補: セザンヌセラムクッションファンデーション（他社の同名品と混ざる場合）"
     },
     {
      "id": "cezanne-2",
      "name": "皮脂テカリ防止下地 50",
      "img": "cezanne-p2",
-     "cat": "makeup"
+     "cat": "makeup",
+     "tag": "皮脂テカリ防止下地50",
+     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: 皮脂テカリ防止下地（数字無し）"
     },
     {
      "id": "cezanne-3",
      "name": "影色リップメイカー",
      "img": "cezanne-p3",
-     "cat": "makeup"
+     "cat": "makeup",
+     "tag": "影色リップメイカー",
+     "_tagNote": "Instagram のタグ。商品名どおり"
     }
-   ]
+   ],
+   "_igNote": "12/27 確認: instagram.com/cezannecosmetics/ は 200 で表示名「セザンヌ化粧品 公式」。公式サイト cezanne.co.jp の SNS リンクも @cezannecosmetics"
   },
   {
    "id": "dup",
@@ -742,21 +770,28 @@
      "id": "dup-1",
      "name": "マスカラ",
      "img": "dup-p1",
-     "cat": "makeup"
+     "cat": "makeup",
+     "tag": "ディーアップマスカラ",
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた"
     },
     {
      "id": "dup-2",
      "name": "アイライナー",
      "img": "dup-p2",
-     "cat": "makeup"
+     "cat": "makeup",
+     "tag": "ディーアップアイライナー",
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた"
     },
     {
      "id": "dup-3",
      "name": "二重コスメ（アイテープ）",
      "img": "dup-p3",
-     "cat": "lashnail"
+     "cat": "lashnail",
+     "tag": "ディーアップアイテープ",
+     "_tagNote": "Instagram のタグ。「二重コスメ（アイテープ）」は一般名なのでブランドの読み＋アイテープにした。迷った候補: 二重コスメアイテープ（規則どおりに記号を除いた形）／ディーアップ二重コスメ"
     }
-   ]
+   ],
+   "_igNote": "12/27 確認: instagram.com/dupbeauty/ は 200 で表示名「D-UP｜ディーアップ 公式」。公式サイト d-up.co.jp の SNS リンクも @dupbeauty。同じサイトにアイメイク用の @dupeyebeauty もある"
   },
   {
    "id": "kinujo",
@@ -784,21 +819,28 @@
      "id": "kinujo-1",
      "name": "ストレートアイロン",
      "img": "kinujo",
-     "cat": "device"
+     "cat": "device",
+     "tag": "KINUJOストレートアイロン",
+     "_tagNote": "Instagram のタグ。一般名なのでブランド名を前に付けた（指示書の例）。迷った候補: 絹女ストレートアイロン"
     },
     {
      "id": "kinujo-2",
      "name": "ヘアドライヤー",
      "img": "kinujo-p2",
-     "cat": "device"
+     "cat": "device",
+     "tag": "KINUJOヘアドライヤー",
+     "_tagNote": "Instagram のタグ。一般名なのでブランド名を前に付けた。迷った候補: KINUJOドライヤー"
     },
     {
      "id": "kinujo-3",
      "name": "カールアイロン",
      "img": "kinujo-p3",
-     "cat": "device"
+     "cat": "device",
+     "tag": "KINUJOカールアイロン",
+     "_tagNote": "Instagram のタグ。一般名なのでブランド名を前に付けた"
     }
-   ]
+   ],
+   "_igNote": "12/27 確認: instagram.com/kinujo.jp/ は 200 で表示名「KINUJO(キヌージョ)【公式】」。公式サイト kinujo.jp の SNS リンクも @kinujo.jp"
   },
   {
    "id": "roland",
@@ -819,7 +861,7 @@
     "zh": "旗下多个品牌，涵盖护发、护肤、身体护理"
    },
    "cover": "roland",
-   "web": "https://c-roland.co.jp",
+   "web": "https://www.c-roland.co.jp",
    "ig": "cosmetexroland",
    "tiktok": "cosmetexroland.japan",
    "products": [
@@ -827,22 +869,29 @@
      "id": "roland-1",
      "name": "AIRY & EASY",
      "img": "roland-p1",
-     "cat": "hair"
+     "cat": "hair",
+     "tag": "AIRYEASY",
+     "_tagNote": "Instagram のタグ。英字名から空白と & を除いた。迷った候補: AIRYandEASY"
     },
     {
      "id": "roland-2",
      "name": "B:ample",
      "img": "roland-p2",
-     "cat": "skin"
+     "cat": "skin",
+     "tag": "Bample",
+     "_tagNote": "Instagram のタグ。英字名から : を除いた。迷った候補: Bエンプル（読みは未確認）"
     },
     {
      "id": "roland-3",
      "name": "美容原液",
      "img": "roland-p3",
-     "cat": "skin"
+     "cat": "skin",
+     "tag": "コスメテックスローランド美容原液",
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた。迷った候補: ローランド美容原液（短い形）"
     }
    ],
-   "_note": "3 つはブランド名（12/16 資料の例）。対象の商品は先方と相談中。各ブランドのカテゴリーは写真からの推測で未確認"
+   "_note": "3 つはブランド名（12/16 資料の例）。対象の商品は先方と相談中。各ブランドのカテゴリーは写真からの推測で未確認",
+   "_igNote": "12/27 確認: instagram.com/cosmetexroland/ は 200 で表示名「コスメテックスローランド 公式」。公式サイト www.c-roland.co.jp の SNS リンクも @cosmetexroland。web は https://c-roland.co.jp では開けない（名前が引けない／証明書が合わない）ため www 付きに直した"
   },
   {
    "id": "historic",
@@ -869,21 +918,28 @@
      "id": "historic-1",
      "name": "1 秒まつエク",
      "img": "historic-p1",
-     "cat": "lashnail"
+     "cat": "lashnail",
+     "tag": "1秒まつエク",
+     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: Misseyedor（ブランド名。' は除く）"
     },
     {
      "id": "historic-2",
      "name": "ピールオフマニキュア",
      "img": "historic-p3",
-     "cat": "lashnail"
+     "cat": "lashnail",
+     "tag": "HISTORICピールオフマニキュア",
+     "_tagNote": "Instagram のタグ。一般名なのでブランド名を前に付けた。迷った候補: ouinailsピールオフ（oui nails の商品かは未確認）"
     },
     {
      "id": "historic-3",
      "name": "oui nails",
      "img": "historic-p2",
-     "cat": "lashnail"
+     "cat": "lashnail",
+     "tag": "ouinails",
+     "_tagNote": "Instagram のタグ。英字名から空白を除いた"
     }
-   ]
+   ],
+   "_igNote": "12/27 確認: instagram.com/historic_official/ は 200 で表示名「総合美容企業『ヒストリック株式会社』」。公式サイト historic.jp の SNS リンクも @historic_official"
   },
   {
    "id": "kamipita",
@@ -910,21 +966,28 @@
      "id": "kamipita-1",
      "name": "ベロア カチューシャ",
      "img": "kamipita",
-     "cat": "acc"
+     "cat": "acc",
+     "tag": "カミピタベロアカチューシャ",
+     "_tagNote": "Instagram のタグ。「ベロア カチューシャ」は一般名なのでブランドの読みを前に付けた。迷った候補: ベロアカチューシャ（他社ばかりになる）"
     },
     {
      "id": "kamipita-2",
      "name": "ベロア クロス X",
      "img": "kamipita-p2",
-     "cat": "acc"
+     "cat": "acc",
+     "tag": "カミピタベロアクロスX",
+     "_tagNote": "Instagram のタグ。一般名に近いのでブランドの読みを前に付けた。迷った候補: ベロアクロスX"
     },
     {
      "id": "kamipita-3",
      "name": "ベロア ミドルリボン",
      "img": "kamipita-p3",
-     "cat": "acc"
+     "cat": "acc",
+     "tag": "カミピタベロアミドルリボン",
+     "_tagNote": "Instagram のタグ。一般名なのでブランドの読みを前に付けた。迷った候補: ベロアミドルリボン"
     }
-   ]
+   ],
+   "_igNote": "12/27 確認: instagram.com/kamipitajapan/ は 200 で表示名「Kamipita japan co.,ltd」。公式サイト kamipita.com の SNS リンクも @kamipitajapan"
   },
   {
    "id": "poho",
@@ -951,21 +1014,28 @@
      "id": "poho-1",
      "name": "POHO+ UV CUT スティック",
      "img": "poho-p1",
-     "cat": "skin"
+     "cat": "skin",
+     "tag": "POHOUVCUTスティック",
+     "_tagNote": "Instagram のタグ。商品名から空白と + を除いた。迷った候補: POHOUVカットスティック"
     },
     {
      "id": "poho-2",
      "name": "POHO+ UV リップヴァーム",
      "img": "poho-p2",
-     "cat": "skin"
+     "cat": "skin",
+     "tag": "POHOUVリップヴァーム",
+     "_tagNote": "Instagram のタグ。商品名から空白と + を除いた"
     },
     {
      "id": "poho-3",
      "name": "UV ケアセット",
      "img": "poho",
-     "cat": "skin"
+     "cat": "skin",
+     "tag": "POHOUVケアセット",
+     "_tagNote": "Instagram のタグ。「UV ケアセット」は一般名なのでブランド（POHO+）を前に付けた。迷った候補: UVケアセット（他社ばかりになる）"
     }
-   ]
+   ],
+   "_igNote": "12/27 確認: instagram.com/poho_plus/ は 200 で表示名「（株）Pure et Pro」。公式サイト pureetpro.com の SNS リンクも @poho_plus"
   },
   {
    "id": "hono",
@@ -992,9 +1062,12 @@
      "id": "hono-1",
      "name": "MC クレンジングマッサージジェル",
      "img": "hono",
-     "cat": "skin"
+     "cat": "skin",
+     "tag": "MCクレンジングマッサージジェル",
+     "_tagNote": "Instagram のタグ。商品名から空白を除いた。迷った候補: ホノヲヲMCクレンジングマッサージジェル"
     }
-   ]
+   ],
+   "_igNote": "12/27 確認: instagram.com/hono_wowo/ は 200 で表示名「HONO株式会社/ホノヲヲ」。公式サイト hono.co.jp の SNS リンクも @hono_wowo"
   },
   {
    "id": "st",
@@ -1016,7 +1089,8 @@
    "ig": null,
    "soon": true,
    "products": [],
-   "_note": "エステーのタイの会社と見ている（未確認）。公式サイト・Instagram・商品は未確認"
+   "_note": "エステーのタイの会社と見ている（未確認）。公式サイト・Instagram・商品は未確認",
+   "_igNote": "12/27 確認: 公式サイト・Instagram・Facebook とも見つからない（未確認）。ig は入れず準備中のまま"
   }
  ],
  "worries": [
