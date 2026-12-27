@@ -36,7 +36,7 @@ body.noscroll{overflow:hidden}
 /* 背景（第 7 段階）: 要素は表紙と同じ大きさのまま、background-position を 72 秒で右へ 1080px・上へ 960px（タイル 2×1 枚分）動かして頭に戻す＝継ぎ目なしで一方向に流れる。約 20px/秒。
    巨大な要素＋transform をやめたのは WebKit で描かれない疑いがあるため。CSS が動かない端末では app.js の保険（requestAnimationFrame）が同じ速さで動かす。
    この背景だけは「動きを減らす」設定でも止めない（毎秒 20px の一方向のゆっくりした流れで、点滅・急な動きは無い） */
-:root{--jbh-css:"58"}
+:root{--jbh-css:"59"}
 .mz{position:absolute;inset:0;background-repeat:repeat;background-size:540px 960px;background-position:0 0;animation:mzflow 72s linear infinite}
 @keyframes mzflow{from{background-position:0 0}to{background-position:1080px -960px}}
 /* 歓迎の板は上の帯のすぐ下に上寄せ。収まらない端末では板の中だけ縦にスクロール（下に吹き出しの分を空ける） */
@@ -317,3 +317,10 @@ html:lang(zh) .lang button{font-family:Jost,"PingFang SC","Hiragino Sans GB","No
 
 /* 第 11 段階: 色の変化の見本（横幅いっぱい・高さは画像比のまま） */
 .pcc img{display:block;width:100%;height:auto;background:#1c1c1c}
+
+/* 第 12 段階: 相談のカードの「なぜこの商品か」（見出しなし・小さな丸・本文より 1 段小さく） */
+.pc-why{list-style:none;margin:6px 0 0;padding:0}
+.pc-why li{position:relative;padding-left:12px;font-size:12px;line-height:1.5;opacity:.85;overflow-wrap:anywhere}
+.pc-why li+li{margin-top:2px}
+.pc-why li:before{content:"";position:absolute;left:2px;top:.62em;width:4px;height:4px;border-radius:50%;background:currentColor}
+.pc-card:has(.pc-why){align-items:flex-start}

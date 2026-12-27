@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>J-BEAUTY HUB 背景の動きの診断</title>
 <!-- 本番と同じ style.css を読む。下の見本は表紙の背景（.mz）と同じクラス・同じアニメーション -->
-<link rel="stylesheet" href="style.css?v=58">
+<link rel="stylesheet" href="style.css?v=59">
 <style>
 body{overflow:auto;height:auto;padding:20px 16px 40px;font-size:15px}
 h1{font-size:20px;font-weight:500;margin:0 0 4px}
@@ -47,12 +47,13 @@ textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px sol
     add("getAnimations の数", an ? String(an.length) : "未対応");
     add("playState", an && an[0] ? an[0].playState : "（無し）", an && an[0] && an[0].playState === "running" ? "ok" : "ng");
     add("省データ（saveData）", navigator.connection && "saveData" in navigator.connection ? String(navigator.connection.saveData) : "不明");
-    var done = function (sw, ver) {
+    var done = function (sw, ver, why) {
       var p1 = px(getComputedStyle(mz).backgroundPosition), dt = (performance.now() - t0) / 1000;
       var dx = p1[0] - p0[0], dy = p1[1] - p0[1], sp = Math.sqrt(dx * dx + dy * dy) / dt;
       add("1 秒の移動量", "x " + dx.toFixed(1) + "px / y " + dy.toFixed(1) + "px（" + sp.toFixed(1) + " px/秒）", sp > 5 ? "ok" : "ng");
       add("Service Worker", sw);
       add("index.html の版", ver);
+      add("相談の why（第 12 段階）", why[0], why[1] ? "ok" : "ng");
       out.innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd class=\"" + r[2] + "\">" + String(r[1]).replace(/</g, "&lt;") + "</dd>"; }).join("");
       txt.value = rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
     };
@@ -61,7 +62,17 @@ textarea{width:100%;height:220px;background:#141414;color:#f4f1ec;border:1px sol
       var a = h.match(/style\.css\?v=(\d+)/), b = h.match(/app\.js\?v=(\d+)/);
       return "style.css?v=" + (a ? a[1] : "?") + " / app.js?v=" + (b ? b[1] : "?");
     }).catch(function () { return "読めない"; });
-    Promise.all([swP, verP, new Promise(function (ok) { setTimeout(ok, 1000); })]).then(function (r) { done(r[0], r[1]); });
+    /* 相談の台本: ids[].why が 4 言語（1〜3 点ずつ）で入っている台本の数と、欠けている ids */
+    var whyP = fetch("../_shared/jbh-data.json?check=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+      var L = ["ja", "en", "th", "zh"], n = 0, ok = 0, miss = [];
+      Object.keys(d.ask.scripts).forEach(function (k) { d.ask.scripts[k].forEach(function (s) {
+        n++; var good = true;
+        s.ids.forEach(function (c) { var w = c.why || {}; if (!L.every(function (l) { return Array.isArray(w[l]) && w[l].length >= 1 && w[l].length <= 3; })) { good = false; miss.push(k + "/" + s.id + "/" + c.id); } });
+        if (good) ok++;
+      }); });
+      return ["4 言語そろった台本 " + ok + " / " + n + " 本、欠けている ids " + miss.length + " 個" + (miss.length ? "（" + miss.slice(0, 5).join("、") + "）" : ""), miss.length === 0];
+    }).catch(function () { return ["読めない", false]; });
+    Promise.all([swP, verP, whyP, new Promise(function (ok) { setTimeout(ok, 1000); })]).then(function (r) { done(r[0], r[1], r[2]); });
   }
   document.getElementById("copy").addEventListener("click", function () {
     var b = this;

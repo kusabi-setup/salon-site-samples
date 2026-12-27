@@ -209,13 +209,14 @@
        return fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
          body: JSON.stringify({ question: question, scope: scope }) }).then(function (r) { return r.json(); });
      API キーは Vercel Function（サーバー）側だけに置く。ブラウザのコードには絶対に置かない。
-     受け取る形: { text: "1〜3 文", ids: [{ id: "商品 ID", fit: 2 | 1 }] }   fit 2 = よく合う、1 = 合う
+     受け取る形: { text: "1〜3 文", ids: [{ id: "商品 ID", fit: 2 | 1, why: ["なぜこの商品か 1〜3 点"] }] }   fit 2 = よく合う、1 = 合う
+     why はその時の言語の文の配列（見出しなし、1 点 1 文）。無くてもよい（カードに箇条書きを出さないだけ）。T-1701 の /api/ask も同じ形で返す
      表に無い質問は { text: "", ids: [] }。並べる順番はこのあと rankIds が決める（AI には決めさせない）。
      ========================================================================== */
   function askAI(question, scope) {
     var n = norm(question);
     var hit = scriptsFor(scope.brand).filter(function (s) { return LANGS.some(function (l) { return s.q[l] && norm(s.q[l]) === n; }); })[0];
-    var res = hit ? { text: L(hit.text), ids: hit.ids.map(function (c) { return { id: c.id, fit: c.fit }; }) } : { text: "", ids: [] };
+    var res = hit ? { text: L(hit.text), ids: hit.ids.map(function (c) { return { id: c.id, fit: c.fit, why: c.why ? (c.why[lang] || c.why.ja || []) : [] }; }) } : { text: "", ids: [] };
     return new Promise(function (ok) { setTimeout(function () { ok(res); }, 380); });
   }
 
@@ -253,7 +254,10 @@
       c = c.filter(function (q) { var b = productBy[q.id].brand; if (seen[b]) return false; seen[b] = 1; return true; });
     }
     // 5. 上から 3 点（ほかのブランドの 1 点のときは 1 点）
-    return { ids: c.slice(0, other ? 1 : 3).map(function (q) { return q.id; }), other: other };
+    // ids は今までどおり文字列の配列。why は ID から引ける形で添える（カードの箇条書き用。決まり 1〜5 には使わない）
+    var top = c.slice(0, other ? 1 : 3), why = {};
+    top.forEach(function (q) { if (q.why && q.why.length) why[q.id] = q.why; });
+    return { ids: top.map(function (q) { return q.id; }), other: other, why: why };
   }
 
   function chatKey(scope) { return scope || "hub"; }
@@ -262,15 +266,20 @@
     var w = scope ? zoneText(brandBy[scope].zones) : au("whereHub");
     return (lang === "ja" || lang === "zh") && /[A-Za-z0-9]$/.test(w) ? w + " " : w;
   }
-  function cardHtml(id) {
+  /* カードの「なぜこの商品か」: 見出しなし・最大 3 点・禁止語を含む点は外す */
+  function whyHtml(list) {
+    var pts = (Array.isArray(list) ? list : []).map(function (w) { return String(w || "").trim(); }).filter(function (w) { return w && !hasBanned(w); }).slice(0, 3);
+    return pts.length ? '<ul class="pc-why">' + pts.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" : "";
+  }
+  function cardHtml(id, why) {
     var p = productBy[id], b = brandBy[p.brand];
-    return '<a class="pc-card" href="#/product/' + p.id + '" data-c2p="' + p.id + '">' + photo(p.img, "") + "<span><small>" + esc(b.name) + " · " + esc(zoneText(b.zones)) + "</small><b>" + esc(p.name) + "</b><em>" + esc(desc(p)) + "</em></span>" + ic("arrow") + "</a>";
+    return '<a class="pc-card" href="#/product/' + p.id + '" data-c2p="' + p.id + '">' + photo(p.img, "") + "<span><small>" + esc(b.name) + " · " + esc(zoneText(b.zones)) + "</small><b>" + esc(p.name) + "</b><em>" + esc(desc(p)) + "</em>" + whyHtml(why) + "</span>" + ic("arrow") + "</a>";
   }
   function msgHtml(m) {
     if (m.me != null) return '<div class="pc-m me">' + esc(m.me) + "</div>";
     if (!m.done) return '<div class="pc-m ai typing" id="typing">' + esc(m.text || "") + "</div>";
     var h = '<div class="pc-m ai">' + esc(m.text) + "</div>";
-    if (m.ids.length) h += (m.other ? '<p class="pc-other">' + esc(au("other")) + "</p>" : "") + '<div class="pc-cards">' + m.ids.map(cardHtml).join("") + "</div>";
+    if (m.ids.length) h += (m.other ? '<p class="pc-other">' + esc(au("other")) + "</p>" : "") + '<div class="pc-cards">' + m.ids.map(function (id) { return cardHtml(id, (m.why || {})[id]); }).join("") + "</div>";
     if (m.unk) h += '<button type="button" class="pc-staff" data-cmode="staff">' + ic("user") + "<span>" + esc(au("staff")) + "</span></button>";
     return h;
   }
@@ -306,7 +315,7 @@
       if (r.other) text = x("noOwn").replace("{brand}", brandBy[scope].name);
       if (!text && !r.ids.length) { text = au("unknown").replace("{where}", whereFor(scope)); m.unk = true; saveUnans(q, k); count("unans:" + k); }
       r.ids.forEach(function (id) { count("show:" + productBy[id].brand); });
-      m.full = text; m.ids = r.ids; m.other = r.other;
+      m.full = text; m.ids = r.ids; m.other = r.other; m.why = r.why;
       var i = 0;
       typing = { m: m, s: s, tm: setInterval(function () {
         var el = document.getElementById("typing"); i += 1;
@@ -712,7 +721,7 @@
       history.replaceState(null, "", location.pathname + "#/brand/" + qs.get("brand"));
     }
     /* 確かめ用（画面からは使わない） */
-    window.JBH = { ver: "58", askAI: askAI, rankIds: rankIds, cleanText: cleanText, data: D };
+    window.JBH = { ver: "59", askAI: askAI, rankIds: rankIds, cleanText: cleanText, data: D };
     render(false);
   }).catch(function () { app.innerHTML = '<p class="pg">データを読み込めませんでした（http で開いてください）。</p>'; });
 })();
